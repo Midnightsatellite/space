@@ -208,6 +208,13 @@ b4k.onclick = () => { if (!isPro) { open(); return; } save4K(); };
   }
 }
 
+// ---------- Open a feature straight from a link: ?open=compare, ?open=fact, ?open=views ----------
+{
+  const IDS = { compare: 'cmpBtn', fact: 'factBtn', photo: 'photoBtn', views: 'viewsBtn' };
+  const want = IDS[new URLSearchParams(location.search).get('open')];
+  if (want) { let n = 0; const w = setInterval(() => { const el = $(want); if ((SS.doc2 && el) || ++n > 40) { clearInterval(w); setTimeout(() => el?.click(), 800); } }, 300); }
+}
+
 // ---------- English / French ----------
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); syncPhoto(); if (wrap.classList.contains('on')) render(); return r; }; }
 
