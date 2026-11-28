@@ -694,7 +694,7 @@ const lastPos=new THREE.Vector3(), tmp=new THREE.Vector3();
 
 function bodyPos(key,out){ return (key==='overview'||key==='deep')?out.set(0,0,0):bodies[key].obj.getWorldPosition(out); }
 
-function flyTo(key){
+function flyTo(key,view){
   focusKey=key;
   const target=bodyPos(key,new THREE.Vector3());
   let dir, dist;
@@ -714,6 +714,7 @@ function flyTo(key){
       dir=target.clone().negate().normalize().add(new THREE.Vector3(0,0.25,0)).normalize();
     }
   }
+  if(view&&view.dir&&view.dist>0){ dir=new THREE.Vector3().fromArray(view.dir).normalize(); dist=view.dist; }   // a saved view (Pro)
   const travel=camera.position.distanceTo(target.clone().addScaledVector(dir,dist));
   if(window.SS&&SS.onFocus) SS.onFocus(key);
   tween={t:0,dur:1.8+0.7*Math.log10(1+travel),fromCam:camera.position.clone(),fromTgt:controls.target.clone(),dir,dist};
@@ -770,6 +771,6 @@ addEventListener('resize',()=>{
 });
 </script>
 <script type="module" src="cosmos.js?v=90"></script>
-<script type="module">{ const t = setInterval(() => { if (window.SS && SS.doc2 && SS.setLang) { clearInterval(t); import('./mobile.js?v=90'); } }, 300); }</script>
+<script type="module">{ const t = setInterval(() => { if (window.SS && SS.doc2 && SS.setLang) { clearInterval(t); import('./pro.js?v=90').catch(()=>{}).finally(()=>import('./mobile.js?v=90')); } }, 300); }</script>
 </body>
 </html>

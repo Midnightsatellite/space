@@ -1,0 +1,214 @@
+// =====================================================================
+// Space Explorer Pro: saved favourite views + 4K pictures in Photo mode.
+// Pro is unlocked with the code from the Ko-fi welcome message, either typed in the
+// "My views" panel or opened as a link: ?pro=CODE. The browser then remembers it.
+// Only a fingerprint (SHA-256) of the code is stored here, not the code itself.
+// To add a new code, put its fingerprint in PRO_HASHES (sha256 of "ms-pro:" + CODE).
+// =====================================================================
+const SS = window.SS;
+const $ = id => document.getElementById(id);
+const fr = () => SS.lang === 'fr';
+const T = (en, frText) => (fr() ? frText : en);
+const KOFI = 'https://ko-fi.com/midnightsatellite';
+const PRO_HASHES = ['239815519c4d37c27c23c1bae458049f5a0cfb6aa8c9eb49f8966b8e29bf9965'];
+const MAX_VIEWS = 60;
+
+// ---------- Remembering things in this browser (works even if storage is blocked) ----------
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
+};
+let isPro = store.get('ms_pro') === '1';
+let views = [];
+try { views = JSON.parse(store.get('ms_views') || '[]'); if (!Array.isArray(views)) views = []; } catch { views = []; }
+const saveViews = () => store.set('ms_views', JSON.stringify(views));
+
+async function checkCode(code) {
+  const clean = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!clean || !crypto?.subtle) return false;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ms-pro:' + clean));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return PRO_HASHES.includes(hex);
+}
+function unlock() { isPro = true; store.set('ms_pro', '1'); render(); syncPhoto(); }
+
+// ---------- Styles ----------
+const css = document.createElement('style');
+css.textContent = `
+#proBox{position:fixed;inset:0;background:rgba(2,4,12,.72);backdrop-filter:blur(4px);z-index:30;display:none;align-items:center;justify-content:center}
+#proBox.on{display:flex}
+#proBox .box{width:min(440px,94vw);max-height:86vh;overflow:auto;background:rgba(12,16,34,.97);border:1px solid rgba(255,210,122,.35);border-radius:16px;padding:16px 18px 18px;color:#e8ecff;font-size:14px;box-sizing:border-box}
+#proBox .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#proBox h3{margin:0 auto 0 0;font-size:17px}
+#proBox .badge{font-size:11px;font-weight:700;letter-spacing:.08em;color:#241a00;background:#ffd27a;border-radius:999px;padding:2px 8px}
+#proBox .x{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:4px 6px}
+#proBox p{margin:0 0 10px;line-height:1.5;color:#cfd6f5}
+#proBox ul.perks{margin:0 0 14px;padding-left:20px;line-height:1.6}
+#proBox .row{display:flex;gap:8px;flex-wrap:wrap}
+#proBox input[type=text]{flex:1;min-width:0;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(140,160,255,.35);border-radius:8px;padding:9px 10px;font:inherit;font-size:16px}
+#proBox button.act,#proBox a.act{background:#ffd27a;color:#241a00;border:0;border-radius:8px;padding:9px 14px;font:600 14px/1.2 inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#proBox button.ghost{background:rgba(255,255,255,.06);color:#e8ecff;border:1px solid rgba(140,160,255,.35)}
+#proBox .msg{min-height:1.4em;font-size:13px;margin-top:8px;color:#ffb4a8}
+#proBox .msg.ok{color:#9ff0c4}
+#proBox .hr{height:1px;background:rgba(140,160,255,.2);margin:14px 0}
+#proBox .list{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+#proBox .item{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(140,160,255,.2);border-radius:10px}
+#proBox .item .go{flex:1;min-width:0;text-align:left;background:none;border:0;color:#fff;font:inherit;padding:10px 12px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#proBox .item .go:hover{color:#ffd27a}
+#proBox .item .del{background:none;border:0;color:#9aa3cc;font-size:16px;cursor:pointer;padding:8px 12px}
+#proBox .item .del:hover{color:#ffb4a8}
+#proBox .empty{color:#9aa3cc;font-size:13px;margin-top:10px}
+#proBox :focus-visible{outline:2px solid #ffd27a;outline-offset:2px}
+#ph4k.locked::after{content:' 🔒'}
+#photoBar button{white-space:nowrap}
+@media (max-width:760px){#photoBar{flex-wrap:wrap;justify-content:center;border-radius:16px;max-width:94vw}}
+`;
+document.head.appendChild(css);
+
+// ---------- The panel ----------
+const wrap = document.createElement('div'); wrap.id = 'proBox';
+wrap.innerHTML = '<div class="box" role="dialog" aria-modal="true" aria-labelledby="proTitle"></div>';
+document.body.appendChild(wrap);
+const box = wrap.firstElementChild;
+let lastMsg = { text: '', ok: false };
+
+function placeName(key) {
+  if (key === 'overview') return T('Solar System', 'Système solaire');
+  if (key === 'deep') return T('Deep space', 'Espace profond');
+  const n = SS.cosmos?.INFO?.[key]?.name || key;
+  return SS.trName ? SS.trName(n) : (SS.tr ? SS.tr(n) : n);
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function render() {
+  const head = `<div class="top"><h3 id="proTitle">⭐ ${T('My views', 'Mes vues')}</h3>${isPro ? '<span class="badge">PRO</span>' : ''}<button class="x" type="button" data-a="close" aria-label="${T('Close', 'Fermer')}">✕</button></div>`;
+  if (!isPro) {
+    box.innerHTML = head + `
+      <p>${T('Saved views and 4K pictures are part of <b>Space Explorer Pro</b>.', 'Les vues enregistrées et les images 4K font partie de <b>Space Explorer Pro</b>.')}</p>
+      <ul class="perks">
+        <li>${T('Save your favourite spots and fly back in one tap', 'Enregistrez vos endroits préférés et revenez-y en un geste')}</li>
+        <li>${T('Download 4K pictures from Photo mode', 'Téléchargez des images 4K depuis le mode photo')}</li>
+      </ul>
+      <label for="proCode" style="display:block;font-size:13px;margin-bottom:6px;color:#cfd6f5">${T('Already have Pro? Enter your code', 'Vous avez déjà Pro ? Entrez votre code')}</label>
+      <div class="row"><input id="proCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ORBIT-XXXX-XXXX"><button class="act" type="button" data-a="unlock">${T('Unlock', 'Débloquer')}</button></div>
+      <div class="msg ${lastMsg.ok ? 'ok' : ''}" aria-live="polite">${esc(lastMsg.text)}</div>
+      <div class="hr"></div>
+      <div class="row"><a class="act" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Pro on Ko-fi', 'Obtenir Pro sur Ko-fi')}</a></div>`;
+    return;
+  }
+  const items = views.map((v, i) => `<div class="item"><button class="go" type="button" data-a="go" data-i="${i}" title="${esc(v.name)}">${esc(v.name)}</button><button class="del" type="button" data-a="del" data-i="${i}" aria-label="${T('Delete', 'Supprimer')} ${esc(v.name)}">✕</button></div>`).join('');
+  box.innerHTML = head + `
+    <p>${T('Save where you are now, then tap a saved view to fly straight back.', 'Enregistrez l\'endroit où vous êtes, puis touchez une vue pour y revenir.')}</p>
+    <div class="row"><input id="viewName" type="text" maxlength="60" placeholder="${esc(placeName(SS.getFocus()))}" aria-label="${T('Name for this view', 'Nom de cette vue')}"><button class="act" type="button" data-a="save">＋ ${T('Save this view', 'Enregistrer')}</button></div>
+    <div class="msg ${lastMsg.ok ? 'ok' : ''}" aria-live="polite">${esc(lastMsg.text)}</div>
+    ${views.length ? `<div class="list">${items}</div>` : `<div class="empty">${T('No saved views yet.', 'Aucune vue enregistrée pour l\'instant.')}</div>`}`;
+}
+function say(text, ok = false) { lastMsg = { text, ok }; const m = box.querySelector('.msg'); if (m) { m.textContent = text; m.classList.toggle('ok', ok); } }
+function open() { lastMsg = { text: '', ok: false }; render(); wrap.classList.add('on'); setTimeout(() => box.querySelector('input')?.focus(), 50); }
+function close() { wrap.classList.remove('on'); }
+
+function currentView(name) {
+  const key = SS.getFocus();
+  const off = SS.camera.position.clone().sub(SS.controls.target);
+  const dist = off.length();
+  return { name, key, dir: off.normalize().toArray().map(n => +n.toFixed(5)), dist: +dist.toPrecision(6) };
+}
+function flyToView(v) {
+  if (v.key !== 'overview' && v.key !== 'deep' && !SS.bodies[v.key]) { say(T('That place is not available right now.', 'Ce lieu n\'est pas disponible pour le moment.')); return; }
+  SS.cameraOverride = null;
+  if (SS.focusSel && [...SS.focusSel.options].some(o => o.value === v.key)) SS.focusSel.value = v.key;
+  SS.flyTo(v.key, { dir: v.dir, dist: v.dist });
+  close();
+}
+
+wrap.addEventListener('click', async e => {
+  if (e.target === wrap) return close();
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, i = +b.dataset.i;
+  if (a === 'close') close();
+  else if (a === 'unlock') {
+    const ok = await checkCode($('proCode').value);
+    if (ok) { lastMsg = { text: T('Pro unlocked. Thank you for your support! 💜', 'Pro débloqué. Merci pour votre soutien ! 💜'), ok: true }; unlock(); }
+    else say(T('That code doesn\'t work. Check your Ko-fi welcome message.', 'Ce code ne fonctionne pas. Vérifiez votre message de bienvenue Ko-fi.'));
+  }
+  else if (a === 'save') {
+    if (SS.cameraOverride) { say(T('Stop the tour or film first, then save.', 'Arrêtez d\'abord la visite ou le film, puis enregistrez.')); return; }
+    if (views.length >= MAX_VIEWS) { say(T(`You can keep up to ${MAX_VIEWS} views. Delete one first.`, `Vous pouvez garder ${MAX_VIEWS} vues. Supprimez-en une d'abord.`)); return; }
+    const name = ($('viewName').value.trim() || placeName(SS.getFocus())).slice(0, 60);
+    views.unshift(currentView(name));
+    lastMsg = saveViews() ? { text: T('✓ Saved', '✓ Enregistrée'), ok: true } : { text: T('Saved for now, but this browser won\'t remember it after closing.', 'Enregistrée pour l\'instant, mais ce navigateur ne la gardera pas après fermeture.'), ok: false };
+    render();
+  }
+  else if (a === 'go' && views[i]) flyToView(views[i]);
+  else if (a === 'del' && views[i]) { views.splice(i, 1); saveViews(); lastMsg = { text: '', ok: false }; render(); }
+});
+wrap.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.stopPropagation(); close(); }
+  if (e.key === 'Enter' && e.target.id === 'proCode') box.querySelector('[data-a=unlock]')?.click();
+  if (e.key === 'Enter' && e.target.id === 'viewName') box.querySelector('[data-a=save]')?.click();
+  e.stopPropagation();   // typing a name must not trigger the explorer's keyboard shortcuts
+});
+
+// ---------- Button next to Photo mode ----------
+const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'viewsBtn';
+const label = () => { btn.textContent = `⭐ ${T('My views', 'Mes vues')}`; };
+label(); btn.onclick = open;
+($('photoBtn') || $('factBtn'))?.after(btn);
+
+// ---------- 4K picture in Photo mode ----------
+const b4k = document.createElement('button'); b4k.type = 'button'; b4k.id = 'ph4k';
+const syncPhoto = () => { b4k.textContent = `🖼️ ${T('Save 4K', 'Enregistrer en 4K')}`; b4k.classList.toggle('locked', !isPro); };
+syncPhoto();
+$('phSave916')?.after(b4k);
+
+function save4K() {
+  const r = SS.renderer, cam = SS.camera;
+  const W = 3840, H = 2160;
+  const pr = r.getPixelRatio(), cw = innerWidth, ch = innerHeight;
+  const prevAspect = cam.aspect;
+  let c;
+  try {
+    r.setPixelRatio(1); r.setSize(W, H, false);
+    cam.aspect = W / H; cam.updateProjectionMatrix();
+    r.render(SS.scene, cam);
+    c = document.createElement('canvas'); c.width = W; c.height = H;
+    c.getContext('2d').drawImage(r.domElement, 0, 0, W, H);
+  } finally {
+    r.setPixelRatio(pr); r.setSize(cw, ch, true);
+    cam.aspect = prevAspect; cam.updateProjectionMatrix();
+    r.render(SS.scene, cam);
+  }
+  const g = c.getContext('2d'), fs = 46;
+  g.font = `600 ${fs}px Inter, -apple-system, Helvetica, Arial, sans-serif`; g.textAlign = 'right'; g.fillStyle = 'rgba(255,210,122,0.85)';
+  g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = fs * 0.4;
+  g.fillText('Midnight Satellite', W - fs, H - fs * 1.9);
+  g.font = `${Math.round(fs * 0.7)}px Inter, -apple-system, Helvetica, Arial, sans-serif`; g.fillStyle = 'rgba(230,236,255,0.75)';
+  g.fillText('midnightsatellite.github.io/space', W - fs, H - fs * 0.8);
+  const name = (SS.cosmos?.INFO?.[SS.more?.current]?.name || 'space').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+  c.toBlob(blob => {
+    if (!blob) return;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `midnight-satellite-${name}-4k.png`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  }, 'image/png');
+  const flash = $('photoFlash'); if (flash) { flash.style.transition = 'none'; flash.style.opacity = 0.7; requestAnimationFrame(() => { flash.style.transition = 'opacity .5s'; flash.style.opacity = 0; }); }
+}
+b4k.onclick = () => { if (!isPro) { open(); return; } save4K(); };
+
+// ---------- Unlock from a link: ?pro=CODE ----------
+{
+  const u = new URL(location.href), code = u.searchParams.get('pro');
+  if (code) {
+    u.searchParams.delete('pro'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);   // keep the code out of the address bar
+    checkCode(code).then(ok => {
+      lastMsg = ok ? { text: T('Pro unlocked. Thank you for your support! 💜', 'Pro débloqué. Merci pour votre soutien ! 💜'), ok: true }
+        : { text: T('That Pro link doesn\'t work. Try typing the code below.', 'Ce lien Pro ne fonctionne pas. Essayez de taper le code ci-dessous.'), ok: false };
+      if (ok) unlock();
+      render(); wrap.classList.add('on');
+    });
+  }
+}
+
+// ---------- English / French ----------
+{ const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); syncPhoto(); if (wrap.classList.contains('on')) render(); return r; }; }
+
+SS.pro = { open, isPro: () => isPro };
