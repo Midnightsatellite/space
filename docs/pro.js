@@ -9,7 +9,7 @@ const SS = window.SS;
 const $ = id => document.getElementById(id);
 const fr = () => SS.lang === 'fr';
 const T = (en, frText) => (fr() ? frText : en);
-const KOFI = 'https://ko-fi.com/midnightsatellite';
+const KOFI = 'https://ko-fi.com/midnightsatellite/tiers';
 const PRO_HASHES = ['239815519c4d37c27c23c1bae458049f5a0cfb6aa8c9eb49f8966b8e29bf9965'];
 const MAX_VIEWS = 60;
 
