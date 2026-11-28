@@ -215,6 +215,29 @@ b4k.onclick = () => { if (!isPro) { open(); return; } save4K(); };
   if (want) { let n = 0; const w = setInterval(() => { const el = $(want); if ((SS.doc2 && el) || ++n > 40) { clearInterval(w); setTimeout(() => el?.click(), 800); } }, 300); }
 }
 
+// ---------- Postcard helper: ?open=postcard shows a big "Save my postcard" bar (kids' landing card) ----------
+if (new URLSearchParams(location.search).get('open') === 'postcard') {
+  const st = document.createElement('style');
+  st.textContent = `#pcBar{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;width:min(520px,92vw);box-sizing:border-box;
+    background:linear-gradient(160deg,rgba(18,22,48,.95),rgba(8,10,24,.95));border:1px solid rgba(255,210,122,.45);border-radius:18px;padding:14px 16px;color:#e8ecff;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #pcBar p{margin:0 0 10px;font-size:15px;line-height:1.45}
+  #pcBar .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  #pcBar button{border:0;border-radius:999px;padding:11px 18px;font:700 15px/1.2 inherit;cursor:pointer;min-height:44px}
+  #pcSave{background:#ffd27a;color:#241a00}
+  #pcX{background:rgba(255,255,255,.08);color:#e8ecff;border:1px solid rgba(140,160,255,.35)!important}
+  body.phone #pcBar{bottom:calc(76px + env(safe-area-inset-bottom))}`;
+  document.head.appendChild(st);
+  const bar = document.createElement('div'); bar.id = 'pcBar';
+  const paint = () => { bar.innerHTML = `<p>💌 <b>${T('Make your space postcard', 'Crée ta carte postale de l\'espace')}</b><br>${T('Drag to turn Saturn (or pick another planet), then press the button.', 'Fais tourner Saturne (ou choisis une autre planète), puis appuie sur le bouton.')}</p>
+    <div class="row"><button id="pcSave" type="button">📸 ${T('Save my postcard', 'Enregistrer ma carte')}</button><button id="pcX" type="button">${T('Close', 'Fermer')}</button></div>`; };
+  paint(); document.body.appendChild(bar);
+  bar.addEventListener('click', e => {
+    if (e.target.id === 'pcSave') { SS.cameraOverride = null; $('postBtn')?.click(); }
+    if (e.target.id === 'pcX') bar.remove();
+  });
+  const prevLang = SS.setLang; if (prevLang) SS.setLang = (...a) => { const r = prevLang(...a); if (bar.isConnected) paint(); return r; };
+}
+
 // ---------- English / French ----------
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); syncPhoto(); if (wrap.classList.contains('on')) render(); return r; }; }
 
