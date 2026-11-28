@@ -111,7 +111,7 @@ $('todayGo').onclick = () => { if (fly) { $('focus').value = fly; SS.go(fly); } 
 // show it once the page is up, unless it was closed earlier today or a quiz/share link is opening something else
 { let seen = null; try { seen = localStorage.getItem('ms_today'); } catch (e) {}
   const q = new URLSearchParams(location.search);
-  if (seen !== key(new Date()) && !q.get('quiz') && !q.get('focus') && !q.get('doc')) {
+  if (seen !== key(new Date()) && !['quiz', 'focus', 'doc', 'go', 'age', 'fact', 'open', 'pro', 'board', 'launch'].some(k => q.get(k) != null)) {
     const wait = setInterval(() => { if (SS.doc2) { clearInterval(wait); setTimeout(show, 2500); setTimeout(() => { if (!box.querySelector('.boxSay.on')) box.classList.remove('on'); }, 22500); } }, 500);
   } }
 
