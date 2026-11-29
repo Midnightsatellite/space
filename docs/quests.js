@@ -101,7 +101,8 @@ css.textContent = `
 #qBox .cta{margin-top:12px;background:linear-gradient(160deg,rgba(255,210,122,.16),rgba(255,210,122,.05));border:1px solid rgba(255,210,122,.45);border-radius:14px;padding:12px 14px;text-align:center;line-height:1.5}
 #qBox .cta b{color:#ffd27a}
 #qBox .act,#qBox a.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#ffd27a;color:#241a00;border:0;border-radius:999px;padding:10px 16px;font:700 14px/1.2 inherit;cursor:pointer;text-decoration:none;min-height:42px;margin-top:8px}
-#qBox .ghost{background:rgba(255,255,255,.07);color:#e8ecff;border:1px solid rgba(140,160,255,.35)}
+#qBox .act.ghost,#qBox a.act.ghost{background:rgba(255,255,255,.07);color:#e8ecff;border:1px solid rgba(140,160,255,.35)}
+#qBox .row .act{margin-top:8px}
 #qBox .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
 #qBox .bd{background:rgba(255,255,255,.04);border:1px solid rgba(140,160,255,.18);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.35}
 #qBox .bd .i{font-size:34px;display:block;margin-bottom:4px}
@@ -128,7 +129,21 @@ css.textContent = `
 #qTreasure{position:fixed;z-index:22;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:0;cursor:pointer;display:none;font-size:34px;line-height:58px;text-align:center;padding:0;
   background:radial-gradient(circle,rgba(255,240,170,.95) 0,rgba(255,200,90,.55) 38%,rgba(255,200,90,0) 70%);animation:qPulse 1.1s ease-in-out infinite;touch-action:manipulation}
 @keyframes qPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-#qHot{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:21;display:none;background:rgba(10,14,32,.92);border:1px solid rgba(255,210,122,.45);border-radius:999px;padding:8px 16px;color:#fff;font-size:14px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#qHot{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top));transform:translateX(-50%);z-index:21;display:none;width:min(460px,94vw);box-sizing:border-box;background:rgba(10,14,32,.94);border:1px solid rgba(255,210,122,.55);border-radius:18px;padding:10px 14px;color:#fff;font-size:14px;line-height:1.45;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#qHot .c1{color:#cfd6f5;font-size:13px}#qHot .c1 b{color:#ffd27a}
+#qHot .c2{font-size:16px;font-weight:700;margin:4px 0 6px}
+#qHot .bt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#qHot button,#qTrack button{border:0;border-radius:999px;padding:7px 12px;font:700 13px/1.2 inherit;cursor:pointer;min-height:34px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(140,160,255,.35)}
+#qHot button.y,#qTrack button.y{background:#ffd27a;color:#241a00;border-color:#ffd27a}
+#qArrow{position:fixed;z-index:21;display:none;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;font-size:46px;line-height:64px;text-align:center;color:#ffd27a;text-shadow:0 0 14px rgba(255,210,122,.9),0 0 4px #000;animation:qNudge 1s ease-in-out infinite}
+@keyframes qNudge{0%,100%{opacity:.75}50%{opacity:1}}
+#qTrack{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:none;width:min(520px,94vw);box-sizing:border-box;background:rgba(10,14,32,.92);border:1px solid rgba(124,204,255,.45);border-radius:16px;padding:8px 10px 8px 14px;color:#e8ecff;font-size:13.5px;line-height:1.4;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+#qTrack .r{display:flex;align-items:center;gap:8px}
+#qTrack .tx{flex:1;min-width:0}#qTrack .tx b{color:#7cf}#qTrack .tx em{font-style:normal;color:#ffd27a;font-weight:700}
+#qTrack .x{background:none!important;border:0!important;color:#9aa3cc;font-size:18px;padding:4px 6px;min-height:0}
+#qTrack .bt{display:flex;gap:6px;flex:none}
+body.phone #qTrack{bottom:calc(78px + env(safe-area-inset-bottom))}
+@media (max-width:520px){#qTrack .r{flex-wrap:wrap}#qTrack .bt{width:100%;justify-content:flex-end}}
 #qToast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;display:none;background:rgba(12,40,28,.95);border:1px solid #7be3b0;border-radius:16px;padding:12px 18px;color:#eafff3;font-size:15px;text-align:center;max-width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 #qToast button{margin:8px 4px 0;background:#ffd27a;color:#241a00;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
 #qWin{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.8)}
@@ -225,7 +240,7 @@ function meHTML() {
 }
 
 const say = (msg, ok = false) => { S.msg = msg; S.msgOk = ok; render(); };
-function open() { S.msg = ''; viewWeek = Math.min(viewWeek, lastWeek()); render(); wrap.classList.add('on'); if (SUPABASE_URL && !S.sb && (pro() || hasSession())) connect(); }
+function open() { store.set('ms_q_seen', '1'); trackOff = false; S.msg = ''; viewWeek = Math.min(viewWeek, lastWeek()); render(); wrap.classList.add('on'); if (SUPABASE_URL && !S.sb && (pro() || hasSession())) connect(); }
 function close() { wrap.classList.remove('on'); }
 
 wrap.addEventListener('click', async e => {
@@ -342,9 +357,12 @@ function pushWeek(w) {
 // ---------- Hidden treasures on the map ----------
 const tr = document.createElement('button'); tr.id = 'qTreasure'; tr.type = 'button'; tr.textContent = '✨'; tr.setAttribute('aria-label', 'Treasure');
 const hot = document.createElement('div'); hot.id = 'qHot';
+hot.innerHTML = '<div class="c1"></div><div class="c2"></div><div class="bt"><button type="button" class="y" data-a="show"></button><button type="button" data-a="list"></button></div>';
+const arrow = document.createElement('div'); arrow.id = 'qArrow'; arrow.textContent = '➜'; arrow.setAttribute('aria-hidden', 'true');
+const track = document.createElement('div'); track.id = 'qTrack';
 const toast = document.createElement('div'); toast.id = 'qToast'; toast.setAttribute('role', 'status');
 const win = document.createElement('div'); win.id = 'qWin';
-document.body.append(tr, hot, toast, win);
+document.body.append(tr, hot, arrow, track, toast, win);
 
 const V = () => new SS.camera.position.constructor();
 let hunt = null;   // { key, w, i, off, r, stable, last }
@@ -362,7 +380,7 @@ function tick() {
   requestAnimationFrame(tick);
   if (!SS.camera || document.hidden) return;
   const t = target();
-  if (!t) { if (hunt) { hunt = null; tr.style.display = hot.style.display = 'none'; } return; }
+  if (!t) { if (hunt) { hunt = null; tr.style.display = hot.style.display = arrow.style.display = 'none'; } return; }
   if (!hunt || hunt.key !== t.key || hunt.w !== t.w || hunt.i !== t.i) { hunt = { ...t, off: null, stable: 0, last: 0 }; tr.style.display = 'none'; }
   const b = bodyPos(t.key, cPos); if (!b) return;
   const cam = SS.camera.position, d = cam.distanceTo(cPos);
@@ -379,7 +397,20 @@ function tick() {
   }
   P.copy(cPos).add(hunt.off);
   const toCam = tmp.copy(cam).sub(cPos).normalize(), warm = toCam.dot(hunt.u);
-  hot.textContent = `🔍 ${T('Something is hiding here!', 'Quelque chose se cache ici !')} ${warm > 0.55 ? '🔥 ' + T('Hot!', 'Brûlant !') : warm > 0.05 ? '🌤️ ' + T('Warmer...', 'Tu chauffes...') : '❄️ ' + T('Cold: drag to look around', 'Froid : fais tourner la vue')}`;
+  if (hunt.show) {   // "Show me": glide the camera round to the treasure's side
+    hunt.show.k = Math.min(1, hunt.show.k + 0.025);
+    const e = hunt.show.k < .5 ? 2 * hunt.show.k * hunt.show.k : 1 - Math.pow(-2 * hunt.show.k + 2, 2) / 2;
+    const dirv = V().copy(hunt.show.from).lerp(hunt.show.to, e).normalize();
+    cam.copy(cPos).addScaledVector(dirv, hunt.show.d); SS.controls?.update?.();
+    if (hunt.show.k >= 1) hunt.show = null;
+  }
+  const clue = quest(t.w).items[t.i][1];
+  const msg = warm > 0.55 ? '🔥 ' + T('Hot! Look for the sparkle ✨ and tap it!', 'Brûlant ! Cherche l\'étincelle ✨ et touche-la !')
+    : warm > 0.05 ? '🌤️ ' + T('Warmer... keep turning!', 'Tu chauffes... continue de tourner !')
+    : '❄️ ' + T('Cold: drag the screen to turn around', 'Froid : fais glisser l\'écran pour tourner');
+  const c1 = `🔍 ${T('You found the right place!', 'Tu es au bon endroit !')} <b>${T('Clue', 'Indice')}:</b> ${esc(clue)}`;
+  if (hot.dataset.c1 !== c1) { hot.dataset.c1 = c1; hot.firstChild.innerHTML = c1; hot.querySelector('[data-a=show]').textContent = '🧭 ' + T('Show me', 'Montre-moi'); hot.querySelector('[data-a=list]').textContent = '🗺️ ' + T('All clues', 'Tous les indices'); }
+  if (hot.children[1].textContent !== msg) hot.children[1].textContent = msg;
   hot.style.display = 'block';
   // hidden behind the body?
   const dir = tmp2.copy(P).sub(cam), len2 = dir.lengthSq();
@@ -394,13 +425,68 @@ function tick() {
     tr.style.top = (rect.top + (1 - p.y) / 2 * rect.height) + 'px';
   }
   tr.style.display = vis ? 'block' : 'none';
+  // big arrow pointing to where the treasure hides, while it is not visible yet
+  if (!vis) {
+    const rect = SS.renderer.domElement.getBoundingClientRect();
+    const pc = V().copy(cPos).project(SS.camera);
+    let dx = p.x - pc.x, dy = p.y - pc.y; if (p.z > 1) { dx = -dx; dy = -dy; }
+    const ang2 = Math.atan2(-dy * rect.height, dx * rect.width), R = Math.min(rect.width, rect.height) * 0.28;
+    const cx = rect.left + (pc.x + 1) / 2 * rect.width, cy = rect.top + (1 - pc.y) / 2 * rect.height;
+    arrow.style.left = Math.max(40, Math.min(innerWidth - 40, cx + Math.cos(ang2) * R)) + 'px';
+    arrow.style.top = Math.max(150, Math.min(innerHeight - 40, cy + Math.sin(ang2) * R)) + 'px';
+    arrow.style.transform = `rotate(${ang2}rad)`; arrow.style.display = 'block';
+  } else arrow.style.display = 'none';
 }
+hot.addEventListener('click', e => {
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a || !hunt) return;
+  if (a === 'list') { S.tab = 'quest'; open(); return; }
+  if (a === 'show' && hunt.u) {
+    const c = V(); bodyPos(hunt.key, c); const from = V().copy(SS.camera.position).sub(c);
+    const d = from.length(); from.normalize();
+    const to = V().copy(hunt.u).multiplyScalar(0.8).addScaledVector(from, 0.2).normalize();
+    hunt.show = { from, to, d, k: 0 };
+  }
+});
+
+// ---------- Clue tracker at the bottom: the next clue, a hint and "fly there" ----------
+let trackOff = false;
+function nextItem() {
+  const w = openWeeks(), q = quest(w), f = found(w);
+  const i = q.items.findIndex((_, i) => !f.has(i) && playable(w, i));
+  return { w, q, f, i };
+}
+function updTrack() {
+  const seen = store.get('ms_q_seen') === '1';
+  const show = seen && !trackOff && !hunt && !wrap.classList.contains('on') && !$('pcBar') && SS.camera;
+  if (!show) { track.style.display = 'none'; return; }
+  const { w, q, f, i } = nextItem();
+  let html;
+  if (i < 0 && f.size >= 20) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+  else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T('You found the free treasures! 17 more are waiting with Explorer Pro.', 'Tu as trouvé les trésors gratuits ! 17 autres t\'attendent avec Explorer Pro.')}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+  else {
+    const [key, clue] = q.items[i], hinted = S.hint[w + '-' + i];
+    html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${hinted ? ` <em>→ ${esc(placeName(key))}</em>` : ''}</span>
+      <span class="bt">${hinted ? `<button type="button" class="y" data-a="fly" data-k="${esc(key)}">🚀 ${T('Fly there', 'Y aller')}</button>` : `<button type="button" data-a="hint" data-i="${i}">💡 ${T('Hint', 'Indice')}</button>`}<button type="button" data-a="list">🗺️</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+  }
+  if (track.dataset.h !== html) { track.dataset.h = html; track.innerHTML = html; }
+  track.style.display = 'block';
+}
+track.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'hide') { trackOff = true; updTrack(); }
+  else if (a === 'list') { S.tab = 'quest'; open(); }
+  else if (a === 'kofi') window.open(KOFI, '_blank', 'noopener');
+  else if (a === 'hint') { S.hint[openWeeks() + '-' + b.dataset.i] = 1; updTrack(); }
+  else if (a === 'fly') SS.flyTo(b.dataset.k);
+});
+setInterval(updTrack, 700);
 
 tr.addEventListener('click', () => {
   if (!hunt) return;
   const { w, i, key } = hunt, q = quest(w);
   found(w).add(i); saveCache(); pushWeek(w);
-  hunt = null; tr.style.display = hot.style.display = 'none';
+  hunt = null; tr.style.display = hot.style.display = arrow.style.display = 'none';
   const n = found(w).size, all = total();
   const before = rankOf(all - 1), after = rankOf(all);
   if (pro() && n >= 20) return celebrate(q.icon, T('Quest complete!', 'Quête terminée !'), `${T('You won the badge', 'Tu as gagné le badge')} <b>${esc(q.badge)}</b>. ${T('A new quest opens every Monday!', 'Une nouvelle quête ouvre chaque lundi !')}`);
