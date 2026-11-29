@@ -7,7 +7,7 @@
 // Accounts use Supabase (free). Fill in the two values below after making the project.
 // The publishable (anon) key is meant to be public: the database rules protect the data.
 // =====================================================================
-import { QUESTS, START, FREE_TRIES, MILESTONES, RANKS } from './questdata.js?v=91';
+import { QUESTS, START, FREE_TRIES, MILESTONES, RANKS } from './questdata.js?v=103';
 
 const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';   // publishable key: safe to be public
@@ -39,8 +39,10 @@ const lastWeek = () => Math.max(QUESTS.length, openWeeks());
 function quest(w) {
   if (QUESTS[w - 1]) return QUESTS[w - 1];
   const b = QUESTS[(w - 1) % QUESTS.length], n = Math.floor((w - 1) / QUESTS.length) + 1;
-  return { ...b, title: `${b.title} · Season ${n}`, fr: `${b.fr} · Saison ${n}`, badge: `${b.badge} ★${n}` };
+  return { ...b, title: `${b.title} · Season ${n}`, fr: `${b.fr} · Saison ${n}`, badge: `${b.badge} ★${n}`, badgeFr: `${b.badgeFr || b.badge} ★${n}` };
 }
+const clueOf = it => (fr() && it[2]) || it[1];
+const badgeOf = q => (fr() && q.badgeFr) || q.badge;
 const opensOn = w => new Date(START + (w - 1) * WEEK);
 let viewWeek = openWeeks();
 
@@ -62,7 +64,7 @@ const playable = (w, i) => pro() || (w === openWeeks() && i < FREE_TRIES);
 
 function placeName(key) {
   if (NAMES[key]) return NAMES[key];
-  const sel = $('focusSel');
+  const sel = (SS.focusSel || $('focus'));
   const o = sel && [...sel.options].find(o => o.value === key);
   return o ? o.textContent.replace(/^[^\p{L}\d]+/u, '').trim() : key;
 }
@@ -180,6 +182,16 @@ css.textContent = `
 #qTrack .tx{flex:1;min-width:0}#qTrack .tx b{color:#7cf}#qTrack .tx em{font-style:normal;color:#ffd27a;font-weight:700}
 #qTrack .x{background:none!important;border:0!important;color:#9aa3cc;font-size:18px;padding:4px 6px;min-height:0}
 #qTrack .bt{display:flex;gap:6px;flex:none}
+#qTrack .gs{display:flex;gap:6px;margin-top:7px}
+#qTrack .gs input{flex:1;min-width:0;box-sizing:border-box;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(124,204,255,.55);border-radius:999px;padding:9px 14px;font:600 16px/1.2 inherit;outline:none}
+#qTrack .gs input:focus{border-color:#ffd27a;box-shadow:0 0 0 3px rgba(255,210,122,.25)}
+#qTrack .gs button{min-width:56px}
+#qTrack .gs .mic{min-width:44px;font-size:18px;padding:5px 10px}
+#qTrack .gs .mic.on{background:#ff4d6d;border-color:#ff4d6d;animation:qMic 1s ease-in-out infinite}
+@keyframes qMic{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.6)}50%{box-shadow:0 0 0 8px rgba(255,77,109,0)}}
+#qTrack .gm{margin-top:6px;font-size:13.5px;font-weight:700;color:#ffb4a8}#qTrack .gm.ok{color:#9ff0c4}
+#qTrack.shake{animation:qShake .45s}
+@keyframes qShake{0%,100%{transform:translateX(-50%)}20%,60%{transform:translateX(calc(-50% - 8px))}40%,80%{transform:translateX(calc(-50% + 8px))}}
 body.phone #qTrack{bottom:calc(112px + env(safe-area-inset-bottom))}
 @media (max-width:520px){#qTrack .r{flex-wrap:wrap}#qTrack .bt{width:100%;justify-content:flex-end}}
 #qToast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;display:none;background:rgba(12,40,28,.95);border:1px solid #7be3b0;border-radius:16px;padding:12px 18px;color:#eafff3;font-size:15px;text-align:center;max-width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -217,7 +229,7 @@ function render() {
     ? `<span class="av">${esc(S.explorer.avatar)}</span><div><b>${esc(S.explorer.nickname)}</b><small>${rk.icon} ${T(rk.name, rk.fr)} · ${n} ${T('finds', 'trouvailles')}</small></div>`
     : `<span class="av">${rk.icon}</span><div><b>${T(rk.name, rk.fr)}</b><small>${n} ${T('finds', 'trouvailles')}${nx ? ` · ${nx.n - n} ${T('more to', 'avant')} ${T(nx.name, nx.fr)}` : ''}</small></div>`;
   const tab = (k, label) => `<button type="button" data-a="tab" data-k="${k}" class="${S.tab === k ? 'on' : ''}">${label}</button>`;
-  box.innerHTML = `<div class="top"><h3 id="qTitle">🗺️ ${T('Space Quests', 'Quêtes spatiales')}</h3><button type="button" class="snd" data-a="snd" title="${T('Sounds on/off', 'Sons oui/non')}">${soundOn() ? '🔊' : '🔇'}</button><button class="x" data-a="close" aria-label="${T('Close', 'Fermer')}">×</button></div>
+  box.innerHTML = `<div class="top"><h3 id="qTitle">🗺️ ${T('Space Quests', 'Quêtes spatiales')}</h3><button type="button" class="snd" data-a="snd" title="${T('Voice and sounds on/off', 'Voix et sons oui/non')}">${soundOn() ? '🔊' : '🔇'}</button><button class="x" data-a="close" aria-label="${T('Close', 'Fermer')}">×</button></div>
     <div class="who">${who}<button type="button" class="act ghost sp" data-a="tab" data-k="me" style="margin:0">${S.user ? T('Profile', 'Profil') : T('Log in', 'Connexion')}</button></div>
     <div class="tabs">${tab('quest', '🗺️ ' + T('Quest', 'Quête'))}${tab('badges', '🏅 ' + T('Badges', 'Badges'))}${tab('me', (S.user ? '👤 ' : '🔑 ') + T('Profile', 'Profil'))}</div>
     ${S.tab === 'quest' ? questHTML() : S.tab === 'badges' ? badgesHTML() : meHTML()}`;
@@ -225,10 +237,10 @@ function render() {
 
 function questHTML() {
   const w = viewWeek, q = quest(w), f = found(w), open = openWeeks();
-  const items = q.items.map(([key, clue], i) => {
+  const items = q.items.map((it, i) => { const key = it[0], clue = clueOf(it);
     const done = f.has(i), can = playable(w, i), lvl = hintLvl(w, i);
     const extra = done ? `<em>✅ ${esc(placeName(key))}</em>` : lvl && can ? `<span class="h"${S.popKey === w + '-' + i ? ' data-pop' : ''}>💡 ${esc(hintText(key, lvl))}</span>` : '';
-    const acts = done ? '' : !can ? `<span aria-label="Pro">🔒</span>` : `<div class="acts">${hintBtn(w, i, lvl)}</div>`;
+    const acts = done ? '' : !can ? `<span aria-label="Pro">🔒</span>` : `<div class="acts"><button type="button" data-a="sayclue" data-i="${i}" title="${T('Read out loud', 'Lire à voix haute')}">🔊</button>${hintBtn(w, i, lvl)}</div>`;
     return `<li class="${done ? 'done' : can ? '' : 'lock'}"><span class="n">${done ? '✓' : i + 1}</span><span class="t">${esc(clue)}${extra}</span>${acts}</li>`;
   }).join('');
   const pct = Math.round(f.size / 20 * 100);
@@ -240,7 +252,7 @@ function questHTML() {
       <button type="button" data-a="next" ${w >= lastWeek() ? 'disabled' : ''} aria-label="${T('Next week', 'Semaine suivante')}">▶</button></div>
     ${w > open ? `<div class="how">🔒 ${T('This quest opens on', 'Cette quête ouvre le')} ${opensOn(w).toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. ${T('Come back then!', 'Reviens à ce moment-là !')}</div>` : `
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="sub">${f.size} / 20 ${T('found', 'trouvés')} · ${T('Badge', 'Badge')}: ${q.icon} ${esc(q.badge)}${w < open ? ' · ' + T('catch-up week', 'semaine de rattrapage') : ''}</div>
+    <div class="sub">${f.size} / 20 ${T('found', 'trouvés')} · ${T('Badge', 'Badge')}: ${q.icon} ${esc(badgeOf(q))}${w < open ? ' · ' + T('catch-up week', 'semaine de rattrapage') : ''}</div>
     <div class="how">🔎 ${T('Read a clue, find the place, then look around it for the hidden ✨.', 'Lis un indice, trouve l\'endroit, puis cherche le ✨ caché autour.')}
       <div class="row" style="margin-top:2px"><button class="act ghost" type="button" data-a="howto" style="margin-top:6px;min-height:36px;padding:7px 14px">❓ ${T('How to play', 'Comment jouer')}</button>${tutUrl() ? `<a class="act ghost" href="${tutUrl()}" target="_blank" rel="noopener" style="margin-top:6px;min-height:36px;padding:7px 14px">▶ ${T('Watch the video', 'Voir la vidéo')}</a>` : ''}</div></div>
     <ol>${items}</ol>`}${cta}`;
@@ -248,7 +260,7 @@ function questHTML() {
 
 function badgesHTML() {
   const n = total(), rk = rankOf(n);
-  const wk = Array.from({ length: lastWeek() }, (_, i) => quest(i + 1)).map((q, i) => { const on = pro() && found(i + 1).size >= 20; return `<div class="bd ${on ? 'on' : 'off'}"><span class="i">${q.icon}</span><b>${esc(q.badge)}</b><br>${T('Week', 'Semaine')} ${i + 1}${on ? ' ✅' : ''}</div>`; }).join('');
+  const wk = Array.from({ length: lastWeek() }, (_, i) => quest(i + 1)).map((q, i) => { const on = pro() && found(i + 1).size >= 20; return `<div class="bd ${on ? 'on' : 'off'}"><span class="i">${q.icon}</span><b>${esc(badgeOf(q))}</b><br>${T('Week', 'Semaine')} ${i + 1}${on ? ' ✅' : ''}</div>`; }).join('');
   const ms = MILESTONES.map(m => { const on = pro() && n >= m.n; return `<div class="bd ${on ? 'on' : 'off'}"><span class="i">${m.icon}</span><b>${esc(T(m.name, m.fr))}</b></div>`; }).join('');
   const rks = RANKS.map(r => `<div class="rk ${r === rk ? 'on' : n >= r.n ? '' : 'off'}"><span>${r.icon}</span><b>${esc(T(r.name, r.fr))}</b><small style="margin-left:auto;color:#9aa3cc">${r.n} ${T('finds', 'trouvailles')}</small></div>`).join('');
   return `${pro() ? '' : `<div class="cta" style="margin:0 0 12px">🏅 <b>${T('Badges and ranks are for Explorer Pro members.', 'Les badges et les grades sont pour les membres Explorer Pro.')}</b><br><a class="act" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Explorer Pro', 'Obtenir Explorer Pro')}</a></div>`}
@@ -270,8 +282,8 @@ function meHTML() {
       <p class="note">${T('We only use the email to log you in. Children use a nickname, never their real name. Nothing is shown to other people.', 'L\'e-mail sert seulement à vous connecter. Les enfants utilisent un surnom, jamais leur vrai nom. Rien n\'est montré aux autres.')} <a href="privacy.html" target="_blank" style="color:#ffd27a">${T('Privacy', 'Confidentialité')}</a></p>`;
   }
   if (!S.memberPro) return `<p>👋 ${T('Logged in as', 'Connecté en tant que')} <b>${esc(S.user.email || '')}</b>.</p>
-      <p>${T('To finish, type your Explorer Pro code from the Ko-fi welcome message:', 'Pour finir, tapez votre code Explorer Pro du message de bienvenue Ko-fi :')}</p>
-      <input type="text" id="qCode" autocomplete="off" placeholder="ORBIT-XXXX-XXXX" value="${esc(SS.pro?.code?.() || '')}">
+      <p>${T('To finish, type this month\'s Explorer Pro code (in your Ko-fi welcome message or the latest members\' post):', 'Pour finir, tapez le code Explorer Pro du mois (dans votre message de bienvenue Ko-fi ou le dernier message aux membres) :')}</p>
+      <input type="text" id="qCode" autocomplete="off" placeholder="${T('This month\'s code', 'Code du mois')}" value="${esc(SS.pro?.code?.() || '')}">
       <div class="row"><button class="act" type="button" data-a="claim">⭐ ${T('Unlock my account', 'Débloquer mon compte')}</button><a class="act ghost" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Explorer Pro', 'Obtenir Explorer Pro')}</a></div>${m}
       <button class="act ghost" type="button" data-a="logout" style="margin-top:14px">${T('Log out', 'Se déconnecter')}</button>`;
   const exps = S.explorers.map(e => `<button type="button" data-a="pick" data-id="${e.id}" class="${S.explorer?.id === e.id ? 'on' : ''}"><span>${esc(e.avatar)}</span><b>${esc(e.nickname)}</b>${S.explorer?.id === e.id ? ' ✅' : ''}</button>`).join('');
@@ -294,7 +306,8 @@ wrap.addEventListener('click', async e => {
   const a = b.dataset.a;
   if (a === 'close') close();
   else if (a === 'howto') howTo(0);
-  else if (a === 'snd') { store.set('ms_q_snd', soundOn() ? '0' : '1'); if (soundOn()) chime(); render(); }
+  else if (a === 'sayclue') playClip(clueId(viewWeek, +b.dataset.i));
+  else if (a === 'snd') { stopClip(); store.set('ms_q_snd', soundOn() ? '0' : '1'); if (soundOn()) chime(); render(); }
   else if (a === 'tab') { S.tab = b.dataset.k; S.msg = ''; render(); }
   else if (a === 'prev') { viewWeek--; render(); }
   else if (a === 'next') { viewWeek++; render(); }
@@ -354,14 +367,14 @@ async function verify() {
 }
 async function afterLogin(user) {
   S.user = user;
-  const { data: m } = await S.sb.from('members').select('pro').maybeSingle();
-  S.memberPro = !!m?.pro;
+  const { data: active } = await S.sb.rpc('is_pro');   // Pro is active only while the account has this month's code
+  S.memberPro = !!active;
   if (!S.memberPro && SS.pro?.code?.()) await claim(SS.pro.code(), true);
   if (S.memberPro) { SS.pro?.grant?.(); await loadExplorers(); }
 }
 async function claim(code, quiet) {
   const { data, error } = await S.sb.rpc('claim_pro', { code: String(code || '') });
-  if (error || !data) { if (!quiet) say(T('That code did not work. It is in your Ko-fi welcome message.', 'Ce code ne marche pas. Il est dans votre message de bienvenue Ko-fi.')); return; }
+  if (error || !data) { if (!quiet) say(T('That code did not work. Use this month\'s code from Ko-fi.', 'Ce code ne marche pas. Utilisez le code du mois, sur Ko-fi.')); return; }
   S.memberPro = true; SS.pro?.grant?.(); await loadExplorers();
   if (!quiet) say(T('Account unlocked! Now make your explorer.', 'Compte débloqué ! Crée ton explorateur.'), true);
 }
@@ -450,17 +463,17 @@ function tick() {
     cam.copy(cPos).addScaledVector(dirv, hunt.show.d); SS.controls?.update?.();
     if (hunt.show.k >= 1) hunt.show = null;
   }
-  const clue = quest(t.w).items[t.i][1];
+  const clue = clueOf(quest(t.w).items[t.i]);
   const msg = warm > 0.55 ? '🔥 ' + T('Hot! Look for the sparkle ✨ and tap it!', 'Brûlant ! Cherche l\'étincelle ✨ et touche-la !')
     : warm > 0.05 ? '🌤️ ' + T('Warmer... keep turning!', 'Tu chauffes... continue de tourner !')
     : '❄️ ' + T('Cold: drag the screen to turn around', 'Froid : fais glisser l\'écran pour tourner');
   const c1 = `🔍 ${T('You found the right place!', 'Tu es au bon endroit !')} <b>${T('Clue', 'Indice')}:</b> ${esc(clue)}`;
   const secs = (performance.now() - hunt.t0) / 1000, canShow = secs > 40, canArrow = secs > 15;
-  if (hot.dataset.c1 !== c1) { hot.dataset.c1 = c1; hot.firstChild.innerHTML = c1; hot.querySelector('[data-a=list]').textContent = '🗺️ ' + T('All clues', 'Tous les indices'); }
+  if (hot.dataset.c1 !== c1) { playClip('p_place'); hot.dataset.c1 = c1; hot.firstChild.innerHTML = c1; hot.querySelector('[data-a=list]').textContent = '🗺️ ' + T('All clues', 'Tous les indices'); }
   const sb = hot.querySelector('[data-a=show]'), sbt = canShow ? '🧭 ' + T('Show me', 'Montre-moi') : `🧭 ${T('Help in', 'Aide dans')} ${Math.ceil(40 - secs)}s`;
   if (sb.textContent !== sbt) { sb.textContent = sbt; sb.disabled = !canShow; sb.style.opacity = canShow ? 1 : .55; }
   const mood = warm > 0.55 ? 'hot' : warm > 0.05 ? 'warm' : 'cold';
-  if (hot.dataset.mood !== mood) { hot.dataset.mood = mood; const as = hot.querySelector('.astro'); as.textContent = mood === 'hot' ? '🤩' : mood === 'warm' ? '🧑‍🚀' : '🥶'; as.className = 'astro ' + mood; if (mood === 'hot') blip(); }
+  if (hot.dataset.mood !== mood) { hot.dataset.mood = mood; const as = hot.querySelector('.astro'); as.textContent = mood === 'hot' ? '🤩' : mood === 'warm' ? '🧑‍🚀' : '🥶'; as.className = 'astro ' + mood; if (mood === 'hot') { blip(); if (!hunt.saidHot) { hunt.saidHot = 1; playClip('p_hot'); } } }
   const mEl = hot.querySelector('.m'); if (mEl.textContent !== msg) mEl.textContent = msg;
   hot.style.display = 'block';
   // hidden behind the body?
@@ -515,11 +528,12 @@ function updTrack() {
   if (i < 0 && f.size >= 20) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T('You found the free treasures! 17 more are waiting with Explorer Pro.', 'Tu as trouvé les trésors gratuits ! 17 autres t\'attendent avec Explorer Pro.')}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else {
-    const [key, clue] = q.items[i], lvl = hintLvl(w, i);
+    const key = q.items[i][0], clue = clueOf(q.items[i]), lvl = hintLvl(w, i);
     html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${lvl ? ` <em${S.popKey === w + '-' + i ? ' data-pop' : ''}>💡 ${esc(hintText(key, lvl))}</em>` : ''}</span>
-      <span class="bt">${hintBtn(w, i, lvl)}<button type="button" data-a="list" title="${T('All clues', 'Tous les indices')}">🗺️</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+      <span class="bt"><button type="button" data-a="say" data-i="${i}" title="${T('Read the clue out loud', 'Lire l\'indice à voix haute')}">🔊</button>${hintBtn(w, i, lvl)}<button type="button" data-a="list" title="${T('All clues', 'Tous les indices')}">🗺️</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>
+      <form class="gs" data-w="${w}" data-i="${i}"><input id="qGuess" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="🔍 ${T('Type your answer...', 'Tape ta réponse...')}" aria-label="${T('Your answer', 'Ta réponse')}">${SR ? `<button type="button" class="mic" data-a="mic" title="${T('Say your answer', 'Dis ta réponse')}" aria-label="${T('Say your answer', 'Dis ta réponse')}">🎤</button>` : ''}<button type="submit" class="y">${T('Go', 'Go')}</button></form>${S.gmsg ? `<div class="gm ${S.gmsg.ok ? 'ok' : ''}">${esc(S.gmsg.text)}</div>` : ''}`;
   }
-  if (track.dataset.h !== html) { track.dataset.h = html; track.innerHTML = html; if (track.dataset.n && +track.dataset.n < f.size) { track.classList.remove('jump'); void track.offsetWidth; track.classList.add('jump'); } track.dataset.n = f.size; }
+  if (track.dataset.h !== html) { const gi = $('qGuess'), keep = gi?.value || '', had = document.activeElement === gi; track.dataset.h = html; track.innerHTML = html; const ng = $('qGuess'); if (ng && keep) ng.value = keep; if (ng && had) ng.focus(); if (track.dataset.n && +track.dataset.n < f.size) { track.classList.remove('jump'); void track.offsetWidth; track.classList.add('jump'); } track.dataset.n = f.size; }
   track.style.display = 'block';
 }
 track.addEventListener('click', e => {
@@ -528,8 +542,46 @@ track.addEventListener('click', e => {
   if (a === 'hide') { trackOff = true; updTrack(); }
   else if (a === 'list') { S.tab = 'quest'; open(); }
   else if (a === 'kofi') window.open(KOFI, '_blank', 'noopener');
+  else if (a === 'say') playClip(clueId(openWeeks(), +b.dataset.i));
+  else if (a === 'mic') listen();
   else if (a === 'hint') { const k = openWeeks() + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); S.popKey = k; updTrack(); popHint(track); blip(); }
 });
+// ---------- Type your answer: right → fly there to look for the ✨; wrong → try again ----------
+const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+function names(key) {
+  const out = new Set(), add = x => { const n = norm(x); if (n) { out.add(n); out.add(n.replace(/^(the|la|le|les|l) /, '')); } };
+  const full = placeName(key); add(full.replace(/\(.*?\)/g, '')); add(key.replace(/^[A-Z0-9]+_/, '').replace(/([a-z])([A-Z0-9])/g, '$1 $2')); add(NAMES[key]);
+  return [...out].filter(Boolean);
+}
+function isAnswer(guess, key) {
+  const g = norm(guess); if (g.length < 2) return false;
+  return names(key).some(n => n === g || (g.length >= 4 && (` ${n} `.includes(` ${g} `) || ` ${g} `.includes(` ${n} `))));
+}
+function otherPlace(guess) {   // which place did they mean? (for a friendly "that's X" message)
+  const g = norm(guess); if (g.length < 2) return '';
+  const opt = [...((SS.focusSel || $('focus'))?.options || [])].find(o => { const n = norm(o.textContent.replace(/\(.*?\)/g, '')); return n === g || (g.length >= 4 && n.startsWith(g)); });
+  return opt ? opt.textContent.replace(/^[^\p{L}\d]+/u, '').trim() : '';
+}
+track.addEventListener('submit', e => {
+  e.preventDefault();
+  const fm = e.target, w = +fm.dataset.w, i = +fm.dataset.i, inp = $('qGuess'), guess = inp.value.trim(); if (!guess) return;
+  const key = quest(w).items[i][0];
+  if (isAnswer(guess, key)) {
+    S.gmsg = { ok: true, text: `✅ ${T('Yes! It\'s', 'Oui ! C\'est')} ${placeName(key)}${T('!', ' !')} ${T('Flying there... now look around for the ✨', 'On y va... cherche le ✨ tout autour')}` };
+    const r = inp.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, quest(w).icon); chime(); inp.blur();
+    playClip('p_yes', 450);
+    track.dataset.h = ''; updTrack();
+    setTimeout(() => { S.gmsg = null; SS.flyTo(key); }, 900);
+  } else {
+    const other = otherPlace(guess);
+    S.gmsg = { ok: false, text: other ? `❌ ${other}? ${T('Not this clue. Try again!', 'Pas pour cet indice. Essaie encore !')}` : `🤔 ${T('Hmm, I don\'t know that place. Check the spelling, or tap 💡.', 'Hmm, je ne connais pas cet endroit. Vérifie l\'orthographe, ou touche 💡.')}` };
+    if (soundOn()) { tone(220, 0, .18, .08, 'square'); tone(196, .12, .25, .08, 'square'); }
+    playClip(other ? 'p_no' : 'p_unknown', 350);
+    inp.value = ''; track.dataset.h = ''; updTrack(); const ng = $('qGuess'); ng?.focus();
+    track.classList.remove('shake'); void track.offsetWidth; track.classList.add('shake');
+  }
+});
+track.addEventListener('keydown', e => e.stopPropagation());   // typing must not trigger the explorer's keyboard shortcuts
 setInterval(updTrack, 700);
 
 tr.addEventListener('click', () => {
@@ -540,15 +592,15 @@ tr.addEventListener('click', () => {
   hunt = null; tr.style.display = hot.style.display = arrow.style.display = 'none';
   const n = found(w).size, all = total();
   const before = rankOf(all - 1), after = rankOf(all);
-  if (pro() && n >= 20) return celebrate(q.icon, T('Quest complete!', 'Quête terminée !'), `${T('You won the badge', 'Tu as gagné le badge')} <b>${esc(q.badge)}</b>. ${T('A new quest opens every Monday!', 'Une nouvelle quête ouvre chaque lundi !')}`);
-  if (pro() && after !== before) return celebrate(after.icon, T('New rank!', 'Nouveau grade !'), `${T('You are now a', 'Tu es maintenant')} <b>${esc(T(after.name, after.fr))}</b>!`);
+  if (pro() && n >= 20) return celebrate(q.icon, T('Quest complete!', 'Quête terminée !'), `${T('You won the badge', 'Tu as gagné le badge')} <b>${esc(badgeOf(q))}</b>. ${T('A new quest opens every Monday!', 'Une nouvelle quête ouvre chaque lundi !')}`, 'p_quest');
+  if (pro() && after !== before) return celebrate(after.icon, T('New rank!', 'Nouveau grade !'), `${T('You are now a', 'Tu es maintenant')} <b>${esc(T(after.name, after.fr))}</b>!`, 'p_rank');
   const ms = pro() && MILESTONES.find(m => m.n === all);
-  if (ms) return celebrate(ms.icon, T('New badge!', 'Nouveau badge !'), `<b>${esc(T(ms.name, ms.fr))}</b>`);
+  if (ms) return celebrate(ms.icon, T('New badge!', 'Nouveau badge !'), `<b>${esc(T(ms.name, ms.fr))}</b>`, 'p_badge');
   const freeDone = !pro() && w === openWeeks() && [...Array(FREE_TRIES).keys()].every(k => found(w).has(k));
   toast.innerHTML = `✨ ${T('You found it!', 'Trouvé !')} <b>${esc(placeName(key))}</b> · ${n}/20` +
     (freeDone ? `<br>${T('You found all the free treasures! Get Explorer Pro to find the other 17 and win the badge.', 'Tu as trouvé tous les trésors gratuits ! Prends Explorer Pro pour trouver les 17 autres et gagner le badge.')}<br><button type="button" data-a="kofi">☕ Explorer Pro</button>` : '') +
     `<br><button type="button" data-a="next">🗺️ ${T('Next clue', 'Indice suivant')}</button>`;
-  chime(); toast.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { toast.style.display = 'none'; }, freeDone ? 12000 : 5000);
+  chime(); playClip('p_found', 400); toast.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { toast.style.display = 'none'; }, freeDone ? 12000 : 5000);
 });
 toast.addEventListener('click', e => {
   const a = e.target.dataset?.a; if (!a) return;
@@ -579,6 +631,40 @@ function tone(freq, at, len, vol = 0.12, type = 'sine') {
 }
 const chime = () => { if (!soundOn()) return; tone(880, 0, .35); tone(1318.5, .11, .5); };
 const blip = () => { if (!soundOn()) return; tone(1046.5, 0, .18, .07, 'triangle'); };
+// ---------- Talking: recorded voice clips (natural narration, EN and FR), never a computer voice ----------
+// Clips live in docs/voice/en/ and docs/voice/fr/ (made with Ming TTS). If a clip is missing, the game just stays quiet.
+let clipNow = null;
+const pad2 = n => String(n).padStart(2, '0');
+const clueId = (w, i) => `c${pad2(((w - 1) % QUESTS.length) + 1)}_${pad2(i)}`;
+function stopClip() { try { clipNow?.pause(); } catch { } clipNow = null; }
+function playClip(id, delay = 0) {
+  if (!soundOn() || !id) return;
+  const go = () => { stopClip(); const a = new Audio(`voice/${fr() ? 'fr' : 'en'}/${id}.m4a?v=1`); clipNow = a; a.play().catch(() => { }); };
+  delay ? setTimeout(go, delay) : go();
+}
+// ---------- Listening: say your answer (the browser's speech recognition, if it has one) ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let listening = null;
+function listen() {
+  if (!SR) return;
+  if (listening) { try { listening.stop(); } catch { } return; }
+  stopClip();
+  const r = new SR(); listening = r; r.lang = fr() ? 'fr-FR' : 'en-GB'; r.interimResults = false; r.maxAlternatives = 5;
+  const mic = track.querySelector('.mic'); mic?.classList.add('on');
+  S.gmsg = { ok: true, text: '🎤 ' + T('Listening... say the name!', 'J\'écoute... dis le nom !') }; track.dataset.h = ''; updTrack();
+  r.onresult = e => {
+    const alts = [...e.results[0]].map(a => a.transcript.trim());
+    const fm = track.querySelector('form.gs'); if (!fm) return;
+    const key = quest(+fm.dataset.w).items[+fm.dataset.i][0];
+    const pick = alts.find(a => isAnswer(a, key)) || alts[0] || '';
+    S.gmsg = null; track.dataset.h = ''; updTrack();
+    const inp = $('qGuess'); if (inp) { inp.value = pick; track.querySelector('form.gs')?.requestSubmit(); }
+  };
+  r.onerror = e => { S.gmsg = { ok: false, text: e.error === 'not-allowed' || e.error === 'service-not-allowed' ? T('The microphone is blocked. You can type your answer instead.', 'Le micro est bloqué. Tu peux taper ta réponse.') : T('I didn\'t hear you. Tap 🎤 and try again!', 'Je n\'ai pas entendu. Touche 🎤 et réessaie !') }; track.dataset.h = ''; updTrack(); };
+  r.onend = () => { listening = null; track.querySelector('.mic')?.classList.remove('on'); if (S.gmsg?.text?.startsWith('🎤')) { S.gmsg = null; track.dataset.h = ''; updTrack(); } };
+  try { r.start(); } catch { listening = null; }
+}
+
 const fanfare = () => { if (!soundOn()) return; [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => tone(f, k * .13, k === 3 ? .9 : .3, .11, 'triangle')); };
 function popHint(root = box) { const el = root.querySelector('[data-pop]'); if (!el) return; el.classList.add('qPop'); const r = el.getBoundingClientRect(); if (r.width) burstSmall(r.left + 12, r.top + r.height / 2); }
 function burstSmall(x, y) {
@@ -588,9 +674,9 @@ function burstSmall(x, y) {
     document.body.appendChild(c); setTimeout(() => c.remove(), 1300); }
 }
 
-function celebrate(icon, title, text) {
+function celebrate(icon, title, text, clip) {
   win.innerHTML = `<div class="c" role="dialog" aria-modal="true"><span class="big">${icon}</span><h3>${title}</h3><p>${text}</p><button type="button">🎉 ${T('Brilliant!', 'Génial !')}</button></div>`;
-  win.classList.add('on'); fanfare();
+  win.classList.add('on'); fanfare(); playClip(clip, 900);
   const bits = ['⭐', '✨', '🪐', '🚀', '🌟', icon];
   for (let k = 0; k < 28; k++) { const c = document.createElement('span'); c.className = 'qConf'; c.textContent = bits[k % bits.length]; c.style.left = Math.random() * 100 + 'vw'; c.style.top = '-30px'; c.style.animationDelay = Math.random() * 0.8 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3200); }
 }
@@ -615,7 +701,7 @@ function howTo(i) {
     ${i === HOW.length - 1 && tutUrl() ? `<p style="margin:-4px 0 12px"><a href="${tutUrl()}" target="_blank" rel="noopener" style="color:#ff6b6b;font-weight:700;text-decoration:none">▶ ${T('Watch the video on YouTube', 'Voir la vidéo sur YouTube')}</a></p>` : ''}
     <div class="nav">${i ? `<button type="button" class="bk" data-h="back">‹ ${T('Back', 'Retour')}</button>` : `<button type="button" class="bk" data-h="skip">${T('Skip', 'Passer')}</button>`}
     <button type="button" class="nx" data-h="next">${i < HOW.length - 1 ? T('Next', 'Suivant') + ' ›' : '🚀 ' + T("Let's go!", 'C\'est parti !')}</button></div></div>`;
-  how.classList.add('on'); blip();
+  how.classList.add('on'); blip(); playClip('how' + (i + 1), 250);
 }
 how.addEventListener('click', e => {
   const h = e.target.dataset?.h; if (!h && e.target !== how) return;

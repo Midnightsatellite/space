@@ -64,6 +64,23 @@ function build() {
     #sheet .credits { font-size: 11px; color: #8f98c0; line-height: 1.5; margin-top: 14px; }
     #sheet .credits a { color: #ffd27a; }
     body.phone #fact { bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
+    /* full-screen modes (documentary, cinema, photo, light ride): hide the tab bar and anything else at the bottom,
+       so the player's own controls (subtitles, language, stop) can be reached */
+    body.phone:is(.doc,.cinema,.photo,.lightride,.earthrise) :is(#tabbar,#sheet,#radioPill,#radio,#qTrack,#unhideBtn) { display: none !important; }
+    body.phone #docbar { flex-wrap: wrap; justify-content: center; max-width: 96vw; box-sizing: border-box; bottom: calc(10px + env(safe-area-inset-bottom)); }
+    body.phone #docbar .meta { min-width: 0; flex: 1 1 150px; }
+    body.phone #docbar button, body.phone #docbar select { min-height: 34px; }
+    /* the EN/FR switch always stays on top and reachable; the "Space today" card opens below it on phones */
+    body.phone #langBtn { z-index: 40; }
+    @media (max-width: 760px) { body.phone #today { top: calc(50px + env(safe-area-inset-top)) !important; } }
+    @media (max-width: 760px) {
+      body.phone #docbar { padding: 8px 10px; gap: 6px; }
+      body.phone #docbar .meta { flex: 1 1 100%; text-align: center; }
+      body.phone.doc #doctitle { bottom: 300px !important; left: 5vw !important; right: 5vw; }
+      body.phone.doc #docsub { bottom: 250px !important; max-width: 92vw !important; }
+      body.phone.doc #docbar.idle ~ #docsub, body.phone.doc:has(#docbar.idle) #docsub { bottom: 40px !important; }
+      body.phone.doc:has(#docbar.idle) #doctitle { bottom: 18vh !important; }
+    }
     /* big screens: a floating bar in the middle and a centred panel */
     @media (min-width: 761px) {
       #tabbar { left: 50%; right: auto; bottom: 14px; width: min(640px, 96vw); transform: translateX(-50%); border: 1px solid rgba(140,160,255,.28); border-radius: 20px; padding: 6px; box-shadow: 0 10px 34px rgba(0,0,0,.5); }
@@ -152,7 +169,7 @@ function build() {
   // closing by touching the 3D view
   document.querySelector('canvas')?.addEventListener('pointerdown', () => { if (cur) close(); });
   // "Hide interface" also hides the tab bar
-  const unhide = Object.assign(document.createElement('button'), { type: 'button', textContent: '☰' });   // the way back from "Hide interface" (no H key on a phone)
+  const unhide = Object.assign(document.createElement('button'), { type: 'button', textContent: '☰', id: 'unhideBtn' });   // the way back from "Hide interface" (no H key on a phone)
   Object.assign(unhide.style, { position: 'fixed', right: '12px', bottom: 'calc(12px + env(safe-area-inset-bottom))', zIndex: 61, display: 'none', width: '44px', height: '44px',
     borderRadius: '22px', border: '1px solid rgba(255,255,255,.25)', background: 'rgba(8,10,24,.6)', color: '#fff', fontSize: '20px' });
   unhide.onclick = () => document.body.classList.remove('clean'); document.body.append(unhide);

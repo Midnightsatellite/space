@@ -10,7 +10,24 @@ const $ = id => document.getElementById(id);
 const fr = () => SS.lang === 'fr';
 const T = (en, frText) => (fr() ? frText : en);
 const KOFI = 'https://ko-fi.com/midnightsatellite/tiers';
-const PRO_HASHES = ['239815519c4d37c27c23c1bae458049f5a0cfb6aa8c9eb49f8966b8e29bf9965'];
+// A new Pro code every month. Only fingerprints are here (never the codes): [sha256('ms-pro:' + CODE), works from, works until].
+// Each code works from a few days before its month until the 7th of the next month, so members have time to get the new one.
+const PRO_CODES = [
+  ['239815519c4d37c27c23c1bae458049f5a0cfb6aa8c9eb49f8966b8e29bf9965', '2026-11-01', '2027-01-07'],
+  ['29908c35d2edbd5fe0f5aec49a1abaf1339232c3b24cfc52911bc38629c1a9c3', '2026-12-27', '2027-02-07'],
+  ['3912bb9d31cb333a2b385a3e4704b82a1e9ac94b0be4057f3439af445f43d5a7', '2027-01-27', '2027-03-07'],
+  ['ead29f7a6b8c67a7e89600f4bb3cb4d15eb426b029b70aafd7ef13eddc66693d', '2027-02-24', '2027-04-07'],
+  ['fc2dae2c6555c6cd40b05b24577d8c6739591b800955cec0dc2d3293644c00ef', '2027-03-27', '2027-05-07'],
+  ['7ce511105c855564f0e28ea20ad11ccc4a2ffa2ed95c1b70ae9f3718a1981b3a', '2027-04-26', '2027-06-07'],
+  ['f40c396d9d41798ff7da53246177db4390226259fb2274376495b4ab20bcf978', '2027-05-27', '2027-07-07'],
+  ['7a874a5593db23243133e193b55387a7e220476c364bd5261c190b8298b45199', '2027-06-26', '2027-08-07'],
+  ['dd98b6cfe81758d3f62dcf6962201b673ad673a359b0859c81ba19599fd9686f', '2027-07-27', '2027-09-07'],
+  ['38c4d9b176c27bea8c24d63c7570cf501deb265d1b99cdcb820b9d36344d4e61', '2027-08-27', '2027-10-07'],
+  ['dccb0af3e402824be750bafe39cf1db1c0f0540d34cb2b6be2886ebd811b141f', '2027-09-26', '2027-11-07'],
+  ['90bcda164c21d42a516b7dc6d62e7903968db4dcf138d32b4629d6d4eeeb31fe', '2027-10-27', '2027-12-07'],
+  ['801958bfaa49882baa4597eaa4b357a4da122e91b2c26e6e8fa5afa165905001', '2027-11-26', '2028-01-07'],
+];
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const MAX_VIEWS = 60;
 
 // ---------- Remembering things in this browser (works even if storage is blocked) ----------
@@ -18,7 +35,8 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
 };
-let isPro = store.get('ms_pro') === '1';
+let isPro = store.get('ms_pro') === '1';   // checked again below against this month's code
+let expired = false;
 let views = [];
 try { views = JSON.parse(store.get('ms_views') || '[]'); if (!Array.isArray(views)) views = []; } catch { views = []; }
 const saveViews = () => store.set('ms_views', JSON.stringify(views));
@@ -28,10 +46,18 @@ async function checkCode(code) {
   if (!clean || !crypto?.subtle) return false;
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ms-pro:' + clean));
   const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-  return PRO_HASHES.includes(hex);
+  const d = today();
+  return PRO_CODES.some(([h, from, until]) => h === hex && d >= from && d <= until);
+}
+// Pro stays on only while the saved code is this month's code (or a family account says Pro is active)
+let accountPro = false;
+async function recheck() {
+  if (accountPro || store.get('ms_pro') !== '1') return;
+  const ok = await checkCode(store.get('ms_pro_code'));
+  if (!ok && !accountPro) { isPro = false; expired = true; store.set('ms_pro', '0'); render(); syncPhoto(); }
 }
 // The code itself is also kept in this browser, so the quests can prove Pro when you make an account.
-function unlock(code) { isPro = true; store.set('ms_pro', '1'); if (code) store.set('ms_pro_code', String(code).trim().toUpperCase().replace(/\s+/g, '')); render(); syncPhoto(); }
+function unlock(code) { isPro = true; expired = false; store.set('ms_pro', '1'); if (code) store.set('ms_pro_code', String(code).trim().toUpperCase().replace(/\s+/g, '')); render(); syncPhoto(); }
 
 // ---------- Styles ----------
 const css = document.createElement('style');
@@ -85,13 +111,14 @@ function render() {
   const head = `<div class="top"><h3 id="proTitle">⭐ ${T('My views', 'Mes vues')}</h3>${isPro ? '<span class="badge">PRO</span>' : ''}<button class="x" type="button" data-a="close" aria-label="${T('Close', 'Fermer')}">✕</button></div>`;
   if (!isPro) {
     box.innerHTML = head + `
+      ${expired ? `<p class="msg" style="color:#ffd27a">🗓️ ${T('There is a new Pro code this month. Members find it in the Ko-fi members\' post.', 'Il y a un nouveau code Pro ce mois-ci. Les membres le trouvent dans le message Ko-fi réservé aux membres.')}</p>` : ''}
       <p>${T('Saved views and 4K pictures are part of <b>Space Explorer Pro</b>.', 'Les vues enregistrées et les images 4K font partie de <b>Space Explorer Pro</b>.')}</p>
       <ul class="perks">
         <li>${T('Save your favourite spots and fly back in one tap', 'Enregistrez vos endroits préférés et revenez-y en un geste')}</li>
         <li>${T('Download 4K pictures from Photo mode', 'Téléchargez des images 4K depuis le mode photo')}</li>
       </ul>
       <label for="proCode" style="display:block;font-size:13px;margin-bottom:6px;color:#cfd6f5">${T('Already have Pro? Enter your code', 'Vous avez déjà Pro ? Entrez votre code')}</label>
-      <div class="row"><input id="proCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ORBIT-XXXX-XXXX"><button class="act" type="button" data-a="unlock">${T('Unlock', 'Débloquer')}</button></div>
+      <div class="row"><input id="proCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${T('This month\'s code', 'Code du mois')}"><button class="act" type="button" data-a="unlock">${T('Unlock', 'Débloquer')}</button></div>
       <div class="msg ${lastMsg.ok ? 'ok' : ''}" aria-live="polite">${esc(lastMsg.text)}</div>
       <div class="hr"></div>
       <div class="row"><a class="act" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Pro on Ko-fi', 'Obtenir Pro sur Ko-fi')}</a></div>`;
@@ -242,4 +269,5 @@ if (new URLSearchParams(location.search).get('open') === 'postcard') {
 // ---------- English / French ----------
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); syncPhoto(); if (wrap.classList.contains('on')) render(); return r; }; }
 
-SS.pro = { open, isPro: () => isPro, code: () => store.get('ms_pro_code') || '', grant: () => { if (!isPro) unlock(); } };   // grant: a logged-in Pro member on a new device
+SS.pro = { open, isPro: () => isPro, code: () => store.get('ms_pro_code') || '', grant: () => { accountPro = true; if (!isPro) { isPro = true; expired = false; render(); syncPhoto(); } } };
+recheck();   // grant: a logged-in Pro member on a new device
