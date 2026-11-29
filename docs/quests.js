@@ -636,3 +636,6 @@ if (S.explorer && !SUPABASE_URL) { S.explorer = null; loadCache(); }
 if (SUPABASE_URL && hasSession()) connect();
 requestAnimationFrame(tick);
 SS.quests = { open };
+
+// The "How to play" Short maker, only for the channel owner: open the explorer with ?tutorial
+if (new URLSearchParams(location.search).has('tutorial')) import('./tutorial.js?v=1').catch(() => {});
