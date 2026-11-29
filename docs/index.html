@@ -132,7 +132,7 @@
 <link rel="modulepreload" href="satellite.min.js">
 <link rel="modulepreload" href="doc2.js?v=90">
 <link rel="modulepreload" href="earthpins.js?v=90">
-<link rel="modulepreload" href="mobile.js?v=90">
+<link rel="modulepreload" href="mobile.js?v=91">
 <link rel="modulepreload" href="animals.js?v=90">
 <link rel="modulepreload" href="today.js?v=90">
 <link rel="modulepreload" href="panels.js?v=90">
@@ -771,6 +771,6 @@ addEventListener('resize',()=>{
 });
 </script>
 <script type="module" src="cosmos.js?v=90"></script>
-<script type="module">{ const t = setInterval(() => { if (window.SS && SS.doc2 && SS.setLang) { clearInterval(t); import('./pro.js?v=90').catch(()=>{}).finally(()=>import('./mobile.js?v=90')); } }, 300); }</script>
+<script type="module">{ const t = setInterval(() => { if (window.SS && SS.doc2 && SS.setLang) { clearInterval(t); import('./pro.js?v=91').catch(()=>{}).then(()=>import('./quests.js?v=91')).catch(()=>{}).finally(()=>import('./mobile.js?v=91')); } }, 300); }</script>
 </body>
 </html>

@@ -30,7 +30,8 @@ async function checkCode(code) {
   const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
   return PRO_HASHES.includes(hex);
 }
-function unlock() { isPro = true; store.set('ms_pro', '1'); render(); syncPhoto(); }
+// The code itself is also kept in this browser, so the quests can prove Pro when you make an account.
+function unlock(code) { isPro = true; store.set('ms_pro', '1'); if (code) store.set('ms_pro_code', String(code).trim().toUpperCase().replace(/\s+/g, '')); render(); syncPhoto(); }
 
 // ---------- Styles ----------
 const css = document.createElement('style');
@@ -127,8 +128,8 @@ wrap.addEventListener('click', async e => {
   const a = b.dataset.a, i = +b.dataset.i;
   if (a === 'close') close();
   else if (a === 'unlock') {
-    const ok = await checkCode($('proCode').value);
-    if (ok) { lastMsg = { text: T('Pro unlocked. Thank you for your support! 💜', 'Pro débloqué. Merci pour votre soutien ! 💜'), ok: true }; unlock(); }
+    const typed = $('proCode').value; const ok = await checkCode(typed);
+    if (ok) { lastMsg = { text: T('Pro unlocked. Thank you for your support! 💜', 'Pro débloqué. Merci pour votre soutien ! 💜'), ok: true }; unlock(typed); }
     else say(T('That code doesn\'t work. Check your Ko-fi welcome message.', 'Ce code ne fonctionne pas. Vérifiez votre message de bienvenue Ko-fi.'));
   }
   else if (a === 'save') {
@@ -202,7 +203,7 @@ b4k.onclick = () => { if (!isPro) { open(); return; } save4K(); };
     checkCode(code).then(ok => {
       lastMsg = ok ? { text: T('Pro unlocked. Thank you for your support! 💜', 'Pro débloqué. Merci pour votre soutien ! 💜'), ok: true }
         : { text: T('That Pro link doesn\'t work. Try typing the code below.', 'Ce lien Pro ne fonctionne pas. Essayez de taper le code ci-dessous.'), ok: false };
-      if (ok) unlock();
+      if (ok) unlock(code);
       render(); wrap.classList.add('on');
     });
   }
@@ -210,7 +211,7 @@ b4k.onclick = () => { if (!isPro) { open(); return; } save4K(); };
 
 // ---------- Open a feature straight from a link: ?open=compare, ?open=fact, ?open=views ----------
 {
-  const IDS = { compare: 'cmpBtn', fact: 'factBtn', photo: 'photoBtn', views: 'viewsBtn' };
+  const IDS = { compare: 'cmpBtn', fact: 'factBtn', photo: 'photoBtn', views: 'viewsBtn', quests: 'questBtn' };
   const want = IDS[new URLSearchParams(location.search).get('open')];
   if (want) { let n = 0; const w = setInterval(() => { const el = $(want); if ((SS.doc2 && el) || ++n > 40) { clearInterval(w); setTimeout(() => el?.click(), 800); } }, 300); }
 }
@@ -241,4 +242,4 @@ if (new URLSearchParams(location.search).get('open') === 'postcard') {
 // ---------- English / French ----------
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); syncPhoto(); if (wrap.classList.contains('on')) render(); return r; }; }
 
-SS.pro = { open, isPro: () => isPro };
+SS.pro = { open, isPro: () => isPro, code: () => store.get('ms_pro_code') || '', grant: () => { if (!isPro) unlock(); } };   // grant: a logged-in Pro member on a new device

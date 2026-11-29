@@ -1,0 +1,443 @@
+// =====================================================================
+// Space Quests: every week, 20 treasures are hidden around the map.
+// Read the clue, fly to the right place, then drag to look around it: the treasure ✨ hides
+// on the far side. Tap it to collect it. Finish all 20 to win that week's badge.
+// - Free visitors can try the first 3 finds of each week (saved in this browser only).
+// - Pro members play all 20, win badges and ranks, and log in so progress follows them.
+// Accounts use Supabase (free). Fill in the two values below after making the project.
+// The publishable (anon) key is meant to be public: the database rules protect the data.
+// =====================================================================
+import { QUESTS, START, FREE_TRIES, MILESTONES, RANKS } from './questdata.js?v=91';
+
+const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';   // publishable key: safe to be public
+
+const SS = window.SS;
+const $ = id => document.getElementById(id);
+const fr = () => SS.lang === 'fr';
+const T = (en, frText) => (fr() ? frText : en);
+const KOFI = 'https://ko-fi.com/midnightsatellite/tiers';
+const WEEK = 7 * 864e5;
+const AVATARS = ['🧑‍🚀', '👽', '🤖', '🦊', '🐱', '🐶', '🦄', '🐲'];
+const NAMES = { Oumuamua: '\'Oumuamua', Borisov: 'Comet Borisov', Atlas3I: '3I/ATLAS' };
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { } },
+  del(k) { try { localStorage.removeItem(k); } catch { } },
+  json(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+};
+
+// ---------- Weeks ----------
+const openWeeks = () => Math.max(1, Math.floor((Date.now() - START) / WEEK) + 1);
+const lastWeek = () => Math.max(QUESTS.length, openWeeks());
+// After the last written quest, a new one still opens every Monday: an earlier quest comes back
+// as a new "season", with new hiding places and its own badge. Add new quests in questdata.js to replace these.
+function quest(w) {
+  if (QUESTS[w - 1]) return QUESTS[w - 1];
+  const b = QUESTS[(w - 1) % QUESTS.length], n = Math.floor((w - 1) / QUESTS.length) + 1;
+  return { ...b, title: `${b.title} · Season ${n}`, fr: `${b.fr} · Saison ${n}`, badge: `${b.badge} ★${n}` };
+}
+const opensOn = w => new Date(START + (w - 1) * WEEK);
+let viewWeek = openWeeks();
+
+// ---------- State ----------
+const S = {
+  sb: null, user: null, memberPro: false, explorers: [], explorer: null,   // account
+  prog: {},          // { week: Set of item numbers }
+  tab: 'quest', hint: {}, msg: '', msgOk: false, emailSent: '', busy: false,
+};
+const pro = () => !!(SS.pro?.isPro?.() || S.memberPro);
+const cacheKey = () => 'ms_q_' + (S.explorer ? S.explorer.id : 'guest');
+const loadCache = () => { const o = store.json(cacheKey(), {}); S.prog = {}; for (const w in o) S.prog[w] = new Set(o[w]); };
+const saveCache = () => { const o = {}; for (const w in S.prog) o[w] = [...S.prog[w]]; store.set(cacheKey(), JSON.stringify(o)); };
+const found = w => S.prog[w] || (S.prog[w] = new Set());
+const total = () => Object.values(S.prog).reduce((a, s) => a + s.size, 0);
+const rankOf = n => RANKS.reduce((r, x) => (n >= x.n ? x : r), RANKS[0]);
+const nextRank = n => RANKS.find(x => x.n > n);
+const playable = (w, i) => pro() || (w === openWeeks() && i < FREE_TRIES);
+
+function placeName(key) {
+  if (NAMES[key]) return NAMES[key];
+  const sel = $('focusSel');
+  const o = sel && [...sel.options].find(o => o.value === key);
+  return o ? o.textContent.replace(/^[^\p{L}\d]+/u, '').trim() : key;
+}
+
+// ---------- Styles ----------
+const css = document.createElement('style');
+css.textContent = `
+#qBox{position:fixed;inset:0;background:rgba(2,4,12,.72);backdrop-filter:blur(4px);z-index:30;display:none;align-items:center;justify-content:center}
+#qBox.on{display:flex}
+#qBox .box{width:min(560px,95vw);max-height:88vh;overflow:auto;background:rgba(12,16,34,.97);border:1px solid rgba(255,210,122,.35);border-radius:18px;padding:16px 18px 18px;color:#e8ecff;font-size:14px;box-sizing:border-box}
+#qBox .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#qBox h3{margin:0 auto 0 0;font-size:18px}
+#qBox .x{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px;line-height:1}
+#qBox .who{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(140,160,255,.2);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+#qBox .who .av{font-size:26px}#qBox .who b{display:block;font-size:15px}#qBox .who small{color:#9aa3cc}
+#qBox .who .sp{margin-left:auto}
+#qBox .tabs{display:flex;gap:6px;margin:4px 0 12px}
+#qBox .tabs button{flex:1;background:rgba(255,255,255,.06);color:#cfd6f5;border:1px solid rgba(140,160,255,.25);border-radius:999px;padding:8px 6px;font:600 13px/1.2 inherit;cursor:pointer;min-height:38px}
+#qBox .tabs button.on{background:#ffd27a;color:#241a00;border-color:#ffd27a}
+#qBox .wk{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#qBox .wk b{flex:1;text-align:center;font-size:16px}
+#qBox .wk button{background:rgba(255,255,255,.08);border:1px solid rgba(140,160,255,.3);color:#fff;border-radius:10px;width:40px;height:36px;font-size:16px;cursor:pointer}
+#qBox .wk button:disabled{opacity:.3;cursor:default}
+#qBox .bar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:4px 0 4px}
+#qBox .bar i{display:block;height:100%;background:linear-gradient(90deg,#7cf,#ffd27a);border-radius:999px}
+#qBox .sub{color:#9aa3cc;font-size:12.5px;text-align:center;margin-bottom:10px}
+#qBox .how{background:rgba(124,204,255,.08);border:1px solid rgba(124,204,255,.25);border-radius:12px;padding:9px 12px;margin-bottom:10px;line-height:1.5;color:#cfe8ff;font-size:13px}
+#qBox ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#qBox li{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(140,160,255,.18);border-radius:12px;padding:9px 10px}
+#qBox li .n{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+#qBox li.done{border-color:rgba(120,240,180,.45);background:rgba(120,240,180,.07)}
+#qBox li.done .n{background:#7be3b0;color:#062}
+#qBox li.lock{opacity:.55}
+#qBox li .t{flex:1;line-height:1.45}
+#qBox li .t em{display:block;font-style:normal;color:#9ff0c4;font-weight:600}
+#qBox li .t .h{display:block;color:#ffd27a;font-size:12.5px;margin-top:2px}
+#qBox li .acts{display:flex;gap:4px;flex:none}
+#qBox li .acts button{background:rgba(255,255,255,.07);border:1px solid rgba(140,160,255,.28);color:#fff;border-radius:8px;padding:5px 8px;font-size:12.5px;cursor:pointer;min-height:32px}
+#qBox .cta{margin-top:12px;background:linear-gradient(160deg,rgba(255,210,122,.16),rgba(255,210,122,.05));border:1px solid rgba(255,210,122,.45);border-radius:14px;padding:12px 14px;text-align:center;line-height:1.5}
+#qBox .cta b{color:#ffd27a}
+#qBox .act,#qBox a.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#ffd27a;color:#241a00;border:0;border-radius:999px;padding:10px 16px;font:700 14px/1.2 inherit;cursor:pointer;text-decoration:none;min-height:42px;margin-top:8px}
+#qBox .ghost{background:rgba(255,255,255,.07);color:#e8ecff;border:1px solid rgba(140,160,255,.35)}
+#qBox .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+#qBox .bd{background:rgba(255,255,255,.04);border:1px solid rgba(140,160,255,.18);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.35}
+#qBox .bd .i{font-size:34px;display:block;margin-bottom:4px}
+#qBox .bd.off .i{filter:grayscale(1) brightness(.45)}
+#qBox .bd.off{color:#7a82a8}
+#qBox .bd.on{border-color:rgba(255,210,122,.6);background:rgba(255,210,122,.08)}
+#qBox h4{margin:14px 0 8px;font-size:14px;color:#cfd6f5}
+#qBox .ranks{display:flex;flex-direction:column;gap:5px}
+#qBox .rk{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+#qBox .rk.on{background:rgba(255,210,122,.12);outline:1px solid rgba(255,210,122,.5)}
+#qBox .rk.off{opacity:.5}
+#qBox .rk span{font-size:20px}
+#qBox input[type=email],#qBox input[type=text]{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(140,160,255,.35);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;margin-top:6px}
+#qBox .msg{min-height:1.3em;font-size:13px;margin-top:8px;color:#ffb4a8}#qBox .msg.ok{color:#9ff0c4}
+#qBox .note{font-size:12px;color:#9aa3cc;line-height:1.5;margin-top:8px}
+#qBox .avs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#qBox .avs button{font-size:24px;background:rgba(255,255,255,.06);border:2px solid transparent;border-radius:12px;width:46px;height:46px;cursor:pointer}
+#qBox .avs button.on{border-color:#ffd27a;background:rgba(255,210,122,.15)}
+#qBox .exps{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+#qBox .exps button{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(140,160,255,.25);color:#fff;border-radius:12px;padding:9px 12px;font:inherit;cursor:pointer}
+#qBox .exps button.on{border-color:#ffd27a}
+#qBox .exps span{font-size:22px}
+#qBox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#qTreasure{position:fixed;z-index:22;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:0;cursor:pointer;display:none;font-size:34px;line-height:58px;text-align:center;padding:0;
+  background:radial-gradient(circle,rgba(255,240,170,.95) 0,rgba(255,200,90,.55) 38%,rgba(255,200,90,0) 70%);animation:qPulse 1.1s ease-in-out infinite;touch-action:manipulation}
+@keyframes qPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+#qHot{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:21;display:none;background:rgba(10,14,32,.92);border:1px solid rgba(255,210,122,.45);border-radius:999px;padding:8px 16px;color:#fff;font-size:14px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#qToast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;display:none;background:rgba(12,40,28,.95);border:1px solid #7be3b0;border-radius:16px;padding:12px 18px;color:#eafff3;font-size:15px;text-align:center;max-width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#qToast button{margin:8px 4px 0;background:#ffd27a;color:#241a00;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+#qWin{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.8)}
+#qWin.on{display:flex}
+#qWin .c{background:linear-gradient(160deg,#1b2150,#0b0f26);border:2px solid #ffd27a;border-radius:24px;padding:24px 26px;text-align:center;color:#fff;max-width:90vw;animation:qPop .5s ease-out}
+#qWin .big{font-size:84px;display:block;animation:qSpin 1.6s ease-out}
+#qWin h3{margin:8px 0 6px;font-size:22px;color:#ffd27a}
+#qWin p{margin:0 0 12px;color:#cfd6f5;line-height:1.5}
+#qWin button{background:#ffd27a;color:#241a00;border:0;border-radius:999px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+@keyframes qPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes qSpin{from{transform:rotate(-200deg) scale(.3)}to{transform:none}}
+.qConf{position:fixed;z-index:41;font-size:24px;pointer-events:none;animation:qFall 2.2s ease-in forwards}
+@keyframes qFall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+@media (prefers-reduced-motion:reduce){#qTreasure,#qWin .c,#qWin .big{animation:none}.qConf{display:none}}`;
+document.head.appendChild(css);
+
+// ---------- Panel ----------
+const wrap = document.createElement('div'); wrap.id = 'qBox';
+wrap.innerHTML = '<div class="box" role="dialog" aria-modal="true" aria-labelledby="qTitle"></div>';
+const box = wrap.firstChild; document.body.appendChild(wrap);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;' }[c]));
+
+function render() {
+  const n = total(), rk = rankOf(n), nx = nextRank(n);
+  const who = S.explorer
+    ? `<span class="av">${esc(S.explorer.avatar)}</span><div><b>${esc(S.explorer.nickname)}</b><small>${rk.icon} ${T(rk.name, rk.fr)} · ${n} ${T('finds', 'trouvailles')}</small></div>`
+    : `<span class="av">${rk.icon}</span><div><b>${T(rk.name, rk.fr)}</b><small>${n} ${T('finds', 'trouvailles')}${nx ? ` · ${nx.n - n} ${T('more to', 'avant')} ${T(nx.name, nx.fr)}` : ''}</small></div>`;
+  const tab = (k, label) => `<button type="button" data-a="tab" data-k="${k}" class="${S.tab === k ? 'on' : ''}">${label}</button>`;
+  box.innerHTML = `<div class="top"><h3 id="qTitle">🗺️ ${T('Space Quests', 'Quêtes spatiales')}</h3><button class="x" data-a="close" aria-label="${T('Close', 'Fermer')}">×</button></div>
+    <div class="who">${who}<button type="button" class="act ghost sp" data-a="tab" data-k="me" style="margin:0">${S.user ? T('Profile', 'Profil') : T('Log in', 'Connexion')}</button></div>
+    <div class="tabs">${tab('quest', '🗺️ ' + T('Quest', 'Quête'))}${tab('badges', '🏅 ' + T('Badges', 'Badges'))}${tab('me', (S.user ? '👤 ' : '🔑 ') + T('Profile', 'Profil'))}</div>
+    ${S.tab === 'quest' ? questHTML() : S.tab === 'badges' ? badgesHTML() : meHTML()}`;
+}
+
+function questHTML() {
+  const w = viewWeek, q = quest(w), f = found(w), open = openWeeks();
+  const items = q.items.map(([key, clue], i) => {
+    const done = f.has(i), can = playable(w, i), shown = done || S.hint[w + '-' + i];
+    const extra = done ? `<em>✅ ${esc(placeName(key))}</em>` : shown ? `<span class="h">💡 ${esc(placeName(key))}</span>` : '';
+    const acts = done ? '' : !can ? `<span aria-label="Pro">🔒</span>`
+      : `<div class="acts">${shown ? `<button type="button" data-a="fly" data-k="${esc(key)}">🚀 ${T('Fly', 'Y aller')}</button>` : `<button type="button" data-a="hint" data-i="${i}" title="${T('Show a hint', 'Voir un indice')}">💡</button>`}</div>`;
+    return `<li class="${done ? 'done' : can ? '' : 'lock'}"><span class="n">${done ? '✓' : i + 1}</span><span class="t">${esc(clue)}${extra}</span>${acts}</li>`;
+  }).join('');
+  const pct = Math.round(f.size / 20 * 100);
+  const cta = pro() ? (S.user ? '' : `<div class="cta">🔑 <b>${T('Log in to keep your badges safe', 'Connecte-toi pour garder tes badges')}</b><br>${T('A grown-up\'s email lets you play on any device and never lose your progress.', 'L\'e-mail d\'un adulte permet de jouer sur tous les appareils sans rien perdre.')}<br><button class="act" type="button" data-a="tab" data-k="me">${T('Log in', 'Connexion')}</button></div>`)
+    : `<div class="cta">🔒 <b>${T('Free explorers can try the first 3 finds.', 'Les explorateurs gratuits peuvent essayer les 3 premières trouvailles.')}</b><br>${T('With Explorer Pro you unlock all 20 treasures every week, win badges, climb the ranks and save your progress on any device.', 'Avec Explorer Pro, tu débloques les 20 trésors chaque semaine, tu gagnes des badges, tu montes en grade et tu gardes ta progression partout.')}<br>
+      <a class="act" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Explorer Pro', 'Obtenir Explorer Pro')}</a> <button class="act ghost" type="button" data-a="code">${T('I have a code', 'J\'ai un code')}</button></div>`;
+  return `<div class="wk"><button type="button" data-a="prev" ${w <= 1 ? 'disabled' : ''} aria-label="${T('Previous week', 'Semaine précédente')}">◀</button>
+      <b>${q.icon} ${T('Week', 'Semaine')} ${w}: ${esc(T(q.title, q.fr))}</b>
+      <button type="button" data-a="next" ${w >= lastWeek() ? 'disabled' : ''} aria-label="${T('Next week', 'Semaine suivante')}">▶</button></div>
+    ${w > open ? `<div class="how">🔒 ${T('This quest opens on', 'Cette quête ouvre le')} ${opensOn(w).toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. ${T('Come back then!', 'Reviens à ce moment-là !')}</div>` : `
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="sub">${f.size} / 20 ${T('found', 'trouvés')} · ${T('Badge', 'Badge')}: ${q.icon} ${esc(q.badge)}${w < open ? ' · ' + T('catch-up week', 'semaine de rattrapage') : ''}</div>
+    <div class="how">🔎 <b>${T('How to play', 'Comment jouer')}:</b> ${T('read a clue and fly to the right place. A treasure ✨ is hiding on the far side, so drag to look around it. 🔥 means you are close! Tap the treasure to collect it.', 'lis un indice et va au bon endroit. Un trésor ✨ se cache de l\'autre côté : fais tourner la vue pour le trouver. 🔥 veut dire que tu es tout près ! Touche le trésor pour le ramasser.')}</div>
+    <ol>${items}</ol>`}${cta}`;
+}
+
+function badgesHTML() {
+  const n = total(), rk = rankOf(n);
+  const wk = Array.from({ length: lastWeek() }, (_, i) => quest(i + 1)).map((q, i) => { const on = pro() && found(i + 1).size >= 20; return `<div class="bd ${on ? 'on' : 'off'}"><span class="i">${q.icon}</span><b>${esc(q.badge)}</b><br>${T('Week', 'Semaine')} ${i + 1}${on ? ' ✅' : ''}</div>`; }).join('');
+  const ms = MILESTONES.map(m => { const on = pro() && n >= m.n; return `<div class="bd ${on ? 'on' : 'off'}"><span class="i">${m.icon}</span><b>${esc(T(m.name, m.fr))}</b></div>`; }).join('');
+  const rks = RANKS.map(r => `<div class="rk ${r === rk ? 'on' : n >= r.n ? '' : 'off'}"><span>${r.icon}</span><b>${esc(T(r.name, r.fr))}</b><small style="margin-left:auto;color:#9aa3cc">${r.n} ${T('finds', 'trouvailles')}</small></div>`).join('');
+  return `${pro() ? '' : `<div class="cta" style="margin:0 0 12px">🏅 <b>${T('Badges and ranks are for Explorer Pro members.', 'Les badges et les grades sont pour les membres Explorer Pro.')}</b><br><a class="act" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Explorer Pro', 'Obtenir Explorer Pro')}</a></div>`}
+    <h4 style="margin-top:0">${T('Quest badges', 'Badges des quêtes')}</h4><div class="badges">${wk}</div>
+    <h4>${T('Discovery badges', 'Badges de découverte')}</h4><div class="badges">${ms}</div>
+    <h4>${T('Ranks', 'Grades')}</h4><div class="ranks">${rks}</div>`;
+}
+
+function meHTML() {
+  const m = S.msg ? `<div class="msg ${S.msgOk ? 'ok' : ''}">${esc(S.msg)}</div>` : '<div class="msg"></div>';
+  if (!SUPABASE_URL) return `<div class="how">${T('Accounts are being set up. Your finds are saved in this browser for now.', 'Les comptes arrivent bientôt. Tes trouvailles sont gardées dans ce navigateur.')}</div>`;
+  if (!S.user) {
+    if (S.emailSent) return `<p>📬 ${T('We sent a code to', 'Nous avons envoyé un code à')} <b>${esc(S.emailSent)}</b>. ${T('Type it here:', 'Tape-le ici :')}</p>
+      <input type="text" id="qOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
+      <div class="row"><button class="act" type="button" data-a="verify">✅ ${T('Log in', 'Se connecter')}</button><button class="act ghost" type="button" data-a="restart">${T('Use another email', 'Autre e-mail')}</button></div>${m}`;
+    return `<p><b>${T('Grown-ups: log in with your email', 'Adultes : connectez-vous avec votre e-mail')}</b><br>${T('We email you a code. No password needed. Each family account can have up to 4 explorers.', 'Nous vous envoyons un code par e-mail. Pas de mot de passe. Chaque compte famille peut avoir jusqu\'à 4 explorateurs.')}</p>
+      <input type="email" id="qEmail" autocomplete="email" placeholder="${T('grown-up@email.com', 'adulte@email.com')}">
+      <button class="act" type="button" data-a="send">📧 ${T('Send me a code', 'Envoyez-moi un code')}</button>${m}
+      <p class="note">${T('We only use the email to log you in. Children use a nickname, never their real name. Nothing is shown to other people.', 'L\'e-mail sert seulement à vous connecter. Les enfants utilisent un surnom, jamais leur vrai nom. Rien n\'est montré aux autres.')} <a href="privacy.html" target="_blank" style="color:#ffd27a">${T('Privacy', 'Confidentialité')}</a></p>`;
+  }
+  if (!S.memberPro) return `<p>👋 ${T('Logged in as', 'Connecté en tant que')} <b>${esc(S.user.email || '')}</b>.</p>
+      <p>${T('To finish, type your Explorer Pro code from the Ko-fi welcome message:', 'Pour finir, tapez votre code Explorer Pro du message de bienvenue Ko-fi :')}</p>
+      <input type="text" id="qCode" autocomplete="off" placeholder="ORBIT-XXXX-XXXX" value="${esc(SS.pro?.code?.() || '')}">
+      <div class="row"><button class="act" type="button" data-a="claim">⭐ ${T('Unlock my account', 'Débloquer mon compte')}</button><a class="act ghost" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Explorer Pro', 'Obtenir Explorer Pro')}</a></div>${m}
+      <button class="act ghost" type="button" data-a="logout" style="margin-top:14px">${T('Log out', 'Se déconnecter')}</button>`;
+  const exps = S.explorers.map(e => `<button type="button" data-a="pick" data-id="${e.id}" class="${S.explorer?.id === e.id ? 'on' : ''}"><span>${esc(e.avatar)}</span><b>${esc(e.nickname)}</b>${S.explorer?.id === e.id ? ' ✅' : ''}</button>`).join('');
+  const add = S.explorers.length < 4 ? `<h4>${S.explorers.length ? T('Add an explorer', 'Ajouter un explorateur') : T('Make your explorer', 'Crée ton explorateur')}</h4>
+      <input type="text" id="qNick" maxlength="16" placeholder="${T('Nickname (not your real name)', 'Surnom (pas ton vrai nom)')}">
+      <div class="avs">${AVATARS.map((a, i) => `<button type="button" data-a="av" data-i="${i}" class="${(S.av ?? 0) === i ? 'on' : ''}">${a}</button>`).join('')}</div>
+      <button class="act" type="button" data-a="add">➕ ${T('Create', 'Créer')}</button>` : '';
+  return `<p>👋 ${T('Family account', 'Compte famille')}: <b>${esc(S.user.email || '')}</b></p>
+    ${S.explorers.length ? `<h4>${T('Who is exploring?', 'Qui explore ?')}</h4><div class="exps">${exps}</div>` : ''}${add}${m}
+    <div class="row" style="margin-top:16px"><button class="act ghost" type="button" data-a="logout">${T('Log out', 'Se déconnecter')}</button><button class="act ghost" type="button" data-a="delete">🗑️ ${T('Delete our account', 'Supprimer notre compte')}</button></div>`;
+}
+
+const say = (msg, ok = false) => { S.msg = msg; S.msgOk = ok; render(); };
+function open() { S.msg = ''; viewWeek = Math.min(viewWeek, lastWeek()); render(); wrap.classList.add('on'); if (SUPABASE_URL && !S.sb && (pro() || hasSession())) connect(); }
+function close() { wrap.classList.remove('on'); }
+
+wrap.addEventListener('click', async e => {
+  if (e.target === wrap) return close();
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'close') close();
+  else if (a === 'tab') { S.tab = b.dataset.k; S.msg = ''; render(); }
+  else if (a === 'prev') { viewWeek--; render(); }
+  else if (a === 'next') { viewWeek++; render(); }
+  else if (a === 'hint') { S.hint[viewWeek + '-' + b.dataset.i] = 1; render(); }
+  else if (a === 'fly') { close(); SS.flyTo(b.dataset.k); }
+  else if (a === 'code') { close(); SS.pro?.open?.(); }
+  else if (a === 'av') { S.av = +b.dataset.i; render(); }
+  else if (a === 'send') sendCode();
+  else if (a === 'verify') verify();
+  else if (a === 'restart') { S.emailSent = ''; say(''); }
+  else if (a === 'claim') claim($('qCode').value);
+  else if (a === 'add') addExplorer();
+  else if (a === 'pick') pickExplorer(S.explorers.find(x => x.id === b.dataset.id));
+  else if (a === 'logout') { await S.sb?.auth.signOut(); resetAccount(); say(T('Logged out.', 'Déconnecté.'), true); }
+  else if (a === 'delete') {
+    if (!confirm(T('Delete this family account and all its explorers, badges and progress? This cannot be undone.', 'Supprimer ce compte famille et tous ses explorateurs, badges et progrès ? C\'est définitif.'))) return;
+    const { error } = await S.sb.rpc('delete_me');
+    if (error) return say(T('Sorry, that did not work. Please email us.', 'Désolé, cela n\'a pas marché. Écrivez-nous.'));
+    for (const x of S.explorers) store.del('ms_q_' + x.id);
+    await S.sb.auth.signOut(); resetAccount(); say(T('Your account has been deleted.', 'Votre compte a été supprimé.'), true);
+  }
+});
+wrap.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.stopPropagation(); close(); }
+  if (e.key === 'Enter') { const id = e.target.id; if (id === 'qEmail') sendCode(); if (id === 'qOtp') verify(); if (id === 'qCode') claim(e.target.value); if (id === 'qNick') addExplorer(); }
+  e.stopPropagation();   // typing must not trigger the explorer's keyboard shortcuts
+});
+
+// ---------- Accounts (Supabase) ----------
+const hasSession = () => { try { return Object.keys(localStorage).some(k => k.startsWith('sb-') && k.endsWith('-auth-token')); } catch { return false; } };
+async function connect() {
+  if (S.sb || !SUPABASE_URL) return;
+  try {
+    const { createClient } = await import('./supabase.js?v=2.119.2');
+    S.sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+    const { data } = await S.sb.auth.getSession();
+    if (data.session) await afterLogin(data.session.user);
+  } catch { S.sb = null; }
+  render();
+}
+function resetAccount() { S.user = null; S.memberPro = false; S.explorers = []; S.explorer = null; S.emailSent = ''; store.del('ms_explorer'); loadCache(); }
+
+async function sendCode() {
+  const email = ($('qEmail')?.value || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say(T('Please type a valid email.', 'Tapez un e-mail valide.'));
+  if (!S.sb) await connect(); if (!S.sb) return say(T('Could not connect. Please try again.', 'Connexion impossible. Réessayez.'));
+  say(T('Sending...', 'Envoi...'), true);
+  const { error } = await S.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  if (error) return say(error.status === 429 ? T('Too many tries. Please wait a few minutes.', 'Trop d\'essais. Attendez quelques minutes.') : T('Could not send the email. Please try again.', 'L\'e-mail n\'est pas parti. Réessayez.'));
+  S.emailSent = email; say('', true); setTimeout(() => $('qOtp')?.focus(), 50);
+}
+async function verify() {
+  const token = ($('qOtp')?.value || '').replace(/\D/g, '');
+  if (token.length < 6) return say(T('Type the code from the email.', 'Tapez le code reçu par e-mail.'));
+  const { data, error } = await S.sb.auth.verifyOtp({ email: S.emailSent, token, type: 'email' });
+  if (error || !data.session) return say(T('That code did not work. Check it, or send a new one.', 'Ce code ne marche pas. Vérifiez-le ou demandez-en un nouveau.'));
+  S.emailSent = ''; await afterLogin(data.session.user); S.msg = ''; render();
+}
+async function afterLogin(user) {
+  S.user = user;
+  const { data: m } = await S.sb.from('members').select('pro').maybeSingle();
+  S.memberPro = !!m?.pro;
+  if (!S.memberPro && SS.pro?.code?.()) await claim(SS.pro.code(), true);
+  if (S.memberPro) { SS.pro?.grant?.(); await loadExplorers(); }
+}
+async function claim(code, quiet) {
+  const { data, error } = await S.sb.rpc('claim_pro', { code: String(code || '') });
+  if (error || !data) { if (!quiet) say(T('That code did not work. It is in your Ko-fi welcome message.', 'Ce code ne marche pas. Il est dans votre message de bienvenue Ko-fi.')); return; }
+  S.memberPro = true; SS.pro?.grant?.(); await loadExplorers();
+  if (!quiet) say(T('Account unlocked! Now make your explorer.', 'Compte débloqué ! Crée ton explorateur.'), true);
+}
+async function loadExplorers() {
+  const { data } = await S.sb.from('explorers').select('id,nickname,avatar').order('created_at');
+  S.explorers = data || [];
+  const want = S.explorers.find(x => x.id === store.get('ms_explorer')) || (S.explorers.length === 1 ? S.explorers[0] : null);
+  if (want) await pickExplorer(want, true);
+}
+async function addExplorer() {
+  const nickname = ($('qNick')?.value || '').trim().slice(0, 16);
+  if (!nickname) return say(T('Choose a nickname first.', 'Choisis d\'abord un surnom.'));
+  const { data, error } = await S.sb.from('explorers').insert({ nickname, avatar: AVATARS[S.av ?? 0] }).select('id,nickname,avatar').single();
+  if (error) return say(T('Could not create the explorer. A family can have up to 4.', 'Impossible de créer l\'explorateur. Une famille peut en avoir 4 au maximum.'));
+  S.explorers.push(data); await pickExplorer(data); S.tab = 'quest'; say(T('Welcome aboard,', 'Bienvenue à bord,') + ' ' + data.nickname + '! 🚀', true);
+}
+async function pickExplorer(x, quiet) {
+  if (!x) return;
+  const guest = S.explorer ? null : store.json('ms_q_guest', {});   // finds made before logging in
+  S.explorer = x; store.set('ms_explorer', x.id); loadCache();
+  const { data } = await S.sb.from('quest_progress').select('week,found').eq('explorer_id', x.id);
+  for (const r of data || []) for (const i of r.found) found(r.week).add(+i);
+  if (guest && S.explorers.length === 1) { for (const w in guest) for (const i of guest[w]) found(w).add(+i); store.del('ms_q_guest'); }
+  saveCache(); for (const w in S.prog) if (S.prog[w].size) pushWeek(+w);
+  if (!quiet) render();
+}
+const pending = new Set(); let pushT = 0;
+function pushWeek(w) {
+  if (!S.sb || !S.explorer) return;
+  pending.add(w); clearTimeout(pushT);
+  pushT = setTimeout(async () => {
+    const ws = [...pending]; pending.clear();
+    const rows = ws.map(w => ({ explorer_id: S.explorer.id, week: w, found: [...found(w)].map(String), updated_at: new Date().toISOString() }));
+    const { error } = await S.sb.from('quest_progress').upsert(rows);
+    if (error) ws.forEach(w => pending.add(w));   // try again with the next find
+  }, 800);
+}
+
+// ---------- Hidden treasures on the map ----------
+const tr = document.createElement('button'); tr.id = 'qTreasure'; tr.type = 'button'; tr.textContent = '✨'; tr.setAttribute('aria-label', 'Treasure');
+const hot = document.createElement('div'); hot.id = 'qHot';
+const toast = document.createElement('div'); toast.id = 'qToast'; toast.setAttribute('role', 'status');
+const win = document.createElement('div'); win.id = 'qWin';
+document.body.append(tr, hot, toast, win);
+
+const V = () => new SS.camera.position.constructor();
+let hunt = null;   // { key, w, i, off, r, stable, last }
+const seed = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 10000) / 10000; };
+
+function target() {   // the unfound, playable item at the place in focus
+  const key = SS.getFocus?.(); if (!key) return null;
+  const tryWeek = w => { if (w < 1 || w > openWeeks()) return null; const q = quest(w); const i = q.items.findIndex(([k], i) => k === key && !found(w).has(i) && playable(w, i)); return i < 0 ? null : { key, w, i }; };
+  return tryWeek(viewWeek) || tryWeek(openWeeks());
+}
+function bodyPos(key, v) { const b = SS.bodies?.[key]; if (!b?.obj) return null; b.obj.getWorldPosition(v); return b; }
+
+const cPos = V(), tmp = V(), tmp2 = V(), P = V();
+function tick() {
+  requestAnimationFrame(tick);
+  if (!SS.camera || document.hidden) return;
+  const t = target();
+  if (!t) { if (hunt) { hunt = null; tr.style.display = hot.style.display = 'none'; } return; }
+  if (!hunt || hunt.key !== t.key || hunt.w !== t.w || hunt.i !== t.i) { hunt = { ...t, off: null, stable: 0, last: 0 }; tr.style.display = 'none'; }
+  const b = bodyPos(t.key, cPos); if (!b) return;
+  const cam = SS.camera.position, d = cam.distanceTo(cPos);
+  if (!hunt.off) {   // wait until the flight has finished, then hide the treasure on the far side
+    hunt.stable = Math.abs(d - hunt.last) < d * 0.002 ? hunt.stable + 1 : 0; hunt.last = d;
+    if (hunt.stable < 40) return;
+    const r = Math.max(b.radius || 0, d * 0.08);
+    const n = tmp.copy(cam).sub(cPos).normalize();
+    const up = Math.abs(n.y) > 0.9 ? tmp2.set(1, 0, 0) : tmp2.set(0, 1, 0);
+    const side = V().crossVectors(n, up).normalize(), top = V().crossVectors(side, n).normalize();
+    const s = seed(t.w + ':' + t.key), ang = (115 + s * 50) * Math.PI / 180, lift = (s - 0.5) * 0.8;
+    const u = V().copy(n).multiplyScalar(Math.cos(ang)).addScaledVector(side, Math.sin(ang) * (s > 0.5 ? 1 : -1)).addScaledVector(top, lift).normalize();
+    hunt.u = u; hunt.r = r; hunt.off = u.clone().multiplyScalar(r * 1.25);
+  }
+  P.copy(cPos).add(hunt.off);
+  const toCam = tmp.copy(cam).sub(cPos).normalize(), warm = toCam.dot(hunt.u);
+  hot.textContent = `🔍 ${T('Something is hiding here!', 'Quelque chose se cache ici !')} ${warm > 0.55 ? '🔥 ' + T('Hot!', 'Brûlant !') : warm > 0.05 ? '🌤️ ' + T('Warmer...', 'Tu chauffes...') : '❄️ ' + T('Cold: drag to look around', 'Froid : fais tourner la vue')}`;
+  hot.style.display = 'block';
+  // hidden behind the body?
+  const dir = tmp2.copy(P).sub(cam), len2 = dir.lengthSq();
+  const tt = Math.max(0, Math.min(1, V().copy(cPos).sub(cam).dot(dir) / len2));
+  const closest = V().copy(cam).addScaledVector(dir, tt);
+  const behind = tt < 0.98 && closest.distanceTo(cPos) < hunt.r * 0.97;
+  const p = V().copy(P).project(SS.camera);
+  const vis = !behind && warm > 0.05 && p.z < 1 && Math.abs(p.x) < 0.95 && Math.abs(p.y) < 0.95;
+  if (vis) {
+    const rect = SS.renderer.domElement.getBoundingClientRect();
+    tr.style.left = (rect.left + (p.x + 1) / 2 * rect.width) + 'px';
+    tr.style.top = (rect.top + (1 - p.y) / 2 * rect.height) + 'px';
+  }
+  tr.style.display = vis ? 'block' : 'none';
+}
+
+tr.addEventListener('click', () => {
+  if (!hunt) return;
+  const { w, i, key } = hunt, q = quest(w);
+  found(w).add(i); saveCache(); pushWeek(w);
+  hunt = null; tr.style.display = hot.style.display = 'none';
+  const n = found(w).size, all = total();
+  const before = rankOf(all - 1), after = rankOf(all);
+  if (pro() && n >= 20) return celebrate(q.icon, T('Quest complete!', 'Quête terminée !'), `${T('You won the badge', 'Tu as gagné le badge')} <b>${esc(q.badge)}</b>. ${T('A new quest opens every Monday!', 'Une nouvelle quête ouvre chaque lundi !')}`);
+  if (pro() && after !== before) return celebrate(after.icon, T('New rank!', 'Nouveau grade !'), `${T('You are now a', 'Tu es maintenant')} <b>${esc(T(after.name, after.fr))}</b>!`);
+  const ms = pro() && MILESTONES.find(m => m.n === all);
+  if (ms) return celebrate(ms.icon, T('New badge!', 'Nouveau badge !'), `<b>${esc(T(ms.name, ms.fr))}</b>`);
+  const freeDone = !pro() && w === openWeeks() && [...Array(FREE_TRIES).keys()].every(k => found(w).has(k));
+  toast.innerHTML = `✨ ${T('You found it!', 'Trouvé !')} <b>${esc(placeName(key))}</b> · ${n}/20` +
+    (freeDone ? `<br>${T('You found all the free treasures! Get Explorer Pro to find the other 17 and win the badge.', 'Tu as trouvé tous les trésors gratuits ! Prends Explorer Pro pour trouver les 17 autres et gagner le badge.')}<br><button type="button" data-a="kofi">☕ Explorer Pro</button>` : '') +
+    `<br><button type="button" data-a="next">🗺️ ${T('Next clue', 'Indice suivant')}</button>`;
+  toast.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { toast.style.display = 'none'; }, freeDone ? 12000 : 5000);
+});
+toast.addEventListener('click', e => {
+  const a = e.target.dataset?.a; if (!a) return;
+  toast.style.display = 'none';
+  if (a === 'kofi') window.open(KOFI, '_blank', 'noopener'); else { S.tab = 'quest'; open(); }
+});
+function celebrate(icon, title, text) {
+  win.innerHTML = `<div class="c" role="dialog" aria-modal="true"><span class="big">${icon}</span><h3>${title}</h3><p>${text}</p><button type="button">🎉 ${T('Brilliant!', 'Génial !')}</button></div>`;
+  win.classList.add('on');
+  const bits = ['⭐', '✨', '🪐', '🚀', '🌟', icon];
+  for (let k = 0; k < 28; k++) { const c = document.createElement('span'); c.className = 'qConf'; c.textContent = bits[k % bits.length]; c.style.left = Math.random() * 100 + 'vw'; c.style.top = '-30px'; c.style.animationDelay = Math.random() * 0.8 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3200); }
+}
+win.addEventListener('click', e => { if (e.target === win || e.target.tagName === 'BUTTON') { win.classList.remove('on'); S.tab = 'badges'; open(); } });
+
+// ---------- Button next to "My views" ----------
+const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'questBtn';
+const label = () => { btn.textContent = `🗺️ ${T('Quests', 'Quêtes')}`; };
+label(); btn.onclick = open;
+($('viewsBtn') || $('photoBtn') || $('factBtn'))?.after(btn);
+
+{ const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); if (wrap.classList.contains('on')) render(); return r; }; }
+
+// ---------- Start ----------
+{ const id = store.get('ms_explorer'); if (id) S.explorer = { id, nickname: '', avatar: '🧑‍🚀' }; }
+loadCache();
+if (S.explorer && !SUPABASE_URL) { S.explorer = null; loadCache(); }
+if (SUPABASE_URL && hasSession()) connect();
+requestAnimationFrame(tick);
+SS.quests = { open };
