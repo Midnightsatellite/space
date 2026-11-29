@@ -36,9 +36,9 @@ function unlock(code) { isPro = true; store.set('ms_pro', '1'); if (code) store.
 // ---------- Styles ----------
 const css = document.createElement('style');
 css.textContent = `
-#proBox{position:fixed;inset:0;background:rgba(2,4,12,.72);backdrop-filter:blur(4px);z-index:30;display:none;align-items:center;justify-content:center}
+#proBox{position:fixed;inset:0;background:rgba(2,4,12,.72);backdrop-filter:blur(4px);z-index:70;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom));box-sizing:border-box;display:none;align-items:center;justify-content:center}
 #proBox.on{display:flex}
-#proBox .box{width:min(440px,94vw);max-height:86vh;overflow:auto;background:rgba(12,16,34,.97);border:1px solid rgba(255,210,122,.35);border-radius:16px;padding:16px 18px 18px;color:#e8ecff;font-size:14px;box-sizing:border-box}
+#proBox .box{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;width:min(440px,94vw);max-height:86vh;overflow:auto;background:rgba(12,16,34,.97);border:1px solid rgba(255,210,122,.35);border-radius:16px;padding:16px 18px 18px;color:#e8ecff;font-size:14px;box-sizing:border-box}
 #proBox .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 #proBox h3{margin:0 auto 0 0;font-size:17px}
 #proBox .badge{font-size:11px;font-weight:700;letter-spacing:.08em;color:#241a00;background:#ffd27a;border-radius:999px;padding:2px 8px}

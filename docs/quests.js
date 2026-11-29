@@ -17,6 +17,7 @@ const $ = id => document.getElementById(id);
 const fr = () => SS.lang === 'fr';
 const T = (en, frText) => (fr() ? frText : en);
 const KOFI = 'https://ko-fi.com/midnightsatellite/tiers';
+const TUTORIAL_URL = '';   // paste the YouTube "How to play" Short link here, e.g. 'https://youtube.com/shorts/xxxx'
 const WEEK = 7 * 864e5;
 const AVATARS = ['🧑‍🚀', '👽', '🤖', '🦊', '🐱', '🐶', '🦄', '🐲'];
 const NAMES = { Oumuamua: '\'Oumuamua', Borisov: 'Comet Borisov', Atlas3I: '3I/ATLAS' };
@@ -80,9 +81,9 @@ const hintBtn = (w, i, lvl, extra = '') => lvl >= 3 ? '' : `<button type="button
 // ---------- Styles ----------
 const css = document.createElement('style');
 css.textContent = `
-#qBox{position:fixed;inset:0;background:rgba(2,4,12,.72);backdrop-filter:blur(4px);z-index:30;display:none;align-items:center;justify-content:center}
+#qBox{position:fixed;inset:0;background:rgba(2,4,12,.72);backdrop-filter:blur(4px);z-index:70;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom));box-sizing:border-box;display:none;align-items:center;justify-content:center}
 #qBox.on{display:flex}
-#qBox .box{width:min(560px,95vw);max-height:88vh;overflow:auto;background:rgba(12,16,34,.97);border:1px solid rgba(255,210,122,.35);border-radius:18px;padding:16px 18px 18px;color:#e8ecff;font-size:14px;box-sizing:border-box}
+#qBox .box{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;width:min(560px,95vw);max-height:88vh;overflow:auto;background:rgba(12,16,34,.97);border:1px solid rgba(255,210,122,.35);border-radius:18px;padding:16px 18px 18px;color:#e8ecff;font-size:14px;box-sizing:border-box}
 #qBox .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 #qBox h3{margin:0 auto 0 0;font-size:18px}
 #qBox .x{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px;line-height:1}
@@ -144,7 +145,29 @@ css.textContent = `
 @keyframes qPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 #qHot{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top));transform:translateX(-50%);z-index:21;display:none;width:min(460px,94vw);box-sizing:border-box;background:rgba(10,14,32,.94);border:1px solid rgba(255,210,122,.55);border-radius:18px;padding:10px 14px;color:#fff;font-size:14px;line-height:1.45;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 #qHot .c1{color:#cfd6f5;font-size:13px}#qHot .c1 b{color:#ffd27a}
-#qHot .c2{font-size:16px;font-weight:700;margin:4px 0 6px}
+#qHot .c2{font-size:16px;font-weight:700;margin:4px 0 6px;display:flex;align-items:center;justify-content:center;gap:8px}
+#qHot .astro{font-size:34px;line-height:1;display:inline-block}
+#qHot .astro.cold{animation:qShiver .25s linear infinite}
+#qHot .astro.warm{animation:qFloat 1.6s ease-in-out infinite}
+#qHot .astro.hot{animation:qHop .5s ease-in-out infinite}
+@keyframes qShiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-3deg)}75%{transform:translateX(2px) rotate(3deg)}}
+@keyframes qFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-5px) rotate(6deg)}}
+@keyframes qHop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.15)}}
+#qHow{position:fixed;inset:0;z-index:78;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.82);padding:12px;box-sizing:border-box}
+#qHow.on{display:flex}
+#qHow .c{width:min(420px,94vw);background:linear-gradient(160deg,#1b2150,#0b0f26);border:2px solid rgba(255,210,122,.7);border-radius:24px;padding:22px 22px 18px;text-align:center;color:#fff;box-shadow:0 16px 50px rgba(0,0,0,.6)}
+#qHow .pic{font-size:72px;line-height:1.1;height:96px;display:flex;align-items:center;justify-content:center;gap:6px}
+#qHow .pic span{display:inline-block;animation:qHop 1.2s ease-in-out infinite}
+#qHow .pic span:nth-child(2){animation-delay:.2s}#qHow .pic span:nth-child(3){animation-delay:.4s}
+#qHow .step{font-size:12px;letter-spacing:.12em;color:#7cf;font-weight:700;margin-top:6px}
+#qHow h3{margin:6px 0 8px;font-size:21px;color:#ffd27a}
+#qHow p{margin:0 0 14px;color:#dfe4ff;line-height:1.55;font-size:15px}
+#qHow .dots{display:flex;gap:6px;justify-content:center;margin-bottom:14px}
+#qHow .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}#qHow .dots i.on{background:#ffd27a;width:22px;border-radius:5px}
+#qHow .nav{display:flex;gap:8px;justify-content:center}
+#qHow button{border:0;border-radius:999px;padding:11px 18px;font:700 15px/1.2 inherit;cursor:pointer;min-height:44px}
+#qHow .nx{background:#ffd27a;color:#241a00}#qHow .bk{background:rgba(255,255,255,.08);color:#e8ecff;border:1px solid rgba(140,160,255,.35)}
+@media (prefers-reduced-motion:reduce){#qHot .astro,#qHow .pic span{animation:none}}
 #qHot .bt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 #qHot button,#qTrack button{border:0;border-radius:999px;padding:7px 12px;font:700 13px/1.2 inherit;cursor:pointer;min-height:34px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(140,160,255,.35)}
 #qHot button.y,#qTrack button.y{background:#ffd27a;color:#241a00;border-color:#ffd27a}
@@ -159,7 +182,7 @@ body.phone #qTrack{bottom:calc(112px + env(safe-area-inset-bottom))}
 @media (max-width:520px){#qTrack .r{flex-wrap:wrap}#qTrack .bt{width:100%;justify-content:flex-end}}
 #qToast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;display:none;background:rgba(12,40,28,.95);border:1px solid #7be3b0;border-radius:16px;padding:12px 18px;color:#eafff3;font-size:15px;text-align:center;max-width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 #qToast button{margin:8px 4px 0;background:#ffd27a;color:#241a00;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-#qWin{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.8)}
+#qWin{position:fixed;inset:0;z-index:75;display:none;align-items:center;justify-content:center;background:rgba(2,4,12,.8)}
 #qWin.on{display:flex}
 #qWin .c{background:linear-gradient(160deg,#1b2150,#0b0f26);border:2px solid #ffd27a;border-radius:24px;padding:24px 26px;text-align:center;color:#fff;max-width:90vw;animation:qPop .5s ease-out}
 #qWin .big{font-size:84px;display:block;animation:qSpin 1.6s ease-out}
@@ -170,7 +193,14 @@ body.phone #qTrack{bottom:calc(112px + env(safe-area-inset-bottom))}
 @keyframes qSpin{from{transform:rotate(-200deg) scale(.3)}to{transform:none}}
 .qConf{position:fixed;z-index:41;font-size:24px;pointer-events:none;animation:qFall 2.2s ease-in forwards}
 @keyframes qFall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
-@media (prefers-reduced-motion:reduce){#qTreasure,#qWin .c,#qWin .big{animation:none}.qConf{display:none}}`;
+.qBurst{position:fixed;z-index:76;font-size:26px;pointer-events:none;left:0;top:0;animation:qBurst 1.1s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes qBurst{0%{transform:translate(var(--x0),var(--y0)) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(var(--x1),var(--y1)) scale(1.1) rotate(var(--r));opacity:0}}
+.qPop{display:inline-block;animation:qPop .6s ease-out}
+@keyframes qPop{0%{transform:scale(.4);opacity:0;text-shadow:0 0 0 #ffd27a}55%{transform:scale(1.25);opacity:1;text-shadow:0 0 14px #ffd27a}100%{transform:none;text-shadow:none}}
+#qTrack.jump{animation:qJump .7s ease-out}
+@keyframes qJump{0%,100%{transform:translateX(-50%)}30%{transform:translateX(-50%) translateY(-12px) scale(1.04)}60%{transform:translateX(-50%) translateY(2px)}}
+#qBox .snd{background:none;border:0;font-size:20px;cursor:pointer;padding:4px 6px}
+@media (prefers-reduced-motion:reduce){#qTreasure,#qWin .c,#qWin .big,.qPop,#qTrack.jump{animation:none}.qConf,.qBurst{display:none}}`;
 document.head.appendChild(css);
 
 // ---------- Panel ----------
@@ -185,7 +215,7 @@ function render() {
     ? `<span class="av">${esc(S.explorer.avatar)}</span><div><b>${esc(S.explorer.nickname)}</b><small>${rk.icon} ${T(rk.name, rk.fr)} · ${n} ${T('finds', 'trouvailles')}</small></div>`
     : `<span class="av">${rk.icon}</span><div><b>${T(rk.name, rk.fr)}</b><small>${n} ${T('finds', 'trouvailles')}${nx ? ` · ${nx.n - n} ${T('more to', 'avant')} ${T(nx.name, nx.fr)}` : ''}</small></div>`;
   const tab = (k, label) => `<button type="button" data-a="tab" data-k="${k}" class="${S.tab === k ? 'on' : ''}">${label}</button>`;
-  box.innerHTML = `<div class="top"><h3 id="qTitle">🗺️ ${T('Space Quests', 'Quêtes spatiales')}</h3><button class="x" data-a="close" aria-label="${T('Close', 'Fermer')}">×</button></div>
+  box.innerHTML = `<div class="top"><h3 id="qTitle">🗺️ ${T('Space Quests', 'Quêtes spatiales')}</h3><button type="button" class="snd" data-a="snd" title="${T('Sounds on/off', 'Sons oui/non')}">${soundOn() ? '🔊' : '🔇'}</button><button class="x" data-a="close" aria-label="${T('Close', 'Fermer')}">×</button></div>
     <div class="who">${who}<button type="button" class="act ghost sp" data-a="tab" data-k="me" style="margin:0">${S.user ? T('Profile', 'Profil') : T('Log in', 'Connexion')}</button></div>
     <div class="tabs">${tab('quest', '🗺️ ' + T('Quest', 'Quête'))}${tab('badges', '🏅 ' + T('Badges', 'Badges'))}${tab('me', (S.user ? '👤 ' : '🔑 ') + T('Profile', 'Profil'))}</div>
     ${S.tab === 'quest' ? questHTML() : S.tab === 'badges' ? badgesHTML() : meHTML()}`;
@@ -195,7 +225,7 @@ function questHTML() {
   const w = viewWeek, q = quest(w), f = found(w), open = openWeeks();
   const items = q.items.map(([key, clue], i) => {
     const done = f.has(i), can = playable(w, i), lvl = hintLvl(w, i);
-    const extra = done ? `<em>✅ ${esc(placeName(key))}</em>` : lvl && can ? `<span class="h">💡 ${esc(hintText(key, lvl))}</span>` : '';
+    const extra = done ? `<em>✅ ${esc(placeName(key))}</em>` : lvl && can ? `<span class="h"${S.popKey === w + '-' + i ? ' data-pop' : ''}>💡 ${esc(hintText(key, lvl))}</span>` : '';
     const acts = done ? '' : !can ? `<span aria-label="Pro">🔒</span>` : `<div class="acts">${hintBtn(w, i, lvl)}</div>`;
     return `<li class="${done ? 'done' : can ? '' : 'lock'}"><span class="n">${done ? '✓' : i + 1}</span><span class="t">${esc(clue)}${extra}</span>${acts}</li>`;
   }).join('');
@@ -209,7 +239,8 @@ function questHTML() {
     ${w > open ? `<div class="how">🔒 ${T('This quest opens on', 'Cette quête ouvre le')} ${opensOn(w).toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. ${T('Come back then!', 'Reviens à ce moment-là !')}</div>` : `
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="sub">${f.size} / 20 ${T('found', 'trouvés')} · ${T('Badge', 'Badge')}: ${q.icon} ${esc(q.badge)}${w < open ? ' · ' + T('catch-up week', 'semaine de rattrapage') : ''}</div>
-    <div class="how">🔎 <b>${T('How to play', 'Comment jouer')}:</b> ${T('read a clue and find the right place yourself (use the map, the search box or Fly to). A treasure ✨ hides on the far side: drag to look around it. 🔥 means you are close! Stuck? 💡 gives a hint, step by step.', 'lis un indice et trouve toi-même le bon endroit (carte, recherche ou « Aller à »). Un trésor ✨ se cache de l\'autre côté : fais tourner la vue. 🔥 veut dire que tu es tout près ! Bloqué ? 💡 donne un indice, petit à petit.')}</div>
+    <div class="how">🔎 ${T('Read a clue, find the place, then look around it for the hidden ✨.', 'Lis un indice, trouve l\'endroit, puis cherche le ✨ caché autour.')}
+      <div class="row" style="margin-top:2px"><button class="act ghost" type="button" data-a="howto" style="margin-top:6px;min-height:36px;padding:7px 14px">❓ ${T('How to play', 'Comment jouer')}</button>${TUTORIAL_URL ? `<a class="act ghost" href="${TUTORIAL_URL}" target="_blank" rel="noopener" style="margin-top:6px;min-height:36px;padding:7px 14px">▶ ${T('Watch the video', 'Voir la vidéo')}</a>` : ''}</div></div>
     <ol>${items}</ol>`}${cta}`;
 }
 
@@ -252,7 +283,7 @@ function meHTML() {
 }
 
 const say = (msg, ok = false) => { S.msg = msg; S.msgOk = ok; render(); };
-function open() { store.set('ms_q_seen', '1'); trackOff = false; S.msg = ''; viewWeek = Math.min(viewWeek, lastWeek()); render(); wrap.classList.add('on'); if (SUPABASE_URL && !S.sb && (pro() || hasSession())) connect(); }
+function open() { if (store.get('ms_q_how') !== '1') { store.set('ms_q_how', '1'); setTimeout(() => howTo(0), 300); } store.set('ms_q_seen', '1'); trackOff = false; S.msg = ''; viewWeek = Math.min(viewWeek, lastWeek()); render(); wrap.classList.add('on'); if (SUPABASE_URL && !S.sb && (pro() || hasSession())) connect(); }
 function close() { wrap.classList.remove('on'); }
 
 wrap.addEventListener('click', async e => {
@@ -260,10 +291,12 @@ wrap.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a;
   if (a === 'close') close();
+  else if (a === 'howto') howTo(0);
+  else if (a === 'snd') { store.set('ms_q_snd', soundOn() ? '0' : '1'); if (soundOn()) chime(); render(); }
   else if (a === 'tab') { S.tab = b.dataset.k; S.msg = ''; render(); }
   else if (a === 'prev') { viewWeek--; render(); }
   else if (a === 'next') { viewWeek++; render(); }
-  else if (a === 'hint') { const k = viewWeek + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); render(); }
+  else if (a === 'hint') { const k = viewWeek + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); S.popKey = k; render(); popHint(); blip(); }
   else if (a === 'code') { close(); SS.pro?.open?.(); }
   else if (a === 'av') { S.av = +b.dataset.i; render(); }
   else if (a === 'send') sendCode();
@@ -368,7 +401,7 @@ function pushWeek(w) {
 // ---------- Hidden treasures on the map ----------
 const tr = document.createElement('button'); tr.id = 'qTreasure'; tr.type = 'button'; tr.textContent = '✨'; tr.setAttribute('aria-label', 'Treasure');
 const hot = document.createElement('div'); hot.id = 'qHot';
-hot.innerHTML = '<div class="c1"></div><div class="c2"></div><div class="bt"><button type="button" class="y" data-a="show"></button><button type="button" data-a="list"></button></div>';
+hot.innerHTML = '<div class="c1"></div><div class="c2"><span class="astro"></span><span class="m"></span></div><div class="bt"><button type="button" class="y" data-a="show"></button><button type="button" data-a="list"></button></div>';
 const arrow = document.createElement('div'); arrow.id = 'qArrow'; arrow.textContent = '➜'; arrow.setAttribute('aria-hidden', 'true');
 const track = document.createElement('div'); track.id = 'qTrack';
 const toast = document.createElement('div'); toast.id = 'qToast'; toast.setAttribute('role', 'status');
@@ -424,7 +457,9 @@ function tick() {
   if (hot.dataset.c1 !== c1) { hot.dataset.c1 = c1; hot.firstChild.innerHTML = c1; hot.querySelector('[data-a=list]').textContent = '🗺️ ' + T('All clues', 'Tous les indices'); }
   const sb = hot.querySelector('[data-a=show]'), sbt = canShow ? '🧭 ' + T('Show me', 'Montre-moi') : `🧭 ${T('Help in', 'Aide dans')} ${Math.ceil(40 - secs)}s`;
   if (sb.textContent !== sbt) { sb.textContent = sbt; sb.disabled = !canShow; sb.style.opacity = canShow ? 1 : .55; }
-  if (hot.children[1].textContent !== msg) hot.children[1].textContent = msg;
+  const mood = warm > 0.55 ? 'hot' : warm > 0.05 ? 'warm' : 'cold';
+  if (hot.dataset.mood !== mood) { hot.dataset.mood = mood; const as = hot.querySelector('.astro'); as.textContent = mood === 'hot' ? '🤩' : mood === 'warm' ? '🧑‍🚀' : '🥶'; as.className = 'astro ' + mood; if (mood === 'hot') blip(); }
+  const mEl = hot.querySelector('.m'); if (mEl.textContent !== msg) mEl.textContent = msg;
   hot.style.display = 'block';
   // hidden behind the body?
   const dir = tmp2.copy(P).sub(cam), len2 = dir.lengthSq();
@@ -479,10 +514,10 @@ function updTrack() {
   else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T('You found the free treasures! 17 more are waiting with Explorer Pro.', 'Tu as trouvé les trésors gratuits ! 17 autres t\'attendent avec Explorer Pro.')}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else {
     const [key, clue] = q.items[i], lvl = hintLvl(w, i);
-    html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${lvl ? ` <em>💡 ${esc(hintText(key, lvl))}</em>` : ''}</span>
+    html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${lvl ? ` <em${S.popKey === w + '-' + i ? ' data-pop' : ''}>💡 ${esc(hintText(key, lvl))}</em>` : ''}</span>
       <span class="bt">${hintBtn(w, i, lvl)}<button type="button" data-a="list" title="${T('All clues', 'Tous les indices')}">🗺️</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   }
-  if (track.dataset.h !== html) { track.dataset.h = html; track.innerHTML = html; }
+  if (track.dataset.h !== html) { track.dataset.h = html; track.innerHTML = html; if (track.dataset.n && +track.dataset.n < f.size) { track.classList.remove('jump'); void track.offsetWidth; track.classList.add('jump'); } track.dataset.n = f.size; }
   track.style.display = 'block';
 }
 track.addEventListener('click', e => {
@@ -491,7 +526,7 @@ track.addEventListener('click', e => {
   if (a === 'hide') { trackOff = true; updTrack(); }
   else if (a === 'list') { S.tab = 'quest'; open(); }
   else if (a === 'kofi') window.open(KOFI, '_blank', 'noopener');
-  else if (a === 'hint') { const k = openWeeks() + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); updTrack(); }
+  else if (a === 'hint') { const k = openWeeks() + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); S.popKey = k; updTrack(); popHint(track); blip(); }
 });
 setInterval(updTrack, 700);
 
@@ -499,6 +534,7 @@ tr.addEventListener('click', () => {
   if (!hunt) return;
   const { w, i, key } = hunt, q = quest(w);
   found(w).add(i); saveCache(); pushWeek(w);
+  const tb = tr.getBoundingClientRect(); burst(tb.left + tb.width / 2, tb.top + tb.height / 2, q.icon);
   hunt = null; tr.style.display = hot.style.display = arrow.style.display = 'none';
   const n = found(w).size, all = total();
   const before = rankOf(all - 1), after = rankOf(all);
@@ -510,20 +546,80 @@ tr.addEventListener('click', () => {
   toast.innerHTML = `✨ ${T('You found it!', 'Trouvé !')} <b>${esc(placeName(key))}</b> · ${n}/20` +
     (freeDone ? `<br>${T('You found all the free treasures! Get Explorer Pro to find the other 17 and win the badge.', 'Tu as trouvé tous les trésors gratuits ! Prends Explorer Pro pour trouver les 17 autres et gagner le badge.')}<br><button type="button" data-a="kofi">☕ Explorer Pro</button>` : '') +
     `<br><button type="button" data-a="next">🗺️ ${T('Next clue', 'Indice suivant')}</button>`;
-  toast.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { toast.style.display = 'none'; }, freeDone ? 12000 : 5000);
+  chime(); toast.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { toast.style.display = 'none'; }, freeDone ? 12000 : 5000);
 });
 toast.addEventListener('click', e => {
   const a = e.target.dataset?.a; if (!a) return;
   toast.style.display = 'none';
   if (a === 'kofi') window.open(KOFI, '_blank', 'noopener'); else { S.tab = 'quest'; open(); }
 });
+// ---------- Little celebrations: a burst of stars, short sounds (made in the browser, no files) ----------
+function burst(x, y, icon) {
+  const bits = ['⭐', '✨', '🪐', '🌟', '💫', icon || '🚀'];
+  for (let k = 0; k < 22; k++) {
+    const c = document.createElement('span'); c.className = 'qBurst'; c.textContent = bits[k % bits.length];
+    const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 150;
+    c.style.setProperty('--x0', (x - 13) + 'px'); c.style.setProperty('--y0', (y - 16) + 'px');
+    c.style.setProperty('--x1', (x - 13 + Math.cos(a) * d) + 'px'); c.style.setProperty('--y1', (y - 16 + Math.sin(a) * d + 40) + 'px');
+    c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); c.style.animationDelay = Math.random() * 0.12 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 1400);
+  }
+}
+const soundOn = () => store.get('ms_q_snd') !== '0';
+let actx = null;
+function tone(freq, at, len, vol = 0.12, type = 'sine') {
+  try {
+    actx ||= new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + at;
+    o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
+    o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + len + 0.05);
+  } catch { }
+}
+const chime = () => { if (!soundOn()) return; tone(880, 0, .35); tone(1318.5, .11, .5); };
+const blip = () => { if (!soundOn()) return; tone(1046.5, 0, .18, .07, 'triangle'); };
+const fanfare = () => { if (!soundOn()) return; [523.25, 659.25, 783.99, 1046.5].forEach((f, k) => tone(f, k * .13, k === 3 ? .9 : .3, .11, 'triangle')); };
+function popHint(root = box) { const el = root.querySelector('[data-pop]'); if (!el) return; el.classList.add('qPop'); const r = el.getBoundingClientRect(); if (r.width) burstSmall(r.left + 12, r.top + r.height / 2); }
+function burstSmall(x, y) {
+  for (let k = 0; k < 8; k++) { const c = document.createElement('span'); c.className = 'qBurst'; c.textContent = k % 2 ? '✨' : '💡'; c.style.fontSize = '16px';
+    const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 40;
+    c.style.setProperty('--x0', x + 'px'); c.style.setProperty('--y0', (y - 10) + 'px'); c.style.setProperty('--x1', (x + Math.cos(a) * d) + 'px'); c.style.setProperty('--y1', (y - 10 + Math.sin(a) * d) + 'px'); c.style.setProperty('--r', '0deg');
+    document.body.appendChild(c); setTimeout(() => c.remove(), 1300); }
+}
+
 function celebrate(icon, title, text) {
   win.innerHTML = `<div class="c" role="dialog" aria-modal="true"><span class="big">${icon}</span><h3>${title}</h3><p>${text}</p><button type="button">🎉 ${T('Brilliant!', 'Génial !')}</button></div>`;
-  win.classList.add('on');
+  win.classList.add('on'); fanfare();
   const bits = ['⭐', '✨', '🪐', '🚀', '🌟', icon];
   for (let k = 0; k < 28; k++) { const c = document.createElement('span'); c.className = 'qConf'; c.textContent = bits[k % bits.length]; c.style.left = Math.random() * 100 + 'vw'; c.style.top = '-30px'; c.style.animationDelay = Math.random() * 0.8 + 's'; document.body.appendChild(c); setTimeout(() => c.remove(), 3200); }
 }
 win.addEventListener('click', e => { if (e.target === win || e.target.tagName === 'BUTTON') { win.classList.remove('on'); S.tab = 'badges'; open(); } });
+
+// ---------- "How to play": 5 animated picture slides ----------
+const how = document.createElement('div'); how.id = 'qHow'; document.body.appendChild(how);
+const HOW = [
+  ['🗺️📜', 'Read the clue', 'Lis l\'indice', 'Every week there are 20 clues. Each one describes a place in space: a planet, a moon, a star...', 'Chaque semaine il y a 20 indices. Chacun décrit un endroit de l\'espace : une planète, une lune, une étoile...'],
+  ['🔭🔍🪐', 'Find the place', 'Trouve l\'endroit', 'Open 🔭 Explore and type a name in the search box, or browse the lists. Stuck? Tap 💡 for a hint: first a letter, then more.', 'Ouvre 🔭 Explorer et tape un nom dans la recherche, ou parcours les listes. Bloqué ? Touche 💡 pour un indice : d\'abord une lettre, puis plus.'],
+  ['🥶🧑‍🚀🤩', 'Look around', 'Regarde tout autour', 'At the right place, the treasure hides on the far side. Drag the screen to turn around. Cold 🥶, warmer 🧑‍🚀, hot 🤩!', 'Au bon endroit, le trésor se cache de l\'autre côté. Fais glisser l\'écran pour tourner. Froid 🥶, tu chauffes 🧑‍🚀, brûlant 🤩 !'],
+  ['✨👆🎉', 'Tap the treasure', 'Touche le trésor', 'When you see the sparkle ✨, tap it to collect it. Each find counts towards your rank: from Space Cadet to Cosmic Admiral!', 'Quand tu vois l\'étincelle ✨, touche-la pour la ramasser. Chaque trouvaille te fait monter en grade, de Cadet à Amiral cosmique !'],
+  ['🏅📅🚀', 'Win badges every week', 'Gagne des badges chaque semaine', 'Find all 20 to win the week\'s badge. A brand-new quest opens every Monday, and older quests stay open to catch up.', 'Trouve les 20 pour gagner le badge de la semaine. Une nouvelle quête ouvre chaque lundi, et les anciennes restent ouvertes.'],
+];
+let howI = 0;
+function howTo(i) {
+  howI = i; const [pic, en, frT, ten, tfr] = HOW[i];
+  how.innerHTML = `<div class="c" role="dialog" aria-modal="true" aria-label="${T('How to play', 'Comment jouer')}">
+    <div class="pic">${(Intl.Segmenter ? [...new Intl.Segmenter().segment(pic)].map(x => x.segment) : [pic]).map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="step">${T('STEP', 'ÉTAPE')} ${i + 1} / ${HOW.length}</div><h3>${T(en, frT)}</h3><p>${T(ten, tfr)}</p>
+    <div class="dots">${HOW.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="nav">${i ? `<button type="button" class="bk" data-h="back">‹ ${T('Back', 'Retour')}</button>` : `<button type="button" class="bk" data-h="skip">${T('Skip', 'Passer')}</button>`}
+    <button type="button" class="nx" data-h="next">${i < HOW.length - 1 ? T('Next', 'Suivant') + ' ›' : '🚀 ' + T("Let's go!", 'C\'est parti !')}</button></div></div>`;
+  how.classList.add('on'); blip();
+}
+how.addEventListener('click', e => {
+  const h = e.target.dataset?.h; if (!h && e.target !== how) return;
+  if (h === 'next' && howI < HOW.length - 1) return howTo(howI + 1);
+  if (h === 'back') return howTo(howI - 1);
+  how.classList.remove('on'); if (h === 'next') { const r = how.getBoundingClientRect(); burst(innerWidth / 2, innerHeight / 2, '🚀'); chime(); }
+});
 
 // ---------- Button next to "My views" ----------
 const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'questBtn';
