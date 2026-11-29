@@ -64,6 +64,19 @@ function placeName(key) {
   return o ? o.textContent.replace(/^[^\p{L}\d]+/u, '').trim() : key;
 }
 
+// ---------- Hints in 3 steps (never a shortcut): first letter, letter pattern, full name ----------
+const hintLvl = (w, i) => S.hint[w + '-' + i] || 0;
+function hintText(key, lvl) {
+  const name = placeName(key);
+  if (lvl >= 3) return name;
+  if (lvl === 2) {
+    const n = name.replace(/[^\p{L}\d]/gu, '').length;
+    return name.split(/\s+/).map(part => part.replace(/[\p{L}\d]+/gu, wd => /^\d+$/.test(wd) ? wd : wd[0] + ' _'.repeat(wd.length - 1))).join('  ·  ') + ` (${n} ${T('letters', 'lettres')})`;
+  }
+  return `${T('Starts with', 'Commence par')} "${name[0]}"`;
+}
+const hintBtn = (w, i, lvl, extra = '') => lvl >= 3 ? '' : `<button type="button" data-a="hint" data-i="${i}" ${extra} title="${T('Show a hint', 'Voir un indice')}">${'💡'.repeat(lvl + 1)}${lvl ? '' : ' ' + T('Hint', 'Indice')}</button>`;
+
 // ---------- Styles ----------
 const css = document.createElement('style');
 css.textContent = `
@@ -142,7 +155,7 @@ css.textContent = `
 #qTrack .tx{flex:1;min-width:0}#qTrack .tx b{color:#7cf}#qTrack .tx em{font-style:normal;color:#ffd27a;font-weight:700}
 #qTrack .x{background:none!important;border:0!important;color:#9aa3cc;font-size:18px;padding:4px 6px;min-height:0}
 #qTrack .bt{display:flex;gap:6px;flex:none}
-body.phone #qTrack{bottom:calc(78px + env(safe-area-inset-bottom))}
+body.phone #qTrack{bottom:calc(112px + env(safe-area-inset-bottom))}
 @media (max-width:520px){#qTrack .r{flex-wrap:wrap}#qTrack .bt{width:100%;justify-content:flex-end}}
 #qToast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;display:none;background:rgba(12,40,28,.95);border:1px solid #7be3b0;border-radius:16px;padding:12px 18px;color:#eafff3;font-size:15px;text-align:center;max-width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 #qToast button{margin:8px 4px 0;background:#ffd27a;color:#241a00;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
@@ -181,10 +194,9 @@ function render() {
 function questHTML() {
   const w = viewWeek, q = quest(w), f = found(w), open = openWeeks();
   const items = q.items.map(([key, clue], i) => {
-    const done = f.has(i), can = playable(w, i), shown = done || S.hint[w + '-' + i];
-    const extra = done ? `<em>✅ ${esc(placeName(key))}</em>` : shown ? `<span class="h">💡 ${esc(placeName(key))}</span>` : '';
-    const acts = done ? '' : !can ? `<span aria-label="Pro">🔒</span>`
-      : `<div class="acts">${shown ? `<button type="button" data-a="fly" data-k="${esc(key)}">🚀 ${T('Fly', 'Y aller')}</button>` : `<button type="button" data-a="hint" data-i="${i}" title="${T('Show a hint', 'Voir un indice')}">💡</button>`}</div>`;
+    const done = f.has(i), can = playable(w, i), lvl = hintLvl(w, i);
+    const extra = done ? `<em>✅ ${esc(placeName(key))}</em>` : lvl && can ? `<span class="h">💡 ${esc(hintText(key, lvl))}</span>` : '';
+    const acts = done ? '' : !can ? `<span aria-label="Pro">🔒</span>` : `<div class="acts">${hintBtn(w, i, lvl)}</div>`;
     return `<li class="${done ? 'done' : can ? '' : 'lock'}"><span class="n">${done ? '✓' : i + 1}</span><span class="t">${esc(clue)}${extra}</span>${acts}</li>`;
   }).join('');
   const pct = Math.round(f.size / 20 * 100);
@@ -197,7 +209,7 @@ function questHTML() {
     ${w > open ? `<div class="how">🔒 ${T('This quest opens on', 'Cette quête ouvre le')} ${opensOn(w).toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. ${T('Come back then!', 'Reviens à ce moment-là !')}</div>` : `
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="sub">${f.size} / 20 ${T('found', 'trouvés')} · ${T('Badge', 'Badge')}: ${q.icon} ${esc(q.badge)}${w < open ? ' · ' + T('catch-up week', 'semaine de rattrapage') : ''}</div>
-    <div class="how">🔎 <b>${T('How to play', 'Comment jouer')}:</b> ${T('read a clue and fly to the right place. A treasure ✨ is hiding on the far side, so drag to look around it. 🔥 means you are close! Tap the treasure to collect it.', 'lis un indice et va au bon endroit. Un trésor ✨ se cache de l\'autre côté : fais tourner la vue pour le trouver. 🔥 veut dire que tu es tout près ! Touche le trésor pour le ramasser.')}</div>
+    <div class="how">🔎 <b>${T('How to play', 'Comment jouer')}:</b> ${T('read a clue and find the right place yourself (use the map, the search box or Fly to). A treasure ✨ hides on the far side: drag to look around it. 🔥 means you are close! Stuck? 💡 gives a hint, step by step.', 'lis un indice et trouve toi-même le bon endroit (carte, recherche ou « Aller à »). Un trésor ✨ se cache de l\'autre côté : fais tourner la vue. 🔥 veut dire que tu es tout près ! Bloqué ? 💡 donne un indice, petit à petit.')}</div>
     <ol>${items}</ol>`}${cta}`;
 }
 
@@ -251,8 +263,7 @@ wrap.addEventListener('click', async e => {
   else if (a === 'tab') { S.tab = b.dataset.k; S.msg = ''; render(); }
   else if (a === 'prev') { viewWeek--; render(); }
   else if (a === 'next') { viewWeek++; render(); }
-  else if (a === 'hint') { S.hint[viewWeek + '-' + b.dataset.i] = 1; render(); }
-  else if (a === 'fly') { close(); SS.flyTo(b.dataset.k); }
+  else if (a === 'hint') { const k = viewWeek + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); render(); }
   else if (a === 'code') { close(); SS.pro?.open?.(); }
   else if (a === 'av') { S.av = +b.dataset.i; render(); }
   else if (a === 'send') sendCode();
@@ -393,7 +404,7 @@ function tick() {
     const side = V().crossVectors(n, up).normalize(), top = V().crossVectors(side, n).normalize();
     const s = seed(t.w + ':' + t.key), ang = (115 + s * 50) * Math.PI / 180, lift = (s - 0.5) * 0.8;
     const u = V().copy(n).multiplyScalar(Math.cos(ang)).addScaledVector(side, Math.sin(ang) * (s > 0.5 ? 1 : -1)).addScaledVector(top, lift).normalize();
-    hunt.u = u; hunt.r = r; hunt.off = u.clone().multiplyScalar(r * 1.25);
+    hunt.u = u; hunt.r = r; hunt.off = u.clone().multiplyScalar(r * 1.25); hunt.t0 = performance.now();
   }
   P.copy(cPos).add(hunt.off);
   const toCam = tmp.copy(cam).sub(cPos).normalize(), warm = toCam.dot(hunt.u);
@@ -409,7 +420,10 @@ function tick() {
     : warm > 0.05 ? '🌤️ ' + T('Warmer... keep turning!', 'Tu chauffes... continue de tourner !')
     : '❄️ ' + T('Cold: drag the screen to turn around', 'Froid : fais glisser l\'écran pour tourner');
   const c1 = `🔍 ${T('You found the right place!', 'Tu es au bon endroit !')} <b>${T('Clue', 'Indice')}:</b> ${esc(clue)}`;
-  if (hot.dataset.c1 !== c1) { hot.dataset.c1 = c1; hot.firstChild.innerHTML = c1; hot.querySelector('[data-a=show]').textContent = '🧭 ' + T('Show me', 'Montre-moi'); hot.querySelector('[data-a=list]').textContent = '🗺️ ' + T('All clues', 'Tous les indices'); }
+  const secs = (performance.now() - hunt.t0) / 1000, canShow = secs > 40, canArrow = secs > 15;
+  if (hot.dataset.c1 !== c1) { hot.dataset.c1 = c1; hot.firstChild.innerHTML = c1; hot.querySelector('[data-a=list]').textContent = '🗺️ ' + T('All clues', 'Tous les indices'); }
+  const sb = hot.querySelector('[data-a=show]'), sbt = canShow ? '🧭 ' + T('Show me', 'Montre-moi') : `🧭 ${T('Help in', 'Aide dans')} ${Math.ceil(40 - secs)}s`;
+  if (sb.textContent !== sbt) { sb.textContent = sbt; sb.disabled = !canShow; sb.style.opacity = canShow ? 1 : .55; }
   if (hot.children[1].textContent !== msg) hot.children[1].textContent = msg;
   hot.style.display = 'block';
   // hidden behind the body?
@@ -426,7 +440,7 @@ function tick() {
   }
   tr.style.display = vis ? 'block' : 'none';
   // big arrow pointing to where the treasure hides, while it is not visible yet
-  if (!vis) {
+  if (!vis && canArrow) {
     const rect = SS.renderer.domElement.getBoundingClientRect();
     const pc = V().copy(cPos).project(SS.camera);
     let dx = p.x - pc.x, dy = p.y - pc.y; if (p.z > 1) { dx = -dx; dy = -dy; }
@@ -440,7 +454,7 @@ function tick() {
 hot.addEventListener('click', e => {
   const a = e.target.closest('[data-a]')?.dataset.a; if (!a || !hunt) return;
   if (a === 'list') { S.tab = 'quest'; open(); return; }
-  if (a === 'show' && hunt.u) {
+  if (a === 'show' && hunt.u && (performance.now() - hunt.t0) > 40000) {
     const c = V(); bodyPos(hunt.key, c); const from = V().copy(SS.camera.position).sub(c);
     const d = from.length(); from.normalize();
     const to = V().copy(hunt.u).multiplyScalar(0.8).addScaledVector(from, 0.2).normalize();
@@ -464,9 +478,9 @@ function updTrack() {
   if (i < 0 && f.size >= 20) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T('You found the free treasures! 17 more are waiting with Explorer Pro.', 'Tu as trouvé les trésors gratuits ! 17 autres t\'attendent avec Explorer Pro.')}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else {
-    const [key, clue] = q.items[i], hinted = S.hint[w + '-' + i];
-    html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${hinted ? ` <em>→ ${esc(placeName(key))}</em>` : ''}</span>
-      <span class="bt">${hinted ? `<button type="button" class="y" data-a="fly" data-k="${esc(key)}">🚀 ${T('Fly there', 'Y aller')}</button>` : `<button type="button" data-a="hint" data-i="${i}">💡 ${T('Hint', 'Indice')}</button>`}<button type="button" data-a="list">🗺️</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+    const [key, clue] = q.items[i], lvl = hintLvl(w, i);
+    html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${lvl ? ` <em>💡 ${esc(hintText(key, lvl))}</em>` : ''}</span>
+      <span class="bt">${hintBtn(w, i, lvl)}<button type="button" data-a="list" title="${T('All clues', 'Tous les indices')}">🗺️</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   }
   if (track.dataset.h !== html) { track.dataset.h = html; track.innerHTML = html; }
   track.style.display = 'block';
@@ -477,8 +491,7 @@ track.addEventListener('click', e => {
   if (a === 'hide') { trackOff = true; updTrack(); }
   else if (a === 'list') { S.tab = 'quest'; open(); }
   else if (a === 'kofi') window.open(KOFI, '_blank', 'noopener');
-  else if (a === 'hint') { S.hint[openWeeks() + '-' + b.dataset.i] = 1; updTrack(); }
-  else if (a === 'fly') SS.flyTo(b.dataset.k);
+  else if (a === 'hint') { const k = openWeeks() + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); updTrack(); }
 });
 setInterval(updTrack, 700);
 

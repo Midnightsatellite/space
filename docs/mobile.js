@@ -1,17 +1,17 @@
 // =====================================================================
-// Phone layout: a bottom tab bar (Explore · Watch · Play · Settings) with a slide-up sheet,
-// instead of the one long desktop panel. The big-screen layout is untouched.
+// Tab layout for every screen: a bottom tab bar (Explore · Watch · Play · Quests · Settings) with a slide-up sheet,
+// instead of the one long panel. On big screens the bar floats in the middle. ?classic=1 shows the old desktop panel.
 // Existing buttons and switches are moved into the sheet, so they keep working exactly as before.
 // =====================================================================
 const SS = window.SS;
-const isPhone = () => matchMedia('(max-width: 760px), (pointer: coarse) and (max-width: 1024px)').matches;
-if (isPhone()) build();
+const classic = new URLSearchParams(location.search).has('classic');
+if (!classic) build();
 
 function build() {
   const $ = id => document.getElementById(id);
   const fr = () => SS.lang === 'fr';
   const T = {
-    explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], settings: ['Settings', 'Réglages'],
+    explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], quests: ['Quests', 'Quêtes'], settings: ['Settings', 'Réglages'],
     back: ['‹ Back', '‹ Retour'], show: ['Show on screen', 'Afficher'], time: ['Time', 'Temps'], about: ['About', 'À propos'],
     solar: ['Solar System', 'Système solaire'], flight: ['Spaceflight', 'Vols spatiaux'], deep: ['Stars & beyond', 'Étoiles et au-delà'],
     events: ['Sky events', 'Événements du ciel'], earth: ['On Earth', 'Sur Terre'], other: ['More', 'Plus'],
@@ -64,6 +64,25 @@ function build() {
     #sheet .credits { font-size: 11px; color: #8f98c0; line-height: 1.5; margin-top: 14px; }
     #sheet .credits a { color: #ffd27a; }
     body.phone #fact { bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
+    /* big screens: a floating bar in the middle and a centred panel */
+    @media (min-width: 761px) {
+      #tabbar { left: 50%; right: auto; bottom: 14px; width: min(640px, 96vw); transform: translateX(-50%); border: 1px solid rgba(140,160,255,.28); border-radius: 20px; padding: 6px; box-shadow: 0 10px 34px rgba(0,0,0,.5); }
+      #tabbar button { font-size: 13px; padding: 8px 0 6px; border-radius: 14px; cursor: pointer; }
+      #tabbar button:hover { background: rgba(255,255,255,.06); color: #fff; }
+      #tabbar button.on { background: rgba(255,210,122,.12); }
+      #tabbar button span { font-size: 24px; }
+      #sheet { left: 50%; right: auto; width: min(680px, 96vw); bottom: 92px; max-height: min(70vh, 640px); border-radius: 20px; border-bottom: 1px solid rgba(140,160,255,.18);
+        transform: translate(-50%, calc(100% + 120px)); box-shadow: 0 16px 50px rgba(0,0,0,.55); padding: 10px 18px 18px; }
+      #sheet.open { transform: translate(-50%, 0); }
+      #sheet .grid { grid-template-columns: repeat(3, 1fr); }
+      #sheet .tile, #sheet .grid > button { cursor: pointer; }
+      #sheet .tile:hover, #sheet .grid > button:hover, #sheet .row:hover { background: rgba(90,110,220,.35); }
+      #sheet .row { cursor: pointer; }
+      #sheet .grab { display: none; }
+      body.phone #radioPill { bottom: 22px !important; right: 18px !important; }
+      body.phone #fact { bottom: 96px !important; }
+      body.phone #qTrack { bottom: 96px; }
+    }
   `; document.head.appendChild(css);
   document.body.classList.add('phone');
 
@@ -124,11 +143,11 @@ function build() {
 
   // ---------- tabs ----------
   let cur = null;
-  const TABS = [['explore', '🔭'], ['watch', '🎬'], ['play', '✨'], ['settings', '⚙️']];
+  const TABS = [['explore', '🔭'], ['watch', '🎬'], ['play', '✨'], ['quests', '🗺️'], ['settings', '⚙️']];
   function drawBar() { bar.innerHTML = ''; for (const [k, ic] of TABS) { const b = document.createElement('button'); b.type = 'button'; b.className = cur === k ? 'on' : '';
-      b.innerHTML = `<span>${ic}</span>${t(k)}`; b.onclick = () => cur === k ? close() : open(k); bar.append(b); } }
+      b.innerHTML = `<span>${ic}</span>${t(k)}`; b.onclick = () => k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); bar.append(b); } }
   function relabel() { for (const h of sheet.querySelectorAll('h3[data-k]')) h.textContent = t(h.dataset.k); drawBar(); if (cur === 'explore') showSections(); }
-  function open(k) { cur = k; for (const [n, p] of Object.entries(panes)) p.hidden = n !== k; if (k === 'explore') showSections(); sheet.classList.add('open'); sheet.scrollTop = 0; drawBar(); }
+  function open(k) { cur = k; for (const [n, p] of Object.entries(panes)) p.hidden = n !== k; if (k === 'explore') { showSections(); if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('search')?.focus(), 260); } sheet.classList.add('open'); sheet.scrollTop = 0; drawBar(); }
   function close() { cur = null; sheet.classList.remove('open'); drawBar(); }
   // closing by touching the 3D view
   document.querySelector('canvas')?.addEventListener('pointerdown', () => { if (cur) close(); });
