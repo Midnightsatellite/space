@@ -32,6 +32,7 @@ box.addEventListener('click', e => { const t = e.target.dataset?.t; if (t === 'r
 // ---------- sounds (also recorded into the video) ----------
 let actx, dest;
 function tone(freq, at, len, vol = 0.12, type = 'sine') {
+  if (!actx || !dest) return;
   const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + at;
   o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
   o.connect(g); g.connect(dest); g.connect(actx.destination); o.start(t0); o.stop(t0 + len + 0.05);
@@ -70,11 +71,26 @@ function emoji(s, x, y, size, rot = 0, alpha = 1) {
 // ---------- camera helpers ----------
 const V = () => new SS.camera.position.constructor();
 function bodyPos(key) { const v = V(); SS.bodies?.[key]?.obj?.getWorldPosition(v); return v; }
-function orbit(center, rate, dt) {   // turn the camera around a point
-  const cam = SS.camera.position, v = V().copy(cam).sub(center), a = rate * dt;
-  const x = v.x * Math.cos(a) + v.z * Math.sin(a), z = -v.x * Math.sin(a) + v.z * Math.cos(a);
-  v.x = x; v.z = z; cam.copy(center).add(v); SS.camera.lookAt(center); SS.controls?.target?.copy?.(center); SS.controls?.update?.();
+const rotY = (v, a) => V().set(v.x * Math.cos(a) + v.z * Math.sin(a), v.y, -v.x * Math.sin(a) + v.z * Math.cos(a));
+const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+function overPos(t) { return rotY(V().copy(SS.OVERVIEW_POS).multiplyScalar(.8), .1 * t); }
+function satPos(t) {   // always on Saturn's sunny side
+  const S = bodyPos('Saturn'), r = SS.bodies.Saturn.radius || 6, toSun = V().copy(S).negate().normalize();
+  const a = -.75 + 1.1 * smooth((t - 21.5) / 11) + .02 * Math.max(0, t - 32.5);
+  const d = rotY(toSun, a); d.y += .22; d.normalize();
+  return { pos: V().copy(S).addScaledVector(d, r * 4.2), look: S };
 }
+// the whole camera path, as a function of the story time (the same in live and frame-by-frame recording)
+function camAt(t) {
+  let pos, look;
+  if (t < 17) { pos = overPos(t); look = V(); }
+  else if (t < 21.5) { const k = smooth((t - 17) / 4.5), a = overPos(17), b = satPos(21.5); pos = V().copy(a).lerp(b.pos, k); look = V().lerp(b.look, k); }
+  else { const s = satPos(t); pos = s.pos; look = s.look; }
+  SS.camera.up.set(0, 1, 0); SS.camera.position.copy(pos); SS.camera.lookAt(look); SS.controls?.target?.copy?.(look);
+}
+// where a 3D point lands in the 720×1280 picture
+let crop = { sx: 0, sy: 0, cw: 1, ch: 1, sw: 1, sh: 1 };
+function toPic(p) { const v = V().copy(p).project(SS.camera); const px = (v.x + 1) / 2 * crop.sw, py = (1 - v.y) / 2 * crop.sh; return { x: (px - crop.sx) / crop.cw * W, y: (py - crop.sy) / crop.ch * H }; }
 
 // ---------- particles (star burst and confetti) ----------
 let parts = [];
@@ -88,26 +104,24 @@ function drawParts(dt) {
 // ---------- the 45-second story ----------
 let t0 = 0, last = 0, fired = {}, recording = false;
 const once = (k, f) => { if (!fired[k]) { fired[k] = 1; f(); } };
-// camera moves and timing, every animation frame
-let lastCam = 0;
-function frame(now) {
+// story time: real time while recording live, or frame number / 30 when rendering frame by frame
+const offline = { on: false, t: 0 };
+const storyT = () => offline.on ? offline.t : (performance.now() - t0) / 1000;
+function frame() {
   if (!recording) return;
   requestAnimationFrame(frame);
-  const t = (now - t0) / 1000, dt = Math.min(.1, (now - lastCam) / 1000); lastCam = now;
-  const bar = box.querySelector('.bar i'); if (bar) bar.style.width = Math.min(100, t / LEN * 100) + '%';
-  if (t < 13) orbit(V(), .12, dt);
-  if (t >= 17) once('fly', () => SS.flyTo('Saturn'));
-  if (t >= 22) orbit(bodyPos('Saturn'), t < 32 ? .26 : .08, dt);
+  const t = storyT(), bar = box.querySelector('.bar i'); if (bar) bar.style.width = Math.min(100, t / LEN * 100) + '%';
   if (t >= LEN) stop();
 }
 // drawing, straight after the explorer renders each 3D frame
 { const r = SS.renderer, orig = r.render.bind(r);
-  r.render = (scene, cam) => { orig(scene, cam); if (recording && cam === SS.camera) compose(performance.now()); }; }
-function compose(now) {
-  const t = (now - t0) / 1000, dt = Math.min(.1, (now - last) / 1000); last = now;
+  r.render = (scene, cam) => { orig(scene, cam); if (recording && cam === SS.camera) compose(storyT()); }; }
+function compose(t) {
+  const dt = offline.on ? 1 / FPS : Math.max(0, Math.min(.1, t - last)); last = t;
   // the 3D view, cropped to 9:16
   const src = SS.renderer.domElement, sw = src.width, sh = src.height;
   let cw = sw, ch = sw * H / W; if (ch > sh) { ch = sh; cw = sh * W / H; }
+  crop = { sx: (sw - cw) / 2, sy: (sh - ch) / 2, cw, ch, sw: src.clientWidth ? sw : sw, sh };
   g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
   g.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, W, H);
 
@@ -144,6 +158,7 @@ function compose(now) {
     caption(T('Find the place yourself 🔭', 'Trouve l\'endroit toi-même 🔭'), 13.3, t);
   }
   // scene 4: look around, hot or cold, tap the treasure
+  if (t >= 21.5 && t < 24) { const sp = toPic(bodyPos('Saturn')); g.globalAlpha = smooth((t - 21.5) / .5) * smooth((24 - t) / .5); text('Saturn', sp.x, sp.y + 230, 40, '#ffd27a'); g.globalAlpha = 1; }
   if (t >= 22 && t < 33.5) {
     const mood = t < 25.5 ? 0 : t < 28.5 ? 1 : 2;
     const em = ['🥶', '🧑‍🚀', '🤩'][mood], msg = [T('Cold... turn around!', 'Froid... tourne !'), T('Warmer...', 'Tu chauffes...'), T('Hot! Tap the sparkle!', 'Brûlant ! Touche l\'étincelle !')][mood];
@@ -152,7 +167,7 @@ function compose(now) {
     const wob = mood === 0 ? Math.sin(t * 40) * 3 : mood === 1 ? Math.sin(t * 4) * 6 : -Math.abs(Math.sin(t * 6)) * 14;
     emoji(em, 140 + (mood === 0 ? wob : 0), 215 + (mood ? wob : 0), 72);
     text(msg, 400, 215, 38, mood === 2 ? '#ffd27a' : '#fff', 800);
-    const tx = 470, ty = 560;
+    const sp = toPic(bodyPos('Saturn')), tx = Math.min(640, sp.x + 150), ty = Math.max(380, sp.y - 120);
     if (t >= 28.5 && t < 31.3) { const s = 1 + Math.sin(t * 8) * .15; g.save(); g.globalAlpha = .55; g.fillStyle = '#ffd27a'; g.beginPath(); g.arc(tx, ty, 60 * s, 0, 7); g.fill(); g.restore(); emoji('✨', tx, ty, 90 * s); }
     if (t >= 29.6 && t < 31.3) { const k = ease((t - 29.6) / 1.4); emoji('👆', 640 - (640 - tx - 10) * k, 1000 - (1000 - ty - 60) * k, 90); }
     if (t >= 31.3) once('found', () => { burst(tx, ty, 34, ['⭐', '✨', '🪐', '🌟', '💫']); chime(); });
@@ -170,7 +185,7 @@ function compose(now) {
       const a = ease((t - 34.3 - i * .45) / .4); if (a <= 0) return;
       const y = 540 + i * 96; g.save(); g.globalAlpha = a; g.translate((1 - a) * 200, 0);
       card(120, y - 40, 480, 80, 24, i === 4 ? 'rgba(255,210,122,.25)' : 'rgba(12,16,40,.85)', i === 4 ? '#ffd27a' : 'rgba(140,160,255,.45)');
-      emoji(e, 180, y, 46); text(n, 380, y, 34, '#fff', 800); g.restore();
+      emoji(e, 170, y, 46); text(n, 395, y, fr() ? 29 : 34, '#fff', 800); g.restore();
       once('r' + i, blip);
     });
   }
@@ -180,7 +195,7 @@ function compose(now) {
     g.save(); g.translate(W / 2, 330); g.scale(k, k); emoji('🌟', 0, -120, 110);
     wrap(T('A new quest every Monday!', 'Une nouvelle quête chaque lundi !'), 0, 40, 600, 56); g.restore();
     if (t > 41) { const a = ease((t - 41) / .5); g.globalAlpha = a; card(60, 820, 600, 200, 30);
-      text(T('Play free in your browser', 'Joue gratuitement dans ton navigateur'), W / 2, 870, 32, '#ffd27a');
+      text(T('Play free in your browser', 'Joue gratuitement dans ton navigateur'), W / 2, 870, fr() ? 27 : 32, '#ffd27a');
       text('midnightsatellite.github.io/space', W / 2, 925, 32, '#fff', 800);
       text(T('Link in description', 'Lien en description'), W / 2, 975, 28, '#cfd6f5', 700); g.globalAlpha = 1; }
   }
@@ -193,24 +208,26 @@ function compose(now) {
 
 // ---------- recording ----------
 let mr, chunks = [];
-function pickType() { return ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp9', 'video/webm'].find(x => window.MediaRecorder?.isTypeSupported?.(x)) || ''; }
+function pickType() { return ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4;codecs=avc1', 'video/mp4'].find(x => window.MediaRecorder?.isTypeSupported?.(x)) || ''; }
 async function start() {
   if (!window.MediaRecorder || !can.captureStream) { box.innerHTML = `<h3>${T('Not supported here', 'Non disponible ici')}</h3><p>${T('Please use Chrome or Safari on a computer.', 'Utilisez Chrome ou Safari sur ordinateur.')}</p>`; return; }
   document.body.classList.add('clean');   // hide the explorer's interface
-  SS.flyTo('overview'); fired = {}; parts = [];
+  SS.cancelTween?.(); SS.cameraOverride = () => camAt(storyT()); fired = {}; parts = []; t0 = performance.now(); camAt(0);
   box.innerHTML = `<h3>🎬 ${T('Getting ready...', 'Préparation...')}</h3><div class="bar"><i></i></div><p>${T('Keep this tab in front.', 'Gardez cet onglet devant.')}</p>`;
   box.style.top = 'auto'; box.style.bottom = '16px'; box.style.transform = 'translateX(-50%)';
   actx = new (window.AudioContext || window.webkitAudioContext)(); dest = actx.createMediaStreamDestination();
-  await new Promise(r => setTimeout(r, 3500));
+  if (actx.state === 'suspended') await actx.resume().catch(() => {});
+  { const k = actx.createOscillator(), kg = actx.createGain(); kg.gain.value = 0.0001; k.connect(kg); kg.connect(dest); k.start(); }   // keeps the sound track running
+  await new Promise(r => setTimeout(r, 1500));
   const stream = new MediaStream([...can.captureStream(FPS).getVideoTracks(), ...dest.stream.getAudioTracks()]);
   const type = pickType(); chunks = [];
   try { mr = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 8e6 } : undefined); } catch { mr = new MediaRecorder(stream); }
   mr.ondataavailable = e => e.data.size && chunks.push(e.data);
   mr.onstop = done;
   box.querySelector('h3').textContent = '● ' + T('Recording...', 'Enregistrement...');
-  mr.start(500); recording = true; t0 = last = lastCam = performance.now(); requestAnimationFrame(frame);
+  mr.start(500); recording = true; t0 = performance.now(); last = 0; requestAnimationFrame(frame);
 }
-function stop() { if (!recording) return; recording = false; mr.stop(); }
+function stop() { if (!recording) return; recording = false; SS.cameraOverride = null; mr.stop(); }
 function done() {
   document.body.classList.remove('clean');
   const type = mr.mimeType || 'video/webm', ext = type.includes('mp4') ? 'mp4' : 'webm';
@@ -220,3 +237,9 @@ function done() {
     <a class="go" href="${url}" download="space-quests-how-to-play-${SS.lang || 'en'}.${ext}">⬇️ ${T('Download', 'Télécharger')}</a><button class="ghost" data-t="again">${T('Record again', 'Recommencer')}</button>
     <p style="font-size:12px;margin-top:8px">${ext === 'webm' ? T('YouTube accepts this .webm file as it is.', 'YouTube accepte ce fichier .webm tel quel.') : ''}</p>`;
 }
+
+// ---------- frame-by-frame rendering (used with ?tutorial&fixed=30 to make a perfectly smooth video) ----------
+window.tutorialFrame = k => {
+  if (!offline.on) { offline.on = true; recording = true; fired = {}; parts = []; last = 0; box.style.display = 'none'; document.body.classList.add('clean'); SS.cancelTween?.(); SS.cameraOverride = () => camAt(offline.t); }
+  offline.t = k / FPS; window.renderStep(1); return can.toDataURL('image/jpeg', 0.92);
+};

@@ -17,7 +17,9 @@ const $ = id => document.getElementById(id);
 const fr = () => SS.lang === 'fr';
 const T = (en, frText) => (fr() ? frText : en);
 const KOFI = 'https://ko-fi.com/midnightsatellite/tiers';
-const TUTORIAL_URL = '';   // paste the YouTube "How to play" Short link here, e.g. 'https://youtube.com/shorts/xxxx'
+// YouTube "How to play" Shorts, one per language (a button appears only when that language has a link)
+const TUTORIAL = { en: 'https://youtube.com/shorts/lciCuKTH5u4', fr: 'https://youtube.com/shorts/b1F3qSH8FjY' };
+const tutUrl = () => TUTORIAL[fr() ? 'fr' : 'en'] || '';
 const WEEK = 7 * 864e5;
 const AVATARS = ['🧑‍🚀', '👽', '🤖', '🦊', '🐱', '🐶', '🦄', '🐲'];
 const NAMES = { Oumuamua: '\'Oumuamua', Borisov: 'Comet Borisov', Atlas3I: '3I/ATLAS' };
@@ -240,7 +242,7 @@ function questHTML() {
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="sub">${f.size} / 20 ${T('found', 'trouvés')} · ${T('Badge', 'Badge')}: ${q.icon} ${esc(q.badge)}${w < open ? ' · ' + T('catch-up week', 'semaine de rattrapage') : ''}</div>
     <div class="how">🔎 ${T('Read a clue, find the place, then look around it for the hidden ✨.', 'Lis un indice, trouve l\'endroit, puis cherche le ✨ caché autour.')}
-      <div class="row" style="margin-top:2px"><button class="act ghost" type="button" data-a="howto" style="margin-top:6px;min-height:36px;padding:7px 14px">❓ ${T('How to play', 'Comment jouer')}</button>${TUTORIAL_URL ? `<a class="act ghost" href="${TUTORIAL_URL}" target="_blank" rel="noopener" style="margin-top:6px;min-height:36px;padding:7px 14px">▶ ${T('Watch the video', 'Voir la vidéo')}</a>` : ''}</div></div>
+      <div class="row" style="margin-top:2px"><button class="act ghost" type="button" data-a="howto" style="margin-top:6px;min-height:36px;padding:7px 14px">❓ ${T('How to play', 'Comment jouer')}</button>${tutUrl() ? `<a class="act ghost" href="${tutUrl()}" target="_blank" rel="noopener" style="margin-top:6px;min-height:36px;padding:7px 14px">▶ ${T('Watch the video', 'Voir la vidéo')}</a>` : ''}</div></div>
     <ol>${items}</ol>`}${cta}`;
 }
 
@@ -610,6 +612,7 @@ function howTo(i) {
     <div class="pic">${(Intl.Segmenter ? [...new Intl.Segmenter().segment(pic)].map(x => x.segment) : [pic]).map(x => `<span>${x}</span>`).join('')}</div>
     <div class="step">${T('STEP', 'ÉTAPE')} ${i + 1} / ${HOW.length}</div><h3>${T(en, frT)}</h3><p>${T(ten, tfr)}</p>
     <div class="dots">${HOW.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+    ${i === HOW.length - 1 && tutUrl() ? `<p style="margin:-4px 0 12px"><a href="${tutUrl()}" target="_blank" rel="noopener" style="color:#ff6b6b;font-weight:700;text-decoration:none">▶ ${T('Watch the video on YouTube', 'Voir la vidéo sur YouTube')}</a></p>` : ''}
     <div class="nav">${i ? `<button type="button" class="bk" data-h="back">‹ ${T('Back', 'Retour')}</button>` : `<button type="button" class="bk" data-h="skip">${T('Skip', 'Passer')}</button>`}
     <button type="button" class="nx" data-h="next">${i < HOW.length - 1 ? T('Next', 'Suivant') + ' ›' : '🚀 ' + T("Let's go!", 'C\'est parti !')}</button></div></div>`;
   how.classList.add('on'); blip();
@@ -638,4 +641,4 @@ requestAnimationFrame(tick);
 SS.quests = { open };
 
 // The "How to play" Short maker, only for the channel owner: open the explorer with ?tutorial
-if (new URLSearchParams(location.search).has('tutorial')) import('./tutorial.js?v=1').catch(() => {});
+if (new URLSearchParams(location.search).has('tutorial')) import('./tutorial.js?v=2').catch(() => {});
