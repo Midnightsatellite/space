@@ -171,6 +171,22 @@ const btn = (id, text) => { const b = document.createElement('button'); b.type =
     pop.classList.add('on');
   };
   addEventListener('keydown', e => { if (e.key === 'Escape') pop.classList.remove('on'); });
+  // one-time, friendly nudge on phones and tablets (never again once seen or dismissed)
+  try {
+    if (!standalone && matchMedia('(pointer:coarse)').matches && !localStorage.getItem('ms_inst_seen')) {
+      setTimeout(() => {
+        if (b.style.display === 'none' || localStorage.getItem('ms_inst_seen')) return;
+        localStorage.setItem('ms_inst_seen', '1');
+        const F = fr(), n = document.createElement('div');
+        n.setAttribute('style', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;max-width:92vw;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(8,12,28,.96);border:1px solid rgba(255,255,255,.18);color:#fff;font:14px/1.3 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5)');
+        n.innerHTML = `<span>📲 ${F ? "Ajoutez Space Explorer à votre écran d'accueil" : 'Add Space Explorer to your Home Screen'}</span><button type="button" id="insGo" style="padding:7px 12px;border-radius:10px;border:0;background:#f5c14b;color:#111;font-weight:700">${F ? 'Voir comment' : 'Show me'}</button><button type="button" id="insNo" aria-label="${F ? 'Fermer' : 'Close'}" style="background:none;border:0;color:#fff;font-size:18px">✕</button>`;
+        document.body.appendChild(n);
+        n.querySelector('#insGo').onclick = () => { n.remove(); b.click(); };
+        n.querySelector('#insNo').onclick = () => n.remove();
+        setTimeout(() => n.remove(), 20000);
+      }, 45000);
+    }
+  } catch (e) { }
 }
 
 SS.i18nAdd?.({
