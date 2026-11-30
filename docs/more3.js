@@ -183,7 +183,7 @@ const btn = (id, text) => { const b = document.createElement('button'); b.type =
         document.body.appendChild(n);
         n.querySelector('#insGo').onclick = () => { n.remove(); b.click(); };
         n.querySelector('#insNo').onclick = () => n.remove();
-        setTimeout(() => n.remove(), 20000);
+        setTimeout(() => n.remove(), 90000);
       }, 45000);
     }
   } catch (e) { }
