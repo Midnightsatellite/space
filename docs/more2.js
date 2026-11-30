@@ -127,6 +127,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   const count = (name, title) => { try { window.goatcounter?.count?.({ path: 'ev-' + name, title: title || name, event: true }); } catch (e) { } };
   const BTN = { radioPill: 'radio', postBtn: 'postcard', installBtn: 'install', quizBtn: 'quiz', ageBtn: 'age-in-space', cineBtn: 'cinema', photoBtn: 'photo-mode', factBtn: 'one-fact', langBtn: 'language', ageShare: 'share-age', qShare: 'share-quiz', vgGold: 'golden-record', glowOn: 'glow-toggle', swarmsOn: 'swarms-toggle' };
   document.addEventListener('click', e => { const b = e.target.closest('button,input,a'); if (!b) return; if (BTN[b.id]) count(BTN[b.id]); else if (b.classList.contains('share')) count('share-link'); else if (b.href?.includes('youtube')) count('youtube-link'); else if (b.href?.includes('plus.nasa.gov')) count('nasa-plus'); }, true);
+  // every click on a Ko-fi link or Go Pro button, named after where it was clicked (credits bar, Pro window, quests…)
+  document.addEventListener('click', e => { const a = e.target.closest?.('a[href*="ko-fi.com"]'); if (!a) return; const where = a.closest('[id]')?.id || 'page'; count('kofi-' + where, 'Ko-fi click (' + where + ')'); }, true);
   const prevGo = SS.go; SS.go = k => { if (k && !document.body.classList.contains('cinema')) count('go-' + k, k); prevGo(k); }; focusSel.onchange = e => SS.go(e.target.value);
 }
 

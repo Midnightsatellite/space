@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Midnight Satellite on Ko-fi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#070b1c;color:#e8ecff;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}a{color:#ffd66b}</style>
+</head><body>
+<div><div style="font-size:42px">☕</div><p>Opening Midnight Satellite on Ko-fi…</p><p><a id="go" href="https://ko-fi.com/midnightsatellite">Click here if nothing happens</a></p></div>
+<script>
+// Counts the visit in GoatCounter as /kofi/<from>, then opens Ko-fi.
+// Links: …/space/kofi.html?from=yt-europa-clipper  ·  add &to=tiers to open the membership page
+const q = new URLSearchParams(location.search);
+const from = (q.get('from') || 'direct').replace(/[^\w-]/g, '').slice(0, 60) || 'direct';
+const to = q.get('to') === 'tiers' ? 'https://ko-fi.com/midnightsatellite/tiers' : 'https://ko-fi.com/midnightsatellite';
+document.getElementById('go').href = to;
+let gone = false; const go = () => { if (!gone) { gone = true; location.replace(to); } };
+const img = new Image();
+img.onload = img.onerror = () => setTimeout(go, 150);
+img.src = 'https://midnightsatellite.goatcounter.com/count?p=' + encodeURIComponent('/kofi/' + from) + '&t=' + encodeURIComponent('Ko-fi via ' + from) +
+  '&r=' + encodeURIComponent(document.referrer || '') + '&rnd=' + Math.random().toString(36).slice(2);
+setTimeout(go, 1500);
+</script>
+</body></html>
