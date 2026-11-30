@@ -230,7 +230,7 @@ function render() {
     : `<span class="av">${rk.icon}</span><div><b>${T(rk.name, rk.fr)}</b><small>${n} ${T('finds', 'trouvailles')}${nx ? ` · ${nx.n - n} ${T('more to', 'avant')} ${T(nx.name, nx.fr)}` : ''}</small></div>`;
   const tab = (k, label) => `<button type="button" data-a="tab" data-k="${k}" class="${S.tab === k ? 'on' : ''}">${label}</button>`;
   box.innerHTML = `<div class="top"><h3 id="qTitle">🗺️ ${T('Space Quests', 'Quêtes spatiales')}</h3><button type="button" class="snd" data-a="snd" title="${T('Voice and sounds on/off', 'Voix et sons oui/non')}">${soundOn() ? '🔊' : '🔇'}</button><button class="x" data-a="close" aria-label="${T('Close', 'Fermer')}">×</button></div>
-    <div class="who">${who}<button type="button" class="act ghost sp" data-a="tab" data-k="me" style="margin:0">${S.user ? T('Profile', 'Profil') : T('Log in', 'Connexion')}</button></div>
+    <div class="who">${who}<button type="button" class="act ghost sp" data-a="tab" data-k="me" style="margin:0">${S.user ? (S.explorers.length > 1 ? '🔄 ' + T('Switch', 'Changer') : T('Profile', 'Profil')) : '🔑 ' + T('Log in', 'Connexion')}</button>${S.user ? `<button type="button" class="act ghost" data-a="logout" style="margin:0 0 0 6px;min-height:0;padding:8px 12px" title="${T('Log out', 'Se déconnecter')}">🚪</button>` : ''}</div>
     <div class="tabs">${tab('quest', '🗺️ ' + T('Quest', 'Quête'))}${tab('badges', '🏅 ' + T('Badges', 'Badges'))}${tab('me', (S.user ? '👤 ' : '🔑 ') + T('Profile', 'Profil'))}</div>
     ${S.tab === 'quest' ? questHTML() : S.tab === 'badges' ? badgesHTML() : meHTML()}`;
 }
@@ -276,9 +276,10 @@ function meHTML() {
     if (S.emailSent) return `<p>📬 ${T('We sent a code to', 'Nous avons envoyé un code à')} <b>${esc(S.emailSent)}</b>. ${T('Type it here:', 'Tape-le ici :')}</p>
       <input type="text" id="qOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
       <div class="row"><button class="act" type="button" data-a="verify">✅ ${T('Log in', 'Se connecter')}</button><button class="act ghost" type="button" data-a="restart">${T('Use another email', 'Autre e-mail')}</button></div>${m}`;
-    return `<p><b>${T('Grown-ups: log in with your email', 'Adultes : connectez-vous avec votre e-mail')}</b><br>${T('We email you a code. No password needed. Each family account can have up to 4 explorers.', 'Nous vous envoyons un code par e-mail. Pas de mot de passe. Chaque compte famille peut avoir jusqu\'à 4 explorateurs.')}</p>
-      <input type="email" id="qEmail" autocomplete="email" placeholder="${T('grown-up@email.com', 'adulte@email.com')}">
-      <button class="act" type="button" data-a="send">📧 ${T('Send me a code', 'Envoyez-moi un code')}</button>${m}
+    return `<p><b>${T('Grown-ups: log in', 'Adultes : connexion')}</b><br>${T('Type your email and your password. First time, or forgot your password? Leave the password empty and we email you a code. Each family account can have up to 4 explorers.', 'Tapez votre e-mail et votre mot de passe. Première fois, ou mot de passe oublié ? Laissez-le vide et nous vous envoyons un code par e-mail. Chaque compte famille peut avoir jusqu\'à 4 explorateurs.')}</p>
+      <input type="email" id="qEmail" autocomplete="username email" value="${esc(S.lastEmail || '')}" placeholder="${T('grown-up@email.com', 'adulte@email.com')}">
+      <input type="password" id="qPw" autocomplete="current-password" placeholder="${T('Password (if you set one)', 'Mot de passe (si vous en avez un)')}">
+      <div class="row"><button class="act" type="button" data-a="pwlogin">🔑 ${T('Log in', 'Se connecter')}</button><button class="act ghost" type="button" data-a="send">📧 ${T('Email me a code', 'Recevoir un code')}</button></div>${m}
       <p class="note">${T('We only use the email to log you in. Children use a nickname, never their real name. Nothing is shown to other people.', 'L\'e-mail sert seulement à vous connecter. Les enfants utilisent un surnom, jamais leur vrai nom. Rien n\'est montré aux autres.')} <a href="privacy.html" target="_blank" style="color:#ffd27a">${T('Privacy', 'Confidentialité')}</a></p>`;
   }
   if (!S.memberPro) return `<p>👋 ${T('Logged in as', 'Connecté en tant que')} <b>${esc(S.user.email || '')}</b>.</p>
@@ -291,8 +292,12 @@ function meHTML() {
       <input type="text" id="qNick" maxlength="16" placeholder="${T('Nickname (not your real name)', 'Surnom (pas ton vrai nom)')}">
       <div class="avs">${AVATARS.map((a, i) => `<button type="button" data-a="av" data-i="${i}" class="${(S.av ?? 0) === i ? 'on' : ''}">${a}</button>`).join('')}</div>
       <button class="act" type="button" data-a="add">➕ ${T('Create', 'Créer')}</button>` : '';
-  return `<p>👋 ${T('Family account', 'Compte famille')}: <b>${esc(S.user.email || '')}</b></p>
-    ${S.explorers.length ? `<h4>${T('Who is exploring?', 'Qui explore ?')}</h4><div class="exps">${exps}</div>` : ''}${add}${m}
+  const hasPw = !!S.user.user_metadata?.has_pw;
+  const pw = `<h4>🔑 ${hasPw ? T('Change the password', 'Changer le mot de passe') : T('Set a password for next time', 'Choisir un mot de passe pour la prochaine fois')}</h4>
+      <p class="note" style="margin-top:0">${hasPw ? T('✅ You can log in with your email and password.', '✅ Vous pouvez vous connecter avec votre e-mail et votre mot de passe.') : T('Then you can log in straight away, with no email code to wait for.', 'Vous pourrez alors vous connecter tout de suite, sans attendre de code par e-mail.')}</p>
+      <div class="row"><input type="password" id="qNewPw" autocomplete="new-password" placeholder="${T('At least 8 characters', 'Au moins 8 caractères')}" style="flex:1;min-width:0;margin:0"><button class="act ghost" type="button" data-a="setpw" style="margin:0">${T('Save', 'Enregistrer')}</button></div>`;
+  return `<p>👋 ${T('Family account', 'Compte famille')}: <b>${esc(S.user.email || '')}</b><br><small style="color:#9aa3cc">${T('You stay logged in on this browser until you press Log out. The installed app and other browsers or devices need their own log-in, once.', 'Vous restez connecté dans ce navigateur jusqu\'à « Se déconnecter ». L\'app installée et les autres navigateurs ou appareils demandent leur propre connexion, une fois.')}</small></p>
+    ${S.explorers.length ? `<h4>${T('Who is exploring?', 'Qui explore ?')}</h4><div class="exps">${exps}</div>` : ''}${add}${m}${pw}
     <div class="row" style="margin-top:16px"><button class="act ghost" type="button" data-a="logout">${T('Log out', 'Se déconnecter')}</button><button class="act ghost" type="button" data-a="delete">🗑️ ${T('Delete our account', 'Supprimer notre compte')}</button></div>`;
 }
 
@@ -315,12 +320,14 @@ wrap.addEventListener('click', async e => {
   else if (a === 'code') { close(); SS.pro?.open?.(); }
   else if (a === 'av') { S.av = +b.dataset.i; render(); }
   else if (a === 'send') sendCode();
+  else if (a === 'pwlogin') pwLogin();
+  else if (a === 'setpw') setPassword();
   else if (a === 'verify') verify();
   else if (a === 'restart') { S.emailSent = ''; say(''); }
   else if (a === 'claim') claim($('qCode').value);
   else if (a === 'add') addExplorer();
   else if (a === 'pick') pickExplorer(S.explorers.find(x => x.id === b.dataset.id));
-  else if (a === 'logout') { await S.sb?.auth.signOut(); resetAccount(); say(T('Logged out.', 'Déconnecté.'), true); }
+  else if (a === 'logout') { await S.sb?.auth.signOut(); resetAccount(); S.tab = 'me'; say(T('Logged out.', 'Déconnecté.'), true); }
   else if (a === 'delete') {
     if (!confirm(T('Delete this family account and all its explorers, badges and progress? This cannot be undone.', 'Supprimer ce compte famille et tous ses explorateurs, badges et progrès ? C\'est définitif.'))) return;
     const { error } = await S.sb.rpc('delete_me');
@@ -331,7 +338,7 @@ wrap.addEventListener('click', async e => {
 });
 wrap.addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.stopPropagation(); close(); }
-  if (e.key === 'Enter') { const id = e.target.id; if (id === 'qEmail') sendCode(); if (id === 'qOtp') verify(); if (id === 'qCode') claim(e.target.value); if (id === 'qNick') addExplorer(); }
+  if (e.key === 'Enter') { const id = e.target.id; if (id === 'qEmail') ($('qPw')?.value ? pwLogin() : sendCode()); if (id === 'qPw') pwLogin(); if (id === 'qNewPw') setPassword(); if (id === 'qOtp') verify(); if (id === 'qCode') claim(e.target.value); if (id === 'qNick') addExplorer(); }
   e.stopPropagation();   // typing must not trigger the explorer's keyboard shortcuts
 });
 
@@ -344,26 +351,46 @@ async function connect() {
     S.sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
     const { data } = await S.sb.auth.getSession();
     if (data.session) await afterLogin(data.session.user);
+    S.sb.auth.onAuthStateChange((ev, session) => { if (ev === 'SIGNED_OUT' && S.user) { resetAccount(); render(); label(); } else if (session?.user && !S.user) afterLogin(session.user).then(() => { render(); label(); }); });
   } catch { S.sb = null; }
   render();
 }
-function resetAccount() { S.user = null; S.memberPro = false; S.explorers = []; S.explorer = null; S.emailSent = ''; store.del('ms_explorer'); loadCache(); }
+function resetAccount() { S.user = null; S.memberPro = false; S.explorers = []; S.explorer = null; S.emailSent = ''; store.del('ms_explorer'); loadCache(); label(); }
 
 async function sendCode() {
-  const email = ($('qEmail')?.value || '').trim();
+  const email = ($('qEmail')?.value || '').trim(); S.lastEmail = email;
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say(T('Please type a valid email.', 'Tapez un e-mail valide.'));
   if (!S.sb) await connect(); if (!S.sb) return say(T('Could not connect. Please try again.', 'Connexion impossible. Réessayez.'));
   say(T('Sending...', 'Envoi...'), true);
   const { error } = await S.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-  if (error) return say(error.status === 429 ? T('Too many tries. Please wait a few minutes.', 'Trop d\'essais. Attendez quelques minutes.') : T('Could not send the email. Please try again.', 'L\'e-mail n\'est pas parti. Réessayez.'));
+  if (error) return say(error.status === 429 ? T('Too many codes asked for. Please wait a few minutes, or log in with your password.', 'Trop de codes demandés. Attendez quelques minutes, ou connectez-vous avec votre mot de passe.') : T('Could not send the email. Please try again.', 'L\'e-mail n\'est pas parti. Réessayez.'));
   S.emailSent = email; say('', true); setTimeout(() => $('qOtp')?.focus(), 50);
+}
+async function pwLogin() {
+  const email = ($('qEmail')?.value || '').trim(), password = $('qPw')?.value || '';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say(T('Please type a valid email.', 'Tapez un e-mail valide.'));
+  S.lastEmail = email;
+  if (!password) return sendCode();   // no password: send a code instead
+  if (!S.sb) await connect(); if (!S.sb) return say(T('Could not connect. Please try again.', 'Connexion impossible. Réessayez.'));
+  say(T('Logging in...', 'Connexion...'), true);
+  const { data, error } = await S.sb.auth.signInWithPassword({ email, password });
+  if (error || !data.session) return say(T('Email or password not right. No password yet? Leave it empty and press “Email me a code”.', 'E-mail ou mot de passe incorrect. Pas encore de mot de passe ? Laissez-le vide et choisissez « Recevoir un code ».'));
+  await afterLogin(data.session.user); S.msg = ''; render(); label();
+}
+async function setPassword() {
+  const password = $('qNewPw')?.value || '';
+  if (password.length < 8) return say(T('Choose at least 8 characters.', 'Choisissez au moins 8 caractères.'));
+  const { data, error } = await S.sb.auth.updateUser({ password, data: { has_pw: true } });
+  if (error) return say(/reauth|recent/i.test(error.message || '') ? T('For safety, log out, log in again with an email code, then set the password.', 'Par sécurité, déconnectez-vous, reconnectez-vous avec un code, puis choisissez le mot de passe.') : T('Could not save the password. Try a longer one.', 'Mot de passe non enregistré. Essayez-en un plus long.'));
+  if (data?.user) S.user = data.user;
+  say(T('Password saved! Next time, log in with your email and password.', 'Mot de passe enregistré ! La prochaine fois, connectez-vous avec votre e-mail et ce mot de passe.'), true);
 }
 async function verify() {
   const token = ($('qOtp')?.value || '').replace(/\D/g, '');
   if (token.length < 6) return say(T('Type the code from the email.', 'Tapez le code reçu par e-mail.'));
   const { data, error } = await S.sb.auth.verifyOtp({ email: S.emailSent, token, type: 'email' });
   if (error || !data.session) return say(T('That code did not work. Check it, or send a new one.', 'Ce code ne marche pas. Vérifiez-le ou demandez-en un nouveau.'));
-  S.emailSent = ''; await afterLogin(data.session.user); S.msg = ''; render();
+  S.emailSent = ''; await afterLogin(data.session.user); S.msg = ''; render(); label();
 }
 async function afterLogin(user) {
   S.user = user;
@@ -399,6 +426,7 @@ async function pickExplorer(x, quiet) {
   for (const r of data || []) for (const i of r.found) found(r.week).add(+i);
   if (guest && S.explorers.length === 1) { for (const w in guest) for (const i of guest[w]) found(w).add(+i); store.del('ms_q_guest'); }
   saveCache(); for (const w in S.prog) if (S.prog[w].size) pushWeek(+w);
+  label();
   if (!quiet) render();
 }
 const pending = new Set(); let pushT = 0;
@@ -519,6 +547,9 @@ function nextItem() {
   const i = q.items.findIndex((_, i) => !f.has(i) && playable(w, i));
   return { w, q, f, i };
 }
+// who is playing, in the clue bar: tap to switch explorer, log in or log out
+const who = () => SUPABASE_URL ? (S.user && S.explorer?.nickname ? `<button type="button" data-a="me" title="${T('Switch explorer or log out', 'Changer d\'explorateur ou se déconnecter')}">${esc(S.explorer.avatar)} ${esc(S.explorer.nickname)}</button>`
+  : S.user ? `<button type="button" data-a="me">👤</button>` : `<button type="button" data-a="me" title="${T('Log in to keep your badges', 'Connecte-toi pour garder tes badges')}">🔑</button>`) : '';
 function updTrack() {
   const seen = store.get('ms_q_seen') === '1';
   const show = seen && !trackOff && !hunt && !wrap.classList.contains('on') && !$('pcBar') && SS.camera;
@@ -530,7 +561,7 @@ function updTrack() {
   else {
     const key = q.items[i][0], clue = clueOf(q.items[i]), lvl = hintLvl(w, i);
     html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${lvl ? ` <em${S.popKey === w + '-' + i ? ' data-pop' : ''}>💡 ${esc(hintText(key, lvl))}</em>` : ''}</span>
-      <span class="bt"><button type="button" data-a="say" data-i="${i}" title="${T('Read the clue out loud', 'Lire l\'indice à voix haute')}">🔊</button>${hintBtn(w, i, lvl)}<button type="button" data-a="list" title="${T('All clues', 'Tous les indices')}">🗺️</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>
+      <span class="bt"><button type="button" data-a="say" data-i="${i}" title="${T('Read the clue out loud', 'Lire l\'indice à voix haute')}">🔊</button>${hintBtn(w, i, lvl)}<button type="button" data-a="list" title="${T('All clues', 'Tous les indices')}">🗺️</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>
       <form class="gs" data-w="${w}" data-i="${i}"><input id="qGuess" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="🔍 ${T('Type your answer...', 'Tape ta réponse...')}" aria-label="${T('Your answer', 'Ta réponse')}">${SR ? `<button type="button" class="mic" data-a="mic" title="${T('Say your answer', 'Dis ta réponse')}" aria-label="${T('Say your answer', 'Dis ta réponse')}">🎤</button>` : ''}<button type="submit" class="y">${T('Go', 'Go')}</button></form>${S.gmsg ? `<div class="gm ${S.gmsg.ok ? 'ok' : ''}">${esc(S.gmsg.text)}</div>` : ''}`;
   }
   if (track.dataset.h !== html) { const gi = $('qGuess'), keep = gi?.value || '', had = document.activeElement === gi; track.dataset.h = html; track.innerHTML = html; const ng = $('qGuess'); if (ng && keep) ng.value = keep; if (ng && had) ng.focus(); if (track.dataset.n && +track.dataset.n < f.size) { track.classList.remove('jump'); void track.offsetWidth; track.classList.add('jump'); } track.dataset.n = f.size; }
@@ -541,6 +572,7 @@ track.addEventListener('click', e => {
   const a = b.dataset.a;
   if (a === 'hide') { trackOff = true; updTrack(); }
   else if (a === 'list') { S.tab = 'quest'; open(); }
+  else if (a === 'me') { S.tab = 'me'; open(); }
   else if (a === 'kofi') window.open(KOFI, '_blank', 'noopener');
   else if (a === 'say') playClip(clueId(openWeeks(), +b.dataset.i));
   else if (a === 'mic') listen();
@@ -711,8 +743,8 @@ how.addEventListener('click', e => {
 });
 
 // ---------- Button next to "My views" ----------
-const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'questBtn';
-const label = () => { btn.textContent = `🗺️ ${T('Quests', 'Quêtes')}`; };
+var btn = document.createElement('button'); btn.type = 'button'; btn.id = 'questBtn';
+function label() { if (!btn) return; const x = S.explorer?.nickname ? S.explorer : null; btn.textContent = `🗺️ ${T('Quests', 'Quêtes')}${x ? ' · ' + x.avatar + ' ' + x.nickname : ''}`; updTrack?.(); }
 label(); btn.onclick = open;
 ($('viewsBtn') || $('photoBtn') || $('factBtn'))?.after(btn);
 
