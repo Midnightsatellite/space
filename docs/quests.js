@@ -323,7 +323,7 @@ wrap.addEventListener('click', async e => {
   else if (a === 'pwlogin') pwLogin();
   else if (a === 'setpw') setPassword();
   else if (a === 'verify') verify();
-  else if (a === 'restart') { S.emailSent = ''; say(''); }
+  else if (a === 'restart') { S.emailSent = ''; store.del('ms_q_otp'); say(''); }
   else if (a === 'claim') claim($('qCode').value);
   else if (a === 'add') addExplorer();
   else if (a === 'pick') pickExplorer(S.explorers.find(x => x.id === b.dataset.id));
@@ -358,18 +358,18 @@ async function connect() {
 function resetAccount() { S.user = null; S.memberPro = false; S.explorers = []; S.explorer = null; S.emailSent = ''; store.del('ms_explorer'); loadCache(); label(); }
 
 async function sendCode() {
-  const email = ($('qEmail')?.value || '').trim(); S.lastEmail = email;
+  const email = ($('qEmail')?.value || '').trim(); S.lastEmail = email; store.set('ms_q_email', email);
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say(T('Please type a valid email.', 'Tapez un e-mail valide.'));
   if (!S.sb) await connect(); if (!S.sb) return say(T('Could not connect. Please try again.', 'Connexion impossible. Réessayez.'));
   say(T('Sending...', 'Envoi...'), true);
   const { error } = await S.sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
   if (error) return say(error.status === 429 ? T('Too many codes asked for. Please wait a few minutes, or log in with your password.', 'Trop de codes demandés. Attendez quelques minutes, ou connectez-vous avec votre mot de passe.') : T('Could not send the email. Please try again.', 'L\'e-mail n\'est pas parti. Réessayez.'));
-  S.emailSent = email; say('', true); setTimeout(() => $('qOtp')?.focus(), 50);
+  S.emailSent = email; store.set('ms_q_otp', JSON.stringify({ e: email, t: Date.now() })); say('', true); setTimeout(() => $('qOtp')?.focus(), 50);
 }
 async function pwLogin() {
   const email = ($('qEmail')?.value || '').trim(), password = $('qPw')?.value || '';
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say(T('Please type a valid email.', 'Tapez un e-mail valide.'));
-  S.lastEmail = email;
+  S.lastEmail = email; store.set('ms_q_email', email);
   if (!password) return sendCode();   // no password: send a code instead
   if (!S.sb) await connect(); if (!S.sb) return say(T('Could not connect. Please try again.', 'Connexion impossible. Réessayez.'));
   say(T('Logging in...', 'Connexion...'), true);
@@ -388,12 +388,14 @@ async function setPassword() {
 async function verify() {
   const token = ($('qOtp')?.value || '').replace(/\D/g, '');
   if (token.length < 6) return say(T('Type the code from the email.', 'Tapez le code reçu par e-mail.'));
+  if (!S.sb) await connect(); if (!S.sb) return say(T('Could not connect. Please try again.', 'Connexion impossible. Réessayez.'));
+  say(T('Logging in...', 'Connexion...'), true);
   const { data, error } = await S.sb.auth.verifyOtp({ email: S.emailSent, token, type: 'email' });
   if (error || !data.session) return say(T('That code did not work. Check it, or send a new one.', 'Ce code ne marche pas. Vérifiez-le ou demandez-en un nouveau.'));
-  S.emailSent = ''; await afterLogin(data.session.user); S.msg = ''; render(); label();
+  S.emailSent = ''; store.del('ms_q_otp'); await afterLogin(data.session.user); S.msg = ''; render(); label();
 }
 async function afterLogin(user) {
-  S.user = user;
+  S.user = user; S.emailSent = ''; store.del('ms_q_otp');
   const { data: active } = await S.sb.rpc('is_pro');   // Pro is active only while the account has this month's code
   S.memberPro = !!active;
   if (!S.memberPro && SS.pro?.code?.()) await claim(SS.pro.code(), true);
@@ -754,7 +756,12 @@ label(); btn.onclick = open;
 { const id = store.get('ms_explorer'); if (id) S.explorer = { id, nickname: '', avatar: '🧑‍🚀' }; }
 loadCache();
 if (S.explorer && !SUPABASE_URL) { S.explorer = null; loadCache(); }
+S.lastEmail = store.get('ms_q_email') || '';
 if (SUPABASE_URL && hasSession()) connect();
+else if (SUPABASE_URL) {   // a code was emailed less than an hour ago: come back straight to "type the code"
+  const p = store.json('ms_q_otp', null);
+  if (p?.e && Date.now() - p.t < 3600e3) { S.emailSent = p.e; S.tab = 'me'; setTimeout(() => { if (!S.user) open(); }, 600); } else store.del('ms_q_otp');
+}
 requestAnimationFrame(tick);
 SS.quests = { open, me: () => (S.user && S.explorer?.nickname ? S.explorer : null) };
 
