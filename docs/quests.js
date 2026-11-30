@@ -18,7 +18,7 @@ const fr = () => SS.lang === 'fr';
 const T = (en, frText) => (fr() ? frText : en);
 const KOFI = 'https://ko-fi.com/midnightsatellite/tiers';
 // YouTube "How to play" Shorts, one per language (a button appears only when that language has a link)
-const TUTORIAL = { en: 'https://youtube.com/shorts/lciCuKTH5u4', fr: 'https://youtube.com/shorts/b1F3qSH8FjY' };
+const TUTORIAL = { en: 'https://youtube.com/shorts/FMK2xKo26S4', fr: 'https://youtube.com/shorts/1ppUBKa3b30' };
 const tutUrl = () => TUTORIAL[fr() ? 'fr' : 'en'] || '';
 const WEEK = 7 * 864e5;
 const AVATARS = ['🧑‍🚀', '👽', '🤖', '🦊', '🐱', '🐶', '🦄', '🐲'];
