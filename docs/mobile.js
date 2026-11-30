@@ -40,6 +40,8 @@ function build() {
       border-top: 1px solid rgba(140,160,255,.18); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
     #tabbar button { flex: 1; background: none; border: 0; color: #aab3d8; font: 600 11px system-ui, sans-serif; padding: 6px 0 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     #tabbar button span { font-size: 21px; line-height: 1; }
+    #tabbar button { min-width: 0; }
+    #tabbar button em { font-style: normal; color: #ffd27a; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 4px; box-sizing: border-box; }
     #tabbar button.on { color: #ffd27a; }
     #sheet { position: fixed; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom)); z-index: 59; max-height: 68vh; overflow: auto; -webkit-overflow-scrolling: touch;
       background: rgba(10,12,30,.97); border-radius: 18px 18px 0 0; border: 1px solid rgba(140,160,255,.18); border-bottom: 0; padding: 8px 14px 16px; color: #e8ecff;
@@ -162,7 +164,8 @@ function build() {
   let cur = null;
   const TABS = [['explore', '🔭'], ['watch', '🎬'], ['play', '✨'], ['quests', '🗺️'], ['settings', '⚙️']];
   function drawBar() { bar.innerHTML = ''; for (const [k, ic] of TABS) { const b = document.createElement('button'); b.type = 'button'; b.className = cur === k ? 'on' : '';
-      b.innerHTML = `<span>${ic}</span>${t(k)}`; b.onclick = () => k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); bar.append(b); } }
+      const me = k === 'quests' ? SS.quests?.me?.() : null; b.innerHTML = me ? `<span>${me.avatar}</span><em>${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}</em>` : `<span>${ic}</span>${t(k)}`; if (me) b.title = t(k); b.onclick = () => k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); bar.append(b); } }
+  SS.redrawTabs = () => drawBar();
   function relabel() { for (const h of sheet.querySelectorAll('h3[data-k]')) h.textContent = t(h.dataset.k); drawBar(); if (cur === 'explore') showSections(); }
   function open(k) { cur = k; for (const [n, p] of Object.entries(panes)) p.hidden = n !== k; if (k === 'explore') { showSections(); if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('search')?.focus(), 260); } sheet.classList.add('open'); sheet.scrollTop = 0; drawBar(); }
   function close() { cur = null; sheet.classList.remove('open'); drawBar(); }

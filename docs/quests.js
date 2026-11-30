@@ -556,8 +556,8 @@ function updTrack() {
   if (!show) { track.style.display = 'none'; return; }
   const { w, q, f, i } = nextItem();
   let html;
-  if (i < 0 && f.size >= 20) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
-  else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T('You found the free treasures! 17 more are waiting with Explorer Pro.', 'Tu as trouvé les trésors gratuits ! 17 autres t\'attendent avec Explorer Pro.')}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button><button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+  if (i < 0 && f.size >= 20) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+  else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T('You found the free treasures! 17 more are waiting with Explorer Pro.', 'Tu as trouvé les trésors gratuits ! 17 autres t\'attendent avec Explorer Pro.')}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else {
     const key = q.items[i][0], clue = clueOf(q.items[i]), lvl = hintLvl(w, i);
     html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${lvl ? ` <em${S.popKey === w + '-' + i ? ' data-pop' : ''}>💡 ${esc(hintText(key, lvl))}</em>` : ''}</span>
@@ -744,7 +744,7 @@ how.addEventListener('click', e => {
 
 // ---------- Button next to "My views" ----------
 var btn = document.createElement('button'); btn.type = 'button'; btn.id = 'questBtn';
-function label() { if (!btn) return; const x = S.explorer?.nickname ? S.explorer : null; btn.textContent = `🗺️ ${T('Quests', 'Quêtes')}${x ? ' · ' + x.avatar + ' ' + x.nickname : ''}`; updTrack?.(); }
+function label() { if (!btn) return; const x = S.explorer?.nickname ? S.explorer : null; btn.textContent = `🗺️ ${T('Quests', 'Quêtes')}${x ? ' · ' + x.avatar + ' ' + x.nickname : ''}`; updTrack?.(); SS.redrawTabs?.(); }
 label(); btn.onclick = open;
 ($('viewsBtn') || $('photoBtn') || $('factBtn'))?.after(btn);
 
@@ -756,7 +756,7 @@ loadCache();
 if (S.explorer && !SUPABASE_URL) { S.explorer = null; loadCache(); }
 if (SUPABASE_URL && hasSession()) connect();
 requestAnimationFrame(tick);
-SS.quests = { open };
+SS.quests = { open, me: () => (S.user && S.explorer?.nickname ? S.explorer : null) };
 
 // The "How to play" Short maker, only for the channel owner: open the explorer with ?tutorial
 if (new URLSearchParams(location.search).has('tutorial')) import('./tutorial.js?v=2').catch(() => {});
