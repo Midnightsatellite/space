@@ -166,7 +166,7 @@ const btn = (id, text) => { const b = document.createElement('button'); b.type =
       : android ? (F ? ['Touchez le menu ⋮ de Chrome (en haut à droite).', 'Choisissez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'] : ['Tap Chrome’s ⋮ menu (top right).', 'Choose “Install app” or “Add to Home screen”.'])
       : safari ? (F ? ['Dans le menu Fichier de Safari, choisissez « Ajouter au Dock… ».', 'Cliquez sur « Ajouter ».'] : ['In Safari’s File menu, choose “Add to Dock…”.', 'Click “Add”.'])
       : (F ? ["Dans Chrome ou Edge, cliquez sur l'icône d'installation à droite de la barre d'adresse (un petit écran avec une flèche).", 'Ou ouvrez le menu ⋮, puis « Enregistrer et partager » › « Installer la page en tant qu\'application ».'] : ['In Chrome or Edge, click the install icon on the right of the address bar (a small screen with an arrow).', 'Or open the ⋮ menu, then “Cast, save and share” › “Install page as app”.']);
-    pop.firstChild.innerHTML = `<h3><span>📲 ${F ? "Installer l'application" : 'Install the app'}</span><button type="button" id="insX">✕</button></h3>
+    pop.firstChild.innerHTML = `<h3><span style="flex:1">📲 ${F ? "Installer l'application" : 'Install the app'}</span><button type="button" id="insX">✕</button></h3>
       <p style="margin:0 0 6px">${F ? "Space Explorer s'ouvre alors en plein écran, comme une vraie application, avec sa propre icône." : 'Space Explorer then opens full screen like a real app, with its own icon.'}</p><ol style="margin:6px 0 0 18px;padding:0">${steps.map(s => `<li style="margin:5px 0">${s}</li>`).join('')}</ol>`;
     pop.classList.add('on');
   };
@@ -178,8 +178,8 @@ const btn = (id, text) => { const b = document.createElement('button'); b.type =
         if (b.style.display === 'none' || localStorage.getItem('ms_inst_seen')) return;
         localStorage.setItem('ms_inst_seen', '1');
         const F = fr(), n = document.createElement('div');
-        n.setAttribute('style', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;max-width:92vw;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(8,12,28,.96);border:1px solid rgba(255,255,255,.18);color:#fff;font:14px/1.3 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5)');
-        n.innerHTML = `<span>📲 ${F ? "Ajoutez Space Explorer à votre écran d'accueil" : 'Add Space Explorer to your Home Screen'}</span><button type="button" id="insGo" style="padding:7px 12px;border-radius:10px;border:0;background:#f5c14b;color:#111;font-weight:700">${F ? 'Voir comment' : 'Show me'}</button><button type="button" id="insNo" aria-label="${F ? 'Fermer' : 'Close'}" style="background:none;border:0;color:#fff;font-size:18px">✕</button>`;
+        n.setAttribute('style', 'position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:2000;max-width:520px;margin:0 auto;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(8,12,28,.96);border:1px solid rgba(255,255,255,.18);color:#fff;font:14px/1.3 system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.5)');
+        n.innerHTML = `<span>📲 ${F ? "Ajoutez Space Explorer à votre écran d'accueil" : 'Add Space Explorer to your Home Screen'}</span><button type="button" id="insGo" style="white-space:nowrap;padding:8px 12px;border-radius:10px;border:0;background:#f5c14b;color:#111;font-weight:700">${F ? 'Voir comment' : 'Show me'}</button><button type="button" id="insNo" aria-label="${F ? 'Fermer' : 'Close'}" style="background:none;border:0;color:#fff;font-size:18px">✕</button>`;
         document.body.appendChild(n);
         n.querySelector('#insGo').onclick = () => { n.remove(); b.click(); };
         n.querySelector('#insNo').onclick = () => n.remove();
