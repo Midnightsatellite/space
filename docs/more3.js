@@ -196,4 +196,24 @@ SS.i18nAdd?.({
   cat: { 'Shooting stars': 'Étoiles filantes', 'Meteor shower': "Pluie d'étoiles filantes", 'Interstellar objects': 'Objets interstellaires' },
   dist: { 'when Earth crosses the dust of comets': 'quand la Terre traverse la poussière des comètes', '3 found so far: 2017, 2019, 2025': '3 trouvés à ce jour : 2017, 2019, 2025' },
 });
+// ---- "New Short!" alert badge (reads /explorer/shorts.json, kept up to date by the explorer repo) ----
+try {
+  fetch('/explorer/shorts.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.json()).then(j => {
+    const top = (j.items || [])[0]; if (!top || !/^[\w-]{6,20}$/.test(top.id)) return;
+    let seen = ''; try { seen = localStorage.getItem('ms_short_seen') || ''; } catch (e) { }
+    if (seen === top.id || Date.now() - Date.parse(top.published) > 14 * 864e5) return;
+    const F = fr(), a = document.createElement('a');
+    a.href = 'https://youtube.com/shorts/' + top.id; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('data-goatcounter-click', 'app-new-short');
+    a.title = top.title;
+    a.setAttribute('style', 'position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:1500;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:99px;background:repeating-linear-gradient(-45deg,#b3001b 0 14px,#e0122f 14px 28px);border:2px solid #ffd54a;color:#fff;font:800 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 0 0 3px rgba(255,213,74,.25),0 6px 18px rgba(224,18,47,.5)');
+    a.innerHTML = '<span style="font-size:20px;display:inline-block;animation:msSiren .5s ease-in-out infinite alternate">🚨</span><span>' + (F ? 'Nouveau Short !' : 'New Short!') + '</span><span aria-label="close" style="margin-left:4px;opacity:.85;font-size:15px">✕</span>';
+    const st = document.createElement('style'); st.textContent = '@keyframes msSiren{from{transform:rotate(-14deg)}to{transform:rotate(14deg) scale(1.15)}}@media (prefers-reduced-motion:reduce){[style*=msSiren]{animation:none!important}}'; document.head.appendChild(st);
+    const done = () => { try { localStorage.setItem('ms_short_seen', top.id); } catch (e) { } a.remove(); };
+    a.lastChild.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); done(); });
+    a.addEventListener('click', done);
+    document.body.appendChild(a);
+  }).catch(() => { });
+} catch (e) { }
+
 await import('./media.js' + new URL(import.meta.url).search);
