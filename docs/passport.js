@@ -256,3 +256,7 @@ const pill = document.createElement('button'); pill.type = 'button'; pill.id = '
 const pillLabel = () => { const n = PLANETS.filter(p => load()[p.key]).length; pill.innerHTML = `<span>🛂</span><div>${T('Planet Passport', 'Passeport des planètes')}<small>${n ? `${n} / 8 ${T('stamps', 'tampons')}` : T('Free · no login', 'Gratuit · sans compte')}</small></div>`; };
 pillLabel(); pill.onclick = open; document.body.appendChild(pill);
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); pillLabel(); if (box.classList.contains('on')) render(); return r; }; }
+
+// ---------- Open straight from a link: ?open=passport (landing page "Play free"), optional &planet=Mars ----------
+{ const q = new URLSearchParams(location.search);
+  if (q.get('open') === 'passport') setTimeout(() => { open(); const k = q.get('planet'); if (k && PLANETS.some(p => p.key === k)) startLearn(k); }, 1200); }
