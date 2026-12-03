@@ -121,40 +121,49 @@ const soundOn = () => { try { return localStorage.getItem('ms_q_snd') !== '0'; }
 // ---------- Styles ----------
 const css = document.createElement('style');
 css.textContent = `
-#ppBox{position:fixed;right:16px;bottom:16px;width:400px;max-width:calc(100vw - 20px);max-height:min(560px,calc(100vh - 32px));overflow:auto;z-index:72;display:none;
+#ppBox{position:fixed;right:16px;bottom:16px;width:330px;max-width:calc(100vw - 20px);max-height:min(470px,calc(100vh - 140px));overflow:auto;z-index:72;display:none;
   background:rgba(8,12,32,.94);border:1.5px solid rgba(255,214,107,.55);border-radius:22px;box-shadow:0 14px 50px rgba(0,0,0,.6);color:#eef1ff;
-  font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 16px 18px;box-sizing:border-box;backdrop-filter:blur(8px)}
+  font:13.5px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif;padding:12px 12px 14px;box-sizing:border-box;backdrop-filter:blur(8px)}
 #ppBox.on{display:block;animation:ppIn .3s ease}
 @keyframes ppIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
-body.phone #ppBox{left:8px;right:8px;width:auto;bottom:calc(68px + env(safe-area-inset-bottom));max-height:56vh}
+body.phone #ppBox{left:8px;right:8px;width:auto;bottom:calc(68px + env(safe-area-inset-bottom));max-height:44vh}
 #ppBox .hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-#ppBox .hd b{font-size:18px;flex:1}
-#ppBox .hd button{background:rgba(255,255,255,.08);border:0;color:#fff;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
+#ppBox .hd b{font-size:15px;flex:1}
+#ppBox .hd button{background:rgba(255,255,255,.08);border:0;color:#fff;border-radius:50%;width:28px;height:28px;font-size:13px;cursor:pointer}
 #ppBox .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 #ppBox .st{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:rgba(255,255,255,.04);color:#cfd5f5;font-size:11px;font-weight:700;cursor:pointer;padding:0;text-align:center}
-#ppBox .st span{font-size:26px;line-height:1.1}
+  background:rgba(255,255,255,.04);color:#cfd5f5;font-size:10px;font-weight:700;cursor:pointer;padding:0;text-align:center}
+#ppBox .st span{font-size:20px;line-height:1.1}
 #ppBox .st.got{border:3px solid var(--c);color:var(--c);background:rgba(255,255,255,.07);transform:rotate(-8deg);box-shadow:inset 0 0 0 3px rgba(8,12,32,.9),inset 0 0 0 5px var(--c)}
 #ppBox .sub{color:#aab3d8;font-size:13px;margin:10px 2px 0}
-#ppBox .big{font-size:40px;font-weight:900;color:#ffd66b;text-align:center;margin:6px 0 4px;line-height:1.1}
-#ppBox .fact{font-size:17px;text-align:center;margin:6px 4px 14px;min-height:72px}
+#ppBox .big{font-size:26px;font-weight:900;color:#ffd66b;text-align:center;margin:6px 0 4px;line-height:1.1}
+#ppBox .fact{font-size:14.5px;text-align:center;margin:4px 2px 10px}
 #ppBox .dots{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
 #ppBox .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
 #ppBox .dots i.on{background:#ffd66b}
 #ppBox .row{display:flex;gap:8px}
-#ppBox .act{flex:1;border:0;border-radius:14px;padding:12px 10px;font-weight:800;font-size:15px;cursor:pointer;background:#ffd66b;color:#241a00}
+#ppBox .act{flex:1;border:0;border-radius:14px;padding:9px 8px;font-weight:800;font-size:13.5px;cursor:pointer;background:#ffd66b;color:#241a00}
 #ppBox .act.ghost{background:rgba(255,255,255,.1);color:#fff}
-#ppBox .q{font-size:17px;font-weight:800;text-align:center;margin:4px 0 12px}
-#ppBox .opt{display:block;width:100%;margin:0 0 8px;border:1.5px solid rgba(140,180,255,.4);background:rgba(255,255,255,.05);color:#fff;border-radius:14px;padding:12px;font-size:16px;font-weight:700;cursor:pointer;text-align:left}
+#ppBox .q{font-size:15px;font-weight:800;text-align:center;margin:4px 0 12px}
+#ppBox .opt{display:block;width:100%;margin:0 0 8px;border:1.5px solid rgba(140,180,255,.4);background:rgba(255,255,255,.05);color:#fff;border-radius:12px;padding:9px 10px;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
 #ppBox .opt.ok{background:rgba(80,200,120,.25);border-color:#5ad18a}
 #ppBox .opt.no{background:rgba(255,90,90,.2);border-color:#ff7a7a}
-#ppBox .stampBig{width:170px;height:170px;margin:6px auto 10px;border-radius:50%;border:5px solid var(--c);color:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;
+#ppBox .stampBig{width:120px;height:120px;margin:6px auto 10px;border-radius:50%;border:5px solid var(--c);color:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-weight:900;text-transform:uppercase;letter-spacing:.06em;box-shadow:inset 0 0 0 5px rgba(8,12,32,.9),inset 0 0 0 8px var(--c);animation:ppStamp .55s cubic-bezier(.2,1.6,.4,1) both;transform:rotate(-10deg)}
-#ppBox .stampBig span{font-size:52px;line-height:1}
+#ppBox .stampBig span{font-size:36px;line-height:1}
 #ppBox .stampBig small{font-size:12px;opacity:.9}
 @keyframes ppStamp{from{transform:scale(2.4) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(-10deg);opacity:1}}
-body.phone #ppBox{max-width:560px;margin:0 auto}
-body.pp #info,body.pp #fact,body.pp #today,body.pp #qTrack{display:none!important}`;
+body.phone #ppBox{max-width:420px;margin:0 auto}
+@media (min-width:760px){body.phone #ppBox{left:auto;right:16px;width:330px;margin:0;bottom:calc(96px + env(safe-area-inset-bottom));max-height:min(470px,calc(100vh - 150px))}}
+body.pp #info,body.pp #fact,body.pp #today{display:none!important}
+#ppPill{position:fixed;left:16px;bottom:34px;z-index:14;display:flex;align-items:center;gap:8px;cursor:pointer;
+  background:linear-gradient(135deg,#ffd66b,#ffb347);color:#241a00;border:0;border-radius:999px;padding:10px 18px 10px 12px;
+  font:800 15px -apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 22px rgba(255,190,80,.45),0 2px 8px rgba(0,0,0,.5);animation:ppPulse 2.4s ease-in-out infinite}
+#ppPill span{font-size:22px;line-height:1}
+#ppPill small{display:block;font-weight:700;font-size:11px;opacity:.75;margin-top:1px}
+@keyframes ppPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+body.phone #ppPill{left:10px;bottom:calc(70px + env(safe-area-inset-bottom));padding:8px 14px 8px 10px;font-size:13px}
+body.pp #ppPill,body.photo #ppPill,body:is(.doc,.cinema,.lightride,.earthrise) #ppPill,body:has(#qBox.on) #ppPill,body:has(#sheet.open) #ppPill{display:none!important}`;
 document.head.appendChild(css);
 
 const box = document.createElement('div'); box.id = 'ppBox'; box.setAttribute('role', 'dialog'); document.body.appendChild(box);
@@ -233,8 +242,8 @@ box.addEventListener('click', e => {
   else if (a === 'retry') { S.view = 'learn'; S.i = 0; render(); say(S.p, 1); }
 });
 
-function open() { document.getElementById('sheet')?.classList.remove('on'); S.view = 'home'; render(); box.classList.add('on'); document.body.classList.add('pp'); }
-function close() { stopVoice(); box.classList.remove('on'); document.body.classList.remove('pp'); }
+function open() { document.getElementById("sheet")?.classList.remove("open"); S.view = 'home'; render(); box.classList.add('on'); document.body.classList.add('pp'); }
+function close() { stopVoice(); box.classList.remove('on'); document.body.classList.remove('pp'); pillLabel?.(); }
 SS.passport = { open, close, PLANETS };
 
 // ---------- Button next to Quests ----------
@@ -242,4 +251,8 @@ const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'pas
 const label = () => { btn.textContent = `🛂 ${T('Planet Passport', 'Passeport des planètes')}`; };
 label(); btn.onclick = open;
 ($('questBtn') || $('viewsBtn') || $('factBtn'))?.after(btn);
-{ const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); if (box.classList.contains('on')) render(); return r; }; }
+// ---------- Big button on the map, so young kids find it without logging in ----------
+const pill = document.createElement('button'); pill.type = 'button'; pill.id = 'ppPill';
+const pillLabel = () => { const n = PLANETS.filter(p => load()[p.key]).length; pill.innerHTML = `<span>🛂</span><div>${T('Planet Passport', 'Passeport des planètes')}<small>${n ? `${n} / 8 ${T('stamps', 'tampons')}` : T('Free · no login', 'Gratuit · sans compte')}</small></div>`; };
+pillLabel(); pill.onclick = open; document.body.appendChild(pill);
+{ const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); pillLabel(); if (box.classList.contains('on')) render(); return r; }; }
