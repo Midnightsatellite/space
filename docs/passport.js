@@ -161,6 +161,12 @@ body.pp #info,body.pp #fact,body.pp #today{display:none!important}
   font:800 15px -apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 22px rgba(255,190,80,.45),0 2px 8px rgba(0,0,0,.5);animation:ppPulse 2.4s ease-in-out infinite}
 #ppPill span{font-size:22px;line-height:1}
 #ppPill small{display:block;font-weight:700;font-size:11px;opacity:.75;margin-top:1px}
+#ppPill.calm{animation:none}
+#ppPill.done{animation:none;background:linear-gradient(135deg,#2b3f8f,#1b2a66);color:#e8eeff;box-shadow:0 4px 14px rgba(0,0,0,.45);padding:7px 12px 7px 9px;font-size:13px}
+#ppPill.done span{font-size:18px}
+#ppPill .x{margin-left:4px;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:rgba(0,0,0,.18);opacity:.75}
+#ppPill .x:hover{opacity:1}
+#ppPill.off{display:none!important}
 @keyframes ppPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 body.phone #ppPill{left:10px;bottom:calc(70px + env(safe-area-inset-bottom));padding:8px 14px 8px 10px;font-size:13px}
 body.pp #ppPill,body.photo #ppPill,body:is(.doc,.cinema,.lightride,.earthrise) #ppPill,body:has(#qBox.on) #ppPill,body:has(#sheet.open) #ppPill{display:none!important}`;
@@ -242,7 +248,7 @@ box.addEventListener('click', e => {
   else if (a === 'retry') { S.view = 'learn'; S.i = 0; render(); say(S.p, 1); }
 });
 
-function open() { document.getElementById("sheet")?.classList.remove("open"); S.view = 'home'; render(); box.classList.add('on'); document.body.classList.add('pp'); }
+function open() { try { localStorage.setItem('ms_pp_seen', '1'); localStorage.removeItem('ms_pp_pill_off'); } catch { } document.getElementById("sheet")?.classList.remove("open"); S.view = 'home'; render(); box.classList.add('on'); document.body.classList.add('pp'); }
 function close() { stopVoice(); box.classList.remove('on'); document.body.classList.remove('pp'); pillLabel?.(); }
 SS.passport = { open, close, PLANETS };
 
@@ -253,8 +259,16 @@ label(); btn.onclick = open;
 ($('questBtn') || $('viewsBtn') || $('factBtn'))?.after(btn);
 // ---------- Big button on the map, so young kids find it without logging in ----------
 const pill = document.createElement('button'); pill.type = 'button'; pill.id = 'ppPill';
-const pillLabel = () => { const n = PLANETS.filter(p => load()[p.key]).length; pill.innerHTML = `<span>🛂</span><div>${T('Planet Passport', 'Passeport des planètes')}<small>${n ? `${n} / 8 ${T('stamps', 'tampons')}` : T('Free · no login', 'Gratuit · sans compte')}</small></div>`; };
-pillLabel(); pill.onclick = open; document.body.appendChild(pill);
+const pillLabel = () => {
+  const n = PLANETS.filter(p => load()[p.key]).length, done = n === 8;
+  let seen = false, off = false; try { seen = localStorage.getItem('ms_pp_seen') === '1'; off = localStorage.getItem('ms_pp_pill_off') === '1'; } catch { }
+  pill.classList.toggle('done', done); pill.classList.toggle('calm', seen); pill.classList.toggle('off', off);
+  pill.innerHTML = done
+    ? `<span>🎓</span><div>${T('Passport complete', 'Passeport complet')}</div><b class="x" data-x="1" title="${T('Hide', 'Masquer')}">✕</b>`
+    : `<span>🛂</span><div>${T('Planet Passport', 'Passeport des planètes')}<small>${n ? `${n} / 8 ${T('stamps', 'tampons')}` : T('Free · no login', 'Gratuit · sans compte')}</small></div>${seen ? `<b class="x" data-x="1" title="${T('Hide', 'Masquer')}">✕</b>` : ''}`;
+};
+pillLabel();
+pill.onclick = e => { if (e.target.closest('[data-x]')) { try { localStorage.setItem('ms_pp_pill_off', '1'); } catch { } pillLabel(); return; } open(); }; document.body.appendChild(pill);
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); pillLabel(); if (box.classList.contains('on')) render(); return r; }; }
 
 // ---------- Open straight from a link: ?open=passport (landing page "Play free"), optional &planet=Mars ----------
