@@ -1,13 +1,11 @@
 // =====================================================================
-// Upcoming launches (from NASA's launch schedule, 17 November 2026)
+// Upcoming launches (from NASA's launch schedule, 17 November 2026; launched missions removed 7 December 2026)
 // =====================================================================
 const SS = window.SS;
 const $ = id => document.getElementById(id);
 const { info, INFO } = SS.cosmos;
-const UPDATED = ['17 Nov 2026', '17 nov. 2026'];
+const UPDATED = ['7 Dec 2026', '7 déc. 2026'];
 const LIST = [ // when (en, fr), name, what (en, fr), where to fly, exact date for a countdown
-  ['No earlier than 29 Nov 2026', 'Pas avant le 29 nov. 2026', 'Northrop Grumman CRS-25', 'Cygnus cargo ship to the ISS', 'Cargo Cygnus vers l\'ISS', 'ISS', Date.UTC(2026, 10, 29)],
-  ['Autumn 2026', 'Automne 2026', 'Progress 97 (Roscosmos)', 'Russian cargo ship to the ISS', 'Cargo russe vers l\'ISS', 'ISS'],
   ['Late 2026', 'Fin 2026', 'Griffin-1 (Astrobotic)', 'Robotic Moon lander', 'Atterrisseur lunaire robotisé', 'Moon'],
   ['2026', '2026', 'HTV-X2 (JAXA)', 'Japanese cargo ship to the ISS', 'Cargo japonais vers l\'ISS', 'ISS'],
   ['Under review', 'En cours d\'examen', 'Boeing Starliner-1', 'Crew capsule flight to the ISS', 'Capsule pour équipage vers l\'ISS', 'ISS'],

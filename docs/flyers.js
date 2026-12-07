@@ -147,11 +147,11 @@ info('Lucy', 'Lucy', 'Spacecraft · NASA, to Jupiter’s Trojan asteroids', 'hea
 
 // ---------------------------------------------------------------- cards
 Object.assign(D, {
-  Clipper: { intro: ['Europa Clipper is the biggest spacecraft NASA has ever sent to another planet. It is going to Jupiter’s moon Europa, which hides a salty ocean under its ice, to find out whether that ocean could support life. It swings past Earth on 3 December 2026 for one last boost.',
-      'Europa Clipper est le plus grand engin que la NASA ait jamais envoyé vers une autre planète. Il part vers Europe, la lune de Jupiter qui cache un océan salé sous sa glace, pour savoir si cet océan pourrait abriter la vie. Il frôle la Terre le 3 décembre 2026 pour un dernier élan.'],
+  Clipper: { intro: ['Europa Clipper is the biggest spacecraft NASA has ever sent to another planet. It is going to Jupiter’s moon Europa, which hides a salty ocean under its ice, to find out whether that ocean could support life. It swung past Earth on 3 December 2026, just 3,228 km up, for one last boost, and is now heading for Jupiter.',
+      'Europa Clipper est le plus grand engin que la NASA ait jamais envoyé vers une autre planète. Il part vers Europe, la lune de Jupiter qui cache un océan salé sous sa glace, pour savoir si cet océan pourrait abriter la vie. Il a frôlé la Terre le 3 décembre 2026, à seulement 3 228 km d’altitude, pour un dernier élan, et file maintenant vers Jupiter.'],
     tiles: [T('Launch', 'Lancement', '14 Oct 2024 · Falcon Heavy, Kennedy', '14 oct. 2024 · Falcon Heavy, Kennedy'),
       T('Mars flyby', 'Survol de Mars', '1 Mar 2025, 884 km up', '1er mars 2025, à 884 km'),
-      T('Earth flyby', 'Survol de la Terre', '3 Dec 2026', '3 déc. 2026'),
+      T('Earth flyby', 'Survol de la Terre', '3 Dec 2026, 3,228 km up', '3 déc. 2026, à 3 228 km'),
       T('Jupiter orbit', 'Orbite de Jupiter', '11 Apr 2030', '11 avr. 2030'),
       T('Europa flybys', 'Survols d’Europe', '49, some as low as 25 km', '49, certains à seulement 25 km'),
       T('Size', 'Taille', '30.5 m wide with its solar wings, about 6,000 kg', '30,5 m d’envergure, environ 6 000 kg'),
