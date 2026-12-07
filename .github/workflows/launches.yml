@@ -1,0 +1,21 @@
+name: Update upcoming launches
+on:
+  schedule:
+    - cron: '41 5,17 * * *'   # twice a day
+  workflow_dispatch:          # "Run workflow" button for an instant update
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch upcoming launches (The Space Devs)
+        run: python3 scripts/fetch_launches.py
+      - name: Save if something changed
+        run: |
+          git config user.name "launch-bot"
+          git config user.email "launch-bot@users.noreply.github.com"
+          [ -f docs/launches-live.json ] || exit 0
+          git add docs/launches-live.json
+          git diff --cached --quiet || (git commit -m "Update upcoming launches" && git push)
