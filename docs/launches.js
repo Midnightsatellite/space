@@ -1,9 +1,37 @@
 // =====================================================================
-// Upcoming launches (from NASA's launch schedule, 17 November 2026; launched missions removed 7 December 2026)
+// Upcoming launches: live list from launches-live.json (GitHub robot) + big missions from NASA's schedule
 // =====================================================================
 const SS = window.SS;
 const $ = id => document.getElementById(id);
 const { info, INFO } = SS.cosmos;
+// Live list: a GitHub robot saves the next launches from The Space Devs into launches-live.json twice a day
+let LIVE = null;
+const TYPE_FR = { Communications: 'Télécommunications', 'Earth Science': 'Observation de la Terre', 'Government/Top Secret': 'Mission gouvernementale', Resupply: 'Ravitaillement',
+  'Human Exploration': 'Vol habité', Tourism: 'Tourisme spatial', 'Test Flight': "Vol d'essai", Technology: 'Technologie', Navigation: 'Navigation', Astrophysics: 'Astrophysique',
+  'Planetary Science': 'Exploration planétaire', Heliophysics: 'Étude du Soleil', 'Robotic Exploration': 'Exploration robotique', 'Dedicated Rideshare': 'Covoiturage spatial', Unknown: 'Mission inconnue' };
+const SITE = [[/Kennedy|Cape Canaveral/i, 'LS_KSC'], [/Kourou|Guiana/i, 'LS_Kourou'], [/Baikonur/i, 'LS_Baikonur'], [/Jiuquan/i, 'LS_Jiuquan'], [/Wenchang/i, 'LS_Wenchang'],
+  [/Sriharikota|Satish Dhawan/i, 'LS_Sriharikota'], [/Tanegashima/i, 'LS_Tanegashima'], [/Starbase|Boca Chica/i, 'LS_Starbase']];
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+function liveRows(fr, now) {
+  if (!LIVE?.items?.length) return '';
+  const rows = LIVE.items.filter(l => Date.parse(l.t) > now - 36e5).slice(0, 6).map(l => {
+    const t = new Date(l.t), exact = ['SEC', 'MIN', 'HR', 'Second', 'Minute', 'Hour'].includes(l.prec);
+    let when = t.toLocaleString(fr ? 'fr-FR' : 'en-GB', exact ? { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' } : { day: 'numeric', month: 'short' });
+    const month = ['M', 'Month', 'Q', 'Quarter', 'Y', 'Year'].includes(l.prec);
+    if (month) when = (fr ? 'courant ' : 'sometime in ') + t.toLocaleString(fr ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    else if (!exact) when = (fr ? 'vers le ' : 'around ') + when;
+    const ms = t - now, h = Math.floor(ms / 36e5);
+    if (ms > 0 && !month) when += ms < 36e5 ? (fr ? ' · décollage imminent !' : ' · lift-off very soon!') : h < 48 ? (fr ? ` · dans ${h} h` : ` · in ${h} h`) : (fr ? ` · dans ${Math.floor(h / 24)} jours` : ` · in ${Math.floor(h / 24)} days`);
+    const go = (SITE.find(([re]) => re.test(l.loc || '')) || [0, 'Earth'])[1], key = SS.bodies[go] ? go : 'Earth';
+    const what = [l.r, l.type === 'Unknown' ? '' : fr ? (TYPE_FR[l.type] || l.type) : l.type].filter(Boolean).join(' · ');
+    const nm = fr && l.n === 'Unknown Payload' ? 'Charge secrète' : l.n === 'Unknown Payload' ? 'Secret payload' : l.n;
+    const where = (l.loc || '').split(',')[0];
+    return `<div class="ln" data-go="${key}" style="cursor:pointer;padding:4px 0;border-top:1px solid rgba(255,90,90,.25)"><span style="font-size:11px;color:#ff8a8a">${esc(when)}</span><br><b style="display:inline;font-size:13px">🚀 ${esc(nm)}</b> <span style="opacity:.75">· ${esc(what)}</span>${where ? `<br><span style="font-size:11px;opacity:.6">📍 ${esc(where)}</span>` : ''}</div>`;
+  }).join('');
+  return rows ? `<div style="font-weight:700;color:#ff6b6b;margin:6px 0 2px">🔴 ${fr ? 'Prochains décollages (en direct)' : 'Next lift-offs (live)'}</div>${rows}
+    <div style="font-size:11px;opacity:.6;margin:4px 0 8px">${fr ? 'Mis à jour automatiquement grâce à' : 'Updated automatically by'} <a href="https://thespacedevs.com/" target="_blank" rel="noopener" style="color:#ffd27a">The Space Devs</a></div>
+    <div style="font-weight:700;color:#ffd27a;margin:2px 0">⭐ ${fr ? 'Grandes missions à venir' : 'Big missions coming up'}</div>` : '';
+}
 const UPDATED = ['7 Dec 2026', '7 déc. 2026'];
 const LIST = [ // when (en, fr), name, what (en, fr), where to fly, exact date for a countdown
   ['Late 2026', 'Fin 2026', 'Griffin-1 (Astrobotic)', 'Robotic Moon lander', 'Atterrisseur lunaire robotisé', 'Moon'],
@@ -24,9 +52,13 @@ function html() {
     if (at) { const d = Math.ceil((at - now) / 864e5); if (d > 1) when += fr ? ` · dans ${d} jours` : ` · in ${d} days`; else if (d >= 0) when += fr ? ' · très bientôt' : ' · any moment now'; }
     return `<div class="ln" data-go="${go}" style="cursor:pointer;padding:4px 0;border-top:1px solid rgba(140,160,255,.15)"><span style="font-size:11px;color:#ffd27a">${when}</span><br><b style="display:inline;font-size:13px">🚀 ${name}</b> <span style="opacity:.75">· ${fr ? whatf : what}</span></div>`;
   }).join('');
-  return `${fr ? 'Touchez une mission pour voir sa destination.' : 'Tap a mission to fly to where it is going.'}<div style="max-height:min(52vh,420px);overflow:auto;margin-top:4px">${rows}</div>
+  return `${fr ? 'Touchez une mission pour voir sa destination.' : 'Tap a mission to fly to where it is going.'}<div style="max-height:min(52vh,420px);overflow:auto;margin-top:4px">${liveRows(fr, now)}${rows}</div>
     <div style="font-size:11px;opacity:.6;margin-top:6px">${fr ? `D'après le calendrier de la NASA, au ${UPDATED[1]}. Les dates changent souvent :` : `From NASA's schedule, as of ${UPDATED[0]}. Dates often change:`} <a href="https://www.nasa.gov/event-type/launch-schedule/" target="_blank" rel="noopener" style="color:#ffd27a">${fr ? 'calendrier à jour ›' : 'latest schedule ›'}</a></div>`;
 }
+fetch(new URL('launches-live.json', import.meta.url).href + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j?.items) return; LIVE = j; INFO.Launches.fact = html();
+  if (SS.more.INFO_EN?.Launches) SS.more.INFO_EN.Launches.fact = INFO.Launches.fact;
+}).catch(() => {});
 SS.bodies.Launches = { obj: SS.bodies.Earth.obj, radius: 1, view: 4.2 };
 info('Launches', '🗓️ Upcoming launches', 'Launch schedule', 'from Earth to the ISS, the Moon and beyond', html());
 { const prev = SS.onFocus; SS.onFocus = key => {
