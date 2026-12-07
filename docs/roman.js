@@ -50,7 +50,7 @@ const TILES = [
   ['camera', '300 megapixels (Wide Field Instrument)', '300 mégapixels (instrument grand champ)'],
   ['view', 'at least 100 × Hubble\'s', 'au moins 100 × celui de Hubble'],
   ['mission', '5 years', '5 ans'],
-  ['status', 'Commissioning · first images expected in early 2027', 'Mise en service · premières images attendues début 2027'],
+  ['status', 'Commissioning · first images released 7 Dec 2026', 'Mise en service · premières images publiées le 7 déc. 2026'],
 ];
 const FACTS = [
   ['Named after Nancy Grace Roman, NASA\'s first chief astronomer, known as the "mother of Hubble".', 'Il porte le nom de Nancy Grace Roman, première astronome en chef de la NASA, surnommée la « mère de Hubble ».'],
@@ -59,6 +59,8 @@ const FACTS = [
   ['Its coronagraph blocks a star\'s glare to photograph giant planets and dusty discs around it directly.', 'Son coronographe masque l\'éclat d\'une étoile pour photographier directement des planètes géantes et des disques de poussière autour d\'elle.'],
   ['It will help solve two big mysteries: dark energy, which speeds up the expansion of the universe, and dark matter.', 'Il aidera à percer deux grands mystères : l\'énergie noire, qui accélère l\'expansion de l\'Univers, et la matière noire.'],
   ['Built under budget and launched nine months ahead of schedule.', 'Construit sous le budget prévu et lancé avec neuf mois d\'avance.'],
+  ['First images (7 Dec 2026): its first picture is a billion-pixel view of the Carina Nebula, with millions of stars, made in just 9 hours. Older telescopes would have needed over a month.', 'Premières images (7 déc. 2026) : sa toute première photo est une vue d\'un milliard de pixels de la nébuleuse de la Carène, avec des millions d\'étoiles, réalisée en seulement 9 heures. Les télescopes précédents auraient mis plus d\'un mois.'],
+  ['Another first image shows the heart of our Milky Way: about 300 million stars in a single mosaic.', 'Une autre première image montre le cœur de notre Voie lactée : environ 300 millions d\'étoiles en une seule mosaïque.'],
   ['Commissioning so far: first test starlight in September, final commissioning phase from 22 October, instruments synchronised in November 2026.', 'Mise en service : premières lumières d\'essai en septembre, phase finale à partir du 22 octobre, instruments synchronisés en novembre 2026.'],
 ];
 const card = F => {
