@@ -163,9 +163,11 @@ document.body.appendChild(d);var iv=setInterval(function(){if(window.SS&&window.
 <style id="bootCss">
 /* While space loads, hide the old desktop menu (the bottom menu replaces it) and show a small loading note instead */
 body:not(:has(#tabbar)):not(.uiFallback) #ui{visibility:hidden}
-#bootMsg{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;
-  padding:10px 18px;border-radius:999px;background:rgba(8,12,32,.88);border:1px solid rgba(255,214,107,.5);color:#ffe3a3;font:600 14px -apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none;white-space:nowrap}
-#bootMsg i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,214,107,.3);border-top-color:#ffd66b;animation:bootSpin .8s linear infinite}
+#bootMsg{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;
+  padding:10px 18px;border-radius:999px;background:rgba(8,12,32,.88);border:1px solid rgba(255,214,107,.5);color:#ffe3a3;font:600 14px -apple-system,"Segoe UI",Roboto,sans-serif;pointer-events:none;white-space:nowrap;max-width:calc(100vw - 24px)}
+@media (max-width:420px){#bootMsg{font-size:13px;padding:9px 14px}}
+#bootTxt{transition:opacity .25s}
+#bootMsg i{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,214,107,.3);border-top-color:#ffd66b;animation:bootSpin .8s linear infinite}
 @keyframes bootSpin{to{transform:rotate(360deg)}}
 body:has(#tabbar) #bootMsg,body.uiFallback #bootMsg{display:none}
 </style>
@@ -177,11 +179,17 @@ body:has(#tabbar) #bootMsg,body.uiFallback #bootMsg{display:none}
 <div id="info"></div>
 <div id="clock"></div>
 <div id="caption"><div class="t"></div><div class="s"></div></div>
-<div id="bootMsg"><i></i><span id="bootTxt">Loading space…</span></div>
+<div id="bootMsg"><i></i><span id="bootTxt">🚀 Loading space…</span></div>
 <script>
 // loading note in the visitor's language; if the bottom menu never appears, bring the old menu back after 45 s
 (function(){ var fr=false; try{ fr=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('ss_lang')||((navigator.language||'').indexOf('fr')===0?'fr':'en'))==='fr'; }catch(e){}
-  if(fr) document.getElementById('bootTxt').textContent='Chargement de l’espace…';
+  var msgs = fr
+    ? ['🚀 Chargement de l’espace…','✨ Restez avec nous, la galaxie arrive !','🪐 On met les planètes à leur place…','🌟 On allume les étoiles…','🛰️ On réveille les satellites…','🌍 Presque prêt !']
+    : ['🚀 Loading space…','✨ Stay with us, the galaxy is coming!','🪐 Putting the planets in place…','🌟 Switching on the stars…','🛰️ Waking up the satellites…','🌍 Almost there!'];
+  var el=document.getElementById('bootTxt'), i=0; el.textContent=msgs[0];
+  var rot=setInterval(function(){ if(document.getElementById('tabbar')){ clearInterval(rot); return; }
+    i=Math.min(i+1,msgs.length-1); el.style.opacity=0; setTimeout(function(){ el.textContent=msgs[i]; el.style.opacity=1; },250);
+    if(i===msgs.length-1) clearInterval(rot); },3000);
   setTimeout(function(){ if(!document.getElementById('tabbar')) document.body.classList.add('uiFallback'); },45000); })();
 </script>
 <div id="hint">Drag to rotate · scroll to zoom · right-drag to pan · click a name to fly there</div>
