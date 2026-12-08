@@ -19,14 +19,20 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
     const l = new GLTFLoader(); l.setDRACOLoader(new DRACOLoader().setDecoderPath('three/examples/jsm/libs/draco/gltf/').setDecoderConfig({ type: 'wasm' }));
     l.load('models/roman-a.glb', res => {
       const m = res.scene; m.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(m), size = box.getSize(V());
-      m.position.sub(box.getCenter(V())); m.traverse(c => { if (c.isMesh) for (const mt of [].concat(c.material)) if (mt?.emissive) { mt.emissive.copy(mt.color); if (mt.map) mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.35; mt.needsUpdate = true; } });   // shadow side keeps its own colours
+      m.position.sub(box.getCenter(V())); m.traverse(c => { if (c.isMesh) for (const mt of [].concat(c.material)) if (mt?.emissive) { mt.emissive.copy(mt.color); if (mt.map) mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.12; mt.needsUpdate = true; } });   // shadow side keeps its own colours
       model = new THREE.Group(); model.add(m); model.scale.setScalar(0.16 / Math.max(size.x, size.y, size.z)); hold.add(model);
       g.traverse(o => { if (o.isMesh) o.visible = false; });
     }, undefined, e => { console.warn('roman model', e); done = false; });
   };
-  const sunDir = V(), side = V(), pt = V(), m4 = new THREE.Matrix4(), X = V(), Z = V();
+  // soft "headlight" that only reaches Roman, so the side away from the Sun still shows its shapes
+  const fill = new THREE.PointLight(0xdfe6ff, 1.6, 0.9, 0); SS.scene.add(fill);
+  // fly in on the sunlit side: solar panels and the gold opening in view
+  bodies.Roman.dir = p => { const s = p.clone().negate().normalize(), sd = V(0, 1, 0).cross(s).normalize(); return s.multiplyScalar(0.7).addScaledVector(sd, 0.7).add(V(0, 0.35, 0)).normalize(); };
+  const sunDir = V(), side = V(), pt = V(), m4 = new THREE.Matrix4(), X = V(), Z = V(), cv = V();
   sim.push((dt, t) => {
     hold.position.copy(g.getWorldPosition(pt));
+    cv.copy(SS.camera.position).sub(hold.position).normalize();
+    fill.position.copy(hold.position).addScaledVector(cv, 0.3).add(V(0, 0.15, 0));
     if (!model) return;
     sunDir.copy(hold.position).negate().normalize();                       // the Sun is at the centre of the scene
     side.crossVectors(V(0, 1, 0), sunDir).normalize();
