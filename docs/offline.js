@@ -62,11 +62,13 @@ document.addEventListener('error', e => { if (/^(AUDIO|VIDEO|SOURCE|IFRAME)$/.te
 const ok = 'serviceWorker' in navigator && 'caches' in window && location.protocol === 'https:' || location.hostname === 'localhost';
 const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'offlineBtn';
 let busy = false, mb = 30;
+const LIMITS = () => T('Works offline: map, planets, Passport · Needs internet: live launches, news, videos, Quests',
+  'Hors ligne : carte, planètes, Passeport · Avec internet : lancements, actus, vidéos, Quêtes');
 const label = () => {
   if (busy) return;
   const saved = get(KEY);
-  btn.textContent = saved ? T('✅ Works offline · update', '✅ Marche sans internet · mettre à jour')
-    : T(`📥 Save for offline (≈${mb} MB)`, `📥 Utiliser sans internet (≈${mb} Mo)`);
+  btn.innerHTML = (saved ? T('✅ Works offline · update', '✅ Marche sans internet · mettre à jour')
+    : T(`📥 Save for offline (≈${mb} MB)`, `📥 Utiliser sans internet (≈${mb} Mo)`)) + `<small style="display:block;font-size:11px;font-weight:500;opacity:.7;margin-top:3px;line-height:1.3">${LIMITS()}</small>`;
 };
 label();
 if (ok) ($('installBtn') || $('cleanBtn') || $('passBtn'))?.after(btn);
@@ -98,6 +100,37 @@ btn.onclick = async () => {
     busy = false; btn.textContent = T('⚠️ Could not save, try again', '⚠️ Échec, réessayez'); setTimeout(label, 3000);
   }
 };
+
+// ---------- One-time notice: the app now works offline, with limits ----------
+const introCss = document.createElement('style');
+introCss.textContent = `#offIntro{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:75;width:min(380px,calc(100vw - 28px));box-sizing:border-box;
+  background:rgba(8,12,32,.97);border:1.5px solid rgba(255,214,107,.6);border-radius:20px;padding:18px 18px 16px;color:#eef1ff;
+  font:14px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 18px 60px rgba(0,0,0,.7)}
+#offIntro h3{margin:0 0 8px;font-size:18px}
+#offIntro ul{margin:8px 0;padding-left:20px}
+#offIntro li{margin:3px 0}
+#offIntro .lim{color:#ffcf8a}
+#offIntro small{display:block;color:#aab3d8;margin-top:6px;font-size:12px}
+#offIntro .row{display:flex;gap:8px;margin-top:14px}
+#offIntro button{flex:1;border:0;border-radius:12px;padding:10px;font-weight:800;font-size:14px;cursor:pointer}
+#offIntro .go{background:#ffd66b;color:#241a00}#offIntro .no{background:rgba(255,255,255,.1);color:#fff}`;
+document.head.appendChild(introCss);
+function intro() {
+  if (!ok || get(KEY) || get('ms_off_intro') || !navigator.onLine) return;
+  if (document.querySelector('#ppBox.on, #qBox.on, #sheet.open, #bootErr') || document.body.classList.contains('doc')) return setTimeout(intro, 8000);
+  set('ms_off_intro', '1');
+  const d = document.createElement('div'); d.id = 'offIntro'; d.setAttribute('role', 'dialog');
+  d.innerHTML = `<h3>📥 ${T('New: use it without internet!', 'Nouveau : sans internet !')}</h3>
+    ${T(`Save Space Explorer once (about ${mb} MB) and it opens even with no connection, on a plane, in the car or at school.`, `Enregistrez Space Explorer une fois (environ ${mb} Mo) et il s’ouvre même sans connexion : en avion, en voiture ou à l’école.`)}
+    <ul><li>✅ ${T('Works offline: the 3D map, planets, moons, spacecraft and Planet Passport with Ming’s voice', 'Marche hors ligne : la carte 3D, les planètes, les lunes, les vaisseaux et le Passeport des planètes avec la voix de Ming')}</li>
+    <li class="lim">📶 ${T('Needs internet: live launches, news, weather, YouTube videos, and logging in to Quests or saving their progress', 'Demande internet : les lancements en direct, les actus, la météo, les vidéos YouTube, et la connexion aux Quêtes ou l’enregistrement de leur progression')}</li></ul>
+    <small>${T('Offline, things show as they were when you last saved. Save again now and then to get the newest version.', 'Hors ligne, tout reste comme lors du dernier enregistrement. Réenregistrez de temps en temps pour avoir la dernière version.')}</small>
+    <div class="row"><button type="button" class="no">${T('Later', 'Plus tard')}</button><button type="button" class="go">📥 ${T('Save now', 'Enregistrer')}</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector('.no').onclick = () => d.remove();
+  d.querySelector('.go').onclick = () => { d.remove(); btn.click(); toast(T('📥 Saving… you can keep exploring. Progress shows in Settings.', '📥 Enregistrement… continuez à explorer. La progression s’affiche dans Réglages.'), true, 5000); };
+}
+setTimeout(intro, 12000);
 
 fetch('offline-list.json').then(r => r.json()).then(l => { mb = l.mb || mb; label(); }).catch(() => { });
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); chip.textContent = T('📴 Offline', '📴 Hors ligne'); return r; }; }
