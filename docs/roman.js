@@ -10,16 +10,16 @@ const { INFO } = SS.cosmos;
 const fr = () => SS.lang === 'fr';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-// ---------- model: NASA's Roman model (B), solar panels (+Y) facing the Sun, telescope opening (−X) looking out to space ----------
+// ---------- model: NASA's detailed Roman model (A), solar panels (+Y) facing the Sun, telescope opening (−X) looking out to space ----------
 {
   const g = bodies.Roman.obj; let model = null, done = false;
   const hold = new THREE.Group(); SS.scene.add(hold);
   const load = () => {
     if (done) return; done = true;
     const l = new GLTFLoader(); l.setDRACOLoader(new DRACOLoader().setDecoderPath('three/examples/jsm/libs/draco/gltf/').setDecoderConfig({ type: 'wasm' }));
-    l.load('models/roman.glb', res => {
-      const m = res.scene, box = new THREE.Box3().setFromObject(m), size = box.getSize(V());
-      m.position.sub(box.getCenter(V())); m.traverse(c => { if (c.isMesh && c.material?.emissive) { c.material.emissive.setHex(0xffffff); c.material.emissiveIntensity = 0.1; } });
+    l.load('models/roman-a.glb', res => {
+      const m = res.scene; m.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(m), size = box.getSize(V());
+      m.position.sub(box.getCenter(V())); m.traverse(c => { if (c.isMesh && c.material?.emissive) { c.material.emissive.setHex(0xffffff); c.material.emissiveIntensity = 0.18; } });
       model = new THREE.Group(); model.add(m); model.scale.setScalar(0.16 / Math.max(size.x, size.y, size.z)); hold.add(model);
       g.traverse(o => { if (o.isMesh) o.visible = false; });
     }, undefined, e => { console.warn('roman model', e); done = false; });
