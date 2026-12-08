@@ -143,7 +143,7 @@ document.body.appendChild(d);var iv=setInterval(function(){if(window.SS&&window.
 <link rel="modulepreload" href="satellite.min.js">
 <link rel="modulepreload" href="doc2.js?v=91">
 <link rel="modulepreload" href="earthpins.js?v=91">
-<link rel="modulepreload" href="mobile.js?v=105">
+<link rel="modulepreload" href="mobile.js?v=106">
 <link rel="modulepreload" href="animals.js?v=91">
 <link rel="modulepreload" href="today.js?v=91">
 <link rel="modulepreload" href="panels.js?v=91">
@@ -159,7 +159,8 @@ document.body.appendChild(d);var iv=setInterval(function(){if(window.SS&&window.
 <link rel="modulepreload" href="quests.js?v=108">
 <link rel="modulepreload" href="questdata.js?v=103">
 <link rel="modulepreload" href="passport.js?v=5">
-<link rel="modulepreload" href="mobile.js?v=105">
+<link rel="modulepreload" href="offline.js?v=1">
+<link rel="modulepreload" href="mobile.js?v=106">
 <style id="bootCss">
 /* While space loads, hide the old desktop menu (the bottom menu replaces it) and show a small loading note instead */
 body:not(:has(#tabbar)):not(.uiFallback) #ui{visibility:hidden}
@@ -811,6 +812,6 @@ addEventListener('resize',()=>{
 });
 </script>
 <script type="module" src="cosmos.js?v=91"></script>
-<script type="module">{ const t = setInterval(() => { if (window.SS && SS.doc2 && SS.setLang) { clearInterval(t); import('./pro.js?v=105').catch(()=>{}).then(()=>import('./quests.js?v=108')).catch(()=>{}).then(()=>import('./passport.js?v=5')).catch(()=>{}).finally(()=>import('./mobile.js?v=105')); } }, 300); }</script>
+<script type="module">{ const t = setInterval(() => { if (window.SS && SS.doc2 && SS.setLang) { clearInterval(t); import('./pro.js?v=105').catch(()=>{}).then(()=>import('./quests.js?v=108')).catch(()=>{}).then(()=>import('./passport.js?v=5')).catch(()=>{}).then(()=>import('./offline.js?v=1')).catch(()=>{}).finally(()=>import('./mobile.js?v=106')); } }, 300); }</script>
 </body>
 </html>

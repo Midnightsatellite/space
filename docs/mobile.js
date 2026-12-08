@@ -131,7 +131,7 @@ function build() {
     const h2 = document.createElement('h3'); h2.dataset.k = 'show'; p.append(h2);
     for (const l of [...ui.querySelectorAll('label')]) if (l.querySelector('input[type=checkbox]')) p.append(l);
     const h3 = document.createElement('h3'); h3.dataset.k = 'about'; p.append(h3);
-    const g = document.createElement('div'); g.className = 'grid'; for (const id of ['installBtn', 'cleanBtn']) { const b = $(id); if (b) g.append(b); } p.append(g);
+    const g = document.createElement('div'); g.className = 'grid'; for (const id of ['installBtn', 'offlineBtn', 'cleanBtn']) { const b = $(id); if (b) g.append(b); } p.append(g);
     const note = $('note'); if (note) { const c = document.createElement('div'); c.className = 'credits'; c.innerHTML = note.innerHTML; p.append(c); } }
 
   for (const p of Object.values(panes)) sheet.append(p);
