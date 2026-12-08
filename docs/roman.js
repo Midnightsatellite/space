@@ -19,7 +19,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
     const l = new GLTFLoader(); l.setDRACOLoader(new DRACOLoader().setDecoderPath('three/examples/jsm/libs/draco/gltf/').setDecoderConfig({ type: 'wasm' }));
     l.load('models/roman-a.glb', res => {
       const m = res.scene; m.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(m), size = box.getSize(V());
-      m.position.sub(box.getCenter(V())); m.traverse(c => { if (c.isMesh && c.material?.emissive) { c.material.emissive.setHex(0xffffff); c.material.emissiveIntensity = 0.18; } });
+      m.position.sub(box.getCenter(V())); m.traverse(c => { if (c.isMesh) for (const mt of [].concat(c.material)) if (mt?.emissive) { mt.emissive.copy(mt.color); if (mt.map) mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.35; mt.needsUpdate = true; } });   // shadow side keeps its own colours
       model = new THREE.Group(); model.add(m); model.scale.setScalar(0.16 / Math.max(size.x, size.y, size.z)); hold.add(model);
       g.traverse(o => { if (o.isMesh) o.visible = false; });
     }, undefined, e => { console.warn('roman model', e); done = false; });
