@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T02:55:40Z",
+ "updated": "2026-12-09T19:28:20Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
   {
@@ -75,6 +75,18 @@
    "loc": "Wenchang Space Launch Site, People's Republic of China"
   },
   {
+   "n": "Blizzard",
+   "r": "Electron",
+   "p": "Rocket Lab",
+   "t": "2026-12-14T17:30:00Z",
+   "prec": "HR",
+   "st": "Go",
+   "type": "Government/Top Secret",
+   "orbit": "Sub",
+   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
+   "loc": "Wallops Flight Facility, Virginia, USA"
+  },
+  {
    "n": "USSF-xxx (\"R-8\")",
    "r": "Falcon 9",
    "p": "SpaceX",
@@ -85,6 +97,18 @@
    "orbit": "LEO",
    "pad": "Space Launch Complex 4E",
    "loc": "Vandenberg SFB, CA, USA"
+  },
+  {
+   "n": "Unknown Payload",
+   "r": "Smart Dragon 3",
+   "p": "China Rocket Co. Ltd.",
+   "t": "2026-12-17T02:00:00Z",
+   "prec": "HR",
+   "st": "TBC",
+   "type": "Unknown",
+   "orbit": "N/A",
+   "pad": "Rizhao offshore launch location",
+   "loc": "Haiyang Oriental Spaceport"
   },
   {
    "n": "Metop-SG B1",
@@ -111,40 +135,16 @@
    "loc": "Vandenberg SFB, CA, USA"
   },
   {
-   "n": "Starlink Group 15-19",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-21T20:30:00Z",
-   "prec": "MIN",
-   "st": "Go",
+   "n": "SatNet LEO Group TBD?",
+   "r": "Long March 8A",
+   "p": "China Aerospace Science and Technology Corporation",
+   "t": "2026-12-20T23:00:00Z",
+   "prec": "HR",
+   "st": "TBC",
    "type": "Communications",
    "orbit": "LEO",
-   "pad": "Space Launch Complex 4E",
-   "loc": "Vandenberg SFB, CA, USA"
-  },
-  {
-   "n": "Amazon Leo (LF-04)",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-31T00:00:00Z",
-   "prec": "M",
-   "st": "TBD",
-   "type": "Communications",
-   "orbit": "LEO",
-   "pad": "Unknown Pad",
-   "loc": "Cape Canaveral SFS, FL, USA"
-  },
-  {
-   "n": "Globalstar 2-R Mission 2 (x 9)",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-31T00:00:00Z",
-   "prec": "M",
-   "st": "TBD",
-   "type": "Communications",
-   "orbit": "LEO",
-   "pad": "Space Launch Complex 40",
-   "loc": "Cape Canaveral SFS, FL, USA"
+   "pad": "Commercial LC-1",
+   "loc": "Wenchang Space Launch Site, People's Republic of China"
   }
  ]
 }
