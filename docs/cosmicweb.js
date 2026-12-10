@@ -6,6 +6,7 @@
 // The more technical stand-alone version lives in galaxies.html.
 // =====================================================================
 import * as THREE from 'three';
+import { galaxySprites, pickGalaxies, clusterShape } from './galaxyart.js?v=1';
 const SS = window.SS;
 const { scene, camera, bodies, sim, focusSel, renderer } = SS;
 const { info, deepLabel } = SS.cosmos;
@@ -62,15 +63,15 @@ let seed = 20261210;
 const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const G = () => Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R());
 const WARM = [[1, .8, .42], [1, .58, .3], [1, .48, .62], [1, .9, .62], [1, .68, .5]], COOL = [[.42, .68, 1], [.5, .95, 1], [.7, .55, 1], [.85, .9, 1], [.4, .82, .95]], FILC = [[.35, .95, .9], [.85, .5, 1], [.55, .7, 1], [1, .55, .8]];
-const pos = [], col = [], size = [];
+const pos = [], col = [], size = [], FIELD = [];
 const VOIDS = [{ c: byKey('CW_LocalVoid'), r: 16 }];
 for (let i = 0; i < 14; i++) VOIDS.push({ c: gal(R() * 360, Math.asin(2 * R() - 1) / D2R, 60 + R() * 160), r: 14 + R() * 20 });
 const inVoid = p => VOIDS.some(v => p.distanceTo(v.c) < v.r * (0.75 + 0.25 * R()));
 function add(p, pal, s) { const c = pal[(R() * pal.length) | 0], j = .9 + R() * .2; pos.push(p.x * K, p.y * K, p.z * K); col.push(c[0] * j, c[1] * j, c[2] * j); size.push(s); }
-function blob(c, n, sigma, warmFrac, s0, s1) {
-  for (let i = 0; i < n; i++) { const k = sigma * (0.35 + R() * R() * 1.6); add(V(c.x + G() * k, c.y + G() * k, c.z + G() * k), R() < warmFrac ? WARM : COOL, s0 + R() * (s1 - s0)); }
+function blob(c, n, sigma, warmFrac, s0, s1, shape) {
+  for (let i = 0; i < n; i++) { const k = sigma * (0.35 + R() * R() * 1.6), off = V(G() * k, G() * k, G() * k); add(c.clone().add(shape ? shape(off) : off), R() < warmFrac ? WARM : COOL, s0 + R() * (s1 - s0)); }
 }
-OBJ.forEach(o => { if (o.kind === 'cluster') blob(o.p, o.N, o.sg, .7, .18, .5); });
+OBJ.forEach(o => { if (o.kind === 'cluster') { blob(o.p, o.N, o.sg, .7, .18, .5, clusterShape(R)); blob(o.p, Math.round(o.N * .1), o.sg * .3, .9, .15, .35); } });
 add(byKey('CW_MilkyWay'), [[1, .88, .65]], .35); add(byKey('CW_Andromeda'), [[.7, .82, 1]], .38);
 blob(byKey('CW_MilkyWay'), 30, .12, .2, .015, .035); blob(byKey('CW_Andromeda'), 30, .14, .2, .015, .035);
 blob(byKey('CW_M81'), 25, .3, .3, .03, .08); blob(byKey('CW_CenA'), 25, .35, .4, .03, .08);
@@ -84,7 +85,7 @@ FIL.forEach(([a, b]) => {
   for (let i = 0; i < 3200; i++) { const r = 32 * Math.sqrt(R()), a = R() * Math.PI * 2, p = V(mid.x + Math.cos(a) * r, G() * 2.2, mid.z + Math.sin(a) * r); if (p.length() > 5 && !inVoid(p)) add(p, R() < .2 ? WARM : COOL, .07 + R() * .12); } }
 for (let i = 0; i < 15000; i++) {   // field galaxies, with voids carved out
   const r = 5 + 230 * Math.cbrt(R()), u = 2 * R() - 1, a = R() * Math.PI * 2, q = Math.sqrt(1 - u * u), p = V(q * Math.cos(a) * r, u * r, q * Math.sin(a) * r);
-  if (!inVoid(p)) add(p, R() < .15 ? WARM : COOL, .1 + R() * .18);
+  if (!inVoid(p)) { add(p, R() < .15 ? WARM : COOL, .1 + R() * .18); if (r < 90 && FIELD.length < 450) FIELD.push(p); }
 }
 
 // ---------- draw: glowing points with a white-hot core ----------
@@ -106,15 +107,21 @@ const mat = new THREE.ShaderMaterial({
 });
 const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; hold.add(pts);
 
+// real-looking galaxy pictures that fade in as you fly close
+const gal3 = galaxySprites(pickGalaxies({
+  named: [['CW_MilkyWay', 'spiral', .1], ['CW_Andromeda', 'spiral', .13], ['CW_M81', 'spiral', .08], ['CW_CenA', 'ell', .08]].map(([k, type, size]) => ({ p: byKey(k), type, size })),
+  clusters: OBJ.filter(o => o.kind === 'cluster'), field: FIELD, rand: R }), K);
+hold.add(gal3.group);
+
 // coloured haze around the clusters and along the filaments
 const hazeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
   const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
   x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
-const HAZE = [0xffb04a, 0xff5fa8, 0x9a6bff, 0x4fd6ff, 0xff7a45];
-const haze = (p, scale, color, op) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: hazeTex, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false })); m.position.copy(p).multiplyScalar(K); m.scale.setScalar(scale * K); hold.add(m); };
-OBJ.forEach((o, i) => { if (o.kind === 'cluster') { haze(o.p, o.sg * 8, HAZE[i % HAZE.length], .55); haze(o.p, o.sg * 3, 0xffe2b0, .4); } });
+const HAZE = [0xff4fa0, 0x8a5cff, 0x36c8ff, 0x3fe0c0, 0xffb347, 0xc86bff], hazes = [];
+const haze = (p, scale, color, op) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: hazeTex, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false })); m.position.copy(p).multiplyScalar(K); m.scale.setScalar(scale * K); hold.add(m); hazes.push({ m, scale: scale * K, op }); };
+OBJ.forEach((o, i) => { if (o.kind === 'cluster') { haze(o.p, o.sg * 8, HAZE[i % HAZE.length], .38); haze(o.p, o.sg * 2.2, 0xffffff, .22); } });
 haze(byKey('CW_Andromeda').clone().multiplyScalar(.5), 2.4, 0x6aa8ff, .3);
-FIL.forEach(([a, b], i) => { const A = byKey(a), B = byKey(b); for (let k = 1; k < 4; k++) { const p = A.clone().lerp(B, k / 4); if (p.length() > 8) haze(p, A.distanceTo(B) * .3, HAZE[(i + k) % HAZE.length], .2); } });
+FIL.forEach(([a, b], i) => { const A = byKey(a), B = byKey(b); for (let k = 1; k < 4; k++) { const p = A.clone().lerp(B, k / 4); if (p.length() > 8) haze(p, A.distanceTo(B) * .3, HAZE[(i + k) % HAZE.length], .12); } });
 
 // faint distance rings in the supergalactic plane: 50, 100, 150 and 200 Mpc
 [50, 100, 150, 200].forEach(r => {
@@ -123,7 +130,14 @@ FIL.forEach(([a, b], i) => { const A = byKey(a), B = byKey(b); for (let k = 1; k
 });
 
 // only draw the map when the camera is near it, so it never clutters the solar system view
-sim.push(() => { hold.visible = camera.position.distanceTo(C) < 14000; });
+const camLocal = V();
+sim.push(() => {
+  hold.visible = camera.position.distanceTo(C) < 14000;
+  if (!hold.visible) return;
+  hold.worldToLocal(camLocal.copy(camera.position));
+  for (const h of hazes) { const d = camLocal.distanceTo(h.m.position), t = Math.min(Math.max((d - h.scale * .6) / (h.scale * 2.5), 0), 1); h.m.material.opacity = h.op * t * t; }
+  gal3.update(camLocal.divideScalar(K));
+});
 
 // ---------- places to fly to, labels and info cards ----------
 const VIEW_DIR = V(.5, .5, .7).normalize();
