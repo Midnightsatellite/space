@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxy map · Space Explorer</title>
+<meta name="description" content="Fly through a 3D map of the nearby universe, from the Milky Way to the Shapley Supercluster. Free, in English and French.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet observatory at night — calm, precise, a little wonder
+   IDEA: a planetarium dome console — the sky fills everything, instruments sit at the edges
+   PICTURE: the full-screen 3D galaxy field itself, glowing points on black
+   COLOUR and TYPE: deep space black, starlight white, warm gold accent; Space Grotesk
+   LAYOUT: canvas edge to edge; title + info top-left, controls right (bottom drawer on phones), presets along the bottom */
+:root{color-scheme:dark;--bg:#04050b;--ink:#e9ecf8;--mute:#9aa3c0;--line:rgba(160,175,230,.18);--glass:rgba(10,13,28,.72);--gold:#ffc46b;--blue:#8fb3ff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Space Grotesk",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:none;padding:4px 6px;font-size:13px;color:var(--ink);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;text-shadow:0 0 6px #000,0 0 2px #000;will-change:transform}
+.lab::before{content:"";width:6px;height:6px;border-radius:50%;border:1.5px solid var(--blue)}
+.lab.cluster{font-weight:700;color:var(--gold)}.lab.cluster::before{border-color:var(--gold)}
+.lab.void{color:var(--mute);font-style:italic}.lab.void::before{border-style:dashed;border-color:var(--mute)}
+.lab:hover{color:#fff}
+.card{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px}
+#top{position:fixed;left:16px;top:16px;width:min(380px,calc(100vw - 32px));display:grid;gap:10px;pointer-events:none}
+#top>*{pointer-events:auto}
+#title{padding:14px 16px}
+h1{margin:0;font-size:24px;line-height:1.1;font-weight:700}
+#title p{margin:6px 0 0;color:var(--mute);font-size:13px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 8px}
+#back{color:var(--gold);text-decoration:none;font-size:14px;padding:6px 0}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--mute);padding:4px 10px;min-height:32px;cursor:pointer;font-size:13px}
+.lang button.on{background:rgba(255,196,107,.16);color:var(--gold)}
+#info{padding:14px 16px;display:none}
+#info.on{display:block}
+#info h2{margin:0;font-size:19px;line-height:1.15}
+#info .meta{color:var(--gold);font-size:13px;margin:3px 0 6px}
+#info p{margin:0;font-size:14px}
+#info .x{float:right;border:0;background:none;color:var(--mute);width:32px;height:32px;margin:-8px -8px 0 0;cursor:pointer;font-size:18px}
+#hud{position:fixed;left:16px;bottom:84px;font-size:13px;color:var(--mute);text-shadow:0 0 4px #000;pointer-events:none}
+#hud b{color:var(--ink);font-weight:500}
+#loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;pointer-events:none}
+</style>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="loading" data-i="loading">Loading the 3D engine…</div>
+<div id="top">
+  <div class="card" id="title">
+    <div class="bar"><a href="./" id="back" data-i="back">← Space Explorer</a><span class="lang"><button data-l="en">EN</button><button data-l="fr">FR</button></span></div>
+    <h1 data-i="h1">Our cosmic neighbourhood</h1>
+    <p data-i="intro">Fly from the Milky Way to the Shapley Supercluster, about 650 million light-years away. Named objects are at approximate real positions; the galaxies around them are generated to show the large-scale structure, not taken from a survey catalogue.</p>
+  </div>
+  <div class="card" id="info" aria-live="polite">
+    <button class="x" id="infoX" aria-label="Close">×</button>
+    <h2 id="iName"></h2><div class="meta" id="iMeta"></div><p id="iText"></p>
+  </div>
+</div>
+<div id="hud"><span data-i="cam">Camera</span> <b id="hDist">–</b> <span data-i="fromMW">from the Milky Way</span> · <span id="hKeys" data-i="keysHud">drag to orbit · scroll to zoom · WASD/QE to fly</span></div>
+
+<style>
+#panel{position:fixed;right:16px;top:16px;width:270px;padding:16px;display:grid;gap:14px;max-height:calc(100vh - 110px);overflow:auto}
+#panel h3{margin:0;font-size:13px;font-weight:500;color:var(--mute)}
+.row{display:grid;gap:4px}
+.row label{display:flex;justify-content:space-between;font-size:14px}
+.row output{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;min-height:40px;cursor:pointer;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:rgba(255,196,107,.16);color:var(--gold)}
+.tog{display:flex;align-items:center;justify-content:space-between;min-height:36px;font-size:14px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--gold)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.keys{font-size:12px;color:var(--mute);margin:0}
+#panelBtn{display:none}
+@media(max-width:760px){
+  #panel{top:auto;bottom:78px;right:8px;left:8px;width:auto;max-height:52vh;display:none}
+  #panel.open{display:grid}
+  #panelBtn{display:block;position:fixed;right:12px;top:12px;min-height:44px;padding:0 16px;cursor:pointer}
+  #top{width:calc(100vw - 130px);left:10px;top:10px}
+  #title p{display:none}
+  .bar{margin:0 0 4px}
+  h1{font-size:19px}
+  #hud{bottom:80px;left:10px;right:10px}
+  #hKeys{display:none}
+}
+</style>
+<button class="card" id="panelBtn" aria-expanded="false" aria-controls="panel" data-i="controls">Controls</button>
+<aside class="card" id="panel" aria-label="Map controls">
+  <div class="row"><label for="reach"><span data-i="reach">Reach</span> <output id="oReach">250 Mpc</output></label><input id="reach" type="range" min="2" max="250" step="1" value="250"></div>
+  <div class="row"><label for="size"><span data-i="size">Galaxy size</span> <output id="oSize">1.0×</output></label><input id="size" type="range" min="0.3" max="3" step="0.05" value="1"></div>
+  <div class="row"><label for="glow"><span data-i="glow">Glow</span> <output id="oGlow">1.0×</output></label><input id="glow" type="range" min="0.3" max="2.5" step="0.05" value="1"></div>
+  <div class="row"><h3 data-i="colourBy">Colour by</h3>
+    <div class="seg"><button id="mType" aria-pressed="true" data-i="type">Type</button><button id="mDist" aria-pressed="false" data-i="distance">Distance</button></div>
+    <div class="legend" id="legType"><span><i style="background:#ffc98a"></i><span data-i="lgC">Cluster / elliptical</span></span><span><i style="background:#a9c4ff"></i><span data-i="lgF">Field / spiral</span></span></div>
+    <div class="legend" id="legDist" hidden><span><i style="background:#7fb2ff"></i><span data-i="near">Near</span></span><span><i style="background:#fff"></i><span data-i="mid">Mid</span></span><span><i style="background:#ff8a5c"></i><span data-i="far">Far</span></span></div>
+  </div>
+  <div>
+    <label class="tog"><span data-i="labels">Labels</span> <input type="checkbox" id="tLab" checked></label>
+    <label class="tog"><span data-i="lines">Structure lines</span> <input type="checkbox" id="tFil"></label>
+    <label class="tog"><span data-i="rings">Distance rings (25, 50, 100, 150, 200 Mpc)</span> <input type="checkbox" id="tGrid" checked></label>
+    <label class="tog"><span data-i="cine">Cinematic orbit</span> <input type="checkbox" id="tCine" checked></label>
+  </div>
+  <p class="keys" data-i="keyHelp">1 Mpc ≈ 3.26 million light-years. Keys: 1–7 presets · L labels · C cinematic · WASD move · Q/E down/up.</p>
+  <p class="keys">© Midnight Satellite</p>
+</aside>
+
+<style>
+#presets{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+#presets::-webkit-scrollbar{display:none}
+#presets button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:14px;white-space:nowrap}
+#presets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+#presets kbd{font:inherit;color:var(--mute);margin-right:6px;font-size:12px}
+@media(max-width:900px){#presets{justify-content:flex-start}}
+</style>
+<nav id="presets" aria-label="Viewpoints"></nav>
+
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+{
+const $ = id => document.getElementById(id);
+const D2R = Math.PI / 180;
+
+/* ---------- coordinates: galactic (l,b,d) -> supergalactic -> scene (y = SGZ up) ---------- */
+const gVec = (l, b) => [Math.cos(b*D2R)*Math.cos(l*D2R), Math.cos(b*D2R)*Math.sin(l*D2R), Math.sin(b*D2R)];
+const SZ = gVec(47.37, 6.32), SX = gVec(137.37, 0);
+const SY = [SZ[1]*SX[2]-SZ[2]*SX[1], SZ[2]*SX[0]-SZ[0]*SX[2], SZ[0]*SX[1]-SZ[1]*SX[0]];
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+function gal(l, b, d) {
+  const v = gVec(l, b).map(c => c * d);
+  return new THREE.Vector3(dot(v, SX), dot(v, SZ), -dot(v, SY));
+}
+
+/* ---------- named objects (approximate positions; distances in Mpc) ---------- */
+const OBJ = [
+  {n:'Milky Way', l:0, b:0, d:0, k:'galaxy', s:.12, c:'s', t:'Home: a barred spiral about 100,000 light-years across, with a few hundred billion stars.'},
+  {n:'Andromeda (M31)', l:121.17, b:-21.57, d:.78, k:'galaxy', s:.14, c:'s', t:'The nearest large spiral, about 2.5 million light-years away. It is approaching us and should merge with the Milky Way in roughly 4–5 billion years.'},
+  {n:'Triangulum (M33)', l:133.61, b:-31.33, d:.86, k:'galaxy', s:.06, c:'s', t:'The third-largest member of the Local Group, a loose spiral near Andromeda.'},
+  {n:'Large Magellanic Cloud', l:280.47, b:-32.89, d:.05, k:'sat', s:.03, c:'s', t:'A satellite galaxy of the Milky Way, about 160,000 light-years away, easily seen from the southern hemisphere.'},
+  {n:'Small Magellanic Cloud', l:302.81, b:-44.33, d:.062, k:'sat', s:.02, c:'s', t:'A smaller companion of the Large Magellanic Cloud, about 200,000 light-years away.'},
+  {n:'M81', l:142.09, b:40.9, d:3.6, k:'galaxy', s:.1, c:'s', t:'A grand-design spiral that leads the M81 group, about 12 million light-years away.'},
+  {n:'M82 (Cigar)', l:141.41, b:40.57, d:3.6, k:'galaxy', s:.06, c:'s', t:'A starburst galaxy, forming stars rapidly after a close pass by M81.'},
+  {n:'Centaurus A', l:309.52, b:19.42, d:3.8, k:'galaxy', s:.1, c:'e', t:'A giant elliptical with an active black hole and huge radio jets, about 12 million light-years away.'},
+  {n:'Sculptor Galaxy', l:97.37, b:-87.96, d:3.5, k:'galaxy', s:.08, c:'s', t:'NGC 253, a dusty starburst spiral and one of the brightest galaxies in the sky.'},
+  {n:'Southern Pinwheel (M83)', l:314.58, b:31.97, d:4.7, k:'galaxy', s:.08, c:'s', t:'A barred spiral in the Centaurus A group, about 15 million light-years away.'},
+  {n:'Pinwheel (M101)', l:102.04, b:59.77, d:6.9, k:'galaxy', s:.1, c:'s', t:'A large face-on spiral about 21 million light-years away.'},
+  {n:'Sombrero (M104)', l:298.46, b:51.15, d:9.6, k:'galaxy', s:.1, c:'e', t:'A bright galaxy with a dust lane and a huge central bulge, on the edge of the Virgo region.'},
+  {n:'Virgo Cluster', l:283.78, b:74.49, d:16.5, k:'cluster', c:'e', N:1600, sg:2.2, t:'More than a thousand galaxies about 54 million light-years away, at the heart of the Local Supercluster. Its central galaxy, M87, holds the first black hole ever imaged.'},
+  {n:'Fornax Cluster', l:236.72, b:-53.64, d:19, k:'cluster', c:'e', N:350, sg:1.1, t:'A compact cluster about 62 million light-years away, in the southern sky.'},
+  {n:'Hydra Cluster', l:269.6, b:26.5, d:50, k:'cluster', c:'e', N:900, sg:3, t:'Abell 1060, about 160 million light-years away, one of the nearest rich clusters.'},
+  {n:'Centaurus Cluster', l:302.4, b:21.6, d:52, k:'cluster', c:'e', N:1200, sg:3.2, t:'Abell 3526, about 170 million light-years away, part of the Hydra–Centaurus Supercluster.'},
+  {n:'Norma Cluster · Great Attractor', l:325.3, b:-7.3, d:68, k:'cluster', c:'e', N:1700, sg:3.6, t:'Near the Great Attractor, the mass concentration that pulls on the Local Group. It sits behind the Milky Way\'s disc, so it was hard to see until surveys in infrared and X-rays.'},
+  {n:'Perseus Cluster', l:150.57, b:-13.26, d:73, k:'cluster', c:'e', N:2000, sg:4, t:'Abell 426, about 240 million light-years away, in the Perseus–Pisces Supercluster. It is the brightest galaxy cluster in X-rays.'},
+  {n:'Coma Cluster', l:58.1, b:87.96, d:100, k:'cluster', c:'e', N:2600, sg:4.2, t:'More than a thousand galaxies about 320 million light-years away. Fritz Zwicky\'s study of it in 1933 was the first hint of dark matter.'},
+  {n:'Hercules Cluster', l:31.5, b:44.5, d:150, k:'cluster', c:'e', N:1300, sg:4, t:'Abell 2151, about 500 million light-years away, a cluster rich in merging spirals.'},
+  {n:'Shapley Supercluster', l:312, b:30.7, d:200, k:'cluster', c:'e', N:4500, sg:11, t:'The largest concentration of galaxies in the nearby universe, about 650 million light-years away. Its pull adds to the Great Attractor\'s.'},
+  {n:'Local Void', l:45, b:5, d:24, k:'void', R:16, t:'A huge, nearly empty region next to the Local Group. Its approximate position and size here are illustrative.'}
+];
+OBJ.forEach(o => o.p = gal(o.l, o.b, o.d));
+const FR = {
+  'Milky Way': ['Voie lactée', 'Chez nous : une spirale barrée d\'environ 100 000 années-lumière, avec quelques centaines de milliards d\'étoiles.'],
+  'Andromeda (M31)': ['Andromède (M31)', 'La grande spirale la plus proche, à environ 2,5 millions d\'années-lumière. Elle se rapproche de nous et pourrait fusionner avec la Voie lactée dans quelques milliards d\'années.'],
+  'Triangulum (M33)': ['Galaxie du Triangle (M33)', 'Le troisième plus grand membre du Groupe local, une spirale lâche près d\'Andromède.'],
+  'Large Magellanic Cloud': ['Grand Nuage de Magellan', 'Une galaxie satellite de la Voie lactée, à environ 160 000 années-lumière, bien visible depuis l\'hémisphère Sud.'],
+  'Small Magellanic Cloud': ['Petit Nuage de Magellan', 'Un compagnon plus petit du Grand Nuage de Magellan, à environ 200 000 années-lumière.'],
+  'M81': ['M81', 'Une magnifique spirale à la tête du groupe de M81, à environ 12 millions d\'années-lumière.'],
+  'M82 (Cigar)': ['M82 (le Cigare)', 'Une galaxie à flambée d\'étoiles, qui en fabrique à toute vitesse depuis un passage serré près de M81.'],
+  'Centaurus A': ['Centaurus A', 'Une elliptique géante avec un trou noir actif et d\'immenses jets radio, à environ 12 millions d\'années-lumière.'],
+  'Sculptor Galaxy': ['Galaxie du Sculpteur', 'NGC 253, une spirale poussiéreuse à flambée d\'étoiles et l\'une des galaxies les plus brillantes du ciel.'],
+  'Southern Pinwheel (M83)': ['Galaxie du Moulinet austral (M83)', 'Une spirale barrée du groupe de Centaurus A, à environ 15 millions d\'années-lumière.'],
+  'Pinwheel (M101)': ['Galaxie du Moulinet (M101)', 'Une grande spirale vue de face, à environ 21 millions d\'années-lumière.'],
+  'Sombrero (M104)': ['Galaxie du Sombrero (M104)', 'Une galaxie brillante avec une bande de poussière et un énorme bulbe central, au bord de la région de la Vierge.'],
+  'Virgo Cluster': ['Amas de la Vierge', 'Plus d\'un millier de galaxies à environ 54 millions d\'années-lumière, au cœur du Superamas local. Sa galaxie centrale, M87, abrite le premier trou noir jamais photographié.'],
+  'Fornax Cluster': ['Amas du Fourneau', 'Un amas compact à environ 62 millions d\'années-lumière, dans le ciel austral.'],
+  'Hydra Cluster': ['Amas de l\'Hydre', 'Abell 1060, à environ 160 millions d\'années-lumière, l\'un des amas riches les plus proches.'],
+  'Centaurus Cluster': ['Amas du Centaure', 'Abell 3526, à environ 170 millions d\'années-lumière, dans le superamas Hydre–Centaure.'],
+  'Norma Cluster · Great Attractor': ['Amas de la Règle · Grand Attracteur', 'Près du Grand Attracteur, la concentration de masse qui attire le Groupe local. Il est caché derrière le disque de la Voie lactée, d\'où la difficulté à l\'observer avant les relevés en infrarouge et en rayons X.'],
+  'Perseus Cluster': ['Amas de Persée', 'Abell 426, à environ 240 millions d\'années-lumière, dans le superamas Persée–Poissons. C\'est l\'amas de galaxies le plus brillant en rayons X.'],
+  'Coma Cluster': ['Amas de la Chevelure', 'Plus d\'un millier de galaxies à environ 320 millions d\'années-lumière. En l\'étudiant en 1933, Fritz Zwicky a eu le premier indice de la matière noire.'],
+  'Hercules Cluster': ['Amas d\'Hercule', 'Abell 2151, à environ 500 millions d\'années-lumière, un amas riche en spirales en train de fusionner.'],
+  'Shapley Supercluster': ['Superamas de Shapley', 'La plus grande concentration de galaxies de l\'univers proche, à environ 650 millions d\'années-lumière. Son attraction s\'ajoute à celle du Grand Attracteur.'],
+  'Local Void': ['Vide local', 'Une immense région presque vide à côté du Groupe local. Sa position et sa taille sont ici approximatives.']
+};
+OBJ.forEach(o => { o.nf = FR[o.n][0]; o.tf = FR[o.n][1]; });
+
+/* ---------- language ---------- */
+const T = {
+  en: {},
+  fr: { back: '← Space Explorer', h1: 'Notre voisinage cosmique', intro: 'Volez de la Voie lactée jusqu\'au superamas de Shapley, à environ 650 millions d\'années-lumière. Les objets nommés sont à leur position réelle approximative ; les galaxies autour sont générées pour montrer la grande structure, elles ne viennent pas d\'un catalogue.',
+    loading: 'Chargement du moteur 3D…', cam: 'Caméra à', fromMW: 'de la Voie lactée', keysHud: 'glisser pour tourner · molette pour zoomer · ZQSD/AE pour voler', controls: 'Réglages',
+    reach: 'Portée', size: 'Taille des galaxies', glow: 'Éclat', colourBy: 'Couleur selon', type: 'Type', distance: 'Distance', lgC: 'Amas / elliptique', lgF: 'Isolée / spirale',
+    near: 'Proche', mid: 'Moyen', far: 'Lointain', labels: 'Noms', lines: 'Lignes de structure', rings: 'Cercles de distance (25, 50, 100, 150, 200 Mpc)', cine: 'Rotation cinéma',
+    keyHelp: '1 Mpc ≈ 3,26 millions d\'années-lumière. Touches : 1–7 vues · L noms · C cinéma · ZQSD déplacer · A/E descendre/monter.' }
+};
+let lang = 'en';
+try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ss_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en'); } catch (e) { }
+if (lang !== 'fr') lang = 'en';
+const EN = {};
+document.querySelectorAll('[data-i]').forEach(e => EN[e.dataset.i] = e.textContent);
+let selected = null;
+function applyLang(l) {
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = (l === 'fr' && T.fr[e.dataset.i]) || EN[e.dataset.i]);
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  $('back').href = './?lang=' + l;
+  OBJ.forEach(o => { if (o.el) o.el.textContent = l === 'fr' ? o.nf : o.n; });
+  PRESETS.forEach(p => { if (p.el) p.el.lastChild.textContent = l === 'fr' ? p.f : p.n; });
+  if (selected && $('info').classList.contains('on')) select(selected, false);
+  try { localStorage.setItem('ss_lang', l); } catch (e) { }
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.l)));
+const byName = n => OBJ.find(o => o.n.startsWith(n)).p;
+
+/* ---------- generate the galaxy field ---------- */
+let seed = 20261210;
+const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const G = () => Math.sqrt(-2*Math.log(1 - R())) * Math.cos(2*Math.PI*R());
+const WARM = [[1,.86,.62],[1,.74,.48],[1,.93,.8]], COOL = [[.66,.78,1],[.86,.9,1],[.56,.7,1]];
+const pos = [], col = [], col2 = [], size = [], dist = [];
+const VOIDS = [{c: byName('Local Void'), r: 16}];
+for (let i = 0; i < 14; i++) { const d = 60 + R()*160; VOIDS.push({c: gal(R()*360, Math.asin(2*R()-1)/D2R, d), r: 14 + R()*20}); }
+const inVoid = p => VOIDS.some(v => p.distanceTo(v.c) < v.r * (0.75 + 0.25*R()));
+function distCol(d) {
+  const t = Math.min(d / 220, 1), a = [.5,.7,1], m = [1,1,1], b = [1,.54,.36];
+  return t < .5 ? a.map((x, i) => x + (m[i]-x)*t*2) : m.map((x, i) => x + (b[i]-x)*(t-.5)*2);
+}
+function add(p, warm, s) {
+  const pal = warm ? WARM : COOL, c = pal[(R()*3)|0], j = .9 + R()*.2;
+  pos.push(p.x, p.y, p.z); col.push(c[0]*j, c[1]*j, c[2]*j);
+  const d = p.length(); col2.push(...distCol(d)); size.push(s); dist.push(d);
+}
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function blob(center, n, sigma, warmFrac, s0, s1) {
+  for (let i = 0; i < n; i++) {
+    const k = sigma * (0.35 + R()*R()*1.6);
+    add(v3(center.x + G()*k, center.y + G()*k, center.z + G()*k), R() < warmFrac, s0 + R()*(s1 - s0));
+  }
+}
+// named galaxies + clusters
+OBJ.forEach(o => {
+  if (o.k === 'cluster') blob(o.p, o.N, o.sg, .7, .18, .5);
+  else if (o.s) add(o.p, o.c === 'e', o.s * 1.7);
+});
+// local groups and dwarfs
+blob(byName('Milky Way'), 30, .12, .2, .015, .035);
+blob(byName('Andromeda'), 30, .14, .2, .015, .035);
+blob(byName('M81'), 25, .3, .3, .02, .05);
+blob(byName('Centaurus A'), 25, .35, .4, .02, .05);
+blob(byName('Sculptor'), 15, .45, .1, .02, .04);
+// filaments (structure lines)
+const FIL = [['Milky Way','Virgo'],['Virgo','Coma'],['Virgo','Centaurus Cluster'],['Centaurus Cluster','Norma'],['Norma','Shapley'],['Hydra','Centaurus Cluster'],['Norma','Hydra'],['Fornax','Milky Way'],['Fornax','Norma'],['Coma','Hercules'],['Perseus','Milky Way'],['Hercules','Shapley'],['Coma','Perseus']];
+const filPts = [];
+FIL.forEach(([a, b]) => {
+  const A = byName(a), B = byName(b), L = A.distanceTo(B), n = Math.round(L * 22);
+  filPts.push(A.x, A.y, A.z, B.x, B.y, B.z);
+  for (let i = 0; i < n; i++) {
+    const t = R(), w = 1.2 + 2.2*Math.sin(Math.PI*t), p = A.clone().lerp(B, t);
+    p.add(v3(G()*w, G()*w, G()*w));
+    if (p.length() > 4) add(p, R() < .35, .1 + R()*.15);
+  }
+});
+// Local Supercluster sheet (flattened toward the supergalactic plane)
+const mid = byName('Virgo').clone().multiplyScalar(.45);
+for (let i = 0; i < 3200; i++) {
+  const r = 32*Math.sqrt(R()), a = R()*Math.PI*2;
+  const p = v3(mid.x + Math.cos(a)*r, G()*2.2, mid.z + Math.sin(a)*r);
+  if (p.length() > 5 && !inVoid(p)) add(p, R() < .2, .07 + R()*.12);
+}
+// field galaxies with voids carved out
+for (let i = 0; i < 15000; i++) {
+  const r = 5 + 230*Math.cbrt(R()), u = 2*R() - 1, a = R()*Math.PI*2, q = Math.sqrt(1 - u*u);
+  const p = v3(q*Math.cos(a)*r, u*r, q*Math.sin(a)*r);
+  if (!inVoid(p)) add(p, R() < .15, .1 + R()*.18);
+}
+
+/* ---------- renderer ---------- */
+const stage = $('stage');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({antialias: true}); }
+catch (e) { $('loading').textContent = 'This map needs WebGL, which this browser or device has turned off.'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+stage.appendChild(renderer.domElement);
+$('loading').remove();
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(55, innerWidth/innerHeight, .001, 5000);
+camera.position.set(260, 190, 300);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .06;
+controls.minDistance = .03; controls.maxDistance = 900;
+controls.autoRotate = true; controls.autoRotateSpeed = .35;
+
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+geo.setAttribute('aColor', new THREE.Float32BufferAttribute(col, 3));
+geo.setAttribute('aColor2', new THREE.Float32BufferAttribute(col2, 3));
+geo.setAttribute('aSize', new THREE.Float32BufferAttribute(size, 1));
+geo.setAttribute('aDist', new THREE.Float32BufferAttribute(dist, 1));
+const U = {uSize:{value:1}, uMax:{value:250}, uPR:{value:renderer.getPixelRatio()}, uMode:{value:0}, uBright:{value:1}};
+const mat = new THREE.ShaderMaterial({
+  uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `attribute float aSize; attribute float aDist; attribute vec3 aColor; attribute vec3 aColor2;
+    uniform float uSize, uMax, uPR, uMode; varying vec3 vC; varying float vA;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;
+      float vis = 1.0 - smoothstep(uMax - 1.0, uMax, aDist);
+      float s = aSize * uSize * uPR * (300.0 / max(-mv.z, 0.0001));
+      float mn = 1.4 * uPR;
+      gl_PointSize = clamp(max(s, mn), 0.0, 56.0 * uPR) * step(0.001, vis);
+      vA = vis * clamp(s / mn, 0.18, 1.0);
+      vC = mix(aColor, aColor2, uMode); }`,
+  fragmentShader: `uniform float uBright; varying vec3 vC; varying float vA;
+    void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard;
+      float a = exp(-r*r*5.0) + 0.7*exp(-r*r*40.0);
+      gl_FragColor = vec4(vC * a * vA * uBright, 1.0); }`
+});
+scene.add(new THREE.Points(geo, mat));
+
+const filGeo = new THREE.BufferGeometry();
+filGeo.setAttribute('position', new THREE.Float32BufferAttribute(filPts, 3));
+const fil = new THREE.LineSegments(filGeo, new THREE.LineBasicMaterial({color: 0xffc46b, transparent: true, opacity: .22, depthWrite: false}));
+fil.visible = false; scene.add(fil);
+
+const grid = new THREE.Group();
+[25, 50, 100, 150, 200].forEach(r => {
+  const pts = []; for (let i = 0; i <= 128; i++) { const a = i/128*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(a)*r, 0, Math.sin(a)*r)); }
+  grid.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color: 0x8fb3ff, transparent: true, opacity: .12, depthWrite: false})));
+});
+scene.add(grid);
+
+/* ---------- labels ---------- */
+const labWrap = $('labels');
+OBJ.forEach(o => {
+  const b = document.createElement('button');
+  b.className = 'lab ' + (o.k === 'cluster' ? 'cluster' : o.k === 'void' ? 'void' : 'galaxy');
+  b.textContent = o.n; b.addEventListener('click', () => select(o, true));
+  labWrap.appendChild(b); o.el = b;
+});
+let showLabels = true;
+const tmp = new THREE.Vector3();
+function placeLabels() {
+  const w = innerWidth, h = innerHeight;
+  OBJ.forEach(o => {
+    let on = showLabels && o.d <= U.uMax.value.valueOf() + .01;
+    if (on) {
+      const cd = camera.position.distanceTo(o.p);
+      if (o.k === 'galaxy') on = cd < 45; else if (o.k === 'sat') on = cd < 1; else if (o.k === 'void') on = cd < 160;
+    }
+    if (on) { tmp.copy(o.p).project(camera); on = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1; }
+    o.el.style.display = on ? '' : 'none';
+    if (on) o.el.style.transform = `translate(${((tmp.x + 1)/2*w - 9).toFixed(1)}px,${((1 - tmp.y)/2*h - 14).toFixed(1)}px)`;
+  });
+}
+
+/* ---------- camera flights ---------- */
+let flight = null;
+function flyTo(target, distance, dir) {
+  const d = dir ? dir.clone().normalize() : camera.position.clone().sub(controls.target).normalize();
+  flight = {t0: performance.now(), dur: 2600, fromP: camera.position.clone(), fromT: controls.target.clone(), toT: target.clone(), toP: target.clone().add(d.multiplyScalar(distance))};
+}
+const ease = t => t < .5 ? 4*t*t*t : 1 - (-2*t + 2)**3 / 2;
+function select(o, fly) {
+  selected = o; const fr = lang === 'fr';
+  $('iName').textContent = fr ? o.nf : o.n;
+  const mly = o.d * 3.262, num = (v, k) => fr ? v.toFixed(k).replace('.', ',') : v.toFixed(k);
+  const ly = mly < 1 ? (fr ? `${num(mly*1000, 0)} mille années-lumière` : `${num(mly*1000, 0)} thousand light-years`) : (fr ? `${num(mly, mly < 10 ? 1 : 0)} millions d'années-lumière` : `${num(mly, mly < 10 ? 1 : 0)} million light-years`);
+  $('iMeta').textContent = o.d === 0 ? (fr ? 'Vous êtes ici' : 'You are here') : `${o.d < 1 ? num(o.d*1000, 0) + ' kpc' : num(o.d, 1) + ' Mpc'} · ${fr ? 'environ' : 'about'} ${ly}`;
+  $('iText').textContent = fr ? o.tf : o.t;
+  $('info').classList.add('on');
+  if (fly) flyTo(o.p, o.k === 'cluster' ? o.sg*9 : o.k === 'void' ? 55 : o.k === 'sat' ? .25 : .9);
+}
+$('infoX').addEventListener('click', () => $('info').classList.remove('on'));
+
+const PRESETS = [
+  {f:'Groupe local', n:'Local Group', o:'Andromeda', t:() => byName('Andromeda').clone().multiplyScalar(.5), d:2.6, dir:v3(.4,.55,.7)},
+  {f:'Groupes proches', n:'Nearby groups', o:'Centaurus A', t:() => v3(0,0,0), d:16, dir:v3(.6,.5,.6)},
+  {f:'Amas de la Vierge', n:'Virgo Cluster', o:'Virgo', t:() => byName('Virgo'), d:32, dir:v3(-.3,.45,.85)},
+  {f:'Grand Attracteur', n:'Great Attractor', o:'Norma', t:() => byName('Norma').clone().multiplyScalar(.5), d:130, dir:v3(.5,.6,-.6)},
+  {f:'Chevelure et Persée', n:'Coma & Perseus', o:'Coma', t:() => byName('Coma').clone().add(byName('Perseus')).multiplyScalar(.5), d:150, dir:v3(-.6,.5,.6)},
+  {f:'Superamas de Shapley', n:'Shapley Supercluster', o:'Shapley', t:() => byName('Shapley'), d:110, dir:v3(.3,.5,.8)},
+  {f:'Vue d\'ensemble', n:'Overview', o:null, t:() => v3(0,0,0), d:470, dir:v3(.6,.42,.68)}
+];
+const pWrap = $('presets');
+PRESETS.forEach((p, i) => {
+  const b = document.createElement('button'); b.className = 'card';
+  b.innerHTML = `<kbd>${i + 1}</kbd>`; b.append(p.n);
+  b.addEventListener('click', () => goPreset(i)); pWrap.appendChild(b); p.el = b;
+});
+function goPreset(i) {
+  const p = PRESETS[i];
+  PRESETS.forEach((q, j) => q.el.setAttribute('aria-pressed', j === i));
+  flyTo(p.t(), p.d, p.dir);
+  if (p.o) select(OBJ.find(o => o.n.startsWith(p.o)), false); else $('info').classList.remove('on');
+}
+
+/* ---------- controls ---------- */
+const fmt = {reach: v => v + ' Mpc', size: v => (+v).toFixed(1) + '×', glow: v => (+v).toFixed(1) + '×'};
+[['reach','oReach',v => U.uMax.value = +v], ['size','oSize',v => U.uSize.value = +v], ['glow','oGlow',v => U.uBright.value = +v]].forEach(([id, out, fn]) => {
+  $(id).addEventListener('input', e => { fn(e.target.value); $(out).textContent = fmt[id](e.target.value); });
+});
+function setMode(m) {
+  U.uMode.value = m;
+  $('mType').setAttribute('aria-pressed', m === 0); $('mDist').setAttribute('aria-pressed', m === 1);
+  $('legType').hidden = m === 1; $('legDist').hidden = m === 0;
+}
+$('mType').addEventListener('click', () => setMode(0));
+$('mDist').addEventListener('click', () => setMode(1));
+$('tLab').addEventListener('change', e => showLabels = e.target.checked);
+$('tFil').addEventListener('change', e => fil.visible = e.target.checked);
+$('tGrid').addEventListener('change', e => grid.visible = e.target.checked);
+$('tCine').addEventListener('change', e => controls.autoRotate = e.target.checked);
+$('panelBtn').addEventListener('click', () => { const o = $('panel').classList.toggle('open'); $('panelBtn').setAttribute('aria-expanded', o); });
+
+const keys = new Set();
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey) return;
+  const k0 = e.key.toLowerCase(), k = lang === 'fr' ? ({z:'w', q:'a', a:'q'}[k0] || k0) : k0;
+  if (k >= '1' && k <= '7') goPreset(+k - 1);
+  else if (k === 'l') { $('tLab').click(); }
+  else if (k === 'c') { $('tCine').click(); }
+  else if ('wasdqe'.includes(k) && k.length === 1) { keys.add(k); flight = null; }
+});
+addEventListener('keyup', e => { const k0 = e.key.toLowerCase(); keys.delete(lang === 'fr' ? ({z:'w', q:'a', a:'q'}[k0] || k0) : k0); });
+addEventListener('blur', () => keys.clear());
+renderer.domElement.addEventListener('pointerdown', () => flight = null);
+addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+/* ---------- loop ---------- */
+const fwd = new THREE.Vector3(), right = new THREE.Vector3(), mv = new THREE.Vector3();
+let last = performance.now(), hudT = 0;
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .1); last = now;
+  if (flight) {
+    const t = Math.min((now - flight.t0) / flight.dur, 1), e = ease(t);
+    camera.position.lerpVectors(flight.fromP, flight.toP, e);
+    controls.target.lerpVectors(flight.fromT, flight.toT, e);
+    if (t >= 1) flight = null;
+  }
+  if (keys.size) {
+    camera.getWorldDirection(fwd); right.crossVectors(fwd, camera.up).normalize();
+    const sp = Math.max(camera.position.distanceTo(controls.target), .05) * .9 * dt;
+    mv.set(0, 0, 0);
+    if (keys.has('w')) mv.addScaledVector(fwd, sp); if (keys.has('s')) mv.addScaledVector(fwd, -sp);
+    if (keys.has('d')) mv.addScaledVector(right, sp); if (keys.has('a')) mv.addScaledVector(right, -sp);
+    if (keys.has('e')) mv.y += sp; if (keys.has('q')) mv.y -= sp;
+    camera.position.add(mv); controls.target.add(mv);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  placeLabels();
+  if (now - hudT > 200) {
+    hudT = now; const d = camera.position.length();
+    const fr = lang === 'fr', ds = d < 10 ? d.toFixed(1) : d.toFixed(0);
+    $('hDist').textContent = d < 1 ? `${(d*1000).toFixed(0)} kpc (${(d*3262).toFixed(0)} ${fr ? 'mille al' : 'thousand ly'})` : `${fr ? ds.replace('.', ',') : ds} Mpc (${(d*3.262).toFixed(0)} ${fr ? 'millions d\'al' : 'million ly'})`;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+applyLang(lang);
+setTimeout(() => goPreset(6), 300);
+}
+</script>
+</body>
+</html>

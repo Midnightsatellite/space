@@ -179,11 +179,14 @@ globular({ key: 'M4', name: 'M4', ra: 245.897, dec: -26.526, ly: 6000, R: 6, n: 
   const og = document.createElement('optgroup'); og.label = '🌌 Our galactic neighbourhood';
   const after = [...focusSel.querySelectorAll('optgroup')].find(g => g.label === 'Galaxies');
   after ? after.before(og) : focusSel.appendChild(og);
-  for (const [k, t] of [['LocalGroup', 'The Local Group (our neighbours)'], ['Collision', '💥 Milky Way meets Andromeda'], ['GaiaMap', "✨ Gaia's map of the Milky Way"], ['SgrDwarf', 'Sagittarius Dwarf (being swallowed)'],
+  for (const [k, t] of [['GalaxyMap', '🗺️ 3D galaxy map (out to 650 million ly)'], ['LocalGroup', 'The Local Group (our neighbours)'], ['Collision', '💥 Milky Way meets Andromeda'], ['GaiaMap', "✨ Gaia's map of the Milky Way"], ['SgrDwarf', 'Sagittarius Dwarf (being swallowed)'],
     ['OmegaCen', 'Omega Centauri'], ['M13', 'M13 (Hercules Cluster)'], ['Tuc47', '47 Tucanae'], ['M4', 'M4']]) {
     const o = document.createElement('option'); o.value = k; o.textContent = t; og.appendChild(o);
   }
 }
+
+// ---------- the 3D galaxy map (its own page) ----------
+special.GalaxyMap = () => { location.href = 'galaxies.html?lang=' + (SS.lang || 'en'); };
 
 // ---------- One Fact cards ----------
 {
@@ -200,7 +203,7 @@ globular({ key: 'M4', name: 'M4', ra: 245.897, dec: -26.526, ly: 6000, R: 6, n: 
 }
 
 // ---------- French ----------
-const _U = { '🌌 Our galactic neighbourhood': '🌌 Notre voisinage galactique', 'The Local Group (our neighbours)': 'Le Groupe local (nos voisines)', '💥 Milky Way meets Andromeda': '💥 La Voie lactée rencontre Andromède',
+const _U = { '🌌 Our galactic neighbourhood': '🌌 Notre voisinage galactique', '🗺️ 3D galaxy map (out to 650 million ly)': '🗺️ Carte 3D des galaxies (jusqu\'à 650 millions d\'al)', 'The Local Group (our neighbours)': 'Le Groupe local (nos voisines)', '💥 Milky Way meets Andromeda': '💥 La Voie lactée rencontre Andromède',
     "✨ Gaia's map of the Milky Way": '✨ La Voie lactée vue par Gaia', 'Sagittarius Dwarf (being swallowed)': 'Naine du Sagittaire (en train d\'être avalée)',
     '☀ The Milky Way (you are here)': '☀ La Voie lactée (vous êtes ici)', '2.5 million light-years': "2,5 millions d'années-lumière", 'Milky Way': 'Voie lactée', 'Milkomeda?': 'Lactomède ?',
     'Sagittarius stream': 'Courant du Sagittaire', 'Gaia–Enceladus debris': 'Débris de Gaia–Encelade', 'Sagittarius Dwarf': 'Naine du Sagittaire' };
