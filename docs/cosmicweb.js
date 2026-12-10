@@ -6,7 +6,7 @@
 // The more technical stand-alone version lives in galaxies.html.
 // =====================================================================
 import * as THREE from 'three';
-import { galaxySprites, pickGalaxies, clusterShape } from './galaxyart.js?v=1';
+import { galaxySprites, pickGalaxies, clusterShape, weaveWeb } from './galaxyart.js?v=2';
 const SS = window.SS;
 const { scene, camera, bodies, sim, focusSel, renderer } = SS;
 const { info, deepLabel } = SS.cosmos;
@@ -65,7 +65,7 @@ const G = () => Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R());
 const WARM = [[1, .8, .42], [1, .58, .3], [1, .48, .62], [1, .9, .62], [1, .68, .5]], COOL = [[.42, .68, 1], [.5, .95, 1], [.7, .55, 1], [.85, .9, 1], [.4, .82, .95]], FILC = [[.35, .95, .9], [.85, .5, 1], [.55, .7, 1], [1, .55, .8]];
 const pos = [], col = [], size = [], FIELD = [];
 const VOIDS = [{ c: byKey('CW_LocalVoid'), r: 16 }];
-for (let i = 0; i < 14; i++) VOIDS.push({ c: gal(R() * 360, Math.asin(2 * R() - 1) / D2R, 60 + R() * 160), r: 14 + R() * 20 });
+for (let i = 0; i < 26; i++) VOIDS.push({ c: gal(R() * 360, Math.asin(2 * R() - 1) / D2R, 30 + R() * 180), r: 12 + R() * 16 });
 const inVoid = p => VOIDS.some(v => p.distanceTo(v.c) < v.r * (0.75 + 0.25 * R()));
 function add(p, pal, s) { const c = pal[(R() * pal.length) | 0], j = .9 + R() * .2; pos.push(p.x * K, p.y * K, p.z * K); col.push(c[0] * j, c[1] * j, c[2] * j); size.push(s); }
 function blob(c, n, sigma, warmFrac, s0, s1, shape) {
@@ -77,13 +77,12 @@ blob(byKey('CW_MilkyWay'), 30, .12, .2, .015, .035); blob(byKey('CW_Andromeda'),
 blob(byKey('CW_M81'), 25, .3, .3, .03, .08); blob(byKey('CW_CenA'), 25, .35, .4, .03, .08);
 const FIL = [['CW_MilkyWay', 'CW_Virgo'], ['CW_Virgo', 'CW_Coma'], ['CW_Virgo', 'CW_Centaurus'], ['CW_Centaurus', 'CW_Norma'], ['CW_Norma', 'CW_Shapley'], ['CW_Hydra', 'CW_Centaurus'], ['CW_Norma', 'CW_Hydra'],
   ['CW_Fornax', 'CW_MilkyWay'], ['CW_Fornax', 'CW_Norma'], ['CW_Coma', 'CW_Hercules'], ['CW_Perseus', 'CW_MilkyWay'], ['CW_Hercules', 'CW_Shapley'], ['CW_Coma', 'CW_Perseus']];
-FIL.forEach(([a, b]) => {
-  const A = byKey(a), B = byKey(b), n = Math.round(A.distanceTo(B) * 22);
-  for (let i = 0; i < n; i++) { const t = R(), w = 1.2 + 2.2 * Math.sin(Math.PI * t), p = A.clone().lerp(B, t).add(V(G() * w, G() * w, G() * w)); if (p.length() > 4) add(p, R() < .3 ? WARM : R() < .5 ? FILC : COOL, .1 + R() * .15); }
-});
+// the web itself: small groups, curved filaments between neighbours, and thin walls around the voids
+{ const KIND = { warm: WARM, cool: COOL, fil: FILC };
+  weaveWeb({ R, G, main: OBJ.filter(o => o.kind === 'cluster' || o.key === 'CW_MilkyWay').map(o => o.p), voids: VOIDS, inVoid, add: (p, k, sz) => add(p, KIND[k], sz) }); }
 { const mid = byKey('CW_Virgo').clone().multiplyScalar(.45);   // the flattened Local Supercluster
   for (let i = 0; i < 3200; i++) { const r = 32 * Math.sqrt(R()), a = R() * Math.PI * 2, p = V(mid.x + Math.cos(a) * r, G() * 2.2, mid.z + Math.sin(a) * r); if (p.length() > 5 && !inVoid(p)) add(p, R() < .2 ? WARM : COOL, .07 + R() * .12); } }
-for (let i = 0; i < 15000; i++) {   // field galaxies, with voids carved out
+for (let i = 0; i < 6000; i++) {   // field galaxies, with voids carved out
   const r = 5 + 230 * Math.cbrt(R()), u = 2 * R() - 1, a = R() * Math.PI * 2, q = Math.sqrt(1 - u * u), p = V(q * Math.cos(a) * r, u * r, q * Math.sin(a) * r);
   if (!inVoid(p)) { add(p, R() < .15 ? WARM : COOL, .1 + R() * .18); if (r < 90 && FIELD.length < 450) FIELD.push(p); }
 }

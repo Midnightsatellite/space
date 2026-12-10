@@ -98,3 +98,43 @@ export function clusterShape(rand) {
   const e = new THREE.Euler(rand() * 6.28, rand() * 6.28, rand() * 6.28), ax = new THREE.Vector3(1, .6 + .3 * rand(), .4 + .3 * rand());
   return v => v.multiply(ax).applyEuler(e);
 }
+
+// ---------- the cosmic web: curved filaments, small groups and void walls, so the map reads as one connected foam ----------
+// R: random 0..1, G: gaussian; main: [Vector3 in Mpc] (big clusters); voids: [{c, r}]; add(p, kind, size) with kind 'warm' | 'cool' | 'fil'
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function curved(A, B, R, G, add, density, width, warmFrac) {
+  const L = A.distanceTo(B), mid = A.clone().lerp(B, .5).add(V3(G(), G(), G()).multiplyScalar(L * .16)), n = Math.round(L * density);
+  for (let i = 0; i < n; i++) {
+    const t = R(), u = 1 - t, p = A.clone().multiplyScalar(u * u).addScaledVector(mid, 2 * u * t).addScaledVector(B, t * t);
+    const w = width * (.6 + Math.sin(Math.PI * t));
+    p.add(V3(G() * w, G() * w, G() * w));
+    if (p.length() > 4) add(p, R() < warmFrac ? 'warm' : R() < .45 ? 'fil' : 'cool', .1 + R() * .15);
+  }
+}
+export function weaveWeb({ R, G, main, voids, add, inVoid }) {
+  // small groups scattered through space (not inside voids)
+  const nodes = main.map(p => ({ p, big: true }));
+  for (let tries = 0; nodes.length < main.length + 80 && tries < 4000; tries++) {
+    const r = 12 + 215 * Math.cbrt(R()), u = 2 * R() - 1, a = R() * 6.283, q = Math.sqrt(1 - u * u), p = V3(q * Math.cos(a) * r, u * r, q * Math.sin(a) * r);
+    if (inVoid(p) || nodes.some(n => n.p.distanceTo(p) < 14)) continue;
+    nodes.push({ p, big: false });
+    const k = 1 + R() * 1.4, m = 15 + (R() * 45 | 0);
+    for (let i = 0; i < m; i++) add(p.clone().add(V3(G() * k, G() * k, G() * k)), R() < .45 ? 'warm' : 'cool', .12 + R() * .22);
+  }
+  // link every node to its nearest neighbours with gently curved filaments
+  const seen = new Set();
+  nodes.forEach((a, i) => {
+    nodes.map((b, j) => [j, a.p.distanceTo(b.p)]).filter(([j]) => j !== i).sort((x, y) => x[1] - y[1]).slice(0, a.big ? 4 : 3).forEach(([j, d]) => {
+      const key = i < j ? i + '-' + j : j + '-' + i; if (seen.has(key) || d > 95) return; seen.add(key);
+      const big = a.big && nodes[j].big;
+      curved(a.p, nodes[j].p, R, G, add, big ? 18 : 7, big ? 2 : 1.1, big ? .3 : .2);
+    });
+  });
+  // thin walls of galaxies on the surfaces of the voids: the "foam"
+  for (let i = 0; i < 9000; i++) {
+    const v = voids[(R() * voids.length) | 0], u = 2 * R() - 1, a = R() * 6.283, q = Math.sqrt(1 - u * u);
+    const p = v.c.clone().add(V3(q * Math.cos(a), u, q * Math.sin(a)).multiplyScalar(v.r * (1 + G() * .07)));
+    const d = p.length(); if (d < 5 || d > 235) continue;
+    add(p, R() < .15 ? 'warm' : R() < .45 ? 'fil' : 'cool', .08 + R() * .14);
+  }
+}
