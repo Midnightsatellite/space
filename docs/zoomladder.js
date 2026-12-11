@@ -30,12 +30,42 @@ bodies.ZL_LG = { obj: lgAnchor, radius: 150, view: 700, selfLit: true };
 const wrap = hold => { const w = new THREE.Group(); scene.add(w); w.add(hold); return w; };
 const ISLANDS = [{ c: C1, w: wrap(mwHold) }, { c: C2, w: wrap(lgHold) }, { c: C3, w: wrap(cwHold) }, { c: CC, w: wrap(collHold) }];
 const CENTRES = [V(0, 0, 0), C1, C2, C3, CC];
+// the Solar System and everything around it (stars, nebulae, nearby galaxies) is the "home" map:
+// gather it in one group so it can be hidden too. Lights, the sky and things that follow the camera stay put.
+const home = new THREE.Group(); scene.add(home);
+const keep = new Set([home, ...ISLANDS.map(s => s.w)]);
+function sweep() {
+  for (const c of [...scene.children]) {
+    if (keep.has(c)) continue;
+    if (c.geometry && !c.geometry.boundingSphere) c.geometry.computeBoundingSphere?.();
+    if (c.isLight || c.isCamera || (c.geometry?.boundingSphere?.radius || 0) > 5000 || (c.isLine && c.material?.isLineDashedMaterial)
+      || c.position.distanceTo(camera.position) < 1 || c.position.length() > 6000) { keep.add(c); continue; }
+    home.add(c);
+  }
+}
+sweep();
+// labels ignore hidden parents, so switch the labels of a hidden map off as well (on a spare layer the camera never sees)
+function labels(group, on) {
+  group.traverse(o => {
+    if (!o.isCSS2DObject) return;
+    if (!on) { if (o.userData.zlMask === undefined) o.userData.zlMask = o.layers.mask; o.layers.set(7); }
+    else if (o.userData.zlMask !== undefined) { o.layers.mask = o.userData.zlMask; delete o.userData.zlMask; }
+  });
+}
+const AREAS = [{ w: home }, ...ISLANDS];
 const nearest = p => { let best = 0, bd = Infinity; CENTRES.forEach((c, i) => { const d = p.distanceTo(c); if (d < bd) { bd = d; best = i; } }); return best; };
 const fp = V();
+let frame = 0;
 sim.push(() => {
+  sweep();
   const camL = nearest(camera.position), k = SS.getFocus(), B = bodies[k];
   const focL = B ? nearest(B.obj.getWorldPosition(fp)) : 0;
-  ISLANDS.forEach((s, i) => { s.w.visible = camL === i + 1 || focL === i + 1; });
+  frame++;
+  AREAS.forEach((s, i) => {
+    const on = camL === i || focL === i;
+    if (on !== s.on || (!on && frame % 60 === 0)) labels(s.w, on);   // re-check now and then for labels added later
+    s.on = on; s.w.visible = on;
+  });
 });
 
 // ---------- caption + quick fade at each hand-over ----------
@@ -73,6 +103,12 @@ function jump(key, target, dist, level, out) {
   cool = performance.now() + 700;
 }
 
+// click a "you are here" label: fly in close, then drop into the smaller map
+const diveAnchor = new THREE.Object3D(); cwHold.add(diveAnchor);
+bodies.ZL_SSin = { obj: sunObj, radius: 10, view: 70, selfLit: true };
+bodies.ZL_MWin = { obj: lgAnchor, radius: 80, view: 330, selfLit: true };
+bodies.ZL_LGin = { obj: diveAnchor, radius: 6, view: 24, selfLit: true };
+
 // only react to the user's own zooming (mouse wheel, trackpad, pinch), never to menu flights
 let lastZoom = 0, cool = 0;
 const el = renderer.domElement;
@@ -83,15 +119,20 @@ const S12 = 10, S23 = 2935.4 / 12;      // how many units of the smaller map mak
 const tg = V(), sunW = V();
 sim.push(() => {
   const now = performance.now();
-  if (now - lastZoom > 700 || now < cool || SS.cameraOverride) return;
+  if (now < cool || SS.cameraOverride) return;
   tg.copy(controls.target);
   const d = camera.position.distanceTo(tg);
   const L = nearest(camera.position);
   sunObj.getWorldPosition(sunW);
+  const f = SS.getFocus();   // a dive from a label click, once the flight has arrived
+  if (f === 'ZL_SSin' && tg.distanceTo(sunW) < 3 && d < 90) return jump('overview', V(0, 0, 0), 450, 0, false);
+  if (f === 'ZL_MWin' && tg.distanceTo(C2) < 6 && d < 420) return jump('ZL_Sun', sunW.clone(), 3200, 1, false);
+  if (f === 'ZL_LGin' && tg.distanceTo(C3) < 2 && d < 30) return jump('ZL_LG', C2.clone(), 5200, 2, false);
+  if (now - lastZoom > 700) return;
   if (L === 0) {                                   // Solar System: zoom out far enough and the Milky Way appears around the Sun
     if (tg.length() < 2500 && camera.position.length() > 5200) jump('ZL_Sun', sunW.clone(), Math.min(Math.max(camera.position.length() / 5.8, 700), 1600), 1, true);
   } else if (L === 1) {
-    if (tg.distanceTo(sunW) < 90 && d < 110) jump('overview', V(0, 0, 0), Math.max(d * 20, 1200), 0, false);
+    if (tg.distanceTo(sunW) < 90 && d < 110) jump('overview', V(0, 0, 0), Math.max(d * 6, 420), 0, false);
     else if (camera.position.distanceTo(C1) > 6800) jump('ZL_LG', C2.clone(), camera.position.distanceTo(C1) / S12, 2, true);
   } else if (L === 2) {
     if (tg.distanceTo(C2) < 300 && d < 420) jump('ZL_Sun', sunW.clone(), d * S12, 1, false);   // aim at the Sun, so zooming in leads home
@@ -107,11 +148,15 @@ info('ZL_Sun', 'You are here: the Sun in the Milky Way', 'Our place in the galax
   'Every star you saw around the Solar System is a close neighbour inside this small patch of the Milky Way. Keep zooming out to see our galaxy among its neighbours, or zoom back in to return to the planets.');
 info('ZL_LG', 'The Local Group', 'Our neighbourhood of galaxies', 'about 10 million light-years across',
   'The Milky Way, Andromeda and dozens of small galaxies. Keep zooming out to see the Local Group inside the cosmic web, or zoom in to go back to the Milky Way.');
+info('ZL_SSin', 'The Sun', 'Our star', 'right here', 'Zooming into the Solar System…');
+info('ZL_MWin', 'The Milky Way', 'Our galaxy', 'right here', 'Zooming into our galaxy…');
+info('ZL_LGin', 'The Local Group', 'Our neighbourhood of galaxies', 'right here', 'Zooming into the Local Group…');
 SS.i18nAdd?.({
   name: { 'You are here: the Sun in the Milky Way': 'Vous êtes ici : le Soleil dans la Voie lactée', 'The Local Group': 'Le Groupe local' },
   cat: { 'Our place in the galaxy': 'Notre place dans la galaxie' },
   dist: { 'about 26,700 light-years from the centre': 'à environ 26 700 années-lumière du centre' },
   fact: {
+    ZL_SSin: 'On zoome vers le Système solaire…', ZL_MWin: 'On zoome dans notre galaxie…', ZL_LGin: 'On zoome dans le Groupe local…',
     ZL_Sun: 'Toutes les étoiles vues autour du Système solaire sont de proches voisines dans ce petit coin de la Voie lactée. Continuez à dézoomer pour voir notre galaxie parmi ses voisines, ou zoomez pour revenir aux planètes.',
     ZL_LG: 'La Voie lactée, Andromède et des dizaines de petites galaxies. Continuez à dézoomer pour voir le Groupe local dans la toile cosmique, ou zoomez pour revenir à la Voie lactée.',
   },

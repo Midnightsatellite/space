@@ -29,7 +29,7 @@ const mark = (parent, text, pos, key, cls = 'gal') => { const o = new THREE.Obje
   const mw = spiral(150, 81, 0.4, 0); hold.add(mw);
   const ring = new THREE.Mesh(new THREE.RingGeometry(185, 200, 64), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.8, side: THREE.DoubleSide, depthWrite: false })); ring.rotation.x = -Math.PI / 2 + 0.4; hold.add(ring);
   sim.push((dt, t) => ring.scale.setScalar(1 + 0.12 * Math.sin(t * 2.5)));
-  mark(hold, '☀ The Milky Way (you are here)', V(0, 210, 0), 'LocalGroup', 'star');
+  mark(hold, '☀ The Milky Way (you are here)', V(0, 210, 0), 'ZL_MWin', 'star');   // click: zoom into our galaxy
   const MEM = [ // name, RA, Dec, million light-years, kind, size
     ['Andromeda', 10.68, 41.27, 2.5, 'spiral', 220], ['Triangulum', 23.46, 30.66, 2.73, 'spiral', 90],
     ['Large Magellanic Cloud', 80.89, -69.76, 0.16, 'blob', 40], ['Small Magellanic Cloud', 13.19, -72.83, 0.20, 'blob', 26],

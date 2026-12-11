@@ -213,7 +213,7 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
   const ring = new THREE.Mesh(new THREE.RingGeometry(R * 0.035, R * 0.045, 48), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false }));
   ring.rotation.x = -Math.PI / 2; sun.add(ring); sun.add(glowSprite(R * 0.06, 'rgba(255,230,150,1)', 'rgba(0,0,0,0)', 1));
   sim.push((dt, t) => { ring.scale.setScalar(1 + 0.25 * Math.sin(t * 3)); });
-  addLabel(sun, '☀ You are here', R * 0.04, 'MilkyWay', 'star');
+  addLabel(sun, '☀ You are here', R * 0.04, 'ZL_SSin', 'star');   // click: zoom into the Solar System
   bodies.MilkyWay = { obj: hold, radius: R, view: R * 2.6, selfLit: true, dir: () => V(0.15, 0.95, 0.35).normalize() };
   info('MilkyWay', 'The Milky Way: where are we?', 'Our galaxy', 'about 100,000 light-years across',
     'Our Sun is one of 100–400 billion stars, about 26,700 light-years from the centre, in a small spur between two big spiral arms. It takes about 230 million years to go once around the galaxy: the last time we were here, the first dinosaurs were appearing.');
