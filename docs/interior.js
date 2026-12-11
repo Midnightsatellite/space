@@ -382,3 +382,9 @@ function addBtn(key) {
     .observe(document.getElementById('info'), { childList: true });
 }
 SS.interior = { W, show, close, isOpen: () => !!open, state: () => open, clock: null };
+// links like ?go=Jupiter&inside=1 (from the planet pages) open the inside view once the camera has arrived
+{ const q = new URLSearchParams(location.search), k = q.get('go');
+  if (q.get('inside') === '1' && k && W[k]) { let n = 0; const t = setInterval(() => { n++;
+    const c = SS.bodies[k] && SS.bodies[k].obj.getWorldPosition(new THREE.Vector3());
+    if (SS.getFocus?.() === k && c && camera.position.distanceTo(c) < SS.bodies[k].radius * 14) { clearInterval(t); setTimeout(() => show(k), 600); }
+    else if (n > 60) clearInterval(t); }, 500); } }

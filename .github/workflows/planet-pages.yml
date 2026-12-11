@@ -1,0 +1,24 @@
+name: Planet pages and sitemap
+# Rebuilds the planet pages (docs/planets/) and docs/sitemap.xml whenever the facts in the app change,
+# so the pages Google sees always match Space Explorer.
+on:
+  push:
+    branches: [main]
+    paths: ['docs/planetinfo.js', 'docs/interior.js', 'scripts/make_planet_pages.mjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/make_planet_pages.mjs
+      - name: Save if something changed
+        run: |
+          git config user.name "pages-bot"
+          git config user.email "pages-bot@users.noreply.github.com"
+          git add docs/planets docs/sitemap.xml
+          git diff --cached --quiet || (git commit -m "Rebuild planet pages and sitemap" && git push)
