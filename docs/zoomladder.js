@@ -178,6 +178,30 @@ sim.push(() => {   // grey out a button at either end of the ladder, and keep th
   bar.style.display = SS.cameraOverride ? 'none' : 'flex';
 });
 
+// ---------- short "how to use" bubble: once for new visitors, and any time from the ? button ----------
+const bHelp = document.createElement('button'); bHelp.textContent = '?';
+bHelp.style.cssText = 'width:34px;height:34px;margin:0 auto;border-radius:50%;border:1px solid rgba(255,210,122,.45);background:rgba(10,14,30,.85);color:#ffe3a8;font:700 16px system-ui;cursor:pointer;padding:0';
+bar.appendChild(bHelp);
+const tip = document.createElement('div');
+tip.style.cssText = 'position:fixed;right:78px;bottom:150px;z-index:21;width:min(290px,72vw);background:rgba(12,16,34,.96);border:1px solid #ffd27a;border-radius:16px;padding:14px 16px;color:#e8ecff;font:14px/1.45 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5);display:none';
+document.body.appendChild(tip);
+const HOW = {
+  en: ['🧭 Travel through space', [['🔭', 'Zoom out one level: Solar System → Milky Way → Local Group → galaxy map'], ['🔍', 'Zoom in one level, back towards home'], ['🏠', 'Straight back to the Solar System'], ['☀', 'Tap a "you are here" name to dive one level in']], 'Scrolling or pinching works too.', 'Got it'],
+  fr: ['🧭 Voyager dans l\'espace', [['🔭', 'Dézoomer d\'un niveau : Système solaire → Voie lactée → Groupe local → carte des galaxies'], ['🔍', 'Zoomer d\'un niveau, pour revenir vers la maison'], ['🏠', 'Retour direct au Système solaire'], ['☀', 'Touchez un nom « vous êtes ici » pour plonger d\'un niveau']], 'La molette ou le pincement marchent aussi.', 'Compris'],
+};
+function showTip() {
+  const [h, rows, foot, ok] = HOW[SS.lang === 'fr' ? 'fr' : 'en'];
+  tip.innerHTML = `<b style="color:#ffd27a;font-size:15px">${h}</b>` +
+    rows.map(([i, t]) => `<div style="display:flex;gap:8px;margin-top:7px"><span style="flex:none;width:22px;text-align:center">${i}</span><span>${t}</span></div>`).join('') +
+    `<div style="margin-top:8px;color:#aab3d8;font-size:12.5px">${foot}</div><button style="margin-top:10px;border:0;border-radius:999px;padding:8px 16px;background:#ffd27a;color:#241a00;font:700 14px system-ui;cursor:pointer">${ok}</button>`;
+  tip.style.display = 'block';
+  tip.querySelector('button').onclick = () => { tip.style.display = 'none'; try { localStorage.setItem('zl_tip_seen', '1'); } catch (e) { } };
+}
+bHelp.addEventListener('click', () => { tip.style.display === 'block' ? (tip.style.display = 'none') : showTip(); });
+let seen = false; try { seen = !!localStorage.getItem('zl_tip_seen'); } catch (e) { }
+if (!seen) setTimeout(() => { if (!SS.cameraOverride && !document.getElementById('offIntro')) showTip(); else setTimeout(showTip, 15000); }, 9000);
+sim.push(() => { bHelp.title = bHelp.ariaLabel = SS.lang === 'fr' ? 'Comment ça marche ?' : 'How does it work?'; if (SS.cameraOverride) tip.style.display = 'none'; });
+
 // ---------- info cards for the two new stops ----------
 const { info } = SS.cosmos;
 info('ZL_Sun', 'You are here: the Sun in the Milky Way', 'Our place in the galaxy', 'about 26,700 light-years from the centre',
