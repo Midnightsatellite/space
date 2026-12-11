@@ -64,20 +64,32 @@ async function loadVoice(file) {
     for (let i = 0; i < n; i++) { let s = 0; for (let j = i * win; j < (i + 1) * win; j++) s += d[j] * d[j]; rms[i] = Math.sqrt(s / win); mx = Math.max(mx, rms[i]); }
     const thr = Math.max(.004, mx * .06), loud = [...rms].map(v => v > thr);
     const first = loud.indexOf(true), lastL = loud.lastIndexOf(true);
-    const gaps = []; let g0 = -1;   // silent stretches inside the speech
-    for (let i = first; i <= lastL; i++) { if (!loud[i] && g0 < 0) g0 = i; if (loud[i] && g0 >= 0) { if (i - g0 >= 11) gaps.push([g0, i]); g0 = -1; } }
-    const cuts = gaps.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0])).slice(0, 7).sort((a, b) => a[0] - b[0]);
+    const gaps = []; let g0 = -1;   // every pause inside the speech (Ming pauses at commas, colons, full stops and quotes)
+    for (let i = first; i <= lastL; i++) { if (!loud[i] && g0 < 0) g0 = i; if (loud[i] && g0 >= 0) { if (i - g0 >= 8) gaps.push([g0 * .02, i * .02]); g0 = -1; } }
+    // how many spoken phrases each line has: split at the same marks
+    const lines = LINES.map(l => T(l[0], l[1])), nPh = lines.map(l => l.split(/[,:.?!;«»"“”]+/).filter(x => x.trim()).length);
+    let starts = null;
+    if (gaps.length === nPh.reduce((a, b) => a + b, 0) - 1) {   // one pause per phrase break: the line starts are exact
+      starts = [first * .02]; let k = 0; for (let i = 0; i < 7; i++) { k += nPh[i]; starts.push(gaps[k - 1][1]); }
+    } else if (gaps.length >= 7) {   // otherwise: the pause nearest where each line should start, by its length of text
+      const s0 = first * .02, D = lastL * .02 - s0, ch = lines.map(l => l.length), tot = ch.reduce((a, b) => a + b, 0);
+      let cum = 0; const E = ch.slice(0, 7).map(c => s0 + D * (cum += c) / tot);
+      const G = gaps.length, best = [], back = [];
+      for (let i = 0; i < 7; i++) { best.push(Array(G).fill(1e9)); back.push(Array(G).fill(-1));
+        for (let j = 0; j < G; j++) { const m = (gaps[j][0] + gaps[j][1]) / 2, c = ((m - E[i]) / D) ** 2 * 2000 - (gaps[j][1] - gaps[j][0]) * 2;
+          if (i === 0) best[i][j] = c; else for (let k = 0; k < j; k++) if (best[i - 1][k] + c < best[i][j]) { best[i][j] = best[i - 1][k] + c; back[i][j] = k; } } }
+      let j = best[6].indexOf(Math.min(...best[6])); const sel = [];
+      for (let i = 6; i >= 0; i--) { sel.unshift(j); j = back[i][j]; }
+      if (sel.every(x => x >= 0)) starts = [first * .02, ...sel.map(x => gaps[x][1])];
+    }
     voice = buf;
-    if (cuts.length === 7) {
-      const starts = [first, ...cuts.map(c => c[1])].map(i => i * .02);
-      const lead = .35;   // each scene starts just before its line
-      B = starts.map((s, i) => i === 0 ? 0 : Math.max(0, s - lead));
-      B = B.map(b => b + .4);  B[0] = 0;   // the voice starts .4 s in
+    if (starts) {
+      B = starts.map((s, i) => i === 0 ? 0 : Math.max(0, s - .35) + .4);   // each scene starts just before its line; the voice starts .4 s in
       END = lastL * .02 + .4 + 3;
       voiceNote = T(`✅ Voice loaded: 8 lines found, ${buf.duration.toFixed(1)} s. Scenes are timed to it.`, `✅ Voix chargée : 8 phrases trouvées, ${buf.duration.toFixed(1)} s. Les scènes suivent la voix.`);
     } else {
       const k = (buf.duration + 3.4) / DEFAULT_END; B = DEFAULT_B.map(b => b * k); END = DEFAULT_END * k;
-      voiceNote = T(`⚠️ Found ${cuts.length + 1} lines instead of 8 (pauses too short?). Timings stretched to the voice length instead.`, `⚠️ ${cuts.length + 1} phrases trouvées au lieu de 8 (pauses trop courtes ?). Durées étirées à la longueur de la voix.`);
+      voiceNote = T('⚠️ Could not find the 8 lines. Timings stretched to the voice length instead.', '⚠️ Les 8 phrases n\'ont pas été trouvées. Durées étirées à la longueur de la voix.');
     }
   } catch (e) { voiceNote = T('⚠️ Could not read that audio file.', '⚠️ Impossible de lire ce fichier audio.'); }
   panel();
@@ -207,7 +219,7 @@ function compose(t) {
   const beat = b.filter(x => t >= x).length - 1;
 
   // hook + small QR in the corner
-  if (t < b[1]) { const k = popIn(t / .5); g.save(); g.translate(W / 2, 300); g.scale(k, k); text(T('ZOOM OUT?', 'ON DÉZOOME ?'), 0, 0, 92, '#ffd27a'); g.restore(); once('h', pop);
+  if (t < b[1]) { const k = popIn(t / .5); g.save(); g.translate(W / 2, 300); g.scale(k, k); text(T('ZOOM OUT?', 'ON DÉZOOME ?'), 0, 0, fr() ? 76 : 92, '#ffd27a'); g.restore(); once('h', pop);
     qr(W - 180, 60, 140, clamp(t / .4)); text(T('Play free', 'Joue gratuit'), W - 110, 230, 22, '#fff', 800); }
   // the zoom buttons, from the Solar System to the Home tap
   if (t >= b[1] && t < b[7]) buttons(clamp((t - b[1]) / .4) * clamp((b[7] - t) / .4), t < b[5] ? 'out' : t > b[6] ? 'home' : null);
@@ -271,6 +283,7 @@ function done() {
 }
 
 // ---------- frame-by-frame preview (?tutorial=zoom&fixed=30): window.zoomTourFrame(k) returns frame k as a JPEG ----------
+window.zoomTourTimes = () => ({ B, END });
 window.zoomTourFrame = k => {
   if (!offline.on) { offline.on = true; recording = true; fired = {}; places(); box.style.display = 'none'; document.body.classList.add('clean'); SS.cancelTween?.(); SS.cameraOverride = () => camAt(offline.t); }
   offline.t = k / FPS; window.renderStep(1); return can.toDataURL('image/jpeg', .9);
