@@ -13,7 +13,7 @@ const { info, deepLabel } = SS.cosmos;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const D2R = Math.PI / 180;
 
-const C = V(0, 9000, -17000);   // where the map sits in the scene
+const C = V(0, -20000, 0);      // where the map sits in the scene (well away from the other maps)
 const K = 12;                   // scene units per megaparsec (1 Mpc ≈ 3.26 million light-years)
 const hold = new THREE.Group(); hold.position.copy(C); scene.add(hold);
 
@@ -130,9 +130,9 @@ FIL.forEach(([a, b], i) => { const A = byKey(a), B = byKey(b); for (let k = 1; k
 
 // only draw the map when the camera is near it, so it never clutters the solar system view
 const camLocal = V();
+SS.cosmicWeb = { hold, C };
 sim.push(() => {
-  hold.visible = camera.position.distanceTo(C) < 14000;
-  if (!hold.visible) return;
+  if (camera.position.distanceTo(C) > 14000) return;
   hold.worldToLocal(camLocal.copy(camera.position));
   for (const h of hazes) { const d = camLocal.distanceTo(h.m.position), t = Math.min(Math.max((d - h.scale * .6) / (h.scale * 2.5), 0), 1); h.m.material.opacity = h.op * t * t; }
   gal3.update(camLocal.divideScalar(K));
@@ -203,3 +203,6 @@ SS.i18nAdd?.({
     CosmicWeb: 'Les galaxies ne sont pas dispersées au hasard : elles se regroupent en amas, alignés le long de filaments autour d\'immenses vides, un motif appelé la toile cosmique. Chaque point est une galaxie. Les amas nommés sont à leur position réelle approximative ; les galaxies autour sont générées pour montrer le motif. Les cercles marquent 50, 100, 150 et 200 mégaparsecs (un mégaparsec vaut environ 3,26 millions d\'années-lumière).',
   },
 });
+
+// one continuous zoom from the Solar System out to here
+try { await import('./zoomladder.js' + new URL(import.meta.url).search); } catch (e) { console.warn('zoom ladder', e); }
