@@ -84,7 +84,7 @@ const NAMES = {
 let capT = 0;
 function announce(level, out) {
   const fr = SS.lang === 'fr', n = NAMES[level][fr ? 1 : 0];
-  cap.textContent = (out ? (fr ? '🔭 On dézoome · ' : '🔭 Zooming out · ') : (fr ? '🔍 On zoome · ' : '🔍 Zooming in · ')) + n;
+  cap.textContent = (out === 'home' ? (fr ? '🏠 Retour à la maison · ' : '🏠 Back home · ') : out ? (fr ? '🔭 On dézoome · ' : '🔭 Zooming out · ') : (fr ? '🔍 On zoome · ' : '🔍 Zooming in · ')) + n;
   cap.style.opacity = '1'; clearTimeout(capT); capT = setTimeout(() => { cap.style.opacity = '0'; }, 2600);
   veil.style.opacity = '.55'; setTimeout(() => { veil.style.opacity = '0'; }, 180);
 }
@@ -149,7 +149,7 @@ bar.style.cssText = 'position:fixed;right:12px;bottom:150px;z-index:20;display:f
 const mkBtn = (txt) => { const b = document.createElement('button'); b.textContent = txt;
   b.style.cssText = 'width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,210,122,.55);background:rgba(10,14,30,.85);color:#ffe3a8;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent';
   bar.appendChild(b); return b; };
-const bOut = mkBtn('🔭'), bIn = mkBtn('🔍');
+const bOut = mkBtn('🔭'), bIn = mkBtn('🔍'), bHome = mkBtn('🏠');
 document.body.appendChild(bar);
 const level = () => { const L = nearest(camera.position); return L === 4 ? 2 : L; };   // the Milky Way–Andromeda collision sits at Local Group level
 function stepOut() {
@@ -164,13 +164,17 @@ function stepIn() {
   else if (L === 2) jump('ZL_Sun', sunW.clone(), 3200, 1, false);
   else if (L === 1) jump('overview', V(0, 0, 0), 450, 0, false);
 }
-bOut.addEventListener('click', stepOut); bIn.addEventListener('click', stepIn);
-const TIPS = { out: ['Zoom out one level', 'Dézoomer d\'un niveau'], in: ['Zoom in one level', 'Zoomer d\'un niveau'] };
+function goHome() {   // straight back to the Solar System from anywhere
+  if (level() === 0) { SS.go ? SS.go('overview') : SS.flyTo('overview'); announce(0, 'home'); }
+  else jump('overview', V(0, 0, 0), 450, 0, 'home');
+}
+bOut.addEventListener('click', stepOut); bIn.addEventListener('click', stepIn); bHome.addEventListener('click', goHome);
+const TIPS = { out: ['Zoom out one level', 'Dézoomer d\'un niveau'], in: ['Zoom in one level', 'Zoomer d\'un niveau'], home: ['Home: back to the Solar System', 'Maison : retour au Système solaire'] };
 sim.push(() => {   // grey out a button at either end of the ladder, and keep the tips in the right language
   const L = level(), fr = SS.lang === 'fr' ? 1 : 0;
   bOut.disabled = L === 3; bIn.disabled = L === 0;
   bOut.style.opacity = L === 3 ? '.35' : '1'; bIn.style.opacity = L === 0 ? '.35' : '1';
-  bOut.title = bOut.ariaLabel = TIPS.out[fr]; bIn.title = bIn.ariaLabel = TIPS.in[fr];
+  bOut.title = bOut.ariaLabel = TIPS.out[fr]; bIn.title = bIn.ariaLabel = TIPS.in[fr]; bHome.title = bHome.ariaLabel = TIPS.home[fr];
   bar.style.display = SS.cameraOverride ? 'none' : 'flex';
 });
 
