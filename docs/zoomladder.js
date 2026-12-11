@@ -22,6 +22,7 @@ let sunObj = null;
 mwHold.traverse(o => { if (!sunObj && o.isCSS2DObject && o.element.classList.contains('star')) sunObj = o.parent; });
 if (!sunObj) { sunObj = new THREE.Object3D(); mwHold.add(sunObj); }
 bodies.ZL_Sun = { obj: sunObj, radius: 20, view: 140, selfLit: true };
+SS.zoomLadder = { C1, C2, C3, sunObj };   // for the cosmic-zoom video recorder (zoomtour.js)
 const lgAnchor = new THREE.Object3D(); lgHold.add(lgAnchor);
 bodies.ZL_LG = { obj: lgAnchor, radius: 150, view: 700, selfLit: true };
 
