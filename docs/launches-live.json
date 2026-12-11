@@ -1,54 +1,18 @@
 {
- "updated": "2026-12-10T21:22:33Z",
+ "updated": "2026-12-11T22:26:20Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "Unknown Payload",
-   "r": "Long March 4B",
-   "p": "China Aerospace Science and Technology Corporation",
-   "t": "2026-12-11T03:10:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Unknown",
-   "orbit": "N/A",
-   "pad": "Launch Complex 9",
-   "loc": "Taiyuan Satellite Launch Center, People's Republic of China"
-  },
-  {
-   "n": "Kosmos (Unknown Payload)",
-   "r": "Angara 1.2",
-   "p": "Russian Space Forces",
-   "t": "2026-12-11T06:00:00Z",
-   "prec": "DAY",
-   "st": "Go",
-   "type": "Government/Top Secret",
-   "orbit": "SSO",
-   "pad": "35/1",
-   "loc": "Plesetsk Cosmodrome, Russian Federation"
-  },
   {
    "n": "BlackSky Gen-3 6",
    "r": "Electron",
    "p": "Rocket Lab",
-   "t": "2026-12-11T13:15:00Z",
+   "t": "2026-12-13T12:15:00Z",
    "prec": "HR",
    "st": "Go",
    "type": "Earth Science",
    "orbit": "LEO",
    "pad": "Unknown Pad",
    "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-  },
-  {
-   "n": "NROL-53",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-11T14:00:00Z",
-   "prec": "MIN",
-   "st": "Go",
-   "type": "Government/Top Secret",
-   "orbit": "N/A",
-   "pad": "Space Launch Complex 4E",
-   "loc": "Vandenberg SFB, CA, USA"
   },
   {
    "n": "USSF-321",
@@ -102,7 +66,7 @@
    "n": "USSF-xxx (\"R-8\")",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2026-12-16T02:35:00Z",
+   "t": "2026-12-17T02:21:00Z",
    "prec": "MIN",
    "st": "TBC",
    "type": "Government/Top Secret",
@@ -145,6 +109,42 @@
    "orbit": "LEO",
    "pad": "Space Launch Complex 4E",
    "loc": "Vandenberg SFB, CA, USA"
+  },
+  {
+   "n": "SatNet LEO Group TBD?",
+   "r": "Long March 8A",
+   "p": "China Aerospace Science and Technology Corporation",
+   "t": "2026-12-20T23:00:00Z",
+   "prec": "HR",
+   "st": "TBC",
+   "type": "Communications",
+   "orbit": "LEO",
+   "pad": "Commercial LC-1",
+   "loc": "Wenchang Space Launch Site, People's Republic of China"
+  },
+  {
+   "n": "Starlink Group 15-19",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2026-12-22T20:16:00Z",
+   "prec": "MIN",
+   "st": "Go",
+   "type": "Communications",
+   "orbit": "LEO",
+   "pad": "Space Launch Complex 4E",
+   "loc": "Vandenberg SFB, CA, USA"
+  },
+  {
+   "n": "IRIDE 1",
+   "r": "Vega-C",
+   "p": "Avio S.p.A",
+   "t": "2026-12-23T00:00:00Z",
+   "prec": "DAY",
+   "st": "TBD",
+   "type": "Earth Science",
+   "orbit": "SSO",
+   "pad": "Ariane Launch Area 1 (ELV)",
+   "loc": "Guiana Space Centre, French Guiana"
   }
  ]
 }
