@@ -126,7 +126,7 @@ function tapAt(x, y, t, tt) {
 }
 const fmt = n => Math.round(n).toLocaleString(fr() ? 'fr-FR' : 'en-GB');
 const SFX = [];   // [time, kind] for the sound mix
-function sfx(t, at, kind) { if (!SFX.some(s => s[0] === at && s[1] === kind)) SFX.push([+at.toFixed(3), kind]); }
+function sfx(t, at, kind) { at = +at.toFixed(3); if (!SFX.some(s => s[0] === at && s[1] === kind)) SFX.push([at, kind]); }
 
 function compose(t) {
   const src = SS.renderer.domElement, sw = src.width, sh = src.height;
