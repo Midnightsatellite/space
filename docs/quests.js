@@ -767,5 +767,6 @@ SS.quests = { open, me: () => (S.user && S.explorer?.nickname ? S.explorer : nul
 
 // The "How to play" Short maker, only for the channel owner: open the explorer with ?tutorial
 { const tut = new URLSearchParams(location.search).get('tutorial');
-  if (tut === 'zoom') import('./zoomtour.js?v=1').catch(e => console.warn('zoom tour', e));   // the "how to travel through space" Short
+  if (tut === 'jupiter') import('./jupitertour.js?v=1').catch(e => console.warn('jupiter tour', e));   // the "What's inside Jupiter?" Short
+  else if (tut === 'zoom') import('./zoomtour.js?v=1').catch(e => console.warn('zoom tour', e));   // the "how to travel through space" Short
   else if (tut !== null) import('./tutorial.js?v=2').catch(() => {}); }

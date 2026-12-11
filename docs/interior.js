@@ -229,7 +229,7 @@ function aim(mesh, parent) {
   const want = toCam.addScaledVector(up, 0.3).normalize().applyQuaternion(parent.getWorldQuaternion(new THREE.Quaternion()).invert());
   return new THREE.Quaternion().setFromUnitVectors(OCT, want);
 }
-function show(key) {
+function show(key, opt = {}) {
   close(true);
   const w = W[key], mesh = globeOf(key); if (!w || !mesh) return;
   const B = bodies[key], r = mesh.geometry.parameters.radius, parent = mesh.parent;
@@ -256,10 +256,10 @@ function show(key) {
     const a = (0.2 + 0.6 * (w.L.length > 1 ? i / (w.L.length - 1) : 0.5)) * Math.PI / 2;
     return new THREE.Vector3(Math.cos(a) * mid, Math.sin(a) * mid, r * 0.002);
   });
-  open = { key, cut, plug, hidden, mesh, parent, still: 0, last: camera.position.clone(), t: 0, closing: false, dots, w, r, lang: SS.lang };
+  open = { key, cut, plug, hidden, mesh, parent, edges, still: 0, last: camera.position.clone(), t: 0, closing: false, dots, w, r, lang: SS.lang };
   panel(); dotEls();
   // phones: the planet card steps aside, and the planet moves up into the free space above the layer card
-  if (innerWidth <= 760 && innerHeight > innerWidth) {
+  if (!opt.plain && innerWidth <= 760 && innerHeight > innerWidth) {
     const info = document.getElementById('info'); if (info) { open.infoVis = info.style.visibility; info.style.visibility = 'hidden'; }
     const H = innerHeight, half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const want = r / (0.4 * half);                           // planet about 40% of the screen height
@@ -316,7 +316,7 @@ const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
 let btnT = 0, lastNow = performance.now();
 sim.push(() => {
   // real time, not simulation time: the animation must run even when the clock is paused or sped up
-  const now = performance.now(), dt = Math.min(0.3, (now - lastNow) / 1000); lastNow = now;
+  const now = SS.interior?.clock ? SS.interior.clock() * 1000 : performance.now(), dt = Math.max(0, Math.min(0.3, (now - lastNow) / 1000)); lastNow = now;
   // make sure the focused world's card always has its button, however the card was drawn
   if ((btnT += dt) > 0.5) { btnT = 0; const k = SS.getFocus?.(); if (k && W[k] && !document.querySelector('#info .insideBtn')) addBtn(k); }
   if (!open) return;
@@ -381,4 +381,4 @@ function addBtn(key) {
   new MutationObserver(() => { const k = SS.getFocus?.(); if (k && W[k] && !document.querySelector('#info .insideBtn')) addBtn(k); })
     .observe(document.getElementById('info'), { childList: true });
 }
-SS.interior = { W, show, close, isOpen: () => !!open };
+SS.interior = { W, show, close, isOpen: () => !!open, state: () => open, clock: null };
