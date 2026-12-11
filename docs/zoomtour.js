@@ -7,6 +7,7 @@
 // by their pauses and every scene is timed to them. Switch the explorer to FR first for the French version.
 // =====================================================================
 import * as THREE from 'three';
+import { makeKit, SAFE } from './shortkit.js?v=1';
 const SS = window.SS;
 const fr = () => SS.lang === 'fr';
 const T = (en, f) => (fr() ? f : en);
@@ -24,6 +25,25 @@ const LINES = [
   ['Tap "you are here" to dive back in, or the magnifier to zoom in.', 'Touche « vous êtes ici » pour replonger, ou la loupe pour zoomer.'],
   ['Lost? The little house takes you straight home.', 'Perdu ? La petite maison te ramène direct chez toi.'],
   ['Try it free: scan the code!', 'Essaie gratuitement : scanne le code !'],
+];
+// punch captions: two short pieces per line, key words in gold (*...*)
+const PUNCH = [
+  [['How *far* can you', 'zoom *out*?'], ['Jusqu\'où peut-on', '*dézoomer* ?']],
+  [['Start at *home*', 'Tap the *telescope* 🔭'], ['On part de *chez nous*', 'Touche le *télescope* 🔭']],
+  [['One tap: the *Milky Way*', 'The Sun = *this tiny dot*'], ['Une touche : la *Voie lactée*', 'Le Soleil = *ce petit point*']],
+  [['Our galaxy + *Andromeda*', '*2.5 million* light-years apart'], ['Notre galaxie + *Andromède*', '*2,5 millions* d\'années-lumière']],
+  [['The *cosmic web*', 'Out to *650 million* light-years'], ['La *toile cosmique*', 'Jusqu\'à *650 millions* d\'années-lumière']],
+  [['Tap *you are here*', 'or *🔍* to zoom in'], ['Touche *vous êtes ici*', 'ou *🔍* pour zoomer']],
+  [['*Lost?*', '*🏠* = straight home'], ['*Perdu ?*', '*🏠* = retour direct']],
+  [['Try it *free*', '*Scan* the code'], ['Essaie *gratuitement*', '*Scanne* le code']],
+];
+// the zoom ladder: name and size of each level
+const LEVELS = [
+  [['Earth', '12,700 km across'], ['Terre', '12 700 km de diamètre']],
+  [['Solar System', '8 light-hours across'], ['Système solaire', '8 heures-lumière']],
+  [['Milky Way', '100,000 light-years'], ['Voie lactée', '100 000 années-lumière']],
+  [['Local Group', '10 million light-years'], ['Groupe local', '10 millions d\'al']],
+  [['Cosmic web', '1.5 billion light-years'], ['Toile cosmique', '1,5 milliard d\'al']],
 ];
 const DEFAULT_B = [0, 3, 9, 16, 23, 31, 37, 41], DEFAULT_END = 45;
 let B = DEFAULT_B.slice(), END = DEFAULT_END, voice = null, voiceNote = '';
@@ -122,6 +142,7 @@ function music(len) {   // a slow, quiet pad: Am – F – C – G, original
 // ---------- drawing helpers ----------
 const can = document.createElement('canvas'); can.width = W; can.height = H;
 const g = can.getContext('2d');
+const K = makeKit(g, W, H, FONT);
 const clamp = x => Math.max(0, Math.min(1, x));
 const ease = x => 1 - Math.pow(1 - clamp(x), 3), smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const popIn = x => { x = clamp(x); return x < .7 ? (x / .7) * 1.12 : 1.12 - (x - .7) / .3 * .12; };
@@ -162,7 +183,7 @@ function camAt(t) {
   } else if (t < b[3]) { setFocus('ZL_Sun'); look = e.sun; pos = orbit(e.sun, 2300 + 500 * (t - b[2]) / (b[3] - b[2]), .6 + .05 * (t - b[2]), .55); }
   else if (t < b[4]) {   // seen from above and behind the Milky Way, so Andromeda sits above it in the tall frame
     setFocus('ZL_LG'); const k = smooth((t - b[3]) / 2.5), ax = e.andro.clone().sub(e.C2).setY(0).normalize();
-    look = e.C2.clone().lerp(e.lgMid, k); const d = 2600 + 3700 * k;
+    look = e.C2.clone().lerp(e.lgMid, k).addScaledVector(e.C2.clone().sub(e.andro), .29 * k); const d = 2600 + 10250 * k;
     pos = look.clone().addScaledVector(ax, -d * .55).add(V(0, d * .85, 0)).applyAxisAngle(V(0, 1, 0), 0).sub(look).applyAxisAngle(V(0, 1, 0), .04 * (t - b[3])).add(look);
   }
   else if (t < b[5]) { setFocus('CosmicWeb'); look = e.web; pos = orbit(e.web, 7200 - 600 * (t - b[4]) / (b[5] - b[4]), 2.2 + .035 * (t - b[4]), .42); }
@@ -190,7 +211,7 @@ function caption(i, t) {   // the narration line, per beat
   const k = popIn((t - B[i]) / .35); if (k <= 0) return;
   g.save(); g.translate(W / 2, 1105); g.scale(k, k); g.font = `800 36px ${FONT}`; card(-330, -78, 660, 156, 34, 'rgba(10,14,32,.86)'); wrap(T(LINES[i][0], LINES[i][1]), 0, 0, 600, 36); g.restore();
 }
-const BTN = { out: [660, 700], in: [660, 790], home: [660, 880] };
+const BTN = { out: [210, 960], in: [320, 960], home: [430, 960] };
 function buttons(alpha, active) {   // the three zoom buttons, as they look in the app
   g.save(); g.globalAlpha = alpha;
   for (const [k, e] of [['out', '🔭'], ['in', '🔍'], ['home', '🏠']]) { const [x, y] = BTN[k]; g.beginPath(); g.arc(x, y, 38, 0, 7); g.fillStyle = 'rgba(10,14,30,.88)'; g.fill(); g.lineWidth = active === k ? 5 : 2.5; g.strokeStyle = active === k ? '#ffd27a' : 'rgba(255,210,122,.6)'; g.stroke(); emoji(e, x, y + 2, 38); }
@@ -218,33 +239,48 @@ function compose(t) {
   const b = B, e = P;
   const beat = b.filter(x => t >= x).length - 1;
 
-  // hook + small QR in the corner
-  if (t < b[1]) { const k = popIn(t / .5); g.save(); g.translate(W / 2, 300); g.scale(k, k); text(T('ZOOM OUT?', 'ON DÉZOOME ?'), 0, 0, fr() ? 76 : 92, '#ffd27a'); g.restore(); once('h', pop);
-    qr(W - 180, 60, 140, clamp(t / .4)); text(T('Play free', 'Joue gratuit'), W - 110, 230, 22, '#fff', 800); }
-  // the zoom buttons, from the Solar System to the Home tap
+  const L = T => fr() ? 1 : 0;
+  const half = i => B[i] + Math.max(1.1, ((B[i + 1] ?? END) - B[i]) * .45);   // when the second punch piece comes in
+  // which level we are on (for the ladder)
+  const lvl = t < b[1] + 1.5 ? 0 : t < b[2] ? 1 : t < b[3] ? 2 : t < b[4] ? 3 : t < b[5] + 2.3 ? 4 : t < b[6] + 1.3 ? 3 : 1;
+  // warp streaks around every zoom step, and through the pull-back from Earth
+  const hand = [b[2], b[3], b[4], b[5] + 2.3, b[6] + 1.3];
+  let warp = hand.reduce((m, ft) => Math.max(m, 1 - Math.abs(t - ft) / .7), 0);
+  if (t > b[1] + .5 && t < b[2] - .4) warp = Math.max(warp, .35 * Math.sin(Math.PI * (t - b[1] - .5) / (b[2] - b[1] - .9)));
+  K.streaks(t, Math.max(0, warp));
+  // hook: big question, small QR at the top left
+  if (t < b[1]) { once('h', pop); K.punch(T(PUNCH[0][0][0], PUNCH[0][1][0]), t, .1, 400, fr() ? 52 : 64); K.punch(T(PUNCH[0][0][1], PUNCH[0][1][1]), t, .55, 475, fr() ? 52 : 64);
+    qr(SAFE.left + 4, SAFE.top + 30, 120, clamp(t / .4)); g.font = `800 20px ${FONT}`; g.textAlign = 'center'; g.fillStyle = '#fff'; g.fillText(T('Play free', 'Joue gratuit'), SAFE.left + 64, SAFE.top + 186); }
+  // the zoom ladder, from the Solar System on
+  if (t >= b[1] && t < b[7]) K.ladder(LEVELS.map(l => l[fr() ? 1 : 0]), lvl, t, clamp((t - b[1]) / .5) * clamp((b[7] - t) / .4));
+  // the three buttons, in a row inside the safe area
   if (t >= b[1] && t < b[7]) buttons(clamp((t - b[1]) / .4) * clamp((b[7] - t) / .4), t < b[5] ? 'out' : t > b[6] ? 'home' : null);
-  // taps on the buttons, each just before the hand-over
   for (const i of [2, 3, 4]) { tapAt(...BTN.out, t, b[i] - .35); if (t >= b[i] - .35) once('w' + i, () => whoosh(.9, true)); }
-  // Milky Way
-  if (beat === 2) { pill(e.sun, '☀ ' + T('You are here', 'Vous êtes ici'), true);
-    const k = popIn((t - b[2] - 1) / .4); if (k > 0) { once('mw', pop); g.save(); g.translate(W / 2, 260); g.scale(k, k); card(-290, -70, 580, 140, 30); text('26 700', 0, -18, 52, '#ffd27a'); text(T('light-years from the centre', 'années-lumière du centre'), 0, 38, 28, '#cfd6f5', 700); g.restore(); } }
-  // Local Group
-  if (beat === 3) { pill(e.C2, T('Milky Way', 'Voie lactée'), true); pill(e.andro, T('Andromeda', 'Andromède')); counter(t, b[3] + .8, T('light-years apart', 'années-lumière d\'écart'), 2500000, 640); }
-  // galaxy map
-  if (beat === 4) { pill(e.virgo, T('Virgo Cluster', 'Amas de la Vierge')); pill(e.coma, T('Coma Cluster', 'Amas de la Chevelure')); pill(e.shapley, T('Shapley Supercluster', 'Superamas de Shapley')); counter(t, b[4] + .8, T('light-years', 'années-lumière'), 650000000); }
+  // stats, as stamps with a running number
+  const run = (ts, v, f) => { const n = Math.round(v * K.ease((t - ts - .3) / 2)); if (Math.floor(n / v * 20) > (fired['c' + ts] || 0)) { fired['c' + ts] = Math.floor(n / v * 20); tick(); } return f(n); };
+  const fmt = n => n.toLocaleString(fr() ? 'fr-FR' : 'en-GB');
+  if (beat === 2) { pill(e.sun, '☀ ' + T('You are here', 'Vous êtes ici'), true); if (t > b[2] + .9) once('mw', pop);
+    K.stamp(T('light-years from the centre', 'années-lumière du centre'), run(b[2] + .9, 26700, fmt), t, b[2] + .9, b[3] - .1, 250); }
+  if (beat === 3) { pill(e.C2, T('Milky Way', 'Voie lactée'), true); pill(e.andro, T('Andromeda', 'Andromède'));
+    K.stamp(T('light-years apart', 'années-lumière d\'écart'), run(b[3] + .8, 2500000, fmt), t, b[3] + .8, b[4] - .1, 250); }
+  if (beat === 4) { pill(e.virgo, T('Virgo Cluster', 'Amas de la Vierge')); pill(e.coma, T('Coma Cluster', 'Amas de la Chevelure')); pill(e.shapley, T('Shapley Supercluster', 'Superamas de Shapley'));
+    K.stamp(T('light-years away', 'années-lumière'), run(b[4] + .8, 650000000, fmt), t, b[4] + .8, b[5] - .1, 250);
+    K.subscribe(t, b[5] - 2.4, 2.2, T('Subscribe for more space', 'Abonne-toi pour plus d\'espace')); }
   // dive: tap "you are here" in the galaxy map
   if (t >= b[5] && t < b[5] + 2.3) { const q = pill(e.C3, '☀ ' + T('Milky Way (you are here)', 'Voie lactée (vous êtes ici)'), true); if (q.ok) tapAt(q.x, q.y - 47, t, b[5] + 1); if (t > b[5] + 1.2) once('dv', () => whoosh(.9, false)); }
   if (t >= b[5] + 2.3 && t < b[6] + 1.3) pill(e.C2, T('Milky Way', 'Voie lactée'), true);
   // Home
   if (t >= b[6]) { tapAt(...BTN.home, t, b[6] + .7); if (t > b[6] + .9) once('hm', () => whoosh(.8, false)); }
-  // flashes at every hand-over
-  for (const ft of [b[2], b[3], b[4], b[5] + 2.3, b[6] + 1.3]) { const d = Math.abs(t - ft); if (d < .22) { g.save(); g.globalAlpha = (1 - d / .22) * .75; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); } }
-  // captions, one line of narration per beat
-  if (beat < 7) caption(beat, t);
-  // outro: big QR
-  if (t >= b[7]) { const k = popIn((t - b[7]) / .5); once('q', pop); g.save(); g.translate(W / 2, 560); g.scale(k, k);
-    card(-280, -330, 560, 660, 36); text(T('Play free in your browser', 'Joue gratuitement dans ton navigateur'), 0, -280, fr() ? 27 : 32, '#ffd27a'); g.restore();
-    if (k > .95) { qr(W / 2 - 200, 330, 400); text('midnightsatellite.github.io/explorer', W / 2, 800, 28, '#fff', 800); text(T('Scan to play 🔭', 'Scanne pour jouer 🔭'), W / 2, 845, 28, '#cfd6f5', 700); } }
+  // a quick flash at every hand-over
+  for (const ft of hand) { const d = Math.abs(t - ft); if (d < .2) { g.save(); g.globalAlpha = (1 - d / .2) * .6; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.restore(); } }
+  // punch captions, two pieces per line
+  if (beat >= 1 && beat < 7) { const P = PUNCH[beat][fr() ? 1 : 0], h = half(beat);
+    if (t < h) K.punch(P[0], t, B[beat], 840); else K.punch(P[1], t, h, 840); }
+  // outro: big QR, then the challenge
+  if (t >= b[7]) { const k = K.popIn((t - b[7]) / .5); once('q', pop); g.save(); g.translate(W / 2 - 20, 520); g.scale(k, k);
+    card(-270, -300, 540, 610, 36); text(T('Play free in your browser', 'Joue gratuitement dans ton navigateur'), 0, -255, fr() ? 25 : 30, '#ffd27a'); g.restore();
+    if (k > .95) { qr(W / 2 - 20 - 185, 300, 370); text('midnightsatellite.github.io/explorer', W / 2 - 20, 720, 26, '#fff', 800); }
+    K.punch(T(PUNCH[7][0][1], PUNCH[7][1][1]), t, b[7] + .6, 880, 54); }
   // channel tag
   g.font = `700 26px ${FONT}`; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillText('@MidnightSatellite', W - 28, H - 36); g.fillStyle = '#fff'; g.fillText('@MidnightSatellite', W - 30, H - 38);
   // fade in and out
