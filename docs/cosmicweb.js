@@ -145,7 +145,8 @@ for (const o of OBJ) {
   const view = o.kind === 'cluster' ? o.sg * 9 * K : o.kind === 'void' ? 55 * K : o.key === 'CW_MilkyWay' || o.key === 'CW_Andromeda' ? 3 * K : 10 * K;
   bodies[o.key] = { obj: anchor, radius: view / 4, view, selfLit: true, dir: () => VIEW_DIR.clone() };
   const range = o.kind === 'cluster' ? 9000 : o.kind === 'void' ? 3000 : 600;
-  deepLabel(anchor, o.name, 0, o.key === 'CW_MilkyWay' ? 'ZL_LGin' : o.key, o.kind === 'cluster' ? 'gal' : o.kind === 'void' ? 'craft' : 'star', range);
+  const lab = deepLabel(anchor, o.name, 0, o.key === 'CW_MilkyWay' ? 'ZL_LGin' : o.key, o.kind === 'cluster' ? 'gal' : o.kind === 'void' ? 'craft' : 'star', range);
+  lab?.center?.set(0.5, 1.7);   // sit just above the galaxy or cluster, never on top of it
   info(o.key, o.name.replace('☀ ', ''), o.cat, o.dist, o.fact);
 }
 { // the whole map

@@ -117,6 +117,7 @@ el.addEventListener('touchmove', e => { if (e.touches.length === 2) lastZoom = p
 
 const S12 = 10, S23 = 2935.4 / 12;      // how many units of the smaller map make one unit of the next one
 const tg = V(), sunW = V();
+const tall = () => innerWidth < innerHeight ? 1.8 : 1;   // a phone held upright sees less sideways, so stand further back
 sim.push(() => {
   const now = performance.now();
   if (now < cool || SS.cameraOverride) return;
@@ -130,7 +131,7 @@ sim.push(() => {
   if (f === 'ZL_LGin' && tg.distanceTo(C3) < 2 && d < 30) return jump('ZL_LG', C2.clone(), 5200, 2, false);
   if (now - lastZoom > 700) return;
   if (L === 0) {                                   // Solar System: zoom out far enough and the Milky Way appears around the Sun
-    if (tg.length() < 2500 && camera.position.length() > 5200) jump('ZL_Sun', sunW.clone(), Math.min(Math.max(camera.position.length() / 5.8, 700), 1600), 1, true);
+    if (tg.length() < 2500 && camera.position.length() > 5200) jump('ZL_Sun', sunW.clone(), Math.min(Math.max(camera.position.length() / 5.8, 700), 1600) * tall(), 1, true);
   } else if (L === 1) {
     if (tg.distanceTo(sunW) < 90 && d < 110) jump('overview', V(0, 0, 0), Math.max(d * 6, 420), 0, false);
     else if (camera.position.distanceTo(C1) > 6800) jump('ZL_LG', C2.clone(), camera.position.distanceTo(C1) / S12, 2, true);
@@ -140,6 +141,37 @@ sim.push(() => {
   } else if (L === 3) {
     if (tg.distanceTo(C3) < 30 && d < 20) jump('ZL_LG', C2.clone(), d * S23, 2, false);
   }
+});
+
+// ---------- buttons: one level out / one level in (works the same on a phone and a computer) ----------
+const bar = document.createElement('div');
+bar.style.cssText = 'position:fixed;right:12px;bottom:150px;z-index:20;display:flex;flex-direction:column;gap:8px';
+const mkBtn = (txt) => { const b = document.createElement('button'); b.textContent = txt;
+  b.style.cssText = 'width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,210,122,.55);background:rgba(10,14,30,.85);color:#ffe3a8;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent';
+  bar.appendChild(b); return b; };
+const bOut = mkBtn('🔭'), bIn = mkBtn('🔍');
+document.body.appendChild(bar);
+const level = () => { const L = nearest(camera.position); return L === 4 ? 2 : L; };   // the Milky Way–Andromeda collision sits at Local Group level
+function stepOut() {
+  const L = level(); sunObj.getWorldPosition(sunW);
+  if (L === 0) jump('ZL_Sun', sunW.clone(), 1100 * tall(), 1, true);
+  else if (L === 1) jump('ZL_LG', C2.clone(), 800 * tall(), 2, true);
+  else if (L === 2) jump('CW_MilkyWay', C3.clone(), 40, 3, true);
+}
+function stepIn() {
+  const L = level(); sunObj.getWorldPosition(sunW);
+  if (L === 3) jump('ZL_LG', C2.clone(), 4200, 2, false);
+  else if (L === 2) jump('ZL_Sun', sunW.clone(), 3200, 1, false);
+  else if (L === 1) jump('overview', V(0, 0, 0), 450, 0, false);
+}
+bOut.addEventListener('click', stepOut); bIn.addEventListener('click', stepIn);
+const TIPS = { out: ['Zoom out one level', 'Dézoomer d\'un niveau'], in: ['Zoom in one level', 'Zoomer d\'un niveau'] };
+sim.push(() => {   // grey out a button at either end of the ladder, and keep the tips in the right language
+  const L = level(), fr = SS.lang === 'fr' ? 1 : 0;
+  bOut.disabled = L === 3; bIn.disabled = L === 0;
+  bOut.style.opacity = L === 3 ? '.35' : '1'; bIn.style.opacity = L === 0 ? '.35' : '1';
+  bOut.title = bOut.ariaLabel = TIPS.out[fr]; bIn.title = bIn.ariaLabel = TIPS.in[fr];
+  bar.style.display = SS.cameraOverride ? 'none' : 'flex';
 });
 
 // ---------- info cards for the two new stops ----------
