@@ -157,7 +157,8 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
   let acc = 0;
   sim.push(dt => {
     grp.position.copy(camera.position);
-    const ms = SS.getDate(), on = $('labels').checked, slow = Math.abs(parseFloat($('speed').value)) <= 0.05;
+    const home = SS.zoomLadder?.homeOn !== false; grp.visible = home;   // not on the Milky Way, Local Group or galaxy maps
+    const ms = SS.getDate(), on = $('labels').checked && home, slow = Math.abs(parseFloat($('speed').value)) <= 0.05;
     let total = 0;
     for (const r of radiants) { const a = activity(r.sh, ms); r.a = a; r.lbl.visible = on && a > 0; total += a * r.sh[7]; }
     // spawn: a few per second at a strong peak (sped up so you can see them), only when time runs near real time

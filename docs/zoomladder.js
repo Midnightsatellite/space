@@ -67,6 +67,7 @@ sim.push(() => {
     if (on !== s.on || (!on && frame % 60 === 0)) labels(s.w, on);   // re-check now and then for labels added later
     s.on = on; s.w.visible = on;
   });
+  SS.zoomLadder.homeOn = AREAS[0].on;   // sky things that follow the camera (meteor shower names) only belong at home
 });
 
 // ---------- caption + quick fade at each hand-over ----------
