@@ -147,4 +147,5 @@ const card = (k, F) => {
 // the info card can get tall now: let it scroll instead of running off the screen
 { const st = document.createElement('style'); st.textContent = '@media (min-width:761px) and (min-height:521px){#info{max-height:calc(100vh - 70px);overflow:auto}}'; document.head.appendChild(st); }
 SS.more.planetInfo = D;
+try { await import('./interior.js' + new URL(import.meta.url).search); } catch (e) { console.warn('inside view', e); }
 await import('./parker.js' + new URL(import.meta.url).search);
