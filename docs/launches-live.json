@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T22:26:20Z",
+ "updated": "2026-12-12T21:04:01Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
   {
@@ -63,12 +63,12 @@
    "loc": "Haiyang Oriental Spaceport"
   },
   {
-   "n": "USSF-xxx (\"R-8\")",
+   "n": "USSF-491",
    "r": "Falcon 9",
    "p": "SpaceX",
    "t": "2026-12-17T02:21:00Z",
    "prec": "MIN",
-   "st": "TBC",
+   "st": "Go",
    "type": "Government/Top Secret",
    "orbit": "LEO",
    "pad": "Space Launch Complex 4E",
