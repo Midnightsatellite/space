@@ -1,13 +1,13 @@
 // =====================================================================
-// Space Quests: every week, 20 treasures are hidden around the map.
+// Space Quests: every week, 5 treasures are hidden around the map (weeks 1-2 had 20).
 // Read the clue, fly to the right place, then drag to look around it: the treasure ✨ hides
-// on the far side. Tap it to collect it. Finish all 20 to win that week's badge.
-// - Free visitors can try the first 3 finds of each week (saved in this browser only).
-// - Pro members play all 20, win badges and ranks, and log in so progress follows them.
+// on the far side. Tap it to collect it. Find them all to win that week's badge.
+// - Free visitors can try the first 2 finds of each week (saved in this browser only).
+// - Pro members play every treasure, win badges and ranks, and log in so progress follows them.
 // Accounts use Supabase (free). Fill in the two values below after making the project.
 // The publishable (anon) key is meant to be public: the database rules protect the data.
 // =====================================================================
-import { QUESTS, START, FREE_TRIES, MILESTONES, RANKS } from './questdata.js?v=103';
+import { QUESTS, START, FREE_TRIES, MILESTONES, RANKS } from './questdata.js?v=104';
 
 const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';   // publishable key: safe to be public
@@ -33,14 +33,22 @@ const store = {
 
 // ---------- Weeks ----------
 const openWeeks = () => Math.max(1, Math.floor((Date.now() - START) / WEEK) + 1);
-const lastWeek = () => Math.max(QUESTS.length, openWeeks());
-// After the last written quest, a new one still opens every Monday: an earlier quest comes back
-// as a new "season", with new hiding places and its own badge. Add new quests in questdata.js to replace these.
+const lastWeek = () => openWeeks();
+// Weeks 1 and 2 were full 20-treasure hunts. From week 3 (14 Dec 2026) each week is a short hunt of 5:
+// every 20-clue theme in questdata.js is played over 4 weeks (part 1/4 ... 4/4), so 12 themes = 48 weeks of new hunts.
+// After that the themes come back as a new "season", with new hiding places and their own badges.
+const BIG_WEEKS = 2, PER_WEEK = 5, PARTS = 4;
+const ORDER = [...QUESTS.keys()].slice(BIG_WEEKS).concat([...QUESTS.keys()].slice(0, BIG_WEEKS));
 function quest(w) {
-  if (QUESTS[w - 1]) return QUESTS[w - 1];
-  const b = QUESTS[(w - 1) % QUESTS.length], n = Math.floor((w - 1) / QUESTS.length) + 1;
-  return { ...b, title: `${b.title} · Season ${n}`, fr: `${b.fr} · Saison ${n}`, badge: `${b.badge} ★${n}`, badgeFr: `${b.badgeFr || b.badge} ★${n}` };
+  if (w <= BIG_WEEKS && QUESTS[w - 1]) return { ...QUESTS[w - 1], _t: w - 1, _o: 0 };
+  const k = w - BIG_WEEKS - 1, cycle = Math.floor(k / (ORDER.length * PARTS)), slot = k % (ORDER.length * PARTS);
+  const b = QUESTS[ORDER[Math.floor(slot / PARTS)]], part = slot % PARTS + 1, n = cycle + 1;
+  const ss = n > 1 ? ` ★${n}` : '';
+  return { ...b, _t: ORDER[Math.floor(slot / PARTS)], _o: (part - 1) * PER_WEEK, items: b.items.slice((part - 1) * PER_WEEK, part * PER_WEEK),
+    title: `${b.title} · ${part}/${PARTS}${n > 1 ? ` · Season ${n}` : ''}`, fr: `${b.fr} · ${part}/${PARTS}${n > 1 ? ` · Saison ${n}` : ''}`,
+    badge: `${b.badge} ${part}/${PARTS}${ss}`, badgeFr: `${b.badgeFr || b.badge} ${part}/${PARTS}${ss}` };
 }
+const size = w => quest(w).items.length;
 const clueOf = it => (fr() && it[2]) || it[1];
 const badgeOf = q => (fr() && q.badgeFr) || q.badge;
 const opensOn = w => new Date(START + (w - 1) * WEEK);
@@ -243,16 +251,16 @@ function questHTML() {
     const acts = done ? '' : !can ? `<span aria-label="Pro">🔒</span>` : `<div class="acts"><button type="button" data-a="sayclue" data-i="${i}" title="${T('Read out loud', 'Lire à voix haute')}">🔊</button>${hintBtn(w, i, lvl)}</div>`;
     return `<li class="${done ? 'done' : can ? '' : 'lock'}"><span class="n">${done ? '✓' : i + 1}</span><span class="t">${esc(clue)}${extra}</span>${acts}</li>`;
   }).join('');
-  const pct = Math.round(f.size / 20 * 100);
+  const pct = Math.round(f.size / size(w) * 100);
   const cta = pro() ? (S.user ? '' : `<div class="cta">🔑 <b>${T('Log in to keep your badges safe', 'Connecte-toi pour garder tes badges')}</b><br>${T('A grown-up\'s email lets you play on any device and never lose your progress.', 'L\'e-mail d\'un adulte permet de jouer sur tous les appareils sans rien perdre.')}<br><button class="act" type="button" data-a="tab" data-k="me">${T('Log in', 'Connexion')}</button></div>`)
-    : `<div class="cta">🔒 <b>${T('Free explorers can try the first 3 finds.', 'Les explorateurs gratuits peuvent essayer les 3 premières trouvailles.')}</b><br>${T('With Explorer Pro you unlock all 20 treasures every week, win badges, climb the ranks and save your progress on any device.', 'Avec Explorer Pro, tu débloques les 20 trésors chaque semaine, tu gagnes des badges, tu montes en grade et tu gardes ta progression partout.')}<br>
+    : `<div class="cta">🔒 <b>${T(`Free explorers can try the first ${FREE_TRIES} finds.`, `Les explorateurs gratuits peuvent essayer les ${FREE_TRIES} premières trouvailles.`)}</b><br>${T('With Explorer Pro you unlock every treasure, every week, win badges, climb the ranks and save your progress on any device.', 'Avec Explorer Pro, tu débloques tous les trésors chaque semaine, tu gagnes des badges, tu montes en grade et tu gardes ta progression partout.')}<br>
       <a class="act" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Explorer Pro', 'Obtenir Explorer Pro')}</a> <button class="act ghost" type="button" data-a="code">${T('I have a code', 'J\'ai un code')}</button></div>`;
   return `<div class="wk"><button type="button" data-a="prev" ${w <= 1 ? 'disabled' : ''} aria-label="${T('Previous week', 'Semaine précédente')}">◀</button>
       <b>${q.icon} ${T('Week', 'Semaine')} ${w}: ${esc(T(q.title, q.fr))}</b>
       <button type="button" data-a="next" ${w >= lastWeek() ? 'disabled' : ''} aria-label="${T('Next week', 'Semaine suivante')}">▶</button></div>
     ${w > open ? `<div class="how">🔒 ${T('This quest opens on', 'Cette quête ouvre le')} ${opensOn(w).toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}. ${T('Come back then!', 'Reviens à ce moment-là !')}</div>` : `
     <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="sub">${f.size} / 20 ${T('found', 'trouvés')} · ${T('Badge', 'Badge')}: ${q.icon} ${esc(badgeOf(q))}${w < open ? ' · ' + T('catch-up week', 'semaine de rattrapage') : ''}</div>
+    <div class="sub">${f.size} / ${size(w)} ${T('found', 'trouvés')} · ${T('Badge', 'Badge')}: ${q.icon} ${esc(badgeOf(q))}${w < open ? ' · ' + T('catch-up week', 'semaine de rattrapage') : ''}</div>
     <div class="how">🔎 ${T('Read a clue, find the place, then look around it for the hidden ✨.', 'Lis un indice, trouve l\'endroit, puis cherche le ✨ caché autour.')}
       <div class="row" style="margin-top:2px"><button class="act ghost" type="button" data-a="howto" style="margin-top:6px;min-height:36px;padding:7px 14px">❓ ${T('How to play', 'Comment jouer')}</button>${tutUrl() ? `<a class="act ghost" href="${tutUrl()}" target="_blank" rel="noopener" style="margin-top:6px;min-height:36px;padding:7px 14px">▶ ${T('Watch the video', 'Voir la vidéo')}</a>` : ''}</div></div>
     <ol>${items}</ol>`}${cta}`;
@@ -260,7 +268,7 @@ function questHTML() {
 
 function badgesHTML() {
   const n = total(), rk = rankOf(n);
-  const wk = Array.from({ length: lastWeek() }, (_, i) => quest(i + 1)).map((q, i) => { const on = pro() && found(i + 1).size >= 20; return `<div class="bd ${on ? 'on' : 'off'}"><span class="i">${q.icon}</span><b>${esc(badgeOf(q))}</b><br>${T('Week', 'Semaine')} ${i + 1}${on ? ' ✅' : ''}</div>`; }).join('');
+  const wk = Array.from({ length: lastWeek() }, (_, i) => quest(i + 1)).map((q, i) => { const on = pro() && found(i + 1).size >= size(i + 1); return `<div class="bd ${on ? 'on' : 'off'}"><span class="i">${q.icon}</span><b>${esc(badgeOf(q))}</b><br>${T('Week', 'Semaine')} ${i + 1}${on ? ' ✅' : ''}</div>`; }).join('');
   const ms = MILESTONES.map(m => { const on = pro() && n >= m.n; return `<div class="bd ${on ? 'on' : 'off'}"><span class="i">${m.icon}</span><b>${esc(T(m.name, m.fr))}</b></div>`; }).join('');
   const rks = RANKS.map(r => `<div class="rk ${r === rk ? 'on' : n >= r.n ? '' : 'off'}"><span>${r.icon}</span><b>${esc(T(r.name, r.fr))}</b><small style="margin-left:auto;color:#9aa3cc">${r.n} ${T('finds', 'trouvailles')}</small></div>`).join('');
   return `${pro() ? '' : `<div class="cta" style="margin:0 0 12px">🏅 <b>${T('Badges and ranks are for Explorer Pro members.', 'Les badges et les grades sont pour les membres Explorer Pro.')}</b><br><a class="act" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Explorer Pro', 'Obtenir Explorer Pro')}</a></div>`}
@@ -558,11 +566,11 @@ function updTrack() {
   if (!show) { track.style.display = 'none'; return; }
   const { w, q, f, i } = nextItem();
   let html;
-  if (i < 0 && f.size >= 20) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
-  else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T('You found the free treasures! 17 more are waiting with Explorer Pro.', 'Tu as trouvé les trésors gratuits ! 17 autres t\'attendent avec Explorer Pro.')}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+  if (i < 0 && f.size >= size(w)) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+  else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T(`You found the free treasures! ${size(w) - FREE_TRIES} more are waiting with Explorer Pro.`, `Tu as trouvé les trésors gratuits ! ${size(w) - FREE_TRIES} autres t'attendent avec Explorer Pro.`)}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else {
     const key = q.items[i][0], clue = clueOf(q.items[i]), lvl = hintLvl(w, i);
-    html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/20</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${lvl ? ` <em${S.popKey === w + '-' + i ? ' data-pop' : ''}>💡 ${esc(hintText(key, lvl))}</em>` : ''}</span>
+    html = `<div class="r"><span class="tx">${q.icon} <b>${T('Week', 'Semaine')} ${w} · ${f.size}/${size(w)}</b> · ${T('Next clue', 'Indice suivant')}: ${esc(clue)}${lvl ? ` <em${S.popKey === w + '-' + i ? ' data-pop' : ''}>💡 ${esc(hintText(key, lvl))}</em>` : ''}</span>
       <span class="bt"><button type="button" data-a="say" data-i="${i}" title="${T('Read the clue out loud', 'Lire l\'indice à voix haute')}">🔊</button>${hintBtn(w, i, lvl)}<button type="button" data-a="list" title="${T('All clues', 'Tous les indices')}">🗺️</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>
       <form class="gs" data-w="${w}" data-i="${i}"><input id="qGuess" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="🔍 ${T('Type your answer...', 'Tape ta réponse...')}" aria-label="${T('Your answer', 'Ta réponse')}">${SR ? `<button type="button" class="mic" data-a="mic" title="${T('Say your answer', 'Dis ta réponse')}" aria-label="${T('Say your answer', 'Dis ta réponse')}">🎤</button>` : ''}<button type="submit" class="y">${T('Go', 'Go')}</button></form>${S.gmsg ? `<div class="gm ${S.gmsg.ok ? 'ok' : ''}">${esc(S.gmsg.text)}</div>` : ''}`;
   }
@@ -626,13 +634,13 @@ tr.addEventListener('click', () => {
   hunt = null; tr.style.display = hot.style.display = arrow.style.display = 'none';
   const n = found(w).size, all = total();
   const before = rankOf(all - 1), after = rankOf(all);
-  if (pro() && n >= 20) return celebrate(q.icon, T('Quest complete!', 'Quête terminée !'), `${T('You won the badge', 'Tu as gagné le badge')} <b>${esc(badgeOf(q))}</b>. ${T('A new quest opens every Monday!', 'Une nouvelle quête ouvre chaque lundi !')}`, 'p_quest');
+  if (pro() && n >= size(w)) return celebrate(q.icon, T('Quest complete!', 'Quête terminée !'), `${T('You won the badge', 'Tu as gagné le badge')} <b>${esc(badgeOf(q))}</b>. ${T('A new quest opens every Monday!', 'Une nouvelle quête ouvre chaque lundi !')}`, 'p_quest');
   if (pro() && after !== before) return celebrate(after.icon, T('New rank!', 'Nouveau grade !'), `${T('You are now a', 'Tu es maintenant')} <b>${esc(T(after.name, after.fr))}</b>!`, 'p_rank');
   const ms = pro() && MILESTONES.find(m => m.n === all);
   if (ms) return celebrate(ms.icon, T('New badge!', 'Nouveau badge !'), `<b>${esc(T(ms.name, ms.fr))}</b>`, 'p_badge');
   const freeDone = !pro() && w === openWeeks() && [...Array(FREE_TRIES).keys()].every(k => found(w).has(k));
-  toast.innerHTML = `✨ ${T('You found it!', 'Trouvé !')} <b>${esc(placeName(key))}</b> · ${n}/20` +
-    (freeDone ? `<br>${T('You found all the free treasures! Get Explorer Pro to find the other 17 and win the badge.', 'Tu as trouvé tous les trésors gratuits ! Prends Explorer Pro pour trouver les 17 autres et gagner le badge.')}<br><button type="button" data-a="kofi">☕ Explorer Pro</button>` : '') +
+  toast.innerHTML = `✨ ${T('You found it!', 'Trouvé !')} <b>${esc(placeName(key))}</b> · ${n}/${size(w)}` +
+    (freeDone ? `<br>${T(`You found all the free treasures! Get Explorer Pro to find the other ${size(w) - FREE_TRIES} and win the badge.`, `Tu as trouvé tous les trésors gratuits ! Prends Explorer Pro pour trouver les ${size(w) - FREE_TRIES} autres et gagner le badge.`)}<br><button type="button" data-a="kofi">☕ Explorer Pro</button>` : '') +
     `<br><button type="button" data-a="next">🗺️ ${T('Next clue', 'Indice suivant')}</button>`;
   chime(); playClip('p_found', 400); toast.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { toast.style.display = 'none'; }, freeDone ? 12000 : 5000);
 });
@@ -669,7 +677,7 @@ const blip = () => { if (!soundOn()) return; tone(1046.5, 0, .18, .07, 'triangle
 // Clips live in docs/voice/en/ and docs/voice/fr/ (made with Ming TTS). If a clip is missing, the game just stays quiet.
 let clipNow = null;
 const pad2 = n => String(n).padStart(2, '0');
-const clueId = (w, i) => `c${pad2(((w - 1) % QUESTS.length) + 1)}_${pad2(i)}`;
+const clueId = (w, i) => { const q = quest(w); return `c${pad2(q._t + 1)}_${pad2(q._o + i)}`; };   // Ming's clue recordings: theme + clue number
 function stopClip() { try { clipNow?.pause(); } catch { } clipNow = null; }
 function playClip(id, delay = 0) {
   if (!soundOn() || !id) return;
@@ -719,11 +727,11 @@ win.addEventListener('click', e => { if (e.target === win || e.target.tagName ==
 // ---------- "How to play": 5 animated picture slides ----------
 const how = document.createElement('div'); how.id = 'qHow'; document.body.appendChild(how);
 const HOW = [
-  ['🗺️📜', 'Read the clue', 'Lis l\'indice', 'Every week there are 20 clues. Each one describes a place in space: a planet, a moon, a star...', 'Chaque semaine il y a 20 indices. Chacun décrit un endroit de l\'espace : une planète, une lune, une étoile...'],
+  ['🗺️📜', 'Read the clue', 'Lis l\'indice', 'Every week there are 5 clues. Each one describes a place in space: a planet, a moon, a star...', 'Chaque semaine il y a 5 indices. Chacun décrit un endroit de l\'espace : une planète, une lune, une étoile...'],
   ['🔭🔍🪐', 'Find the place', 'Trouve l\'endroit', 'Open 🔭 Explore and type a name in the search box, or browse the lists. Stuck? Tap 💡 for a hint: first a letter, then more.', 'Ouvre 🔭 Explorer et tape un nom dans la recherche, ou parcours les listes. Bloqué ? Touche 💡 pour un indice : d\'abord une lettre, puis plus.'],
   ['🥶🧑‍🚀🤩', 'Look around', 'Regarde tout autour', 'At the right place, the treasure hides on the far side. Drag the screen to turn around. Cold 🥶, warmer 🧑‍🚀, hot 🤩!', 'Au bon endroit, le trésor se cache de l\'autre côté. Fais glisser l\'écran pour tourner. Froid 🥶, tu chauffes 🧑‍🚀, brûlant 🤩 !'],
   ['✨👆🎉', 'Tap the treasure', 'Touche le trésor', 'When you see the sparkle ✨, tap it to collect it. Each find counts towards your rank: from Space Cadet to Cosmic Admiral!', 'Quand tu vois l\'étincelle ✨, touche-la pour la ramasser. Chaque trouvaille te fait monter en grade, de Cadet à Amiral cosmique !'],
-  ['🏅📅🚀', 'Win badges every week', 'Gagne des badges chaque semaine', 'Find all 20 to win the week\'s badge. A brand-new quest opens every Monday, and older quests stay open to catch up.', 'Trouve les 20 pour gagner le badge de la semaine. Une nouvelle quête ouvre chaque lundi, et les anciennes restent ouvertes.'],
+  ['🏅📅🚀', 'Win badges every week', 'Gagne des badges chaque semaine', 'Find all 5 to win the week\'s badge. A brand-new quest opens every Monday, and older quests stay open to catch up.', 'Trouve les 5 pour gagner le badge de la semaine. Une nouvelle quête ouvre chaque lundi, et les anciennes restent ouvertes.'],
 ];
 let howI = 0;
 function howTo(i) {

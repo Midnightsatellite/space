@@ -1,11 +1,12 @@
 // =====================================================================
-// Space Quests: one quest a week, 20 hidden treasures each.
+// Space Quests: 20 clues per theme. Weeks 1-2 used a whole theme each; from week 3 every theme is split
+// into 4 weekly hunts of 5 (see quest() in quests.js), so these 12 themes give 48 weeks of new hunts.
 // Week 1 opens on Monday 30 November 2026; a new week opens every Monday.
 // Each item is [place key in the explorer, English clue, French clue]. The place name is shown once found.
 // To add week 13 and beyond, copy a block below and change it. Keys must exist in the explorer.
 // =====================================================================
 export const START = Date.UTC(2026, 10, 30);   // Monday 30 Nov 2026 (months count from 0)
-export const FREE_TRIES = 3;                   // free visitors can try the first 3 finds each week
+export const FREE_TRIES = 2;                   // free visitors can try the first 2 finds each week
 
 export const QUESTS = [
   { title: 'Planet Patrol', fr: 'Patrouille des planètes', icon: '⭐', badge: 'Planet Patrol', badgeFr: 'Patrouille des planètes', items: [
@@ -277,14 +278,15 @@ export const QUESTS = [
 // Milestone badges for total finds, and ranks (status) by total finds
 export const MILESTONES = [
   { n: 1, icon: '🔍', name: 'First Find', fr: 'Première trouvaille' },
-  { n: 50, icon: '🎖️', name: '50 Discoveries', fr: '50 découvertes' },
-  { n: 100, icon: '🏅', name: '100 Discoveries', fr: '100 découvertes' },
-  { n: 200, icon: '👑', name: '200 Discoveries', fr: '200 découvertes' },
+  { n: 10, icon: '🎖️', name: '10 Discoveries', fr: '10 découvertes' },
+  { n: 25, icon: '🏅', name: '25 Discoveries', fr: '25 découvertes' },
+  { n: 50, icon: '👑', name: '50 Discoveries', fr: '50 découvertes' },
+  { n: 100, icon: '🌟', name: '100 Discoveries', fr: '100 découvertes' },
 ];
 export const RANKS = [
   { n: 0, icon: '🧑‍🚀', name: 'Space Cadet', fr: 'Cadet de l\'espace' },
-  { n: 10, icon: '🚀', name: 'Rocket Pilot', fr: 'Pilote de fusée' },
-  { n: 40, icon: '🧭', name: 'Star Navigator', fr: 'Navigateur des étoiles' },
-  { n: 100, icon: '🌌', name: 'Galaxy Commander', fr: 'Commandant galactique' },
-  { n: 200, icon: '👑', name: 'Cosmic Admiral', fr: 'Amiral cosmique' },
+  { n: 5, icon: '🚀', name: 'Rocket Pilot', fr: 'Pilote de fusée' },
+  { n: 15, icon: '🧭', name: 'Star Navigator', fr: 'Navigateur des étoiles' },
+  { n: 40, icon: '🌌', name: 'Galaxy Commander', fr: 'Commandant galactique' },
+  { n: 80, icon: '👑', name: 'Cosmic Admiral', fr: 'Amiral cosmique' },
 ];
