@@ -40,7 +40,7 @@ EW.forEach(([k, file, name, km, inc, min, color, cat, dist], i) => {
 // ---------------------------------------------------------------- 2. History in Earth orbit (shown as if still flying)
 const HIST = [
   ['Skylab', 'skylab', 'Skylab (1973–1979)', 435, 50, 93, 'Space station · NASA, 1973–1979', 'shown in its orbit, about 435 km up'],
-  ['Mir', 'mir', 'Mir (1986–2001)', 390, 51.6, 92, 'Space station · Soviet Union / Russia, 1986–2001', 'shown in its orbit, about 390 km up'],
+  ['Mir', 'mir2', 'Mir (1986–2001)', 390, 51.6, 92, 'Space station · Soviet Union / Russia, 1986–2001', 'shown in its orbit, about 390 km up'],
   ['Shuttle', 'shuttle', 'Space Shuttle (1981–2011)', 400, 28.5, 92, 'Spacecraft · NASA reusable spaceplane, 1981–2011', 'shown in a typical orbit, about 400 km up'],
   ['ApolloSoyuz', 'apollosoyuz', 'Apollo–Soyuz (1975)', 220, 51.8, 89, 'Spacecraft · USA–USSR docking, July 1975', 'shown in its orbit, about 220 km up'],
 ];

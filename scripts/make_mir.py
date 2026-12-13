@@ -1,5 +1,5 @@
 # =====================================================================
-# Builds docs/models/mir.glb: the Mir space station in its final shape (1996–2001),
+# Builds docs/models/mir2.glb (new name so saved copies of the old model aren't used): the Mir space station in its final shape (1996–2001),
 # from its real layout and sizes (metres):
 #   core module (Base Block) with its five-port docking node, Kvant-1 behind it, a Progress cargo ship at the back,
 #   a Soyuz at the front, and four big modules sticking out of the node in a cross:
@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from trimesh.visual.material import PBRMaterial
 from trimesh.visual import TextureVisuals
 rng = np.random.default_rng(7)
-OUT = __file__.rsplit('/scripts/', 1)[0] + '/docs/models/mir.glb'
+OUT = __file__.rsplit('/scripts/', 1)[0] + '/docs/models/mir2.glb'
 
 # ---------- textures ----------
 def hull_tex(base=(232, 228, 216), patch=(196, 160, 82), patches=10, S=256):
