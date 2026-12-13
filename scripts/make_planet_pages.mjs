@@ -10,7 +10,7 @@
 import fs from 'fs';
 import vm from 'vm';
 const DOCS = new URL('../docs/', import.meta.url).pathname;
-const SITE = 'https://midnightsatellite.github.io/space/';
+const SITE = 'https://midnightsatellite.space/space/';
 const between = (s, a, b) => s.slice(s.indexOf(a), s.indexOf(b, s.indexOf(a)));
 
 // ---------- data from the app ----------
@@ -116,7 +116,7 @@ ${GC}</head><body><div class="wrap">
 <header><a href="index.html">🪐 ${F ? 'Les mondes en 3D' : 'Worlds in 3D'}</a><a href="${F ? '../' : 'fr/'}${slug(k)}.html">${F ? 'English' : 'Français'}</a></header>
 <h1>${esc(F ? title.replace(/ ([?:!])/g, '\u00a0$1') : title)}</h1>
 ${body}
-<footer>Space Explorer · Midnight Satellite™ · <a href="https://midnightsatellite.github.io/explorer/">${F ? 'À propos' : 'About'}</a> · <a href="https://www.youtube.com/@MidnightSatellite${F ? 'FR' : ''}">YouTube</a></footer>
+<footer>Space Explorer · Midnight Satellite™ · <a href="https://midnightsatellite.space/explorer/">${F ? 'À propos' : 'About'}</a> · <a href="https://www.youtube.com/@MidnightSatellite${F ? 'FR' : ''}">YouTube</a></footer>
 </div></body></html>
 `;
 }

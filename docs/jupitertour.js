@@ -165,7 +165,7 @@ function compose(t) {
     tapAt(bx, by, t, b[7] + .9); sfx(t, b[7] + .9, 'pop');
     const k = K.popIn((t - b[7] - 1.6) / .5);
     if (k > 0) { g.save(); g.translate(W / 2 - 20, 640); g.scale(k, k); card(-230, -250, 460, 500, 34); text(T('Play free in your browser', 'Gratuit dans votre navigateur'), 0, -210, fr() ? 26 : 28, '#ffd27a'); g.restore();
-      if (k > .95) { qr(W / 2 - 20 - 175, 470, 350); text('midnightsatellite.github.io/explorer', W / 2 - 20, 900, 24, '#fff', 800); } sfx(t, b[7] + 1.6, 'pop'); }
+      if (k > .95) { qr(W / 2 - 20 - 175, 470, 350); text('midnightsatellite.space/explorer', W / 2 - 20, 900, 24, '#fff', 800); } sfx(t, b[7] + 1.6, 'pop'); }
     K.punch(T(PUNCH[7][0][1], PUNCH[7][1][1]), t, b[7] + 2.2, 975, 46);
   }
   // channel tag

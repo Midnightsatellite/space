@@ -196,7 +196,7 @@ function compose(t) {
     wrap(T('A new quest every Monday!', 'Une nouvelle quête chaque lundi !'), 0, 40, 600, 56); g.restore();
     if (t > 41) { const a = ease((t - 41) / .5); g.globalAlpha = a; card(60, 820, 600, 200, 30);
       text(T('Play free in your browser', 'Joue gratuitement dans ton navigateur'), W / 2, 870, fr() ? 27 : 32, '#ffd27a');
-      text('midnightsatellite.github.io/space', W / 2, 925, 32, '#fff', 800);
+      text('midnightsatellite.space/space', W / 2, 925, 32, '#fff', 800);
       text(T('Link in description', 'Lien en description'), W / 2, 975, 28, '#cfd6f5', 700); g.globalAlpha = 1; }
   }
   drawParts(dt);

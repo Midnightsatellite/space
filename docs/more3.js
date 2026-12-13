@@ -138,7 +138,7 @@ const btn = (id, text) => { const b = document.createElement('button'); b.type =
     x.fillText(title, 36 * s, H - 70 * s);
     x.fillStyle = '#cfe0ff'; x.font = `${Math.round(18 * s)}px system-ui,-apple-system,Segoe UI,sans-serif`; x.fillText(($('clock')?.textContent || '').trim(), 36 * s, H - 40 * s);
     x.textAlign = 'right'; x.fillStyle = '#ffd27a'; x.font = `600 ${Math.round(20 * s)}px system-ui,-apple-system,Segoe UI,sans-serif`; x.fillText('🛰 Midnight Satellite', W - 36 * s, H - 70 * s);
-    x.fillStyle = '#cfe0ff'; x.font = `${Math.round(15 * s)}px system-ui,-apple-system,Segoe UI,sans-serif`; x.fillText('midnightsatellite.github.io/space', W - 36 * s, H - 42 * s);
+    x.fillStyle = '#cfe0ff'; x.font = `${Math.round(15 * s)}px system-ui,-apple-system,Segoe UI,sans-serif`; x.fillText('midnightsatellite.space/space', W - 36 * s, H - 42 * s);
     const name = 'midnight-satellite-' + String(k || 'space').replace(/[^\w-]+/g, '-').toLowerCase() + '.png';
     c.toBlob(async blob => {
       const file = new File([blob], name, { type: 'image/png' });

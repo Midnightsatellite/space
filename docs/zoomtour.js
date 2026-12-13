@@ -279,7 +279,7 @@ function compose(t) {
   // outro: big QR, then the challenge
   if (t >= b[7]) { const k = K.popIn((t - b[7]) / .5); once('q', pop); g.save(); g.translate(W / 2 - 20, 520); g.scale(k, k);
     card(-270, -300, 540, 610, 36); text(T('Play free in your browser', 'Joue gratuitement dans ton navigateur'), 0, -255, fr() ? 25 : 30, '#ffd27a'); g.restore();
-    if (k > .95) { qr(W / 2 - 20 - 185, 300, 370); text('midnightsatellite.github.io/explorer', W / 2 - 20, 720, 26, '#fff', 800); }
+    if (k > .95) { qr(W / 2 - 20 - 185, 300, 370); text('midnightsatellite.space/explorer', W / 2 - 20, 720, 26, '#fff', 800); }
     K.punch(T(PUNCH[7][0][1], PUNCH[7][1][1]), t, b[7] + .6, 880, 54); }
   // channel tag
   g.font = `700 26px ${FONT}`; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillText('@MidnightSatellite', W - 28, H - 36); g.fillStyle = '#fff'; g.fillText('@MidnightSatellite', W - 30, H - 38);

@@ -2,9 +2,9 @@
 
 Fly to Saturn yourself in 3D. Explore the solar system, moons, stars, nebulae, black holes and galaxies, right in your browser.
 
-**🚀 Try it free:** https://midnightsatellite.github.io/space/
+**🚀 Try it free:** https://midnightsatellite.space/space/
 
-**ℹ️ About, Pro and contact:** https://midnightsatellite.github.io/explorer/
+**ℹ️ About, Pro and contact:** https://midnightsatellite.space/explorer/
 
 ## What you can do
 

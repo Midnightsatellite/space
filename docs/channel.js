@@ -166,7 +166,7 @@ SS.more.radio = { openRadio, closeRadio, STATIONS };
     g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = fs * 0.4;
     g.fillText('Midnight Satellite', c.width - fs, c.height - fs * 1.9);
     g.font = `${Math.round(fs * 0.7)}px Inter, -apple-system, Helvetica, Arial, sans-serif`; g.fillStyle = 'rgba(230,236,255,0.75)';
-    g.fillText('midnightsatellite.github.io/space', c.width - fs, c.height - fs * 0.8);
+    g.fillText('midnightsatellite.space/space', c.width - fs, c.height - fs * 0.8);
     const name = (SS.cosmos.INFO[SS.more.current]?.name || 'space').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
     c.toBlob(blob => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `midnight-satellite-${name}${vertical ? '-9x16' : ''}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
     flash.style.transition = 'none'; flash.style.opacity = 0.7; requestAnimationFrame(() => { flash.style.transition = 'opacity .5s'; flash.style.opacity = 0; });

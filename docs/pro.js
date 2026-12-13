@@ -211,7 +211,7 @@ function save4K() {
   g.shadowColor = 'rgba(0,0,0,0.8)'; g.shadowBlur = fs * 0.4;
   g.fillText('Midnight Satellite', W - fs, H - fs * 1.9);
   g.font = `${Math.round(fs * 0.7)}px Inter, -apple-system, Helvetica, Arial, sans-serif`; g.fillStyle = 'rgba(230,236,255,0.75)';
-  g.fillText('midnightsatellite.github.io/space', W - fs, H - fs * 0.8);
+  g.fillText('midnightsatellite.space/space', W - fs, H - fs * 0.8);
   const name = (SS.cosmos?.INFO?.[SS.more?.current]?.name || 'space').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
   c.toBlob(blob => {
     if (!blob) return;
