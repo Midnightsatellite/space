@@ -1,25 +1,13 @@
 {
- "updated": "2026-12-12T21:04:01Z",
+ "updated": "2026-12-13T20:23:08Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "BlackSky Gen-3 6",
-   "r": "Electron",
-   "p": "Rocket Lab",
-   "t": "2026-12-13T12:15:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Earth Science",
-   "orbit": "LEO",
-   "pad": "Unknown Pad",
-   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-  },
   {
    "n": "USSF-321",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2026-12-14T00:11:00Z",
-   "prec": "MIN",
+   "t": "2026-12-14T02:10:58Z",
+   "prec": "SEC",
    "st": "Go",
    "type": "Government/Top Secret",
    "orbit": "PO",
@@ -39,16 +27,16 @@
    "loc": "Wenchang Space Launch Site, People's Republic of China"
   },
   {
-   "n": "Blizzard",
+   "n": "BlackSky Gen-3 6",
    "r": "Electron",
    "p": "Rocket Lab",
-   "t": "2026-12-14T17:30:00Z",
-   "prec": "HR",
+   "t": "2026-12-14T12:00:00Z",
+   "prec": "MIN",
    "st": "Go",
-   "type": "Government/Top Secret",
-   "orbit": "Sub",
-   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
-   "loc": "Wallops Flight Facility, Virginia, USA"
+   "type": "Earth Science",
+   "orbit": "LEO",
+   "pad": "Unknown Pad",
+   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
   },
   {
    "n": "Unknown Payload",
@@ -61,6 +49,18 @@
    "orbit": "N/A",
    "pad": "Yellow Sea (launch location 6)",
    "loc": "Haiyang Oriental Spaceport"
+  },
+  {
+   "n": "Blizzard",
+   "r": "Electron",
+   "p": "Rocket Lab",
+   "t": "2026-12-15T17:30:00Z",
+   "prec": "HR",
+   "st": "Go",
+   "type": "Government/Top Secret",
+   "orbit": "Sub",
+   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
+   "loc": "Wallops Flight Facility, Virginia, USA"
   },
   {
    "n": "USSF-491",
