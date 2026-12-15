@@ -139,11 +139,11 @@ function compose(t) {
     const k = ease((t - 5) / .6), y = 360 + (1 - k) * 700;
     card(60, y, 600, 470);
     text('🗺️ ' + T('SPACE QUESTS · WEEK 1', 'QUÊTES SPATIALES · SEMAINE 1'), W / 2, y + 60, 30, '#ffd27a');
-    text('0 / 20', W / 2, y + 112, 30, '#7cf', 700);
+    text('0 / 5', W / 2, y + 112, 30, '#7cf', 700);
     card(100, y + 160, 520, 190, 22, 'rgba(255,255,255,.07)', 'rgba(124,204,255,.5)');
     text(T('CLUE', 'INDICE'), W / 2, y + 198, 24, '#7cf');
     wrap(T('"The planet with the most beautiful rings."', '« La planète aux plus beaux anneaux. »'), W / 2, y + 275, 470, 38, '#fff', 800);
-    text(T('20 new clues every week', '20 nouveaux indices chaque semaine'), W / 2, y + 410, 28, '#cfd6f5', 700);
+    text(T('5 new clues every week', '5 nouveaux indices chaque semaine'), W / 2, y + 410, 28, '#cfd6f5', 700);
   }
   // scene 3: search and fly
   if (t >= 13 && t < 22) {
@@ -171,7 +171,7 @@ function compose(t) {
     if (t >= 28.5 && t < 31.3) { const s = 1 + Math.sin(t * 8) * .15; g.save(); g.globalAlpha = .55; g.fillStyle = '#ffd27a'; g.beginPath(); g.arc(tx, ty, 60 * s, 0, 7); g.fill(); g.restore(); emoji('✨', tx, ty, 90 * s); }
     if (t >= 29.6 && t < 31.3) { const k = ease((t - 29.6) / 1.4); emoji('👆', 640 - (640 - tx - 10) * k, 1000 - (1000 - ty - 60) * k, 90); }
     if (t >= 31.3) once('found', () => { burst(tx, ty, 34, ['⭐', '✨', '🪐', '🌟', '💫']); chime(); });
-    if (t >= 31.3) caption(T('You found it! ✨ 1 / 20', 'Trouvé ! ✨ 1 / 20'), 31.3, t, 980);
+    if (t >= 31.3) caption(T('You found it! ✨ 1 / 5', 'Trouvé ! ✨ 1 / 5'), 31.3, t, 980);
     else if (t < 28.5) caption(T('Drag to look around the planet', 'Fais tourner la vue autour de la planète'), 22.3, t);
   }
   // scene 5: badges and ranks
@@ -179,7 +179,7 @@ function compose(t) {
     once('badge', () => { fanfare(); rain(40, ['⭐', '🎉', '🪐', '🏅', '✨']); });
     const k = pop((t - 33.5) / .6);
     g.save(); g.translate(W / 2, 250); g.rotate((1 - ease((t - 33.5) / 1.2)) * -3); g.scale(k, k); emoji('🏅', 0, 0, 150); g.restore();
-    wrap(T('Find all 20 to win the badge!', 'Trouve les 20 pour gagner le badge !'), W / 2, 420, 600, 46);
+    wrap(T('Find all 5 to win the badge!', 'Trouve les 5 pour gagner le badge !'), W / 2, 420, 600, 46);
     const ranks = [['🧑‍🚀', T('Space Cadet', 'Cadet de l\'espace')], ['🚀', T('Rocket Pilot', 'Pilote de fusée')], ['🧭', T('Star Navigator', 'Navigateur des étoiles')], ['🌌', T('Galaxy Commander', 'Commandant galactique')], ['👑', T('Cosmic Admiral', 'Amiral cosmique')]];
     ranks.forEach(([e, n], i) => {
       const a = ease((t - 34.3 - i * .45) / .4); if (a <= 0) return;
