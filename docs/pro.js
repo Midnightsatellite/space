@@ -35,7 +35,7 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } },
 };
-let isPro = store.get('ms_pro') === '1';   // checked again below against this month's code
+let isPro = true;   // Everything is free now (December 2026): saved views and 4K pictures for everyone. Support is by donation on Ko-fi.
 let expired = false;
 let views = [];
 try { views = JSON.parse(store.get('ms_views') || '[]'); if (!Array.isArray(views)) views = []; } catch { views = []; }
@@ -52,6 +52,7 @@ async function checkCode(code) {
 // Pro stays on only while the saved code is this month's code (or a family account says Pro is active)
 let accountPro = false;
 async function recheck() {
+  return;   // no monthly code any more: everything is free
   if (accountPro || store.get('ms_pro') !== '1') return;
   const ok = await checkCode(store.get('ms_pro_code'));
   if (!ok && !accountPro) { isPro = false; expired = true; store.set('ms_pro', '0'); render(); syncPhoto(); }
@@ -108,7 +109,7 @@ function placeName(key) {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function render() {
-  const head = `<div class="top"><h3 id="proTitle">⭐ ${T('My views', 'Mes vues')}</h3>${isPro ? '<span class="badge">PRO</span>' : ''}<button class="x" type="button" data-a="close" aria-label="${T('Close', 'Fermer')}">✕</button></div>`;
+  const head = `<div class="top"><h3 id="proTitle">⭐ ${T('My views', 'Mes vues')}</h3><button class="x" type="button" data-a="close" aria-label="${T('Close', 'Fermer')}">✕</button></div>`;
   if (!isPro) {
     box.innerHTML = head + `
       ${expired ? `<p class="msg" style="color:#ffd27a">🗓️ ${T('There is a new Pro code this month. Members find it in the Ko-fi members\' post.', 'Il y a un nouveau code Pro ce mois-ci. Les membres le trouvent dans le message Ko-fi réservé aux membres.')}</p>` : ''}

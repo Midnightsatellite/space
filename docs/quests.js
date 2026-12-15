@@ -9,7 +9,9 @@
 // =====================================================================
 import { QUESTS, START, FREE_TRIES, MILESTONES, RANKS } from './questdata.js?v=104';
 
-const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co';
+// Family accounts are switched off (December 2026): everything is free and progress is kept in this browser.
+// To switch them back on, put the address back: 'https://ymsrxdfpnuoarbyoxdxk.supabase.co'
+const SUPABASE_URL = '';
 const SUPABASE_KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';   // publishable key: safe to be public
 
 const SS = window.SS;
@@ -60,7 +62,7 @@ const S = {
   prog: {},          // { week: Set of item numbers }
   tab: 'quest', hint: {}, msg: '', msgOk: false, emailSent: '', busy: false,
 };
-const pro = () => !!(SS.pro?.isPro?.() || S.memberPro);
+const pro = () => true;   // everything is free now
 const cacheKey = () => 'ms_q_' + (S.explorer ? S.explorer.id : 'guest');
 const loadCache = () => { const o = store.json(cacheKey(), {}); S.prog = {}; for (const w in o) S.prog[w] = new Set(o[w]); };
 const saveCache = () => { const o = {}; for (const w in S.prog) o[w] = [...S.prog[w]]; store.set(cacheKey(), JSON.stringify(o)); };
@@ -238,8 +240,8 @@ function render() {
     : `<span class="av">${rk.icon}</span><div><b>${T(rk.name, rk.fr)}</b><small>${n} ${T('finds', 'trouvailles')}${nx ? ` · ${nx.n - n} ${T('more to', 'avant')} ${T(nx.name, nx.fr)}` : ''}</small></div>`;
   const tab = (k, label) => `<button type="button" data-a="tab" data-k="${k}" class="${S.tab === k ? 'on' : ''}">${label}</button>`;
   box.innerHTML = `<div class="top"><h3 id="qTitle">🗺️ ${T('Space Quests', 'Quêtes spatiales')}</h3><button type="button" class="snd" data-a="snd" title="${T('Voice and sounds on/off', 'Voix et sons oui/non')}">${soundOn() ? '🔊' : '🔇'}</button><button class="x" data-a="close" aria-label="${T('Close', 'Fermer')}">×</button></div>
-    <div class="who">${who}<button type="button" class="act ghost sp" data-a="tab" data-k="me" style="margin:0">${S.user ? (S.explorers.length > 1 ? '🔄 ' + T('Switch', 'Changer') : T('Profile', 'Profil')) : '🔑 ' + T('Log in', 'Connexion')}</button>${S.user ? `<button type="button" class="act ghost" data-a="logout" style="margin:0 0 0 6px;min-height:0;padding:8px 12px" title="${T('Log out', 'Se déconnecter')}">🚪</button>` : ''}</div>
-    <div class="tabs">${tab('quest', '🗺️ ' + T('Quest', 'Quête'))}${tab('badges', '🏅 ' + T('Badges', 'Badges'))}${tab('me', (S.user ? '👤 ' : '🔑 ') + T('Profile', 'Profil'))}</div>
+    <div class="who">${who}${SUPABASE_URL ? `<button type="button" class="act ghost sp" data-a="tab" data-k="me" style="margin:0">${S.user ? (S.explorers.length > 1 ? '🔄 ' + T('Switch', 'Changer') : T('Profile', 'Profil')) : '🔑 ' + T('Log in', 'Connexion')}</button>` : ''}${S.user ? `<button type="button" class="act ghost" data-a="logout" style="margin:0 0 0 6px;min-height:0;padding:8px 12px" title="${T('Log out', 'Se déconnecter')}">🚪</button>` : ''}</div>
+    <div class="tabs">${tab('quest', '🗺️ ' + T('Quest', 'Quête'))}${tab('badges', '🏅 ' + T('Badges', 'Badges'))}${SUPABASE_URL ? tab('me', (S.user ? '👤 ' : '🔑 ') + T('Profile', 'Profil')) : ''}</div>
     ${S.tab === 'quest' ? questHTML() : S.tab === 'badges' ? badgesHTML() : meHTML()}`;
 }
 
@@ -252,7 +254,7 @@ function questHTML() {
     return `<li class="${done ? 'done' : can ? '' : 'lock'}"><span class="n">${done ? '✓' : i + 1}</span><span class="t">${esc(clue)}${extra}</span>${acts}</li>`;
   }).join('');
   const pct = Math.round(f.size / size(w) * 100);
-  const cta = pro() ? (S.user ? '' : `<div class="cta">🔑 <b>${T('Log in to keep your badges safe', 'Connecte-toi pour garder tes badges')}</b><br>${T('A grown-up\'s email lets you play on any device and never lose your progress.', 'L\'e-mail d\'un adulte permet de jouer sur tous les appareils sans rien perdre.')}<br><button class="act" type="button" data-a="tab" data-k="me">${T('Log in', 'Connexion')}</button></div>`)
+  const cta = pro() ? ((S.user || !SUPABASE_URL) ? '' : `<div class="cta">🔑 <b>${T('Log in to keep your badges safe', 'Connecte-toi pour garder tes badges')}</b><br>${T('A grown-up\'s email lets you play on any device and never lose your progress.', 'L\'e-mail d\'un adulte permet de jouer sur tous les appareils sans rien perdre.')}<br><button class="act" type="button" data-a="tab" data-k="me">${T('Log in', 'Connexion')}</button></div>`)
     : `<div class="cta">🔒 <b>${T(`Free explorers can try the first ${FREE_TRIES} finds.`, `Les explorateurs gratuits peuvent essayer les ${FREE_TRIES} premières trouvailles.`)}</b><br>${T('With Explorer Pro you unlock every treasure, every week, win badges, climb the ranks and save your progress on any device.', 'Avec Explorer Pro, tu débloques tous les trésors chaque semaine, tu gagnes des badges, tu montes en grade et tu gardes ta progression partout.')}<br>
       <a class="act" href="${KOFI}" target="_blank" rel="noopener">☕ ${T('Get Explorer Pro', 'Obtenir Explorer Pro')}</a> <button class="act ghost" type="button" data-a="code">${T('I have a code', 'J\'ai un code')}</button></div>`;
   return `<div class="wk"><button type="button" data-a="prev" ${w <= 1 ? 'disabled' : ''} aria-label="${T('Previous week', 'Semaine précédente')}">◀</button>
@@ -279,7 +281,7 @@ function badgesHTML() {
 
 function meHTML() {
   const m = S.msg ? `<div class="msg ${S.msgOk ? 'ok' : ''}">${esc(S.msg)}</div>` : '<div class="msg"></div>';
-  if (!SUPABASE_URL) return `<div class="how">${T('Accounts are being set up. Your finds are saved in this browser for now.', 'Les comptes arrivent bientôt. Tes trouvailles sont gardées dans ce navigateur.')}</div>`;
+  if (!SUPABASE_URL) return `<div class="how">${T('Your finds, badges and ranks are saved in this browser.', 'Tes trouvailles, badges et grades sont gardés dans ce navigateur.')}</div>`;
   if (!S.user) {
     if (S.emailSent) return `<p>📬 ${T('We sent a code to', 'Nous avons envoyé un code à')} <b>${esc(S.emailSent)}</b>. ${T('Type it here:', 'Tape-le ici :')}</p>
       <input type="text" id="qOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
