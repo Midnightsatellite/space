@@ -1,24 +1,12 @@
 {
- "updated": "2026-12-16T16:19:47Z",
+ "updated": "2026-12-16T23:35:17Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "Blizzard",
-   "r": "Electron",
-   "p": "Rocket Lab",
-   "t": "2026-12-16T17:30:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Government/Top Secret",
-   "orbit": "Sub",
-   "pad": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
-   "loc": "Wallops Flight Facility, Virginia, USA"
-  },
   {
    "n": "USSF-491",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2026-12-17T02:25:37Z",
+   "t": "2026-12-17T04:16:56Z",
    "prec": "SEC",
    "st": "Go",
    "type": "Government/Top Secret",
@@ -145,6 +133,18 @@
    "orbit": "LEO",
    "pad": "Unknown Pad",
    "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+  },
+  {
+   "n": "SDA Tranche 1 Tracking Layer A",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2026-12-31T00:00:00Z",
+   "prec": "Q4",
+   "st": "TBD",
+   "type": "Government/Top Secret",
+   "orbit": "PO",
+   "pad": "Space Launch Complex 4E",
+   "loc": "Vandenberg SFB, CA, USA"
   }
  ]
 }
