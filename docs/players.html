@@ -29,6 +29,11 @@ h1 small{display:block;font-size:12px;color:#c9d0f5;font-weight:500;margin-top:2
 #empty.on{display:block}#empty p{color:#c9d0f5;line-height:1.45}
 #board table{width:100%;border-collapse:collapse;font-size:13px}#board td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}#board td.r{width:30px;text-align:center;font-weight:800;color:#ffe08a}#board td.p{text-align:right;color:#aab3e0;font-weight:700}#board tr.me td{color:#7dffa0}
 #board .x{display:none;position:absolute;top:8px;right:10px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+#live{position:fixed;right:12px;top:calc(168px + env(safe-area-inset-top));z-index:3;display:flex;align-items:center;gap:6px;background:#e8604c;color:#fff;font:800 12px 'Space Grotesk',sans-serif;letter-spacing:.08em;padding:5px 11px;border-radius:999px;box-shadow:0 0 16px rgba(232,96,76,.5)}
+#live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:lv 1.2s ease-in-out infinite}@keyframes lv{50%{opacity:.25}}
+#cap{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(18px + env(safe-area-inset-bottom));z-index:2;max-width:92vw;text-align:center;font:600 14px ui-monospace,'SF Mono',Menlo,monospace;color:#cfeee4;background:rgba(6,20,18,.75);border:1px solid rgba(95,211,176,.45);border-radius:999px;padding:7px 16px;transition:opacity .4s;pointer-events:none}
+body:has(#card.on) #cap,body:has(#board.on) #cap{display:none}
+@media (min-width:641px){#cap{bottom:24px}}
 #topBtn{display:none}
 @media (max-width:640px){#board{display:none;left:10px;right:10px;width:auto;top:calc(170px + env(safe-area-inset-top));bottom:calc(16px + env(safe-area-inset-bottom));max-height:none;background:rgba(10,14,48,.97);z-index:5;padding:14px}#board.on{display:block}#board .x{display:block}#topBtn{display:inline-block}}
 </style>
@@ -40,6 +45,7 @@ h1 small{display:block;font-size:12px;color:#c9d0f5;font-weight:500;margin-top:2
   <div class="row"><button class="b" id="prev" aria-label="Previous month">◀</button><span class="mo" id="mo"></span><button class="b" id="next" aria-label="Next month">▶</button>
     <button class="b on" data-f="all" id="fAll"></button><button class="b" data-f="star" id="fStar"></button><button class="b" data-f="ship" id="fShip"></button><button class="b" id="topBtn"></button><button class="b" id="findMe" style="display:none"></button></div>
 </div>
+<div id="live"><i></i>LIVE</div><div id="cap"></div>
 <div id="board"><button class="x" id="bx" aria-label="Close">✕</button><h3 id="bt"></h3><table><tbody id="bl"></tbody></table></div>
 <div id="card"><button class="x" aria-label="Close">✕</button><div id="cardIn"></div></div>
 <div id="empty"><div style="font-size:42px">🌌</div><p id="emptyTx"></p><a class="b play" href="./?open=games" id="emptyBtn"></a></div>
@@ -135,11 +141,58 @@ function draw(now) {
       if (p.t >= 4) { ctx.strokeStyle = col + '88'; ctx.lineWidth = 1 / cam.z; ctx.beginPath(); ctx.moveTo(x - s * 6, y); ctx.lineTo(x + s * 6, y); ctx.moveTo(x, y - s * 6); ctx.lineTo(x, y + s * 6); ctx.stroke(); }
     }
     if (p.me) { ctx.strokeStyle = '#7dffa0'; ctx.lineWidth = 2 / cam.z; ctx.beginPath(); ctx.arc(x, y, 14 / cam.z + 4, 0, 7); ctx.stroke(); }
-    if (p.rank <= 8 || p.me || p.bot || cam.z > 2.2) { ctx.font = `700 ${12 / cam.z}px 'Space Grotesk',sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = p.me ? '#7dffa0' : p.bot ? '#c9b3ff' : '#e6ebff'; ctx.fillText(p.bot ? '🤖 ' + p.name : p.name, x, y - 12 / cam.z - 6); }
+    if (!p.bot && !p.me && (p.rank <= 8 || cam.z > 2.2)) { ctx.font = `700 ${12 / cam.z}px 'Space Grotesk',sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = p.me ? '#7dffa0' : p.bot ? '#c9b3ff' : '#e6ebff'; ctx.fillText(p.bot ? '🤖 ' + p.name : p.name, x, y - 12 / cam.z - 6); }
   }
   ctx.restore();
+  overlay(time, list);
   requestAnimationFrame(draw);
 }
+// ---------- schematic overlay: glowing boxes, ticks for beaten rivals, a moving dotted path to the next rival ----------
+const TEAL = '#5fd3b0';
+const scr = (p, time) => { const [x, y] = pos(p, time); return [W / 2 + cam.x + x * cam.z, H / 2 + cam.y + y * cam.z]; };
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function tick(x, y, r) { ctx.fillStyle = TEAL; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x - r * .45, y); ctx.lineTo(x - r * .1, y + r * .38); ctx.lineTo(x + r * .5, y - r * .38); ctx.stroke(); }
+function overlay(time, list) {
+  // fine grid, like a blueprint
+  ctx.save(); ctx.strokeStyle = 'rgba(95,211,176,.05)'; ctx.lineWidth = 1; const g = 32, ox = ((cam.x % g) + g) % g, oy = ((cam.y % g) + g) % g;
+  ctx.beginPath(); for (let x = ox; x < W; x += g) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } for (let y = oy; y < H; y += g) { ctx.moveTo(0, y); ctx.lineTo(W, y); } ctx.stroke(); ctx.restore();
+  const mine = list.find(q => q.me), myP = mine ? mine.points : -1;
+  // glowing boxes around the rivals (and you), with a tick on the ones you've beaten
+  for (const q of list) {
+    if (!q.bot && !q.me) continue;
+    const [x, y] = scr(q, time), k = Math.pow(cam.z, .75), w = (44 + q.t * 4) * k, h = (30 + q.t * 2) * k, beat = q.bot && myP > q.points;
+    const glow = .55 + .45 * Math.sin(time * 2.2 + q.rank);
+    ctx.save(); ctx.shadowColor = q.me ? '#7dffa0' : TEAL; ctx.shadowBlur = 14 * glow;
+    ctx.strokeStyle = q.me ? 'rgba(125,255,160,.9)' : `rgba(95,211,176,${.55 + .35 * glow})`; ctx.lineWidth = 2;
+    ctx.fillStyle = q.me ? 'rgba(125,255,160,.08)' : 'rgba(95,211,176,.08)'; rrect(x - w / 2, y - h / 2, w, h, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+    if (beat) tick(x + w / 2 - 2, y - h / 2 + 2, 9);
+    const lab = q.bot ? `🤖 ${q.name} · ${q.points}` : `${q.ship ? '🚀' : '⭐'} ${q.name} · ${q.points}`;
+    ctx.font = "700 12px 'Space Grotesk',sans-serif"; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(3,4,13,.85)';
+    ctx.strokeText(lab, x, y - h / 2 - 7); ctx.fillStyle = q.me ? '#7dffa0' : '#c9f2e6'; ctx.fillText(lab, x, y - h / 2 - 7);
+  }
+  // moving dotted path from you to the next rival to beat
+  if (mine) {
+    const next = list.filter(q => q.bot && q.points >= myP).sort((a, b) => a.points - b.points)[0];
+    if (next) {
+      const [x1, y1] = scr(mine, time), [x2, y2] = scr(next, time), mx = (x1 + x2) / 2 - (y2 - y1) * .25, my = (y1 + y2) / 2 + (x2 - x1) * .25;
+      const n = Math.max(8, Math.floor(Math.hypot(x2 - x1, y2 - y1) / 12));
+      for (let i = 0; i <= n; i++) { const t = (i / n + time * .25) % 1, u = 1 - t, px = u * u * x1 + 2 * u * t * mx + t * t * x2, py = u * u * y1 + 2 * u * t * my + t * t * y2;
+        ctx.fillStyle = `rgba(95,211,176,${.35 + .65 * Math.sin(t * Math.PI)})`; ctx.beginPath(); ctx.arc(px, py, 2.6, 0, 7); ctx.fill(); }
+      const lx = .25 * x1 + .5 * mx + .25 * x2, ly = .25 * y1 + .5 * my + .25 * y2, txt = `+${next.points - myP + 1} ${T('to beat', 'pour battre')} ${next.name}`;
+      ctx.font = "700 12px 'Space Grotesk',sans-serif"; const tw = ctx.measureText(txt).width + 18;
+      ctx.fillStyle = 'rgba(8,24,22,.92)'; ctx.strokeStyle = TEAL; ctx.lineWidth = 1.5; rrect(lx - tw / 2, ly - 12, tw, 24, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#bff5e4'; ctx.textAlign = 'center'; ctx.fillText(txt, lx, ly + 4);
+    }
+  }
+}
+// ---------- live caption ----------
+function captions() { const mine = players.find(q => q.me), myP = mine ? mine.points : 0, next = players.filter(q => q.bot && q.points >= myP).sort((a, b) => a.points - b.points)[0];
+  return [mine && next ? T(`Beat 🤖 ${next.name}: ${next.points - myP + 1} points to go`, `Bats 🤖 ${next.name} : encore ${next.points - myP + 1} points`) : T('Join the galaxy from the Game Zone', 'Rejoins la galaxie depuis la zone de jeux'),
+    T('Every level you win makes you shine brighter', 'Chaque niveau gagné te fait briller plus fort'),
+    T('Beat a 🤖 rival to win Galaxy coins', 'Bats un 🤖 rival pour gagner des pièces'),
+    T('A new galaxy starts every month', 'Une nouvelle galaxie chaque mois')]; }
+let capI = 0; function nextCap() { const el = $('cap'), c = captions(); el.style.opacity = 0; setTimeout(() => { el.textContent = c[capI++ % c.length]; el.style.opacity = 1; }, 400); }
+setInterval(nextCap, 4200); setTimeout(nextCap, 800);
 // ---------- move around: drag, wheel, pinch, tap ----------
 const ptrs = new Map(); let pinch = 0, moved = 0;
 cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
