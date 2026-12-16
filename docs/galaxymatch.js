@@ -100,16 +100,16 @@ const galCard = (g, lock) => `<div class="gcard ${lock ? 'lock' : ''}" style="ba
 function daily() {
   const d = today(); if (save.day === d) return false;
   save.streak = save.day === yesterday() ? save.streak + 1 : 1; save.day = d;
-  const big = save.streak % 7 === 0; save.boost.rocket += big ? 3 : 1; save.boost.shuffle += big ? 2 : 1; persist();
+  const big = save.streak % 7 === 0; save.boost.rocket += big ? 3 : 1; save.boost.shuffle += big ? 2 : 1; persist(); SS.coins?.add(big ? 10 : 3);
   const g = GALAXIES[(new Date().getDate()) % GALAXIES.length];
-  const bs = say(`🔥 ${T('Day', 'Jour')} ${save.streak}!`, `<p>${big ? T('A whole week! Big reward:', 'Une semaine entière ! Grosse récompense :') : T('Welcome back, explorer! Your daily reward:', 'Content de te revoir, explorateur ! Ta récompense du jour :')}</p><div class="big">🚀×${big ? 3 : 1} 🌀×${big ? 2 : 1}</div><p>${T('Come back tomorrow to keep your streak going!', 'Reviens demain pour garder ta série !')}</p><p style="font-size:13px">🌌 ${T('Fact of the day', 'Info du jour')}: ${T(g[6], g[7])}</p>`, [[T('Let\'s play!', 'On joue !')]]);
+  const bs = say(`🔥 ${T('Day', 'Jour')} ${save.streak}!`, `<p>${big ? T('A whole week! Big reward:', 'Une semaine entière ! Grosse récompense :') : T('Welcome back, explorer! Your daily reward:', 'Content de te revoir, explorateur ! Ta récompense du jour :')}</p><div class="big">🚀×${big ? 3 : 1} 🌀×${big ? 2 : 1} 🪙×${big ? 10 : 3}</div><p>${T('Come back tomorrow to keep your streak going!', 'Reviens demain pour garder ta série !')}</p><p style="font-size:13px">🌌 ${T('Fact of the day', 'Info du jour')}: ${T(g[6], g[7])}</p>`, [[T('Let\'s play!', 'On joue !')]]);
   bs[0].onclick = () => { unsay(); renderMap(); };
   return true;
 }
 function renderMap() {
   W0.classList.remove('playing'); title.textContent = T('🌌 Galaxy Match', '🌌 Galaxie Match');
   const starsAll = Object.values(save.stars).reduce((a, b) => a + b, 0), doneDaily = save.daily === today();
-  let h = `<div class="gmBar"><span>🔥 ${save.streak} ${T('day streak', 'jours de suite')}</span><span>⭐ ${starsAll}</span><span>🚀 ${save.boost.rocket} · 🌀 ${save.boost.shuffle}</span><span>🌌 ${save.cards.length}/${GALAXIES.length}</span></div>
+  let h = `<div class="gmBar"><span>🔥 ${save.streak} ${T('day streak', 'jours de suite')}</span><span>⭐ ${starsAll}</span><span>🚀 ${save.boost.rocket} · 🌀 ${save.boost.shuffle}</span><span>🌌 ${save.cards.length}/${GALAXIES.length}</span><button type="button" data-a="coins" style="background:rgba(255,214,107,.18);color:#ffe08a">🪙 ${SS.coins?.get() ?? 0}</button></div>
   <div class="gmBar"><button type="button" data-a="dailyLvl">${doneDaily ? '✅' : '🌟'} ${T('Star of the day', 'Étoile du jour')}</button><button type="button" data-a="cards" style="background:#b58cff;border-color:#b58cff">🎴 ${T('My galaxy cards', 'Mes cartes galaxies')}</button></div>`;
   GALAXIES.forEach((g, gi) => {
     const first = gi * PER + 1; const open = save.lvl >= first;
@@ -121,6 +121,7 @@ function renderMap() {
   mapEl.querySelectorAll('[data-l]').forEach(b => b.onclick = () => startLevel(+b.dataset.l));
   mapEl.querySelector('[data-a=dailyLvl]').onclick = () => startLevel(0, true);
   mapEl.querySelector('[data-a=cards]').onclick = showCards;
+  const cb = mapEl.querySelector('[data-a=coins]'); if (cb) cb.onclick = () => SS.coins?.open();
   requestAnimationFrame(() => mapEl.querySelector('.cur')?.scrollIntoView({ block: 'center' }));
 }
 function showCards() {
@@ -164,9 +165,10 @@ function shuffleBoard() { const all = B.flat(); do { all.sort(() => rnd() - .5);
 function hud() {
   const g = GALAXIES[galOf(level || 1)];
   title.textContent = isDaily ? `🌟 ${T('Star of the day', 'Étoile du jour')}` : `🌌 ${T(g[0], g[1])} · ${level}`;
-  boostEl.innerHTML = `<button type="button" data-b="rocket" class="${rocketMode ? 'on' : ''}">🚀 ${save.boost.rocket}</button><button type="button" data-b="shuffle">🌀 ${save.boost.shuffle}</button>`;
-  boostEl.querySelector('[data-b=rocket]').onclick = () => { if (state !== 'idle' || save.boost.rocket <= 0) return flash(T('No rockets left. Come back tomorrow for more!', 'Plus de fusées. Reviens demain pour en avoir !')); rocketMode = !rocketMode; hud(); };
-  boostEl.querySelector('[data-b=shuffle]').onclick = () => { if (state !== 'idle') return; if (save.boost.shuffle <= 0) return flash(T('No shuffles left. Come back tomorrow for more!', 'Plus de mélanges. Reviens demain pour en avoir !')); save.boost.shuffle--; persist(); shuffleBoard(); B.flat().forEach(g => g.off = .6); state = 'fall'; hud(); };
+  boostEl.innerHTML = `<button type="button" data-b="rocket" class="${rocketMode ? 'on' : ''}">🚀 ${save.boost.rocket || '🪙2'}</button><button type="button" data-b="shuffle">🌀 ${save.boost.shuffle || '🪙2'}</button><button type="button" data-b="coins">🪙 ${SS.coins?.get() ?? 0}</button>`;
+  boostEl.querySelector('[data-b=coins]').onclick = () => SS.coins?.open();
+  boostEl.querySelector('[data-b=rocket]').onclick = () => { if (state !== 'idle') return; if (!rocketMode && save.boost.rocket <= 0) { if (!SS.coins?.spend(2, '🚀')) return; save.boost.rocket++; persist(); } rocketMode = !rocketMode; hud(); };
+  boostEl.querySelector('[data-b=shuffle]').onclick = () => { if (state !== 'idle') return; if (save.boost.shuffle <= 0) { if (!SS.coins?.spend(2, '🌀')) return; save.boost.shuffle++; } save.boost.shuffle--; persist(); shuffleBoard(); B.flat().forEach(g => g.off = .6); state = 'fall'; hud(); };
 }
 let flashMsg = '', flashT = 0; const flash = s => { flashMsg = s; flashT = 2.2; };
 function layout() { const r = playEl.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); cell = Math.floor(Math.min((W - 16) / N, (H - 170) / N)); ox = Math.floor((W - cell * N) / 2); oy = Math.max(86, Math.floor((H - cell * N) / 2) + 10); }
@@ -230,13 +232,14 @@ function finish(win) {
   state = 'over'; running = false; cancelAnimationFrame(raf);
   if (win) score += moves * 150;
   const star = R.kind === 'dust' ? (moves >= 6 ? 3 : moves >= 2 ? 2 : 1) : (score >= R.goal * 1.6 ? 3 : score >= R.goal * 1.25 ? 2 : 1);
-  if (!win) { const bs = say(T('Out of moves!', 'Plus de coups !'), `<p>${R.kind === 'dust' ? T(`${dustLeft} space dust left to clean.`, `Il reste ${dustLeft} poussières à nettoyer.`) : T(`${score} / ${R.goal} points.`, `${score} / ${R.goal} points.`)}</p><p>💡 ${T('Tip: make 4 in a row for a ☄️ comet, an L shape for a 💥 supernova, 5 in a row for a 🕳️ black hole!', 'Astuce : 4 en ligne = ☄️ comète, une forme en L = 💥 supernova, 5 en ligne = 🕳️ trou noir !')}</p>`, [[T('🔄 Try again', '🔄 Réessayer')], [T('Map', 'Carte'), 'ghost']]); bs[0].onclick = () => startLevel(level, isDaily); bs[1].onclick = () => { unsay(); renderMap(); }; return; }
+  if (!win) { const bs = say(T('Out of moves!', 'Plus de coups !'), `<p>${R.kind === 'dust' ? T(`${dustLeft} space dust left to clean.`, `Il reste ${dustLeft} poussières à nettoyer.`) : T(`${score} / ${R.goal} points.`, `${score} / ${R.goal} points.`)}</p><p>💡 ${T('Tip: make 4 in a row for a ☄️ comet, an L shape for a 💥 supernova, 5 in a row for a 🕳️ black hole!', 'Astuce : 4 en ligne = ☄️ comète, une forme en L = 💥 supernova, 5 en ligne = 🕳️ trou noir !')}</p>`, [[T('➕ 5 more moves · 🪙 3', '➕ 5 coups de plus · 🪙 3')], [T('🔄 Try again', '🔄 Réessayer'), 'ghost'], [T('Map', 'Carte'), 'ghost']]); bs[0].onclick = () => { if (!SS.coins?.spend(3, T('+5 moves', '+5 coups'))) return; unsay(); moves += 5; state = 'idle'; running = true; loop.t = 0; raf = requestAnimationFrame(loop); hud(); }; bs[1].onclick = () => startLevel(level, isDaily); bs[2].onclick = () => { unsay(); renderMap(); }; return; }
   let extra = '';
   if (isDaily) { if (save.daily !== today()) { save.daily = today(); save.boost.rocket += 2; extra = `<p>🎁 ${T('Star of the day done: +2 🚀', 'Étoile du jour réussie : +2 🚀')}</p>`; } }
   else {
+    if (!save.stars[level]) SS.coins?.add(1);
     save.stars[level] = Math.max(save.stars[level] || 0, star); save.best[level] = Math.max(save.best[level] || 0, score);
     if (level === save.lvl && save.lvl < MAXL) save.lvl++;
-    if (level % PER === 0) { const gi = galOf(level); if (!save.cards.includes(gi)) { save.cards.push(gi); save.boost.rocket += 2; save.boost.shuffle += 1; extra = `<p>🎉 ${T('New galaxy card! +2 🚀 +1 🌀', 'Nouvelle carte galaxie ! +2 🚀 +1 🌀')}</p>${galCard(GALAXIES[gi])}`; } }
+    if (level % PER === 0) { const gi = galOf(level); if (!save.cards.includes(gi)) { save.cards.push(gi); save.boost.rocket += 2; save.boost.shuffle += 1; SS.coins?.add(5); extra = `<p>🎉 ${T('New galaxy card! +2 🚀 +1 🌀 +5 🪙', 'Nouvelle carte galaxie ! +2 🚀 +1 🌀 +5 🪙')}</p>${galCard(GALAXIES[gi])}`; } }
     if (level === MAXL) extra += `<p>🏆 ${T('You explored every galaxy! More are coming soon.', 'Tu as exploré toutes les galaxies ! D\'autres arrivent bientôt.')}</p>`;
   }
   persist(); SS.arcade?.score?.('match', score);

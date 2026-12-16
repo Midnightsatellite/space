@@ -189,7 +189,7 @@ function openGame(g, opts = {}) {
   if (g.kind === 'canvas') { g.reset?.(api, 0); g.draw?.(); }
 }
 function start(mode = 0) {
-  pMsg.classList.remove('on'); cur.mode = mode;
+  pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false;
   cur.reset?.(api, mode);
   if (cur.kind === 'canvas') { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
   else { running = true; cur.run?.(api, mode); }
@@ -198,11 +198,14 @@ function closeLoop() { running = false; cancelAnimationFrame(raf); cur?.stop?.()
 function gameOver(score, line = '') {
   closeLoop(); score = Math.max(0, Math.round(score));
   const g = cur, top = getTop(g.id), qualifies = score > 0 && (top.length < 5 || score > top[top.length - 1].s);
+  if (top.length && score > top[0].s && !g.noNames) SS.coins?.add(1, T('new record!', 'nouveau record !'));
   const beat = chal && score > chal.beat ? `<div class="chal">🎉 ${T('You beat', 'Tu as battu')} ${chal.by ? esc(chal.by) : T('your friend', 'ton ami')}!</div>` : '';
   const board = (me, list) => list.length ? `<b>${T('🏆 Top pilots', '🏆 Meilleurs pilotes')}</b><ol>${list.map((r, i) => `<li${i === me ? ' class="me"' : ''}><span>${i + 1}. ${esc(r.n)}</span><span>⭐ ${r.s}</span></li>`).join('')}</ol>` : '';
   const end = me => {
     const list = getTop(g.id);
-    const bs = say(`${T('Game over!', 'Partie terminée !')} ⭐ ${score}`, line, [[T('🔄 Play again', '🔄 Rejouer')], [T('📣 Challenge a friend', '📣 Défier un ami'), 'blue'], [T('🎮 Game Zone', '🎮 Zone de jeux'), 'ghost']], beat + board(me, list));
+    const canRevive = g.revive && !g.revived;
+    const bs = say(`${T('Game over!', 'Partie terminée !')} ⭐ ${score}`, line, [...(canRevive ? [[T('❤️ Keep going · 🪙 3', '❤️ Continuer · 🪙 3')]] : []), [T('🔄 Play again', '🔄 Rejouer'), canRevive ? 'ghost' : ''], [T('📣 Challenge a friend', '📣 Défier un ami'), 'blue'], [T('🎮 Game Zone', '🎮 Zone de jeux'), 'ghost']], beat + board(me, list));
+    if (canRevive) { const rb = bs.shift(); rb.onclick = () => { if (!SS.coins?.spend(3, T('keep going', 'continuer'))) return; g.revived = true; pMsg.classList.remove('on'); g.revive(api); running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }; }
     bs[0].onclick = () => openGame(g, { chal }); bs[1].onclick = () => challenge(g, score); bs[2].onclick = () => showHub();
     pMsgIn.insertAdjacentHTML('beforeend', `<small>${T('Scores are saved on this device', 'Scores gardés sur cet appareil')}</small>`);
   };
@@ -242,6 +245,7 @@ GAMES.push((() => {
     howEn: 'Slide your finger or move the mouse (or ← →) to dodge the meteors. Gold stars give 5 points. You have 3 lives!', howFr: 'Glisse le doigt ou bouge la souris (ou ← →) pour éviter les météores. Les étoiles dorées valent 5 points. Tu as 3 vies !',
     reset(a) { st = a.stars(90); ship = { x: a.W / 2, tx: a.W / 2 }; rocks = []; gems = []; bits = []; t = 0; lives = 3; score = 0; hurt = 0; keys = {}; },
     pointer(type, x) { if (type !== 'up') ship.tx = x; },
+    revive() { lives = 1; hurt = 2; rocks.length = 0; },
     key(type, k) { if (k === 'ArrowLeft' || k === 'ArrowRight') keys[k] = type === 'down'; },
     step(dt) {
       const a = api; t += dt; score += dt * 2;
@@ -313,6 +317,7 @@ GAMES.push((() => {
     descEn: 'Bounce the energy ball with your spaceship and smash every asteroid.', descFr: 'Fais rebondir la boule d\'énergie avec ton vaisseau et casse tous les astéroïdes.',
     howEn: 'Move your finger or mouse (or ← →) to move the ship. Tap to launch the ball. Clear all the asteroids to go up a level!', howFr: 'Bouge le doigt ou la souris (ou ← →) pour déplacer le vaisseau. Touche pour lancer la boule. Casse tout pour monter de niveau !',
     reset(a) { pad = { x: a.W / 2, w: Math.min(110, a.W * .26) }; lives = 3; score = 0; level = 1; bits = []; st = a.stars(60); build(a); stuck = true; ball = { x: pad.x, y: a.H - 70, vx: 0, vy: 0, r: 7 }; keys = {}; },
+    revive() { lives = 1; stuck = true; },
     pointer(type, x) { if (type !== 'up') pad.x = x; if (type === 'down' && stuck) { stuck = false; ball.vx = rnd(-120, 120); ball.vy = -(320 + level * 25); } },
     key(type, k) { if (k === 'ArrowLeft' || k === 'ArrowRight') keys[k] = type === 'down'; if (type === 'down' && k === ' ' && stuck) this.pointer('down', pad.x); },
     step(dt) {
@@ -350,6 +355,7 @@ GAMES.push((() => {
     descEn: 'Tap to boost your rocket through the gaps in the asteroid walls.', descFr: 'Touche pour propulser ta fusée dans les trous des murs d\'astéroïdes.',
     howEn: 'Tap the screen (or press Space) to give the rocket a boost. Fly through the gaps. Each wall = 1 point!', howFr: 'Touche l\'écran (ou Espace) pour donner un coup de moteur. Passe dans les trous. Chaque mur = 1 point !',
     reset(a) { y = a.H / 2; vy = 0; walls = []; t = 0; score = 0; st = a.stars(90); bits = []; started = false; a.hud('⭐ 0'); },
+    revive(a) { y = a.H / 2; vy = 0; walls = walls.filter(w => w.x > a.W * .3 + 120); started = false; },
     pointer(type) { if (type === 'down') { vy = -340; started = true; } },
     key(type, k) { if (type === 'down' && (k === ' ' || k === 'ArrowUp')) { vy = -340; started = true; } },
     step(dt) {
@@ -450,7 +456,7 @@ GAMES.push((() => {
     next(a) {
       const pool = (fr() ? WORDS_FR : WORDS_EN).filter(w => !used.has(w)); word = pick(pool.length ? pool : (fr() ? WORDS_FR : WORDS_EN)); used.add(word); picked = [];
       let letters = shuffle(word.split('')); if (letters.join('') === word) letters = letters.reverse();
-      a.el.innerHTML = `<div class="gzBar"><i style="width:${left / 60 * 100}%"></i></div><p class="gzSmall">${T('Make a space word:', 'Forme un mot de l\'espace :')}</p><div class="gzWord">&nbsp;</div><div class="gzTiles">${letters.map((l, i) => `<button type="button" data-i="${i}">${l}</button>`).join('')}</div><p style="margin-top:14px"><button type="button" class="gzB ghost" data-a="undo">↩ ${T('Undo', 'Effacer')}</button><button type="button" class="gzB ghost" data-a="skip">⏭ ${T('Skip', 'Passer')}</button></p>`;
+      a.el.innerHTML = `<div class="gzBar"><i style="width:${left / 60 * 100}%"></i></div><p class="gzSmall">${T('Make a space word:', 'Forme un mot de l\'espace :')}</p><div class="gzWord">&nbsp;</div><div class="gzTiles">${letters.map((l, i) => `<button type="button" data-i="${i}">${l}</button>`).join('')}</div><p style="margin-top:14px"><button type="button" class="gzB ghost" data-a="undo">↩ ${T('Undo', 'Effacer')}</button><button type="button" class="gzB ghost" data-a="skip">⏭ ${T('Skip', 'Passer')}</button><button type="button" class="gzB ghost" data-a="hint">💡 ${T('Hint', 'Indice')} · 🪙 1</button></p>`;
       const out = a.el.querySelector('.gzWord'), show = () => out.textContent = picked.map(p => p[1]).join('') || ' ';
       a.el.querySelectorAll('.gzTiles button').forEach(b => b.onclick = () => {
         b.disabled = true; picked.push([b, b.textContent]); show();
@@ -461,6 +467,7 @@ GAMES.push((() => {
       });
       a.el.querySelector('[data-a=undo]').onclick = () => { const p = picked.pop(); if (p) { p[0].disabled = false; show(); } };
       a.el.querySelector('[data-a=skip]').onclick = () => { left = Math.max(1, left - 3); this.next(a); };
+      a.el.querySelector('[data-a=hint]').onclick = () => { while (picked.length && picked.map(p => p[1]).join('') !== word.slice(0, picked.length)) { const p = picked.pop(); p[0].disabled = false; } show(); const want = word[picked.length]; const t = [...a.el.querySelectorAll('.gzTiles button')].find(b => !b.disabled && b.textContent === want); if (t && SS.coins?.spend(1, '💡')) t.click(); };
     },
   };
 })());
@@ -501,7 +508,7 @@ GAMES.push((() => {
     stop() { clearInterval(tick); },
     ask(a) {
       const q = qs[qi], opts = shuffle(q[2].map((x, i) => i)); left = 15;
-      a.el.innerHTML = `<div class="gzBar"><i style="width:100%"></i></div><p class="gzSmall">${T('Question', 'Question')} ${qi + 1}/10</p><p class="gzQ">${T(q[0], q[1])}</p><div class="gzOpts">${opts.map(i => `<button type="button" data-i="${i}">${T(q[2][i], q[3][i])}</button>`).join('')}</div>`;
+      a.el.innerHTML = `<div class="gzBar"><i style="width:100%"></i></div><p class="gzSmall">${T('Question', 'Question')} ${qi + 1}/10</p><p class="gzQ">${T(q[0], q[1])}</p><div class="gzOpts">${opts.map(i => `<button type="button" data-i="${i}">${T(q[2][i], q[3][i])}</button>`).join('')}</div><p><button type="button" class="gzB ghost" data-a="half">✂️ 50/50 · 🪙 1</button></p>`;
       const bar = a.el.querySelector('.gzBar i'), btns = [...a.el.querySelectorAll('.gzOpts button')];
       const done = pickI => {
         clearInterval(tick); btns.forEach(b => { b.disabled = true; if (+b.dataset.i === q[4]) b.classList.add('ok'); });
@@ -510,6 +517,7 @@ GAMES.push((() => {
         setTimeout(() => { qi++; if (qi < 10) this.ask(a); else a.over(score, T(`${right} right answers out of 10.`, `${right} bonnes réponses sur 10.`)); }, 1100);
       };
       btns.forEach(b => b.onclick = () => done(+b.dataset.i));
+      const half = a.el.querySelector('[data-a=half]'); half.onclick = () => { if (!SS.coins?.spend(1, '50/50')) return; half.remove(); btns.filter(b => +b.dataset.i !== q[4]).sort(() => Math.random() - .5).slice(0, 2).forEach(b => { b.disabled = true; b.style.opacity = .25; }); };
       clearInterval(tick); tick = setInterval(() => { left -= .1; bar.style.width = Math.max(0, left / 15 * 100) + '%'; if (left <= 0) done(null); }, 100);
       a.hud(`✅ ${right} · ⭐ ${score}`);
     },
@@ -706,8 +714,9 @@ const OLD = [
 const ALL = [...OLD, ...GAMES];
 const NEW = new Set(GAMES.map(g => g.id));
 const HUB = document.createElement('div'); HUB.id = 'gz'; HUB.setAttribute('role', 'dialog'); HUB.setAttribute('aria-modal', 'true');
-HUB.innerHTML = `<div class="gzTop"><h3></h3><button type="button" data-a="close">✕</button></div><div class="gzScroll"><p class="gzIntro"></p><div class="chips"></div><div class="gzGrid"></div></div>`;
+HUB.innerHTML = `<div class="gzTop"><h3></h3><span class="chipSlot"></span><button type="button" data-a="close">✕</button></div><div class="gzScroll"><p class="gzIntro"></p><div class="chips"></div><div class="gzGrid"></div></div>`;
 document.body.append(HUB);
+if (SS.coins) HUB.querySelector('.chipSlot').append(SS.coins.chip());
 let filter = 'all';
 const AGE = { kids: ['🧒', 'Kids', 'Enfants', 'k'], all: ['🌍', 'All ages', 'Tous âges', ''], adult: ['🧑', 'Teens & adults', 'Ados & adultes', 'a'] };
 function renderHub() {
