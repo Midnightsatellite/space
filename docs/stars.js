@@ -24,6 +24,14 @@ export const NOUN = [['Astronaut', 'Astronaute'], ['Meteor', 'Météore'], ['Rov
   ['Quasar', 'Quasar'], ['Pulsar', 'Pulsar'], ['Phoenix', 'Phénix'], ['Dragon', 'Dragon'], ['Falcon', 'Faucon'], ['Fox', 'Renard'], ['Lion', 'Lion'], ['Tiger', 'Tigre'],
   ['Bear', 'Ours'], ['Wolf', 'Loup'], ['Owl', 'Hibou'], ['Dolphin', 'Dauphin'], ['Panda', 'Panda'], ['Koala', 'Koala'], ['Captain', 'Capitaine'], ['Voyager', 'Voyageur'],
   ['Navigator', 'Navigateur'], ['Guardian', 'Gardien'], ['Knight', 'Chevalier'], ['Sprite', 'Lutin'], ['Genie', 'Génie'], ['Champion', 'Champion'], ['Cosmonaut', 'Cosmonaute'], ['Martian', 'Martien']];
+// 🤖 Galaxy rivals: bots, always shown with a 🤖 Rival tag (never presented as real players), with scores to beat each month
+export const RIVALS = [
+  { id: 'rival-comet', en: 'Captain Comet', fr: 'Capitaine Comète', p: 1200, c: 2 },
+  { id: 'rival-nova', en: 'Nova Bot', fr: 'Nova Bot', p: 800, c: 2 },
+  { id: 'rival-owl', en: 'Astro Owl', fr: 'Hibou Astro', p: 500, c: 1 },
+  { id: 'rival-rover', en: 'Rookie Rover', fr: 'Rover Débutant', p: 250, c: 1 },
+  { id: 'rival-probe', en: 'Tiny Probe', fr: 'Petite Sonde', p: 80, c: 1 },
+];
 export const nameOf = (a, n, num, isFr) => isFr ? `${NOUN[n]?.[1] ?? '?'} ${ADJ[a]?.[1] ?? ''} ${num}` : `${ADJ[a]?.[0] ?? ''} ${NOUN[n]?.[0] ?? '?'} ${num}`;
 
 const month = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
@@ -38,7 +46,10 @@ const tier = p => p >= 1000 ? 5 : p >= 400 ? 4 : p >= 150 ? 3 : p >= 50 ? 2 : 1;
 let sendT = 0;
 function add(n, why) {
   if (!(n > 0)) return; n = Math.round(n);
-  const before = tier(getP()); store.set(ptsKey(), String(Math.min(20000, getP() + n)));
+  const before = tier(getP()), was = getP(); store.set(ptsKey(), String(Math.min(20000, getP() + n)));
+  // passed a rival this month? cheer and reward (once per rival per month)
+  const bk = 'ms_gp_beat_' + month(); let beat = []; try { beat = JSON.parse(store.get(bk) || '[]'); } catch { }
+  for (const r of RIVALS) if (was <= r.p && getP() > r.p && !beat.includes(r.id)) { beat.push(r.id); store.set(bk, JSON.stringify(beat)); SS.coins?.add(r.c, T(`you beat 🤖 ${r.en}!`, `tu as battu 🤖 ${r.fr} !`)); setTimeout(() => toast(T(`🎉 You beat 🤖 ${r.en}!`, `🎉 Tu as battu 🤖 ${r.fr} !`)), 900); }
   dispatchEvent(new CustomEvent('gpoints', { detail: getP() }));
   if (me) { if (tier(getP()) > before) toast(`${me.k === 'ship' ? '🚀' : '⭐'} ${T('Your', 'Ton')} ${me.k === 'ship' ? T('spaceship', 'vaisseau') : T('star', 'étoile')} ${T('just grew brighter!', 'brille encore plus !')}`); clearTimeout(sendT); sendT = setTimeout(send, 4000); }
 }
@@ -90,9 +101,10 @@ function join() {
   draw(); box.classList.add('on');
 }
 const viewUrl = () => `players.html${fr() ? '?lang=fr' : ''}`;
+const nextRival = () => { const r = [...RIVALS].reverse().find(r => r.p >= getP()); return r ? ` · ${T('next', 'prochain')}: 🤖 ${fr() ? r.fr : r.en} (${r.p - getP() + 1} ${T('to go', 'à faire')})` : ` · ${T('all rivals beaten! 🏆', 'tous les rivaux battus ! 🏆')}`; };
 function banner() {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'gpBanner';
-  const upd = () => { b.innerHTML = me ? `<span class="e">${me.k === 'ship' ? '🚀' : '⭐'}</span><span><b>${myName()}</b><small>${getP()} ${T('points this month · Tap to see the Players\' Galaxy', 'points ce mois-ci · Touche pour voir la galaxie des joueurs')}</small></span>`
+  const upd = () => { b.innerHTML = me ? `<span class="e">${me.k === 'ship' ? '🚀' : '⭐'}</span><span><b>${myName()}</b><small>${getP()} ${T('points this month', 'points ce mois-ci')}${nextRival()} · ${T('Tap to see the galaxy', 'Touche pour voir la galaxie')}</small></span>`
     : `<span class="e">🌌</span><span><b>${T('Players\' Galaxy: become a star!', 'Galaxie des joueurs : deviens une étoile !')}</b><small>${T('Join with a space name. Your points make you shine. New galaxy every month.', 'Rejoins-la avec un nom de l\'espace. Tes points te font briller. Une nouvelle galaxie chaque mois.')}</small></span>`; };
   upd(); addEventListener('gpoints', upd);
   b.onclick = () => me ? open(viewUrl(), '_blank', 'noopener') : join();

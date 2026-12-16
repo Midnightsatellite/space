@@ -47,7 +47,7 @@ h1 small{display:block;font-size:12px;color:#c9d0f5;font-weight:500;margin-top:2
 // Players' Galaxy viewer: every player is a ⭐ star (grown-ups) or a 🚀 spaceship (kids); size and brightness come from this month's points.
 const lang = new URLSearchParams(location.search).get('lang') || (/\/explorateur/.test(document.referrer) ? 'fr' : null) || (() => { try { return localStorage.getItem('ss_lang'); } catch { return null; } })() || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
 window.SS = window.SS || { lang };
-const { ADJ, NOUN, nameOf } = await import('./stars.js?v=2');
+const { ADJ, NOUN, nameOf, RIVALS } = await import('./stars.js?v=3');
 const fr = lang === 'fr', T = (e, f) => fr ? f : e;
 document.documentElement.lang = lang;
 const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co', KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';
@@ -86,20 +86,21 @@ async function load() {
   let myH = '';
   if (me) { try { myH = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(me.id)))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch { } }
   if (me && mOff === 0) { const mine = rows.find(x => x.id === myH), p = +localStorage.getItem('ms_gp_' + mKey(0)) || 0; if (!mine && p > 0) rows.push({ id: myH || 'me', adj: me.a, noun: me.n, num: me.num, kind: me.k, points: p }); }
+  for (const r of RIVALS) rows.push({ id: r.id, bot: true, kind: 'bot', points: r.p, rname: fr ? r.fr : r.en });   // 🤖 rivals, always labelled
   rows.sort((a, b) => b.points - a.points);
   players = rows.map((x, i) => {
     const h = hash(x.id), t = tier(x.points), ship = x.kind === 'ship';
     const arm = Math.floor(h * 2), rr = .1 + .82 * Math.sqrt((i + .5) / Math.max(rows.length, 30)), ang = arm * Math.PI + rr * 5.2 + (hash(x.id + 'j') - .5) * .5;
-    return { ...x, name: nameOf(x.adj, x.noun, x.num, fr), t, ship, rank: i + 1, r: rr * (ship ? 1.05 : 1), a: ang, sp: ship ? .06 + hash(x.id + 's') * .08 : 0, tw: h * 6.28, me: !!me && (x.id === myH || x.id === 'me') };
+    return { ...x, name: x.bot ? x.rname : nameOf(x.adj, x.noun, x.num, fr), t, ship: ship || x.bot, rank: i + 1, r: rr * (ship ? 1.05 : 1), a: ang, sp: ship ? .06 + hash(x.id + 's') * .08 : 0, tw: h * 6.28, me: !!me && (x.id === myH || x.id === 'me') };
   });
-  $('empty').classList.toggle('on', !players.length);
+  $('empty').classList.toggle('on', false);
   $('emptyTx').innerHTML = mOff === 0 ? T('No stars yet this month. Play in the Game Zone, join the galaxy with your space name, and be the first to shine!', 'Pas encore d\'étoiles ce mois-ci. Joue dans la zone de jeux, rejoins la galaxie avec ton nom de l\'espace, et sois le premier à briller !') : T('Nobody shone that month.', 'Personne n\'a brillé ce mois-là.');
   $('findMe').style.display = players.some(p => p.me) ? '' : 'none';
   board();
 }
-function shown() { return players.filter(p => filter === 'all' || (filter === 'ship' ? p.ship : !p.ship)); }
+function shown() { return players.filter(p => p.bot || filter === 'all' || (filter === 'ship' ? p.ship : !p.ship)); }
 function board() { const medal = ['🥇', '🥈', '🥉'];
-  $('bl').innerHTML = shown().slice(0, 50).map((p, i) => `<tr data-id="${p.id}" class="${p.me ? 'me' : ''}"><td class="r">${medal[i] || i + 1}</td><td>${p.ship ? '🚀' : '⭐'} ${p.name}${p.me ? ' 📍' : ''}</td><td class="p">${p.points}</td></tr>`).join('') || `<tr><td>${T('No players yet this month', 'Pas encore de joueurs ce mois-ci')}</td></tr>`;
+  $('bl').innerHTML = shown().slice(0, 50).map((p, i) => `<tr data-id="${p.id}" class="${p.me ? 'me' : ''}"><td class="r">${medal[i] || i + 1}</td><td>${p.bot ? `🤖 ${p.name} <small style="color:#c9b3ff">${T('Rival', 'Rival')}</small>` : `${p.ship ? '🚀' : '⭐'} ${p.name}${p.me ? ' 📍' : ''}`}</td><td class="p">${p.points}</td></tr>`).join('') || `<tr><td>${T('No players yet this month', 'Pas encore de joueurs ce mois-ci')}</td></tr>`;
   $('bl').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => { $('board').classList.remove('on'); focusOn(players.find(p => p.id === tr.dataset.id)); }); }
 
 // ---------- the galaxy ----------
@@ -119,7 +120,10 @@ function draw(now) {
   const list = shown();
   for (const p of list) {
     const [x, y] = pos(p, time), tw = .75 + .25 * Math.sin(time * 2 + p.tw);
-    if (p.ship) {
+    if (p.bot) {
+      ctx.save(); ctx.translate(x, y); const s = 4 + p.t * 1.5; ctx.fillStyle = '#b58cff'; ctx.beginPath(); ctx.ellipse(0, 0, s * 1.8, s * .7, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#7cf7ff'; ctx.beginPath(); ctx.arc(0, -s * .45, s * .75, Math.PI, 0); ctx.fill(); ctx.restore();
+    } else if (p.ship) {
       const ang = p.a + time * p.sp + Math.PI / 2, s = 3 + p.t * 1.6, col = SHIP[p.t][2];
       ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
       ctx.strokeStyle = col + '55'; ctx.lineWidth = s * .6; ctx.beginPath(); ctx.moveTo(0, s); ctx.lineTo(0, s * (3 + p.t)); ctx.stroke();
@@ -131,7 +135,7 @@ function draw(now) {
       if (p.t >= 4) { ctx.strokeStyle = col + '88'; ctx.lineWidth = 1 / cam.z; ctx.beginPath(); ctx.moveTo(x - s * 6, y); ctx.lineTo(x + s * 6, y); ctx.moveTo(x, y - s * 6); ctx.lineTo(x, y + s * 6); ctx.stroke(); }
     }
     if (p.me) { ctx.strokeStyle = '#7dffa0'; ctx.lineWidth = 2 / cam.z; ctx.beginPath(); ctx.arc(x, y, 14 / cam.z + 4, 0, 7); ctx.stroke(); }
-    if (p.rank <= 8 || p.me || cam.z > 2.2) { ctx.font = `700 ${12 / cam.z}px 'Space Grotesk',sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = p.me ? '#7dffa0' : '#e6ebff'; ctx.fillText(p.name, x, y - 12 / cam.z - 6); }
+    if (p.rank <= 8 || p.me || p.bot || cam.z > 2.2) { ctx.font = `700 ${12 / cam.z}px 'Space Grotesk',sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = p.me ? '#7dffa0' : p.bot ? '#c9b3ff' : '#e6ebff'; ctx.fillText(p.bot ? '🤖 ' + p.name : p.name, x, y - 12 / cam.z - 6); }
   }
   ctx.restore();
   requestAnimationFrame(draw);
@@ -146,7 +150,8 @@ cv.addEventListener('pointerup', e => { ptrs.delete(e.pointerId); pinch = 0; if 
 cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
 function zoom(f, mx, my) { const z = Math.max(.6, Math.min(8, cam.z * f)); f = z / cam.z; cam.x = (cam.x - (mx - W / 2)) * f + (mx - W / 2); cam.y = (cam.y - (my - H / 2)) * f + (my - H / 2); cam.z = z; }
 function tap(mx, my) { const time = (performance.now() - t0) / 1000; let best = null, bd = 28; for (const p of shown()) { const [x, y] = pos(p, time), sx = W / 2 + cam.x + x * cam.z, sy = H / 2 + cam.y + y * cam.z, d = Math.hypot(sx - mx, sy - my); if (d < bd) { bd = d; best = p; } } if (best) show(best); else $('card').classList.remove('on'); }
-function show(p) { const k = p.ship ? SHIP[p.t] : STAR[p.t]; $('cardIn').innerHTML = `<b>${p.ship ? '🚀' : '⭐'} ${p.name}${p.me ? ' 📍' : ''}</b><p>${T(k[0], k[1])} · ${p.points} ${T('points', 'points')} · #${p.rank}</p><p>${p.ship ? T('A kid explorer\'s spaceship', 'Le vaisseau d\'un jeune explorateur') : T('A grown-up explorer\'s star', 'L\'étoile d\'un explorateur adulte')}</p>`; $('card').classList.add('on'); }
+function show(p) { if (p.bot) { $('cardIn').innerHTML = `<b>🤖 ${p.name}</b><p>${T('Galaxy rival (a bot)', 'Rival de la galaxie (un robot)')} · ${p.points} ${T('points', 'points')} · #${p.rank}</p><p>${T('Beat its score this month to win coins!', 'Bats son score ce mois-ci pour gagner des pièces !')}</p>`; $('card').classList.add('on'); return; }
+const k = p.ship ? SHIP[p.t] : STAR[p.t]; $('cardIn').innerHTML = `<b>${p.ship ? '🚀' : '⭐'} ${p.name}${p.me ? ' 📍' : ''}</b><p>${T(k[0], k[1])} · ${p.points} ${T('points', 'points')} · #${p.rank}</p><p>${p.ship ? T('A kid explorer\'s spaceship', 'Le vaisseau d\'un jeune explorateur') : T('A grown-up explorer\'s star', 'L\'étoile d\'un explorateur adulte')}</p>`; $('card').classList.add('on'); }
 function focusOn(p) { if (!p) return; const [x, y] = pos(p, (performance.now() - t0) / 1000); cam.z = 3; cam.x = -x * cam.z; cam.y = -y * cam.z; show(p); }
 $('card').querySelector('.x').onclick = () => $('card').classList.remove('on');
 $('findMe').onclick = () => focusOn(players.find(p => p.me));
