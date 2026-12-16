@@ -122,7 +122,9 @@ function build() {
     for (const id of ids) { const b = $(id); if (b) { g.append(b); b.addEventListener('click', () => setTimeout(close, 50)); } }
     pane.append(h, g); };
   tiles(panes.watch, ['tourBtn', 'docBtn', 'doc2Btn', 'cineBtn'], 'watch');
-  tiles(panes.play, ['todayBtn', 'launchBtn', 'stationsBtn', 'boardBtn', 'rocketsBtn', 'newsBtn', 'factBtn', 'quizBtn', 'cmpBtn', 'ageBtn', 'photoBtn', 'viewsBtn', 'questBtn', 'passBtn', 'battleBtn', 'memBtn', 'landBtn', 'shortBtn', 'postBtn', 'wxBtn'], 'play');
+  // ⭐ Game Zone Galaxy: its own section at the top of Play, so the games are easy to find
+  { const b = $('arcadeBtn'); if (b) { const h = document.createElement('h3'); h.id = 'gzHead'; const g = document.createElement('div'); g.className = 'grid'; for (const e of [$('gmBtn'), b]) if (e) { g.append(e); e.addEventListener('click', () => setTimeout(close, 50)); } panes.play.append(h, g); SS.arcade?.label?.(); } }
+  tiles(panes.play, ['todayBtn', 'launchBtn', 'stationsBtn', 'boardBtn', 'rocketsBtn', 'newsBtn', 'factBtn', 'quizBtn', 'cmpBtn', 'ageBtn', 'photoBtn', 'viewsBtn', 'questBtn', 'passBtn', 'shortBtn', 'postBtn', 'wxBtn'], 'play');
 
   // Settings: time, then every switch, then app + credits
   { const p = panes.settings, ui = $('ui');

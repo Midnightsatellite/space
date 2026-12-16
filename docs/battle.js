@@ -189,7 +189,7 @@ SS.battle = { open, close };
 const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'battleBtn';
 const label = () => { btn.textContent = `👾 ${T('Space battle', 'Bataille spatiale')}`; };
 label(); btn.onclick = open;
-($('passBtn') || $('questBtn') || $('factBtn'))?.after(btn);
+// (now opened from the Game Zone Galaxy hub in arcade.js)
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); if (box.classList.contains('on')) texts(); return r; }; }
 
 if (new URLSearchParams(location.search).get('open') === 'battle') setTimeout(open, 600);

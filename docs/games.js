@@ -244,7 +244,7 @@ const memBtn = document.createElement('button'); memBtn.type = 'button'; memBtn.
 const landBtn = document.createElement('button'); landBtn.type = 'button'; landBtn.id = 'landBtn'; landBtn.onclick = landOpen;
 const labels = () => { memBtn.textContent = `🃏 ${T('Space memory', 'Mémoire de l\'espace')}`; landBtn.textContent = `🌙 ${T('Moon lander', 'Atterrisseur lunaire')}`; };
 labels();
-($('battleBtn') || $('passBtn') || $('questBtn'))?.after(memBtn, landBtn);
+// (now opened from the Game Zone Galaxy hub in arcade.js)
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); labels(); if (L.w.classList.contains('on')) lHud(); return r; }; }
 
 { const o = new URLSearchParams(location.search).get('open'); if (o === 'memory') setTimeout(memOpen, 600); if (o === 'lander') setTimeout(landOpen, 600); }
