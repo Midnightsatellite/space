@@ -803,6 +803,31 @@ GAMES.push((() => {
       return false; }
     return dfs(start.map(r => [...r])) ? path[0] : null;
   }
+  // one rod as a 3D picture: hexagon nuts in perspective on a threaded bolt
+  const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; const f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))); return `rgb(${f(r)},${f(g)},${f(b)})`; };
+  function rodSVG(r, i, g, dropK, done) {
+    const h = 24, d = 11, top = 34, VH = top + cap * h + d * 2 + 26, Y0 = VH - 18, boltTop = Y0 - cap * h - d - 26;
+    const id = 'th' + i;
+    let out = `<svg viewBox="0 0 100 ${VH}" aria-hidden="true"><defs><pattern id="${id}" width="16" height="5" patternUnits="userSpaceOnUse"><rect width="16" height="5" fill="${done ? '#f6d36b' : '#e8ecf3'}"/><path d="M0 4 L16 1" stroke="${done ? '#b98a1e' : '#8a93a6'}" stroke-width="1.6"/></pattern>
+      <linearGradient id="bs${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${done ? '#fff3c4' : '#ffffff'}"/><stop offset=".55" stop-color="${done ? '#f0c23a' : '#c9ced8'}"/><stop offset="1" stop-color="${done ? '#9c7414' : '#7b8291'}"/></linearGradient>
+      <linearGradient id="bh${i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>`;
+    out += `<ellipse cx="50" cy="${Y0 + 6}" rx="49" ry="13" fill="rgba(0,0,0,.35)"/><ellipse cx="50" cy="${Y0}" rx="48" ry="12.5" fill="url(#bs${i})"/>`;
+    out += `<rect x="42" y="${boltTop}" width="16" height="${Y0 - boltTop}" fill="url(#${id})"/><rect x="42" y="${boltTop}" width="16" height="${Y0 - boltTop}" fill="url(#bh${i})"/><ellipse cx="50" cy="${boltTop}" rx="8.5" ry="4" fill="${done ? '#ffe9a0' : '#f4f6fa'}"/>`;
+    const nut = (c, k) => { const yb = Y0 - k * h, yt = yb - h, col = RINGS[c][0];
+      return `<polygon points="0,${yt - d} 25,${yt} 25,${yb} 0,${yb - d}" fill="${shade(col, -.38)}"/><polygon points="75,${yt} 100,${yt - d} 100,${yb - d} 75,${yb}" fill="${shade(col, -.22)}"/>
+        <polygon points="25,${yt} 75,${yt} 75,${yb} 25,${yb}" fill="${col}"/><polygon points="25,${yt} 75,${yt} 75,${yt + 4} 25,${yt + 4}" fill="rgba(255,255,255,.28)"/>
+        <polyline points="0,${yb - d} 25,${yb} 75,${yb} 100,${yb - d}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/>
+        <text x="50" y="${yb - h / 2 + 7}" text-anchor="middle" font-size="19" font-weight="900" fill="rgba(0,0,0,.42)" style="font-family:'Segoe UI Symbol','Apple Symbols',sans-serif">${RINGS[c][1]}</text>`; };
+    const lid = (c, k) => { const yt = Y0 - (k + 1) * h, col = RINGS[c][0];
+      return `<polygon points="0,${yt - d} 25,${yt - 2 * d} 75,${yt - 2 * d} 100,${yt - d} 75,${yt} 25,${yt}" fill="${shade(col, .25)}"/><polyline points="0,${yt - d} 25,${yt - 2 * d} 75,${yt - 2 * d} 100,${yt - d}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
+        <ellipse cx="50" cy="${yt - d}" rx="13" ry="6" fill="#3b3f4c"/><ellipse cx="50" cy="${yt - d - 1}" rx="9" ry="3.6" fill="${done ? '#f6d36b' : '#cfd5e0'}"/>`; };
+    const n = r.length, lifted = n - g;
+    let base = '', up = '';
+    r.forEach((c, k) => { const part = nut(c, k) + (k === n - 1 ? lid(c, k) : ''); const piece = k >= dropK ? `<g class="fall">${part}</g>` : part; if (g && k >= lifted) up += piece; else base += piece; });
+    if (g && lifted > 0) base += lid(r[lifted - 1], lifted - 1);
+    if (done) out += `<text x="50" y="${boltTop - 8}" text-anchor="middle" font-size="16">⭐</text>`;
+    return out + base + (up ? `<g class="lift">${up}</g>` : '') + '</svg>';
+  }
   function move(i, j) {
     const a = rods[i], b = rods[j]; if (!a.length || i === j || b.length >= cap) return false; const col = a[a.length - 1]; if (b.length && b[b.length - 1] !== col) return false;
     hist.push(rods.map(r => [...r])); const m = Math.min(topGroup(a), cap - b.length); for (let t = 0; t < m; t++) b.push(a.pop()); moves++; return true;
@@ -842,6 +867,13 @@ GAMES.push((() => {
 @keyframes srtDrop{0%{transform:translateY(-50px) scale(1.04)}100%{transform:none}}
 .srtRod.shake{animation:gzShake .35s}
 .srtRod .cap{position:relative;z-index:2;width:62%;height:calc(var(--rh) * .7);margin-bottom:-4px;border-radius:50% 50% 24% 24%;background:radial-gradient(ellipse at 45% 30%,#fff,#e9edf4 40%,#9aa1ae)}
+.srtWrap{background:radial-gradient(ellipse 70% 45% at 50% 55%,rgba(150,90,255,.28),rgba(0,0,0,0) 70%),radial-gradient(ellipse 90% 30% at 50% 100%,rgba(60,120,255,.18),rgba(0,0,0,0))}
+.srtRod svg{display:block;width:100%;height:auto;max-height:calc((100dvh - 340px - env(safe-area-inset-bottom)) / var(--rows,1));overflow:visible}
+.srtWrap{min-height:0}.srtRods{min-height:0;overflow:hidden}
+.srtRod svg .lift{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
+.srtRod.sel svg .lift{transform:translateY(-22px);filter:drop-shadow(0 0 6px rgba(255,210,90,.9))}
+.srtRod svg .fall{animation:srtDrop .4s cubic-bezier(.3,1.5,.5,1)}
+.srtRod{max-width:84px;padding:0}
 .srtSpark{position:absolute;z-index:3;pointer-events:none;font-size:18px;animation:srtSpark .8s ease-out forwards}
 @keyframes srtSpark{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
 .srtFall{position:fixed;top:-40px;z-index:4500;font-size:28px;pointer-events:none;animation:srtFall 1.8s linear forwards}
@@ -857,16 +889,14 @@ GAMES.push((() => {
     },
     draw(a) {
       const p = params(L), el = a.el, n = rods.length;
-      const per = n <= 5 ? n : n <= 8 ? Math.ceil(n / 2) : Math.min(5, Math.ceil(n / 3)), rows = Math.ceil(n / per);
+      const maxRow = (a.el.clientWidth || 390) < 480 ? 4 : 5, rows = Math.ceil(n / maxRow), per = Math.ceil(n / rows);
       const avail = Math.max(300, (a.el.clientHeight || 600) - 230);
       const rh = Math.max(18, Math.min(36, Math.floor((avail / rows - 70) / cap)));
       a.hud(`${T('Moves', 'Coups')} ${moves} · 🪙 ${SS.coins?.get() ?? 0}`);
       el.innerHTML = `<div class="srtWrap"><div class="srtHead"><small class="${L < 6 ? '' : L < 16 ? 'h' : 'x'}">${T(p.label[0], p.label[1]).toUpperCase()}</small><b>${T('Level', 'Niveau')} ${L}</b><button type="button" class="rs" data-h="restart" aria-label="${T('Restart', 'Recommencer')}">↻</button></div>
-      <div class="srtRods" style="--cap:${cap};--per:${per};--rh:${rh}px">${rods.map((r, i) => { const g = sel === i ? topGroup(r) : 0, full = r.length === cap && r.every(x => x === r[0]), h = cap * rh + 56;
+      <div class="srtRods" style="--per:${per};--rows:${rows}">${rods.map((r, i) => { const g = sel === i ? topGroup(r) : 0, full = r.length === cap && r.every(x => x === r[0]);
         const dropK = drop && drop[0] === i ? r.length - drop[1] : 99;
-        const nuts = r.map((c, k) => `<span class="srtRing ${k >= r.length - g ? 'up' : ''} ${k >= dropK ? 'drop' : ''}" style="--c:${RINGS[c][0]}" title="${T(RINGS[c][2], RINGS[c][3])}">${RINGS[c][1]}</span>`).join('');
-        const top = r.length ? `<span class="srtTop ${g ? 'up' : ''} ${dropK < r.length ? 'drop' : ''}" style="--c:${RINGS[r[r.length - 1]][0]}"></span>` : '';
-        return `<button type="button" class="srtRod ${sel === i ? 'sel' : ''} ${full ? 'done' : ''} ${shake === i ? 'shake' : ''}" data-i="${i}" style="height:${h}px;--h:${16 + r.length * rh}px" aria-label="${T('Rod', 'Tige')} ${i + 1}${r.length ? ': ' + r.map(c => T(RINGS[c][2], RINGS[c][3])).join(', ') : ''}"><span class="bolt"></span><span class="base"></span>${nuts}${top}${full ? '<span class="cap"></span>' : ''}</button>`; }).join('')}</div>
+        return `<button type="button" class="srtRod ${sel === i ? 'sel' : ''} ${full ? 'done' : ''} ${shake === i ? 'shake' : ''}" data-i="${i}" aria-label="${T('Rod', 'Tige')} ${i + 1}${r.length ? ': ' + r.map(c => T(RINGS[c][2], RINGS[c][3])).join(', ') : ''}">${rodSVG(r, i, g, dropK, full)}</button>`; }).join('')}</div>
       <div class="srtBar"><button type="button" data-h="undo" ${hist.length ? '' : 'disabled'}><span>↶<em>🪙1</em></span>${T('Undo', 'Annuler')}</button><button type="button" data-h="hint"><span>💡<em>🪙1</em></span>${T('Hint', 'Indice')}</button><button type="button" data-h="add" ${extra >= 2 ? 'disabled' : ''}><span>＋<em>🪙3</em></span>${T('Add rod', 'Tige')}</button></div></div>`;
       if (burst >= 0) { const rb = el.querySelectorAll('.srtRod')[burst]; if (rb) for (let k = 0; k < 8; k++) { const sp = document.createElement('span'); sp.className = 'srtSpark'; sp.textContent = k % 2 ? '✨' : '⭐'; const ang = k / 8 * 6.283; sp.style.cssText = `left:40%;bottom:${cap * rh * .6}px;--dx:${Math.cos(ang) * 50}px;--dy:${Math.sin(ang) * 50}px`; rb.append(sp); } burst = -1; }
       drop = null; shake = -1;
