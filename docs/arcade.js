@@ -900,8 +900,16 @@ GAMES.push((() => {
     ['Earth', 'Terre', '#2f7de1', 12742], ['Neptune', 'Neptune', '#3150d6', 49244], ['Uranus', 'Uranus', '#6fd6e3', 50724], ['Saturn', 'Saturne', '#e8c87a', 116460], ['Jupiter', 'Jupiter', '#d39c6b', 139820], ['Sun', 'Soleil', '#ffcc2e', 1392700]];
   const SIZE = [.042, .055, .068, .083, .1, .118, .14, .163, .19, .22, .255], PTS = [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66];
   let B, cur, queue, aimX, cool, score, bits, st, L0, R0, BOT, TOP, widthK, goal, made, snap, dangerT, lastDrop, won, best = 0;
-  const rOf = t => SIZE[t] * (R0 - L0);
-  const pickT = () => { const r = Math.random(); return r < .3 ? 0 : r < .55 ? 1 : r < .75 ? 2 : r < .9 ? 3 : 4; };
+  let W0 = 300, nd = 0, sameN = 0, lastX = -999, msg = '', msgT = 0;   // drops so far, drops in the same spot, a short message
+  const rOf = t => SIZE[t] * W0;   // sizes stay the same while the box narrows
+  // more variety and bigger planets as the game goes on
+  const pickT = () => { const r = Math.random(), k = Math.min(1, nd / 60);
+    if (r < .06 * k) return 5; if (r < .16 * k + .06 * k) return 4;
+    const q = Math.random(); return q < .3 - .1 * k ? 0 : q < .55 - .05 * k ? 1 : q < .78 ? 2 : 3; };
+  function rock(x) { const r = rOf(2) * 1.15; B.push({ t: -1, rock: true, x, y: TOP - r - 4, vx: (Math.random() - .5) * 40, vy: 120, r, m: r * r * 1.6, age: 0 }); }
+  function drawRock(c, b) { c.save(); c.translate(b.x, b.y); c.rotate(b.age * .3); const r = b.r, k = Math.max(0, 1 - Math.max(0, b.age - 17) / 3);
+    c.globalAlpha = k; c.fillStyle = '#7d6d62'; c.beginPath(); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, rr = r * (.82 + ((i * 37) % 7) / 30); c[i ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); } c.closePath(); c.fill();
+    c.fillStyle = '#5a4c44'; [[.3, -.2, .2], [-.35, .25, .16], [-.1, -.45, .12]].forEach(([u, v, s]) => { c.beginPath(); c.arc(u * r, v * r, s * r, 0, 7); c.fill(); }); c.restore(); }
   function geo(a) { const w = Math.min(a.W - 24, (a.H - 230) * .78) * widthK; L0 = (a.W - w) / 2; R0 = L0 + w; BOT = a.H - 74; TOP = 128; }
   function drawP(c, x, y, r, t, alpha = 1) {
     c.save(); c.globalAlpha = alpha; c.translate(x, y);
@@ -934,7 +942,7 @@ GAMES.push((() => {
     id: 'merge', e: '🌞', en: 'Planet Merge', fr: 'Fusion des planètes', age: 'all', kind: 'canvas',
     descEn: 'Drop planets and merge two of the same into a bigger one, from tiny Pluto all the way to the Sun!', descFr: 'Lâche des planètes et fusionne deux pareilles en une plus grosse, de la petite Pluton jusqu\'au Soleil !',
     howEn: 'Two the same merge into a bigger one. Don\'t fill up to the line!', howFr: 'Deux pareilles en font une plus grosse. Ne dépasse pas la ligne !',
-    reset(a) { widthK = 1; best = getTop('merge')[0]?.s || 0; geo(a); B = []; queue = [pickT(), pickT(), pickT()]; cur = pickT(); aimX = a.W / 2; cool = 0; score = 0; bits = []; st = a.stars(70); goal = Math.min(10, 3 + a.L); made = 0; snap = null; dangerT = 0; lastDrop = 0; won = 0; },
+    reset(a) { widthK = 1; nd = 0; sameN = 0; lastX = -999; msg = ''; msgT = 0; best = getTop('merge')[0]?.s || 0; geo(a); W0 = R0 - L0; B = []; queue = [pickT(), pickT(), pickT()]; cur = pickT(); aimX = a.W / 2; cool = 0; score = 0; bits = []; st = a.stars(70); goal = Math.min(10, 3 + a.L); made = 0; snap = null; dangerT = 0; lastDrop = 0; won = 0; },
     resize(a) { geo(a); },
     helpers: () => [[T('🧹 Sweep small planets', '🧹 Balayer les petites'), 2, () => { B = B.filter(b => b.t > 1); }], [T('↩️ Undo last drop', '↩️ Annuler'), 1, () => { if (snap) { B = snap.B.map(b => ({ ...b })); cur = snap.cur; queue = [...snap.queue]; score = snap.score; snap = null; } }]],
     revive() { B.sort((x, y) => x.y - y.y); B.splice(0, 6); dangerT = 0; },
@@ -943,7 +951,11 @@ GAMES.push((() => {
     drop() {
       if (cool > 0) return; const r = rOf(cur), x = Math.max(L0 + r, Math.min(R0 - r, aimX));
       snap = { B: B.map(b => ({ ...b })), cur, queue: [...queue], score };
-      add(cur, x, TOP - r - 4, 80); cur = queue.shift(); queue.push(pickT()); cool = .45; lastDrop = 0;
+      add(cur, x, TOP - r - 4, 80); cur = queue.shift(); queue.push(pickT()); cool = .45; lastDrop = 0; nd++;
+      sameN = Math.abs(x - lastX) < W0 * .07 ? sameN + 1 : 0; lastX = x;
+      if (sameN >= 2) { sameN = 0; setTimeout(() => rock(x), 350); msg = T('🪨 Space rock! Move around!', '🪨 Rocher ! Change de place !'); msgT = 2; }
+      else if (nd % 14 === 0) { setTimeout(() => rock(L0 + W0 * (.15 + Math.random() * .7) * widthK), 300); msg = T('🪨 A space rock is coming!', '🪨 Un rocher arrive !'); msgT = 2; }
+      const nk = Math.max(.8, 1 - nd * .0025); if (nk < widthK - .004) { widthK = nk; geo(api); }
     },
     step(dt) {
       const a = api; cool -= dt; lastDrop += dt;
@@ -956,13 +968,15 @@ GAMES.push((() => {
         for (let it = 0; it < 2; it++) for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
           const p = B[i], q = B[j]; if (!p || !q) continue; const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01, o = p.r + q.r - d;
           if (o <= 0) continue;
-          if (p.t === q.t) { merge(p, q); i = B.length; break; }
+          if (p.t === q.t && !p.rock) { merge(p, q); i = B.length; break; }
           const nx = dx / d, ny = dy / d, tm = p.m + q.m; p.x -= nx * o * q.m / tm; p.y -= ny * o * q.m / tm; q.x += nx * o * p.m / tm; q.y += ny * o * p.m / tm;
           const rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny; if (rv < 0) { const jv = -(1.1) * rv / (1 / p.m + 1 / q.m); p.vx -= jv * nx / p.m; p.vy -= jv * ny / p.m; q.vx += jv * nx / q.m; q.vy += jv * ny / q.m; }
         }
         // keep everything inside the box after the pushes (a squeezed small planet could slip through the floor)
         for (const b of B) { if (b.x - b.r < L0) b.x = L0 + b.r; if (b.x + b.r > R0) b.x = R0 - b.r; if (b.y + b.r > BOT) { b.y = BOT - b.r; if (b.vy > 0) b.vy = 0; } }
       }
+      for (let i = B.length - 1; i >= 0; i--) if (B[i].rock && B[i].age > 20) { a.boom(bits, B[i].x, B[i].y, '#a08a78', 16); B.splice(i, 1); }
+      msgT = Math.max(0, msgT - dt);
       const danger = B.some(b => b.age > 1.2 && b.y - b.r < TOP && Math.abs(b.vy) < 120);
       dangerT = danger ? dangerT + dt : Math.max(0, dangerT - dt * 2);
       if (dangerT > 2.2) return a.over(score, T(`Your biggest: ${PL[made][0]}.`, `Ta plus grosse : ${PL[made][1]}.`));
@@ -976,7 +990,8 @@ GAMES.push((() => {
       const r = rOf(cur), x = Math.max(L0 + r, Math.min(R0 - r, aimX));
       c.fillStyle = 'rgba(255,255,255,.35)'; for (let y = TOP + 14; y < BOT; y += 22) { c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); }
       drawP(c, x, TOP - r - 6, r, cur, cool > 0 ? .45 : 1);
-      for (const b of B) drawP(c, b.x, b.y, b.r, b.t);
+      for (const b of B) b.rock ? drawRock(c, b) : drawP(c, b.x, b.y, b.r, b.t);
+      if (msgT > 0) { c.globalAlpha = Math.min(1, msgT); a.text(msg, a.W / 2, TOP + 40, 17, '#ffe08a', 'center', 800); c.globalAlpha = 1; }
       a.drawBits(bits, 1 / 60);
       // next planets
       // on the left, under the score, so the helper buttons on the right never cover it
