@@ -104,7 +104,25 @@ const COL = { nasa: 0x5aa8ff, esa: 0xffd27a, ru: 0xff6a5a, cn: 0xff4040, in: 0xf
         : `Right now the ISS is above <b style="display:inline;font-size:13px">${Math.abs(lat).toFixed(1)}° ${ns}, ${Math.abs(lon).toFixed(1)}° ${ew}</b>, ${fmt(last.altitude)} km up, flying at ${fmt(last.velocity)} km/h, ${sun}. It is ${fmt(d)} km from London.${d < 2000 ? ' It is passing close by: look up!' : ''} Position updated every 5 seconds.`;
     } else body = failed ? (fr ? "Impossible de joindre le service de suivi de l'ISS pour le moment. Réessayez dans un instant." : 'The ISS tracking service cannot be reached right now. Try again in a moment.')
       : (fr ? "Recherche de l'ISS…" : 'Finding the ISS…');
-    if (SS.getFocus && SS.getFocus() === 'ISSlive') $('info').innerHTML = `<div class="cat">${fr ? 'Station spatiale · en direct' : 'Space station · live'}</div><b>${fr ? "L'ISS en direct" : 'The ISS, live'}</b><div class="dist">${fr ? 'où elle est vraiment, maintenant' : 'where it really is, right now'}</div>${body}`;
+    // a small live map: where the ISS is over Earth, with London marked (equirectangular, 0..360 x 0..180)
+    let map = '';
+    if (last) { const X = lo => (lo + 180) / 360 * 220, Y = la => (90 - la) / 180 * 110, x = X(last.longitude), y = Y(last.latitude), lx = X(LONDON[1]), ly = Y(LONDON[0]);
+      map = `<svg viewBox="0 0 220 110" style="display:block;width:100%;max-width:320px;margin:8px 0 4px;border-radius:10px;background:#06121f;border:1px solid rgba(95,211,176,.4)">
+        ${[1, 2, 3, 4, 5].map(i => `<line x1="0" y1="${i * 110 / 6}" x2="220" y2="${i * 110 / 6}" stroke="rgba(95,211,176,.12)"/>`).join('')}${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<line x1="${i * 220 / 12}" y1="0" x2="${i * 220 / 12}" y2="110" stroke="rgba(95,211,176,.12)"/>`).join('')}
+        <line x1="0" y1="55" x2="220" y2="55" stroke="rgba(95,211,176,.3)" stroke-dasharray="2 3"/>
+        ${(() => { // rough ground track for the next orbit: 51.6° inclination, Earth turns ~22.5° under it per orbit
+          const inc = 51.6, u0 = Math.asin(Math.max(-1, Math.min(1, last.latitude / inc))), pts = []; let prev = null, d = '';
+          for (let k = 0; k <= 90; k++) { const u = u0 + k / 90 * Math.PI * 2, la = inc * Math.sin(u), lo = ((last.longitude + (u - u0) * 180 / Math.PI * (360 - 22.5) / 360 + 540) % 360) - 180;
+            const px = X(lo), py = Y(la); d += (prev !== null && Math.abs(px - prev) > 100 ? 'M' : (k ? 'L' : 'M')) + px.toFixed(1) + ' ' + py.toFixed(1) + ' '; prev = px; }
+          return `<path d="${d}" fill="none" stroke="#5fd3b0" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 4" opacity=".8"><animate attributeName="stroke-dashoffset" from="0" to="-4.1" dur=".6s" repeatCount="indefinite"/></path>`; })()}
+        <circle cx="${lx}" cy="${ly}" r="2.2" fill="#ffd66b"/><text x="${lx + 4}" y="${ly - 3}" font-size="7" fill="#ffd66b">${fr ? 'Londres' : 'London'}</text>
+        <circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#5fd3b0" stroke-width="1.5"><animate attributeName="r" values="4;10;4" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="${x}" cy="${y}" r="3" fill="#7cf7ff"/><text x="${Math.min(x + 6, 196)}" y="${Math.max(y - 5, 8)}" font-size="7.5" font-weight="700" fill="#bff5e4">ISS</text>
+        <text x="4" y="106" font-size="6.5" fill="rgba(191,245,228,.7)">${fr ? '··· trajet des 90 prochaines minutes (approx.)' : '··· path for the next 90 minutes (approx.)'}</text></svg>`; }
+    const what = fr ? "Un laboratoire grand comme un terrain de foot, à ~400 km d'altitude. Des astronautes y vivent et font des expériences ; il fait le tour de la Terre en ~90 minutes."
+      : 'A science lab the size of a football pitch, ~400 km up. Astronauts live and do experiments on board; it circles Earth every ~90 minutes.';
+    const watch = `<a href="https://www.youtube.com/@NASA/streams" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;background:#e8604c;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:8px 14px;font-size:13px">📺 ${fr ? "Voir l'ISS en direct (NASA)" : 'Watch live from the ISS (NASA)'}</a><div style="font-size:11.5px;opacity:.75;margin-top:4px">${fr ? "Écran noir ? L'ISS est côté nuit de la Terre." : "Black screen? The ISS is on Earth's night side."}</div>`;
+    if (SS.getFocus && SS.getFocus() === 'ISSlive') $('info').innerHTML = `<div class="cat">${fr ? 'Station spatiale · en direct' : 'Space station · live'}</div><b>${fr ? "L'ISS en direct" : 'The ISS, live'}</b><div class="dist">${fr ? 'où elle est vraiment, maintenant' : 'where it really is, right now'}</div><div style="margin-bottom:6px">${what}</div>${map}${body}<br>${watch}`;
   }
   async function poll() {
     try {
