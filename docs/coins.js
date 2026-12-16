@@ -17,7 +17,7 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 const PACKS = [
   { coins: 10, price: '£0.99', url: 'https://ko-fi.com/s/e42d9d46ab' },
   { coins: 50, price: '£3.99', url: 'https://ko-fi.com/s/b8ea56e93f', tag: ['Popular', 'Populaire'] },
-  { coins: 150, price: '£8.99', url: '', tag: ['Best value', 'Meilleure offre'] },
+  { coins: 150, price: '£8.99', url: 'https://ko-fi.com/s/5b99b4cfc7', tag: ['Best value', 'Meilleure offre'] },
 ];
 const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';   // publishable key: safe to be public
