@@ -90,7 +90,7 @@ function hintText(key, lvl) {
   }
   return `${T('Starts with', 'Commence par')} "${name[0]}"`;
 }
-const hintBtn = (w, i, lvl, extra = '') => lvl >= 3 ? '' : `<button type="button" data-a="hint" data-i="${i}" ${extra} title="${T('Show a hint', 'Voir un indice')}">${'💡'.repeat(lvl + 1)}${lvl ? '' : ' ' + T('Hint', 'Indice')}</button>`;
+const hintBtn = (w, i, lvl, extra = '') => lvl >= 3 ? '' : `<button type="button" data-a="hint" data-i="${i}" ${extra} title="${T('Show a hint', 'Voir un indice')}">${'💡'.repeat(lvl + 1)}${lvl ? '' : ' ' + T('Hint', 'Indice')} · 🪙1</button>`;
 
 // ---------- Styles ----------
 const css = document.createElement('style');
@@ -326,7 +326,7 @@ wrap.addEventListener('click', async e => {
   else if (a === 'tab') { S.tab = b.dataset.k; S.msg = ''; render(); }
   else if (a === 'prev') { viewWeek--; render(); }
   else if (a === 'next') { viewWeek++; render(); }
-  else if (a === 'hint') { const k = viewWeek + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); S.popKey = k; render(); popHint(); blip(); }
+  else if (a === 'hint') { if (SS.coins && !SS.coins.spend(1, T('hint', 'indice'))) return; const k = viewWeek + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); S.popKey = k; render(); popHint(); blip(); }
   else if (a === 'code') { close(); SS.pro?.open?.(); }
   else if (a === 'av') { S.av = +b.dataset.i; render(); }
   else if (a === 'send') sendCode();
@@ -588,7 +588,7 @@ track.addEventListener('click', e => {
   else if (a === 'kofi') window.open(KOFI, '_blank', 'noopener');
   else if (a === 'say') playClip(clueId(openWeeks(), +b.dataset.i));
   else if (a === 'mic') listen();
-  else if (a === 'hint') { const k = openWeeks() + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); S.popKey = k; updTrack(); popHint(track); blip(); }
+  else if (a === 'hint') { if (SS.coins && !SS.coins.spend(1, T('hint', 'indice'))) return; const k = openWeeks() + '-' + b.dataset.i; S.hint[k] = Math.min(3, (S.hint[k] || 0) + 1); S.popKey = k; updTrack(); popHint(track); blip(); }
 });
 // ---------- Type your answer: right → fly there to look for the ✨; wrong → try again ----------
 const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -631,7 +631,7 @@ setInterval(updTrack, 700);
 tr.addEventListener('click', () => {
   if (!hunt) return;
   const { w, i, key } = hunt, q = quest(w);
-  found(w).add(i); saveCache(); pushWeek(w);
+  found(w).add(i); saveCache(); pushWeek(w); SS.coins?.add(2, T('treasure found!', 'trésor trouvé !'));
   const tb = tr.getBoundingClientRect(); burst(tb.left + tb.width / 2, tb.top + tb.height / 2, q.icon);
   hunt = null; tr.style.display = hot.style.display = arrow.style.display = 'none';
   const n = found(w).size, all = total();
@@ -730,7 +730,7 @@ win.addEventListener('click', e => { if (e.target === win || e.target.tagName ==
 const how = document.createElement('div'); how.id = 'qHow'; document.body.appendChild(how);
 const HOW = [
   ['🗺️📜', 'Read the clue', 'Lis l\'indice', 'Every week there are 5 clues. Each one describes a place in space: a planet, a moon, a star...', 'Chaque semaine il y a 5 indices. Chacun décrit un endroit de l\'espace : une planète, une lune, une étoile...'],
-  ['🔭🔍🪐', 'Find the place', 'Trouve l\'endroit', 'Open 🔭 Explore and type a name in the search box, or browse the lists. Stuck? Tap 💡 for a hint: first a letter, then more.', 'Ouvre 🔭 Explorer et tape un nom dans la recherche, ou parcours les listes. Bloqué ? Touche 💡 pour un indice : d\'abord une lettre, puis plus.'],
+  ['🔭🔍🪐', 'Find the place', 'Trouve l\'endroit', 'Open 🔭 Explore and type a name in the search box, or browse the lists. Each treasure you find gives 2 🪙 Galaxy coins. Stuck? A 💡 hint costs 1 🪙: first a letter, then more.', 'Ouvre 🔭 Explorer et tape un nom dans la recherche, ou parcours les listes. Chaque trésor trouvé rapporte 2 🪙 pièces galactiques. Bloqué ? Un indice 💡 coûte 1 🪙 : d\'abord une lettre, puis plus.'],
   ['🥶🧑‍🚀🤩', 'Look around', 'Regarde tout autour', 'At the right place, the treasure hides on the far side. Drag the screen to turn around. Cold 🥶, warmer 🧑‍🚀, hot 🤩!', 'Au bon endroit, le trésor se cache de l\'autre côté. Fais glisser l\'écran pour tourner. Froid 🥶, tu chauffes 🧑‍🚀, brûlant 🤩 !'],
   ['✨👆🎉', 'Tap the treasure', 'Touche le trésor', 'When you see the sparkle ✨, tap it to collect it. Each find counts towards your rank: from Space Cadet to Cosmic Admiral!', 'Quand tu vois l\'étincelle ✨, touche-la pour la ramasser. Chaque trouvaille te fait monter en grade, de Cadet à Amiral cosmique !'],
   ['🏅📅🚀', 'Win badges every week', 'Gagne des badges chaque semaine', 'Find all 5 to win the week\'s badge. A brand-new quest opens every Monday, and older quests stay open to catch up.', 'Trouve les 5 pour gagner le badge de la semaine. Une nouvelle quête ouvre chaque lundi, et les anciennes restent ouvertes.'],

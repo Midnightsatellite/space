@@ -48,7 +48,8 @@ const sc = box.querySelector('.sc'), hint = box.querySelector('.bHint'), ov = bo
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- Game state ----------
-let W = 0, H = 0, run = false, t = 0, score = 0, lives = 3, lvl = 1, over = false, hurt = 0, human = false, raf = 0;
+let W = 0, H = 0, run = false, t = 0, score = 0, lives = 3, lvl = 1, over = false, hurt = 0, human = false, raf = 0, revived = false;
+const zaps = [];   // UFO lasers aimed at you
 let top = []; try { top = JSON.parse(store.get('ms_battle_top') || '[]'); } catch { }
 const S = { x: 0, tx: null }, shots = [], foes = [], fx = [], bg = [];
 
@@ -69,7 +70,7 @@ function size() {
   bg.length = 0; for (let i = 0; i < Math.round(W * H / 700); i++) bg.push({ x: Math.random() * W, y: Math.random() * H, s: Math.random() * 1.5 + .3, v: Math.random() * 1.2 + .3 });
   if (!S.x || S.x > W) S.x = W / 2;
 }
-function reset() { ov.classList.remove('on'); score = 0; lives = 3; lvl = 1; over = false; hurt = 0; foes.length = 0; shots.length = 0; S.tx = null; hud(); }
+function reset() { ov.classList.remove('on'); score = 0; lives = 3; lvl = 1; over = false; hurt = 0; revived = false; foes.length = 0; shots.length = 0; zaps.length = 0; S.tx = null; hud(); }
 
 function aim(e) { const r = play.getBoundingClientRect(); S.tx = e.clientX - r.left; human = true; hint.style.opacity = 0; }
 play.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) aim(e); });
@@ -81,8 +82,8 @@ addEventListener('keydown', e => {
 });
 
 function spawn() {
-  const ufo = Math.random() < .3, r = ufo ? 17 : 11 + Math.random() * 13;
-  foes.push({ ufo, r, x: r + Math.random() * (W - 2 * r), y: -r, vy: (ufo ? .8 : 1) + Math.random() * .6 + lvl * .18, vx: ufo ? (Math.random() < .5 ? -1 : 1) * (.8 + Math.random()) : (Math.random() - .5) * .6, hp: ufo ? 2 : 1, rot: Math.random() * 6, pts: [...Array(9)].map(() => .75 + Math.random() * .35) });
+  const ufo = Math.random() < .3 + Math.min(.25, lvl * .03), r = ufo ? 17 : 11 + Math.random() * 13;
+  foes.push({ ufo, r, x: r + Math.random() * (W - 2 * r), y: -r, vy: (ufo ? .9 : 1.15) + Math.random() * .7 + lvl * .25, vx: ufo ? (Math.random() < .5 ? -1 : 1) * (.8 + Math.random()) : (Math.random() - .5) * .6, hp: ufo ? 2 : 1, rot: Math.random() * 6, pts: [...Array(9)].map(() => .75 + Math.random() * .35) });
 }
 function boom(x, y, c, n) { for (let k = 0; k < n; k++) { const a = Math.random() * 7, v = Math.random() * 3 + 1; fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 30, c }); } }
 function ship(x, y) {
@@ -114,7 +115,7 @@ function endCard(me) {
   let h = `<h4>${T('Game over!', 'Partie terminée !')} ⭐ ${score}</h4>`;
   if (me === undefined && qualifies()) {
     h += `<div>${T('🏆 New high score! Your name:', '🏆 Nouveau record ! Ton prénom :')}</div><form><input maxlength="12" autocomplete="off" placeholder="${T('Your name', 'Ton prénom')}" value="${esc(store.get('ms_battle_name') || '')}" aria-label="${T('Your name', 'Ton prénom')}"><button type="submit">${T('Save', 'Enregistrer')}</button></form>`;
-  } else h += (top.length ? board(me) : '') + `<button type="button" data-a="again">${T('🚀 Play again', '🚀 Rejouer')}</button>`;
+  } else h += (top.length ? board(me) : '') + (!revived && SS.coins ? `<button type="button" data-a="revive">${T('❤️ Keep going · 🪙 3', '❤️ Continuer · 🪙 3')}</button> ` : '') + `<button type="button" data-a="again">${T('🚀 Play again', '🚀 Rejouer')}</button>`;
   card.innerHTML = h + `<small>${T('Saved on this device only', 'Gardé seulement sur cet appareil')}</small>`;
   const f = card.querySelector('form');
   if (f) {
@@ -126,6 +127,7 @@ function endCard(me) {
     };
   }
   const b = card.querySelector('[data-a=again]'); if (b) b.onclick = reset;
+  const rv = card.querySelector('[data-a=revive]'); if (rv) rv.onclick = () => { if (!SS.coins.spend(3, T('keep going', 'continuer'))) return; revived = true; ov.classList.remove('on'); over = false; lives = 1; hurt = 90; foes.length = 0; zaps.length = 0; hud(); };
 }
 
 // ---------- Main loop ----------
@@ -136,9 +138,11 @@ function frame() {
     if (!human) { let g = null; foes.forEach(o => { if (o.y > 0 && (!g || o.y > g.y)) g = o; }); S.tx = g ? g.x : W / 2 + Math.sin(t * .02) * W * .3; }   // demo until the player touches
     if (S.tx != null) S.x += (Math.max(18, Math.min(W - 18, S.tx)) - S.x) * .15;
     if (t % 12 === 0) shots.push({ x: S.x, y: sy - 24 });
-    if (t % Math.max(18, 60 - lvl * 6) === 0) spawn();
+    if (t % Math.max(14, 48 - lvl * 5) === 0) spawn();
+    if (lvl >= 2) foes.forEach(o => { if (o.ufo && o.y > 20 && o.y < H * .6 && Math.random() < .006 + lvl * .002) { const dx = S.x - o.x, dy = (H - 90) - o.y, d = Math.hypot(dx, dy); zaps.push({ x: o.x, y: o.y + 6, vx: dx / d * 3.2, vy: dy / d * 3.2 }); } });
     if (score >= lvl * 10) { lvl++; hud(); boom(W / 2, H / 2, '#ffe08a', 30); }
   }
+  for (let i = zaps.length - 1; i >= 0; i--) { const z = zaps[i]; z.x += z.vx; z.y += z.vy; ctx.fillStyle = '#ff5ab0'; ctx.beginPath(); ctx.arc(z.x, z.y, 4, 0, 7); ctx.fill(); if (z.y > H + 10 || z.x < -10 || z.x > W + 10) { zaps.splice(i, 1); continue; } if (!over && !hurt && Math.hypot(z.x - S.x, z.y - sy) < 14) { zaps.splice(i, 1); boom(S.x, sy, '#ff5ab0', 16); lives--; hurt = 60; hud(); if (lives <= 0) { over = true; boom(S.x, sy, '#ffe08a', 40); if (human) setTimeout(endCard, 700); } } }
   for (let i = shots.length - 1; i >= 0; i--) { const b = shots[i]; b.y -= 7; ctx.fillStyle = '#7cf7ff'; ctx.fillRect(b.x - 1.5, b.y, 3, 11); if (b.y < -12) shots.splice(i, 1); }
   for (let i = foes.length - 1; i >= 0; i--) {
     const o = foes[i]; o.y += o.vy; o.x += o.vx; if (o.x < o.r || o.x > W - o.r) o.vx *= -1; foe(o);

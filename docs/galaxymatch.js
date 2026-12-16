@@ -37,7 +37,7 @@ function rules(l, daily) {
   if (daily) return { moves: 22, kind: 'score', goal: 4000, cols: 6, dust: 0 };
   const g = galOf(l), k = (l - 1) % PER;
   const dustLvl = g >= 1 && k % 3 === 2;
-  return { moves: dustLvl ? 22 + g : 18 + Math.floor(g / 2), kind: dustLvl ? 'dust' : 'score', goal: dustLvl ? 0 : 900 + l * 120 + g * 300, cols: l <= 6 ? 5 : 6, dust: dustLvl ? Math.min(24, 8 + g * 2 + k) : 0 };
+  return { moves: dustLvl ? 19 + g : 15 + Math.floor(g / 2), kind: dustLvl ? 'dust' : 'score', goal: dustLvl ? 0 : 1100 + l * 160 + g * 350, cols: l <= 6 ? 5 : 6, dust: dustLvl ? Math.min(24, 8 + g * 2 + k) : 0 };
 }
 
 // ---------- Look ----------

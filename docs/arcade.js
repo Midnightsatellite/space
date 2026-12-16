@@ -47,6 +47,8 @@ css.textContent = `
 #gz .gzNew{position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;background:#ff7ab6;color:#fff;border-radius:999px;padding:2px 7px}
 #gzPlay .gzBody{position:relative;flex:1;min-height:0;overflow:hidden}
 #gzPlay canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#gzPlay .gzHelp{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#gzPlay .gzHelp button{font:700 12px 'Space Grotesk',sans-serif;border-radius:12px;border:1px solid rgba(255,214,107,.6);background:rgba(20,26,80,.85);color:#ffe08a;padding:7px 9px;cursor:pointer;text-align:left}
 #gzPlay .gzHtml{position:absolute;inset:0;overflow:auto;padding:10px 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
 #gzPlay .gzMsg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,7,26,.82);padding:16px;text-align:center;z-index:5;overflow:auto}
 #gzPlay .gzMsg.on{display:flex}
@@ -191,6 +193,8 @@ function openGame(g, opts = {}) {
 function start(mode = 0) {
   pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false;
   cur.reset?.(api, mode);
+  pBody.querySelector('.gzHelp')?.remove();
+  if (cur.helpers) { const h = document.createElement('div'); h.className = 'gzHelp'; cur.helpers().forEach(([lab, cost, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${lab} · 🪙${cost}`; b.onclick = () => { if (running && SS.coins?.spend(cost, lab)) fn(api); }; h.append(b); }); pBody.append(h); }
   if (cur.kind === 'canvas') { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
   else { running = true; cur.run?.(api, mode); }
 }
@@ -503,11 +507,11 @@ GAMES.push((() => {
   return {
     id: 'brain', e: '🧠', en: 'Space brain', fr: 'Cerveau spatial', age: 'adult', kind: 'html',
     descEn: '10 tricky space questions against the clock. Fast answers score more.', descFr: '10 questions difficiles sur l\'espace contre la montre. Les réponses rapides rapportent plus.',
-    howEn: '10 questions, 15 seconds each. A right answer gives 10 points plus a speed bonus.', howFr: '10 questions, 15 secondes chacune. Une bonne réponse donne 10 points plus un bonus de vitesse.',
+    howEn: '10 questions, 10 seconds each. A right answer gives 10 points plus a speed bonus.', howFr: '10 questions, 10 secondes chacune. Une bonne réponse donne 10 points plus un bonus de vitesse.',
     run(a) { qs = shuffle(BRAIN).slice(0, 10); qi = 0; score = 0; right = 0; this.ask(a); },
     stop() { clearInterval(tick); },
     ask(a) {
-      const q = qs[qi], opts = shuffle(q[2].map((x, i) => i)); left = 15;
+      const q = qs[qi], opts = shuffle(q[2].map((x, i) => i)); left = 10;
       a.el.innerHTML = `<div class="gzBar"><i style="width:100%"></i></div><p class="gzSmall">${T('Question', 'Question')} ${qi + 1}/10</p><p class="gzQ">${T(q[0], q[1])}</p><div class="gzOpts">${opts.map(i => `<button type="button" data-i="${i}">${T(q[2][i], q[3][i])}</button>`).join('')}</div><p><button type="button" class="gzB ghost" data-a="half">✂️ 50/50 · 🪙 1</button></p>`;
       const bar = a.el.querySelector('.gzBar i'), btns = [...a.el.querySelectorAll('.gzOpts button')];
       const done = pickI => {
@@ -518,7 +522,7 @@ GAMES.push((() => {
       };
       btns.forEach(b => b.onclick = () => done(+b.dataset.i));
       const half = a.el.querySelector('[data-a=half]'); half.onclick = () => { if (!SS.coins?.spend(1, '50/50')) return; half.remove(); btns.filter(b => +b.dataset.i !== q[4]).sort(() => Math.random() - .5).slice(0, 2).forEach(b => { b.disabled = true; b.style.opacity = .25; }); };
-      clearInterval(tick); tick = setInterval(() => { left -= .1; bar.style.width = Math.max(0, left / 15 * 100) + '%'; if (left <= 0) done(null); }, 100);
+      clearInterval(tick); tick = setInterval(() => { left -= .1; bar.style.width = Math.max(0, left / 10 * 100) + '%'; if (left <= 0) done(null); }, 100);
       a.hud(`✅ ${right} · ⭐ ${score}`);
     },
   };
@@ -623,7 +627,7 @@ GAMES.push((() => {
   function lockIt() {
     for (const [x, y] of cells(pc)) { if (y < 0) return api.over(score, T(`${lines} lines cleared, level ${level}.`, `${lines} lignes, niveau ${level}.`)); grid[y][x] = COL[pc.k]; }
     const full = grid.map((r, i) => r.every(Boolean) ? i : -1).filter(i => i >= 0);
-    if (full.length) { for (const i of full) { grid.splice(i, 1); grid.unshift(Array(CW).fill(null)); } lines += full.length; score += [0, 10, 30, 50, 80][full.length] * level; level = 1 + Math.floor(lines / 8); flashRows = .25; }
+    if (full.length) { for (const i of full) { grid.splice(i, 1); grid.unshift(Array(CW).fill(null)); } lines += full.length; score += [0, 10, 30, 50, 80][full.length] * level; level = 1 + Math.floor(lines / 6); flashRows = .25; }
     spawn();
   }
   function drop() { const t = { ...pc, y: pc.y + 1 }; if (fits(t)) pc = t; else lockIt(); }
@@ -643,7 +647,8 @@ GAMES.push((() => {
       if (type === 'up' && start) { const dy = y - start[1]; if (dy > 60 && Math.abs(dy) > Math.abs(x - start[0])) hard(); else if (!start.moved) { if (x < a.W / 3) move(-1); else if (x > a.W * 2 / 3) move(1); else rot(); } start = null; }
     },
     key(type, k) { if (type !== 'down') return; ({ ArrowLeft: () => move(-1), ArrowRight: () => move(1), ArrowUp: rot, ArrowDown: () => { drop(); score++; }, ' ': hard })[k]?.(); },
-    step(dt) { acc += dt; const sp = Math.max(.08, .8 - (level - 1) * .07); if (acc > sp) { acc = 0; drop(); } if (flashRows > 0) flashRows -= dt; api.hud(`⭐ ${score} · ${T('Lines', 'Lignes')} ${lines} · ${T('Lvl', 'Niv')} ${level}`); },
+    helpers: () => [[T('💣 Clear bottom row', '💣 Vider la ligne du bas'), 2, () => { grid.pop(); grid.unshift(Array(CW).fill(null)); flashRows = .25; }], [T('📏 Long bar next', '📏 Barre longue'), 1, () => { nextK = 'I'; }]],
+    step(dt) { acc += dt; const sp = Math.max(.05, .6 - (level - 1) * .06); if (acc > sp) { acc = 0; drop(); } if (flashRows > 0) flashRows -= dt; api.hud(`⭐ ${score} · ${T('Lines', 'Lignes')} ${lines} · ${T('Lvl', 'Niv')} ${level}`); },
     draw() {
       const a = api, c = a.ctx; a.drawStars(st);
       c.fillStyle = flashRows > 0 ? 'rgba(255,214,107,.25)' : 'rgba(10,16,50,.75)'; c.fillRect(ox, oy, cell * CW, cell * CH);
@@ -674,16 +679,17 @@ GAMES.push((() => {
   return {
     id: 'cards', e: '🎴', en: 'Planet battle cards', fr: 'Cartes de bataille des planètes', age: 'all', kind: 'html',
     descEn: 'Pick your planet\'s best number to beat Commander Comet\'s card. Real space facts!', descFr: 'Choisis le meilleur chiffre de ta planète pour battre la carte du Commandant Comète. De vrais chiffres de l\'espace !',
-    howEn: 'You and Commander Comet each get 8 cards. Pick a number on your card: bigger wins (for temperature, hotter wins). The winner takes both cards. Most cards after 10 rounds wins!', howFr: 'Toi et le Commandant Comète avez 8 cartes chacun. Choisis un chiffre sur ta carte : le plus grand gagne (pour la température, le plus chaud gagne). Le gagnant prend les deux cartes. Celui qui a le plus de cartes après 10 manches gagne !',
+    howEn: 'You and Commander Comet each get 8 cards. Comet always plays its best number! Pick a number on your card: bigger wins (for temperature, hotter wins). The winner takes both cards. Most cards after 10 rounds wins!', howFr: 'Toi et le Commandant Comète avez 8 cartes chacun. Comète joue toujours son meilleur chiffre ! Choisis un chiffre sur ta carte : le plus grand gagne (pour la température, le plus chaud gagne). Le gagnant prend les deux cartes. Celui qui a le plus de cartes après 10 manches gagne !',
     run(a) {
-      if (!document.getElementById('pcardCss')) { const s = document.createElement('style'); s.id = 'pcardCss'; s.textContent = `.pBoard{display:flex;gap:12px;justify-content:center;align-items:flex-start;width:100%;max-width:560px;flex-wrap:wrap}.pcard{width:min(43vw,230px);border-radius:16px;background:linear-gradient(160deg,var(--c),#141a50 70%);border:2px solid rgba(255,255,255,.35);padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 22px rgba(0,0,0,.4)}.pcard .pe{font-size:42px;text-align:center}.pcard b{text-align:center;font-size:18px}.pcard.back{align-items:center;justify-content:center;min-height:260px;font-size:44px;color:#ffe08a;background:linear-gradient(135deg,#3a4bb3,#1b2470)}.pcard.back small{font-size:12px;color:#c9d0f5}.pst{display:flex;justify-content:space-between;gap:6px;font:600 13px 'Space Grotesk',sans-serif;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;text-align:left}.pst:not([disabled]){cursor:pointer;background:rgba(255,214,107,.18);border-color:#ffd66b}.pst.win{background:#3fae6a!important}.pst.lose{background:#b8413a!important}.pcard.won{box-shadow:0 0 0 3px #7dffa0,0 0 24px rgba(125,255,160,.5)}`; document.head.append(s); }
+      if (!document.getElementById('pcardCss')) { const s = document.createElement('style'); s.id = 'pcardCss'; s.textContent = `.pBoard{display:flex;gap:12px;justify-content:center;align-items:flex-start;width:100%;max-width:560px;flex-wrap:wrap}.pcard{box-sizing:border-box;width:min(44vw,230px);border-radius:16px;background:linear-gradient(160deg,var(--c),#141a50 70%);border:2px solid rgba(255,255,255,.35);padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 22px rgba(0,0,0,.4)}.pcard .pe{font-size:42px;text-align:center}.pcard b{text-align:center;font-size:18px}.pcard.back{align-items:center;justify-content:center;min-height:260px;font-size:44px;color:#ffe08a;background:linear-gradient(135deg,#3a4bb3,#1b2470)}.pcard.back small{font-size:12px;color:#c9d0f5}.pst{display:flex;justify-content:space-between;gap:6px;font:600 13px 'Space Grotesk',sans-serif;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;text-align:left}.pst:not([disabled]){cursor:pointer;background:rgba(255,214,107,.18);border-color:#ffd66b}.pst.win{background:#3fae6a!important}.pst.lose{background:#b8413a!important}.pcard.won{box-shadow:0 0 0 3px #7dffa0,0 0 24px rgba(125,255,160,.5)}`; document.head.append(s); }
       const d = shuffle(CARDS); me = d.slice(0, 8); cpu = d.slice(8, 16); pot = []; round = 0; busy = false; this.turn(a, true);
     },
     hud(a) { a.hud(`🃏 ${T('You', 'Toi')} ${me.length} – ${cpu.length} ☄️ · ${T('Round', 'Manche')} ${Math.min(round + 1, 10)}/10`); },
     turn(a, mine) {
       this.hud(a);
       if (!me.length || !cpu.length || round >= 10) return a.over(me.length * 10, me.length > cpu.length ? T(`🎉 You beat Commander Comet ${me.length}–${cpu.length}!`, `🎉 Tu as battu le Commandant Comète ${me.length}–${cpu.length} !`) : me.length === cpu.length ? T(`Draw ${me.length}–${cpu.length}!`, `Égalité ${me.length}–${cpu.length} !`) : T(`Commander Comet wins ${cpu.length}–${me.length}. Try again!`, `Le Commandant Comète gagne ${cpu.length}–${me.length}. Réessaie !`));
-      a.el.innerHTML = `<p class="gzSmall">${mine ? T('👇 Your turn: tap the number you think will win', '👇 À toi : touche le chiffre qui va gagner selon toi') : T('☄️ Commander Comet is choosing…', '☄️ Le Commandant Comète choisit…')}</p><div class="pBoard">${face(me[0], false, '', mine)}${face(cpu[0], true)}</div><p class="gzSmall" data-r></p>`;
+      a.el.innerHTML = `<p class="gzSmall">${mine ? T('👇 Your turn: tap the number you think will win', '👇 À toi : touche le chiffre qui va gagner selon toi') : T('☄️ Commander Comet is choosing…', '☄️ Le Commandant Comète choisit…')}</p><div class="pBoard">${face(me[0], false, '', mine)}${face(cpu[0], true)}</div><p class="gzSmall" data-r></p>${mine ? `<p><button type="button" class="gzB ghost" data-a="peek">🔍 ${T('Peek at Comet\'s card', 'Regarder la carte de Comète')} · 🪙 1</button></p>` : ''}`;
+      const pk = a.el.querySelector('[data-a=peek]'); if (pk) pk.onclick = () => { if (!SS.coins?.spend(1, '🔍')) return; const bd = a.el.querySelector('.pBoard'); bd.lastElementChild.outerHTML = face(cpu[0], false); pk.remove(); };
       const go = si => {
         if (busy) return; busy = true;
         const s = STATS[si], mv = me[0][s[3]], cv = cpu[0][s[3]], board = a.el.querySelector('.pBoard');
@@ -698,7 +704,84 @@ GAMES.push((() => {
         a.el.querySelector('.gzB').onclick = () => { busy = false; this.turn(a, mine); };
       };
       if (mine) a.el.querySelectorAll('.pst').forEach(b => b.onclick = () => go(+b.dataset.s));
-      else setTimeout(() => { const c = cpu[0]; const pickS = STATS.map((s, i) => [i, c[s[3]] / Math.max(...CARDS.map(k => k[s[3]]))]).sort((x, y) => y[1] - x[1])[Math.random() < .25 ? 1 : 0][0]; go(pickS); }, 1100);
+      else setTimeout(() => { const c = cpu[0]; const rank = (s, v) => CARDS.filter(k => k[s[3]] < v).length / CARDS.length; const pickS = STATS.map((s, i) => [i, rank(s, c[s[3]])]).sort((x, y) => y[1] - x[1])[0][0]; go(pickS); }, 1100);
+    },
+  };
+})());
+
+// ---------- 🪐 Planet Sort (rings on rods, like a nut sort puzzle) ----------
+GAMES.push((() => {
+  const RINGS = [['#e2553f', '♥'], ['#3a7bd5', '◆'], ['#ffd54f', '★'], ['#5fd38a', '♣'], ['#b58cff', '☾'], ['#ff8a3d', '⚡'], ['#ff7ab6', '♛'], ['#7cf7ff', '●'], ['#8b6a4f', '☁'], ['#e9eef7', '✦']];
+  let L, cap, rods, sel, hist, moves, extra;
+  const lvlKey = 'ms_sort_lvl', getL = () => Math.max(1, +store.get(lvlKey) || 1);
+  const params = l => ({ colors: Math.min(10, 3 + Math.floor(l / 3)), cap: l < 6 ? 4 : l < 16 ? 5 : 6, empty: l >= 24 ? 1 : 2, mix: 80 + l * 25, label: l < 6 ? ['Normal', 'Normal'] : l < 16 ? ['Hard', 'Difficile'] : ['Extra hard', 'Très difficile'] });
+  const topGroup = r => { if (!r.length) return 0; let n = 1; while (n < r.length && r[r.length - 1 - n] === r[r.length - 1]) n++; return n; };
+  const solved = () => rods.every(r => !r.length || (r.length === cap && r.every(x => x === r[0])));
+  function gen(p) {
+    const c = p.colors; let rs;
+    for (let tries = 0; tries < 50; tries++) {
+      rs = [...Array(c)].map((_, i) => Array(p.cap).fill(i)).concat([...Array(p.empty)].map(() => []));
+      for (let k = 0; k < p.mix * 3; k++) {   // reverse moves keep the puzzle solvable
+        const from = rs.map((r, i) => i).filter(i => rs[i].length && (rs[i].length === 1 || rs[i][rs[i].length - 2] === rs[i][rs[i].length - 1]));
+        if (!from.length) break; const d = from[Math.floor(Math.random() * from.length)];
+        const to = rs.map((r, i) => i).filter(i => i !== d && rs[i].length < p.cap); if (!to.length) continue;
+        rs[to[Math.floor(Math.random() * to.length)]].push(rs[d].pop());
+      }
+      const mixed = rs.filter(r => r.length === p.cap && r.every(x => x === r[0])).length === 0 && rs.filter(r => !r.length).length <= p.empty;
+      if (mixed) break;
+    }
+    return rs;
+  }
+  // a small solver for 💡 Hint: depth-first with a visited set
+  function solve(start) {
+    const key = s => s.map(r => r.join(',')).sort().join('|'), seen = new Set(), path = [];
+    let budget = 40000;
+    function legal(s) { const out = []; s.forEach((a, i) => { if (!a.length) return; const g = topGroup(a), col = a[a.length - 1]; if (g === a.length && a.length === cap) return; s.forEach((b, j) => { if (i === j || b.length >= cap) return; if (b.length && b[b.length - 1] !== col) return; if (!b.length && g === a.length) return; out.push([i, j]); }); }); return out; }
+    function done(s) { return s.every(r => !r.length || (r.length === cap && r.every(x => x === r[0]))); }
+    function dfs(s) { if (done(s)) return true; if (--budget <= 0) return false; const k = key(s); if (seen.has(k)) return false; seen.add(k);
+      for (const [i, j] of legal(s)) { const n = s.map(r => [...r]); const g = topGroup(n[i]), m = Math.min(g, cap - n[j].length); for (let t = 0; t < m; t++) n[j].push(n[i].pop()); path.push([i, j]); if (dfs(n)) return true; path.pop(); }
+      return false; }
+    return dfs(start.map(r => [...r])) ? path[0] : null;
+  }
+  function move(i, j) {
+    const a = rods[i], b = rods[j]; if (!a.length || i === j || b.length >= cap) return false; const col = a[a.length - 1]; if (b.length && b[b.length - 1] !== col) return false;
+    hist.push(rods.map(r => [...r])); const m = Math.min(topGroup(a), cap - b.length); for (let t = 0; t < m; t++) b.push(a.pop()); moves++; return true;
+  }
+  return {
+    id: 'sort', e: '🪐', en: 'Planet Sort', fr: 'Tri des planètes', age: 'all', kind: 'html', noNames: true,
+    descEn: 'Stack the planet rings so each rod holds one colour. Gets very hard!', descFr: 'Empile les anneaux pour que chaque tige n\'ait qu\'une couleur. Ça devient très dur !',
+    howEn: 'Tap a rod to pick up its top rings, then tap another rod to drop them. Rings can only go on the same colour or on an empty rod. Fill every rod with one colour!', howFr: 'Touche une tige pour prendre les anneaux du dessus, puis une autre tige pour les poser. Un anneau ne va que sur la même couleur ou sur une tige vide. Remplis chaque tige d\'une seule couleur !',
+    bestLabel: () => `${T('Level', 'Niveau')} ${getL()}`,
+    run(a) {
+      if (!document.getElementById('sortCss')) { const s = document.createElement('style'); s.id = 'sortCss'; s.textContent = `.srtHead{text-align:center;margin:2px 0 10px}.srtHead small{display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;font-weight:700;letter-spacing:.06em;font-size:12px}.srtHead b{display:block;font-size:26px;margin-top:4px}.srtRods{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;width:100%;max-width:560px;flex:1;align-content:center}.srtRod{position:relative;width:62px;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:10px;cursor:pointer;border:0;background:none}.srtRod::before{content:'';position:absolute;bottom:10px;width:12px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#9aa3b5,#e9eef7,#9aa3b5);height:calc(var(--cap)*26px + 22px)}.srtRod::after{content:'';position:absolute;bottom:0;width:62px;height:14px;border-radius:50%;background:linear-gradient(#e9eef7,#9aa3b5)}.srtRing{position:relative;z-index:1;width:56px;height:24px;margin-top:2px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(0,0,0,.45);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35);transition:transform .15s}.srtRod.sel .srtRing.up{transform:translateY(-16px)}.srtRod.done::before{background:linear-gradient(90deg,#ffd66b,#fff4c2,#ffd66b)}.srtBar{display:flex;gap:10px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}.srtBar button{display:flex;flex-direction:column;align-items:center;font:700 13px 'Space Grotesk',sans-serif;color:#ffe08a;background:none;border:0;cursor:pointer}.srtBar button span{width:54px;height:54px;border-radius:50%;background:#ffd66b;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:4px;box-shadow:0 4px 0 #c9a23e}.srtBar button[disabled]{opacity:.4}`; document.head.append(s); }
+      this.level(a, getL());
+    },
+    level(a, l) {
+      L = l; const p = params(l); cap = p.cap; rods = gen(p); sel = null; hist = []; moves = 0; extra = 0; this.draw(a);
+    },
+    draw(a) {
+      const p = params(L), el = a.el;
+      a.hud(`${T('Moves', 'Coups')} ${moves} · 🪙 ${SS.coins?.get() ?? 0}`);
+      el.innerHTML = `<div class="srtHead"><small>${T(p.label[0], p.label[1]).toUpperCase()}</small><b>${T('Level', 'Niveau')} ${L}</b></div>
+      <div class="srtRods" style="--cap:${cap}">${rods.map((r, i) => { const g = sel === i ? topGroup(r) : 0, full = r.length === cap && r.every(x => x === r[0]); return `<button type="button" class="srtRod ${sel === i ? 'sel' : ''} ${full ? 'done' : ''}" data-i="${i}" style="height:${cap * 26 + 34}px" aria-label="${T('Rod', 'Tige')} ${i + 1}">${r.map((c, k) => `<span class="srtRing ${k >= r.length - g ? 'up' : ''}" style="background:${RINGS[c][0]}">${RINGS[c][1]}</span>`).join('')}</button>`; }).join('')}</div>
+      <div class="srtBar"><button type="button" data-h="undo" ${hist.length ? '' : 'disabled'}><span>↩️</span>${T('Undo', 'Annuler')} · 🪙1</button><button type="button" data-h="restart"><span>🔄</span>${T('Restart', 'Recommencer')}</button><button type="button" data-h="hint"><span>💡</span>${T('Hint', 'Indice')} · 🪙1</button><button type="button" data-h="add" ${extra >= 2 ? 'disabled' : ''}><span>➕</span>${T('Extra rod', 'Tige en plus')} · 🪙3</button></div>`;
+      el.querySelectorAll('.srtRod').forEach(b => b.onclick = () => {
+        const i = +b.dataset.i;
+        if (sel === null) { if (rods[i].length) sel = i; }
+        else if (sel === i) sel = null;
+        else { if (!move(sel, i)) { sel = rods[i].length ? i : null; } else sel = null; }
+        this.draw(a);
+        if (solved()) this.win(a);
+      });
+      el.querySelector('[data-h=undo]').onclick = () => { if (hist.length && SS.coins?.spend(1, T('undo', 'annuler'))) { rods = hist.pop(); sel = null; this.draw(a); } };
+      el.querySelector('[data-h=restart]').onclick = () => this.level(a, L);
+      el.querySelector('[data-h=hint]').onclick = () => { const m = solve(rods); if (!m) { a.hud(T('No way out: add a rod ➕', 'Bloqué : ajoute une tige ➕')); return; } if (!SS.coins?.spend(1, T('hint', 'indice'))) return; sel = null; this.draw(a); const rs = el.querySelectorAll('.srtRod'); [rs[m[0]], rs[m[1]]].forEach(r => { r.style.outline = '3px solid #ffd66b'; r.style.borderRadius = '14px'; }); };
+      el.querySelector('[data-h=add]').onclick = () => { if (extra < 2 && SS.coins?.spend(3, T('extra rod', 'tige en plus'))) { extra++; rods.push([]); this.draw(a); } };
+    },
+    win(a) {
+      const first = L >= getL(); if (first) store.set(lvlKey, String(L + 1));
+      if (first) SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !'));
+      setTimeout(() => { const bs = say(`🎉 ${T('Level', 'Niveau')} ${L}!`, T(`Sorted in ${moves} moves.`, `Rangé en ${moves} coups.`), [[T('Next level ▶', 'Niveau suivant ▶')], [T('🎮 Game Zone', '🎮 Zone de jeux'), 'ghost']]); bs[0].onclick = () => { pMsg.classList.remove('on'); this.level(a, L + 1); }; bs[1].onclick = () => showHub(); }, 350);
     },
   };
 })());
@@ -711,8 +794,9 @@ const OLD = [
   { id: 'memory', e: '🃏', en: 'Space memory', fr: 'Mémoire de l\'espace', age: 'kids', descEn: 'Find the 8 pairs of cards and learn a fact with each one.', descFr: 'Trouve les 8 paires de cartes et apprends une info avec chacune.', open: () => SS.games?.memory(), bestLabel: n => `${n} ${T('moves', 'coups')}` },
   { id: 'lander', e: '🌙', en: 'Moon lander', fr: 'Atterrisseur lunaire', age: 'all', descEn: 'Land softly on the Moon, Mars, Titan… each with its real gravity.', descFr: 'Pose-toi doucement sur la Lune, Mars, Titan… chacun avec sa vraie gravité.', open: () => SS.games?.lander() },
 ];
-const ALL = [...OLD, ...GAMES];
-const NEW = new Set(GAMES.map(g => g.id));
+const KEEP = ['battle', 'sort', 'blocks', 'cards', 'brain'];   // fewer, harder games (Galaxy Match adds itself first)
+const ALL = [...OLD, ...GAMES].filter(g => KEEP.includes(g.id)).sort((a, b) => KEEP.indexOf(a.id) - KEEP.indexOf(b.id));
+const NEW = new Set(['sort']);
 const HUB = document.createElement('div'); HUB.id = 'gz'; HUB.setAttribute('role', 'dialog'); HUB.setAttribute('aria-modal', 'true');
 HUB.innerHTML = `<div class="gzTop"><h3></h3><span class="chipSlot"></span><button type="button" data-a="close">✕</button></div><div class="gzScroll"><p class="gzIntro"></p><div class="chips"></div><div class="gzGrid"></div></div>`;
 document.body.append(HUB);
