@@ -27,7 +27,10 @@ h1 small{display:block;font-size:12px;color:#c9d0f5;font-weight:500;margin-top:2
 #board h3{margin:0 0 6px;font-size:14px;color:#ffe08a}#board ol{margin:0;padding:0 0 0 20px}#board li{margin:3px 0;cursor:pointer}#board li span{color:#aab3e0}
 #empty{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(90vw,380px);display:none;background:rgba(14,18,60,.85);border-radius:18px;padding:18px;border:1px solid rgba(255,214,107,.4)}
 #empty.on{display:block}#empty p{color:#c9d0f5;line-height:1.45}
-@media (max-width:640px){#board{display:none}}
+#board table{width:100%;border-collapse:collapse;font-size:13px}#board td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer}#board td.r{width:30px;text-align:center;font-weight:800;color:#ffe08a}#board td.p{text-align:right;color:#aab3e0;font-weight:700}#board tr.me td{color:#7dffa0}
+#board .x{display:none;position:absolute;top:8px;right:10px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+#topBtn{display:none}
+@media (max-width:640px){#board{display:none;left:10px;right:10px;width:auto;top:calc(170px + env(safe-area-inset-top));bottom:calc(16px + env(safe-area-inset-bottom));max-height:none;background:rgba(10,14,48,.97);z-index:5;padding:14px}#board.on{display:block}#board .x{display:block}#topBtn{display:inline-block}}
 </style>
 </head>
 <body>
@@ -35,9 +38,9 @@ h1 small{display:block;font-size:12px;color:#c9d0f5;font-weight:500;margin-top:2
 <div class="top">
   <div class="row"><h1 id="t"></h1><a class="b play" id="playBtn" href="./?open=games"></a></div>
   <div class="row"><button class="b" id="prev" aria-label="Previous month">◀</button><span class="mo" id="mo"></span><button class="b" id="next" aria-label="Next month">▶</button>
-    <button class="b on" data-f="all" id="fAll"></button><button class="b" data-f="star" id="fStar"></button><button class="b" data-f="ship" id="fShip"></button><button class="b" id="findMe" style="display:none"></button></div>
+    <button class="b on" data-f="all" id="fAll"></button><button class="b" data-f="star" id="fStar"></button><button class="b" data-f="ship" id="fShip"></button><button class="b" id="topBtn"></button><button class="b" id="findMe" style="display:none"></button></div>
 </div>
-<div id="board"><h3 id="bt"></h3><ol id="bl"></ol></div>
+<div id="board"><button class="x" id="bx" aria-label="Close">✕</button><h3 id="bt"></h3><table><tbody id="bl"></tbody></table></div>
 <div id="card"><button class="x" aria-label="Close">✕</button><div id="cardIn"></div></div>
 <div id="empty"><div style="font-size:42px">🌌</div><p id="emptyTx"></p><a class="b play" href="./?open=games" id="emptyBtn"></a></div>
 <script type="module">
@@ -56,7 +59,7 @@ $('t').innerHTML = `🌌 ${T('Players\' Galaxy', 'Galaxie des joueurs')}<small>$
 $('playBtn').textContent = T('🎮 Play to shine', '🎮 Joue pour briller'); $('playBtn').href = `./?open=games${fr ? '&lang=fr' : ''}`;
 $('emptyBtn').textContent = T('🎮 Go to the Game Zone', '🎮 Aller à la zone de jeux'); $('emptyBtn').href = $('playBtn').href;
 $('fAll').textContent = T('All', 'Tous'); $('fStar').textContent = T('⭐ Stars', '⭐ Étoiles'); $('fShip').textContent = T('🚀 Spaceships', '🚀 Vaisseaux');
-$('findMe').textContent = T('📍 Find me', '📍 Me trouver'); $('bt').textContent = T('🏆 Brightest this month', '🏆 Les plus brillants du mois');
+$('findMe').textContent = T('📍 Find me', '📍 Me trouver'); $('topBtn').textContent = T('🏆 Top players', '🏆 Classement'); $('bt').textContent = T('🏆 Brightest this month', '🏆 Les plus brillants du mois');
 document.title = `${T('Players\' Galaxy', 'Galaxie des joueurs')} · Space Explorer`;
 
 // ---------- months ----------
@@ -95,7 +98,9 @@ async function load() {
   board();
 }
 function shown() { return players.filter(p => filter === 'all' || (filter === 'ship' ? p.ship : !p.ship)); }
-function board() { $('bl').innerHTML = shown().slice(0, 20).map(p => `<li data-id="${p.id}">${p.ship ? '🚀' : '⭐'} ${p.name}${p.me ? ' 📍' : ''} <span>${p.points}</span></li>`).join(''); $('bl').querySelectorAll('li').forEach(li => li.onclick = () => focusOn(players.find(p => p.id === li.dataset.id))); }
+function board() { const medal = ['🥇', '🥈', '🥉'];
+  $('bl').innerHTML = shown().slice(0, 50).map((p, i) => `<tr data-id="${p.id}" class="${p.me ? 'me' : ''}"><td class="r">${medal[i] || i + 1}</td><td>${p.ship ? '🚀' : '⭐'} ${p.name}${p.me ? ' 📍' : ''}</td><td class="p">${p.points}</td></tr>`).join('') || `<tr><td>${T('No players yet this month', 'Pas encore de joueurs ce mois-ci')}</td></tr>`;
+  $('bl').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => { $('board').classList.remove('on'); focusOn(players.find(p => p.id === tr.dataset.id)); }); }
 
 // ---------- the galaxy ----------
 const cv = $('c'), ctx = cv.getContext('2d'); let W, H, D, R, cam = { x: 0, y: 0, z: 1 }, dust, t0 = performance.now();
@@ -145,6 +150,7 @@ function show(p) { const k = p.ship ? SHIP[p.t] : STAR[p.t]; $('cardIn').innerHT
 function focusOn(p) { if (!p) return; const [x, y] = pos(p, (performance.now() - t0) / 1000); cam.z = 3; cam.x = -x * cam.z; cam.y = -y * cam.z; show(p); }
 $('card').querySelector('.x').onclick = () => $('card').classList.remove('on');
 $('findMe').onclick = () => focusOn(players.find(p => p.me));
+$('topBtn').onclick = () => $('board').classList.toggle('on'); $('bx').onclick = () => $('board').classList.remove('on');
 $('prev').onclick = () => { if (mOff < 11) { mOff++; load(); } }; $('next').onclick = () => { if (mOff > 0) { mOff--; load(); } };
 document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); board(); });
 addEventListener('resize', size); size(); requestAnimationFrame(draw); load();
