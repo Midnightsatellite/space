@@ -90,7 +90,7 @@ async function load() {
   rows.sort((a, b) => b.points - a.points);
   players = rows.map((x, i) => {
     const h = hash(x.id), t = tier(x.points), ship = x.kind === 'ship';
-    const arm = Math.floor(h * 2), rr = .1 + .82 * Math.sqrt((i + .5) / Math.max(rows.length, 30)), ang = arm * Math.PI + rr * 5.2 + (hash(x.id + 'j') - .5) * .5;
+    const arm = Math.floor(h * 2), rr = .18 + .74 * Math.sqrt((i + .5) / Math.max(rows.length, 8)), ang = arm * Math.PI + rr * 5.2 + (hash(x.id + 'j') - .5) * .5;
     return { ...x, name: x.bot ? x.rname : nameOf(x.adj, x.noun, x.num, fr), t, ship: ship || x.bot, rank: i + 1, r: rr * (ship ? 1.05 : 1), a: ang, sp: ship ? .06 + hash(x.id + 's') * .08 : 0, tw: h * 6.28, me: !!me && (x.id === myH || x.id === 'me') };
   });
   $('empty').classList.toggle('on', false);
