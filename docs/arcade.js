@@ -115,7 +115,7 @@ const bestOf = id => {
   if (id === 'battle') { try { return JSON.parse(store.get('ms_battle_top') || '[]')[0]?.s || 0; } catch { return 0; } }
   if (id === 'memory') { const m = +store.get('ms_mem_best'); return m ? m : 0; }
   if (id === 'lander') return +store.get('ms_lander_best') || 0;
-  if (['blocks', 'brain', 'cards', 'battle', 'merge'].includes(id)) return +store.get('ms_lv_' + id) > 1 ? +store.get('ms_lv_' + id) : 0;
+  if (['blocks', 'brain', 'cards', 'battle', 'merge', 'word'].includes(id)) return +store.get('ms_lv_' + id) > 1 ? +store.get('ms_lv_' + id) : 0;
   if (id === 'match') { try { return JSON.parse(store.get('ms_gm') || '{}').lvl > 1 ? 1 : 0; } catch { return 0; } }
   return getTop(id)[0]?.s || 0;
 };
@@ -941,6 +941,74 @@ GAMES.push((() => {
   };
 })());
 
+// ---------- 🔤 Space Word (guess the space word, any length) ----------
+GAMES.push((() => {
+  // [word, clue] — French words are written without accents on the grid
+  const EN = [['MARS', 'The red planet'], ['MOON', 'It goes around the Earth'], ['STAR', 'A giant ball of glowing gas'], ['COMET', 'An icy visitor with a long tail'], ['ORBIT', 'The path around a planet or a star'], ['VENUS', 'The hottest planet'], ['EARTH', 'Our home planet'], ['PLUTO', 'A dwarf planet far, far away'], ['TITAN', 'Saturn\'s biggest moon'], ['CERES', 'The dwarf planet in the asteroid belt'],
+    ['SATURN', 'The planet with the brightest rings'], ['GALAXY', 'Billions of stars together'], ['ROCKET', 'It launches astronauts into space'], ['NEBULA', 'A cloud where stars are born'], ['METEOR', 'A shooting star'], ['CRATER', 'A hole made by a space rock'], ['COSMOS', 'Another word for the Universe'], ['EUROPA', 'Jupiter\'s icy moon with a hidden ocean'], ['APOLLO', 'The missions that landed on the Moon'], ['HUBBLE', 'A famous space telescope'],
+    ['ECLIPSE', 'When the Moon hides the Sun'], ['JUPITER', 'The biggest planet'], ['MERCURY', 'The closest planet to the Sun'], ['NEPTUNE', 'The farthest planet from the Sun'], ['GRAVITY', 'The force that keeps you on the ground'], ['ASTEROID', 'A rocky body going around the Sun'], ['SPACESHIP', 'A vehicle that travels in space'], ['TELESCOPE', 'It makes faraway things look close'], ['ASTRONAUT', 'A person who travels into space'], ['SATELLITE', 'A machine going around the Earth'], ['ANDROMEDA', 'The nearest big galaxy']];
+  const FR = [['MARS', 'La planète rouge'], ['LUNE', 'Elle tourne autour de la Terre'], ['TERRE', 'Notre planète'], ['VENUS', 'La planète la plus chaude'], ['TITAN', 'La plus grosse lune de Saturne'], ['COSMOS', 'Un autre mot pour l\'Univers'], ['ETOILE', 'Une énorme boule de gaz qui brille'], ['COMETE', 'Une visiteuse glacée avec une longue queue'], ['ORBITE', 'Le chemin autour d\'une planète'], ['FUSEE', 'Elle emmène les astronautes dans l\'espace'],
+    ['PLUTON', 'Une planète naine très lointaine'], ['SOLEIL', 'L\'étoile de notre Système solaire'], ['EUROPE', 'La lune glacée de Jupiter'], ['APOLLO', 'Les missions qui ont marché sur la Lune'], ['HUBBLE', 'Un célèbre télescope spatial'], ['SATURNE', 'La planète aux plus beaux anneaux'], ['GALAXIE', 'Des milliards d\'étoiles ensemble'], ['METEORE', 'Une étoile filante'], ['CRATERE', 'Un trou fait par un caillou de l\'espace'], ['ECLIPSE', 'Quand la Lune cache le Soleil'],
+    ['JUPITER', 'La plus grosse planète'], ['MERCURE', 'La planète la plus proche du Soleil'], ['NEPTUNE', 'La planète la plus loin du Soleil'], ['GRAVITE', 'La force qui te garde au sol'], ['NEBULEUSE', 'Un nuage où naissent les étoiles'], ['ASTEROIDE', 'Un gros caillou qui tourne autour du Soleil'], ['TELESCOPE', 'Il fait voir de près ce qui est loin'], ['SATELLITE', 'Une machine qui tourne autour de la Terre'], ['ANDROMEDE', 'La grande galaxie la plus proche'], ['ASTRONAUTE', 'Une personne qui voyage dans l\'espace']];
+  const KB = { en: ['QWERTYUIOP', 'ASDFGHJKL', '⌫ZXCVBNM↵'], fr: ['AZERTYUIOP', 'QSDFGHJKLM', '⌫WXCVBN↵'] };
+  let word, clue, rows, cur, state, keys, showClue, revealed, done, a0;
+  const sKey = 'ms_word_streak', bKey = 'ms_word_best';
+  function score(g) { const res = Array(g.length).fill(0), w = word.split(''); g.split('').forEach((c, i) => { if (c === w[i]) { res[i] = 2; w[i] = null; } }); g.split('').forEach((c, i) => { if (!res[i]) { const k = w.indexOf(c); if (k >= 0) { res[i] = 1; w[k] = null; } } }); return res; }
+  return {
+    id: 'word', e: '🔤', en: 'Space Word', fr: 'Mot de l\'espace', age: 'all', kind: 'html', levels: true,
+    descEn: 'Guess the space word in 6 tries. Short words and long words!', descFr: 'Trouve le mot de l\'espace en 6 essais. Des mots courts et des longs !',
+    howEn: 'Find the space word in 6 tries. 🟩 right place · 🟨 wrong place.', howFr: 'Trouve le mot en 6 essais. 🟩 bonne place · 🟨 mauvaise place.',
+    run(a) {
+      a0 = a;
+      if (!document.getElementById('wordCss')) { const s = document.createElement('style'); s.id = 'wordCss'; s.textContent = `.wdTop{display:flex;gap:8px;justify-content:center;margin:0 0 8px}.wdTop span{background:rgba(0,0,0,.3);border-radius:12px;padding:5px 12px;text-align:center;font:800 11px 'Space Grotesk',sans-serif;letter-spacing:.05em;color:#c9d0f5}.wdTop b{display:block;font-size:20px;color:#ffe08a}.wdTop b.g{color:#7dffa0}.wdClue{text-align:center;font:600 15px 'Space Grotesk',sans-serif;color:#dde3ff;min-height:1.3em;margin:0 0 10px;max-width:480px}.wdGrid{display:flex;flex-direction:column;gap:6px;align-items:center}.wdRow{display:flex;gap:6px}.wdT{width:var(--t);height:var(--t);border-radius:10px;background:rgba(255,255,255,.92);color:#1a1530;display:flex;align-items:center;justify-content:center;font:800 calc(var(--t) * .55) 'Space Grotesk',sans-serif}.wdT.f{background:#fff;box-shadow:0 0 0 3px #ffd66b;animation:wdPop .12s}.wdT.x{background:#555a6a;color:#fff}.wdT.y{background:#ffbf2e;color:#fff}.wdT.g{background:#33b84a;color:#fff}.wdRow.sh{animation:gzShake .35s}.wdT.flip{animation:wdFlip .4s both}@keyframes wdPop{50%{transform:scale(1.12)}}@keyframes wdFlip{0%{transform:rotateX(90deg)}100%{transform:none}}.wdKb{display:flex;flex-direction:column;gap:6px;align-items:center;width:100%;max-width:520px;margin-top:auto;padding-top:12px}.wdKr{display:flex;gap:5px;width:100%;justify-content:center}.wdK{flex:1;max-width:44px;height:52px;border:0;border-radius:8px;background:#e9dccb;color:#1a1530;font:800 18px 'Space Grotesk',sans-serif;cursor:pointer;padding:0;touch-action:manipulation}.wdK.w{flex:1.6;max-width:66px;font-size:17px}.wdK.x{background:#555a6a;color:#c9ccd6}.wdK.y{background:#ffbf2e;color:#fff}.wdK.g{background:#33b84a;color:#fff}.wdHelp{display:flex;gap:10px;justify-content:center;margin:10px 0 0}`; document.head.append(s); }
+      const list = fr() ? FR : EN, L = a.L, maxLen = L <= 3 ? 5 : L <= 6 ? 6 : L <= 9 ? 7 : 10, minLen = L >= 10 ? 7 : 4;
+      const pool = list.filter(([w]) => w.length <= maxLen && w.length >= minLen); const used = JSON.parse(store.get('ms_word_used') || '[]');
+      let pickW = pool.filter(([w]) => !used.includes(w)); if (!pickW.length) { store.set('ms_word_used', '[]'); pickW = pool; }
+      [word, clue] = pick(pickW); store.set('ms_word_used', JSON.stringify([...used, word].slice(-40)));
+      rows = []; cur = ''; keys = {}; showClue = L < 7; revealed = new Set(); done = false; this.draw(a);
+    },
+    draw(a) {
+      const n = word.length, t = Math.min(58, Math.floor((Math.min(a.el.clientWidth || innerWidth, 520) - 30 - 6 * (n - 1)) / n)), streak = +store.get(sKey) || 0, best = +store.get(bKey) || 0, kb = KB[fr() ? 'fr' : 'en'];
+      a.hud(`${T('Level', 'Niveau')} ${a.L} · ${n} ${T('letters', 'lettres')}`);
+      const tile = (ch, cls, k) => `<span class="wdT ${cls}" ${cls && cls !== 'f' ? `style="animation-delay:${k * .08}s"` : ''}>${ch || ''}</span>`;
+      let grid = '';
+      for (let r = 0; r < 6; r++) {
+        if (r < rows.length) { const [g, res] = rows[r]; grid += `<div class="wdRow">${g.split('').map((c, k) => tile(c, ['x flip', 'y flip', 'g flip'][res[k]], k)).join('')}</div>`; }
+        else if (r === rows.length && !done) grid += `<div class="wdRow" data-cur>${[...Array(n)].map((_, k) => tile(cur[k] || (revealed.has(k) ? '' : ''), cur[k] ? 'f' : '', k)).join('')}</div>`;
+        else grid += `<div class="wdRow">${[...Array(n)].map(() => tile('', '', 0)).join('')}</div>`;
+      }
+      a.el.innerHTML = `<div class="wdTop"><span>${T('STREAK', 'SÉRIE')}<b>${streak}</b></span><span>${T('BEST', 'RECORD')}<b class="g">${best}</b></span></div>
+        <p class="wdClue">${showClue ? '💬 ' + clue : `<button type="button" class="gzB ghost" data-a="clue" style="margin:0">💬 ${T('Show the clue', 'Voir l\'indice')} · 🪙1</button>`}</p>
+        <div class="wdGrid" style="--t:${t}px">${grid}</div>
+        <div class="wdHelp"><button type="button" class="gzB ghost" data-a="letter" style="margin:0">💡 ${T('Reveal a letter', 'Montrer une lettre')} · 🪙1</button></div>
+        <div class="wdKb">${kb.map(r => `<div class="wdKr">${r.split('').map(k => `<button type="button" class="wdK ${k === '⌫' || k === '↵' ? 'w' : ''} ${keys[k] != null ? ['x', 'y', 'g'][keys[k]] : ''}" data-k="${k}">${k === '↵' ? T('OK', 'OK') : k}</button>`).join('')}</div>`).join('')}</div>`;
+      a.el.querySelectorAll('.wdK').forEach(b => b.onclick = () => this.press(b.dataset.k));
+      const cb = a.el.querySelector('[data-a=clue]'); if (cb) cb.onclick = () => { if (SS.coins?.spend(1, '💬')) { showClue = true; this.draw(a); } };
+      a.el.querySelector('[data-a=letter]').onclick = () => {
+        const known = new Set(); rows.forEach(([g, res]) => res.forEach((v, k) => v === 2 && known.add(k)));
+        const k = [...Array(n).keys()].find(i => !known.has(i) && cur[i] !== word[i]); if (k == null) return;
+        if (!SS.coins?.spend(1, '💡')) return;
+        cur = word.slice(0, k + 1);   // the first letter you haven't found yet appears in place (with the ones before it)
+        revealed.add(k); this.draw(a);
+      };
+    },
+    key(type, k) { if (type !== 'down') return; if (k === 'Enter') this.press('↵'); else if (k === 'Backspace') this.press('⌫'); else if (/^[a-z]$/i.test(k)) this.press(k.toUpperCase()); },
+    press(k) {
+      const a = a0; if (done) return;
+      if (k === '⌫') cur = cur.slice(0, -1);
+      else if (k === '↵') {
+        if (cur.length < word.length) { const r = a.el.querySelector('[data-cur]'); r?.classList.remove('sh'); void r?.offsetWidth; r?.classList.add('sh'); return; }
+        const res = score(cur); rows.push([cur, res]); cur.split('').forEach((c, i) => keys[c] = Math.max(keys[c] ?? -1, res[i])); cur = ''; navigator.vibrate?.(10);
+        const win = res.every(v => v === 2);
+        if (win || rows.length >= 6) { done = true; this.draw(a);
+          setTimeout(() => { if (win) { const s = (+store.get(sKey) || 0) + 1; store.set(sKey, s); if (s > (+store.get(bKey) || 0)) store.set(bKey, s); a.win(120 - rows.length * 15 + word.length * 5, `✅ ${word} · ${clue}`); }
+            else { store.set(sKey, 0); a.over(0, T(`The word was ${word}.`, `Le mot était ${word}.`)); } }, word.length * 80 + 500); return; }
+      } else if (cur.length < word.length) cur += k;
+      this.draw(a);
+    },
+  };
+})());
+
 // =====================================================================
 // The hub: Game Zone Galaxy
 // =====================================================================
@@ -949,9 +1017,9 @@ const OLD = [
   { id: 'memory', e: '🃏', en: 'Space memory', fr: 'Mémoire de l\'espace', age: 'kids', descEn: 'Find the 8 pairs of cards and learn a fact with each one.', descFr: 'Trouve les 8 paires de cartes et apprends une info avec chacune.', open: () => SS.games?.memory(), bestLabel: n => `${n} ${T('moves', 'coups')}` },
   { id: 'lander', e: '🌙', en: 'Moon lander', fr: 'Atterrisseur lunaire', age: 'all', descEn: 'Land softly on the Moon, Mars, Titan… each with its real gravity.', descFr: 'Pose-toi doucement sur la Lune, Mars, Titan… chacun avec sa vraie gravité.', open: () => SS.games?.lander() },
 ];
-const KEEP = ['merge', 'sort', 'battle', 'blocks', 'cards', 'brain'];   // fewer, harder games (Galaxy Match adds itself first)
+const KEEP = ['merge', 'sort', 'word', 'battle', 'blocks', 'cards', 'brain'];   // fewer, harder games (Galaxy Match adds itself first)
 const ALL = [...OLD, ...GAMES].filter(g => KEEP.includes(g.id)).sort((a, b) => KEEP.indexOf(a.id) - KEEP.indexOf(b.id));
-const NEW = new Set(['merge', 'sort']);
+const NEW = new Set(['merge', 'sort', 'word']);
 const HUB = document.createElement('div'); HUB.id = 'gz'; HUB.setAttribute('role', 'dialog'); HUB.setAttribute('aria-modal', 'true');
 HUB.innerHTML = `<div class="gzTop"><h3></h3><span class="chipSlot"></span><button type="button" data-a="close">✕</button></div><div class="gzScroll"><p class="gzIntro"></p><div class="chips"></div><div class="gzGrid"></div></div>`;
 document.body.append(HUB);
@@ -968,7 +1036,7 @@ function renderHub() {
   const list = ALL.filter(g => filter === 'all' || (filter === 'two' ? g.players === 2 : filter === 'kids' ? (g.age === 'kids' || g.age === 'all') : (g.age === 'adult' || g.age === 'all')));
   HUB.querySelector('.gzGrid').innerHTML = list.map(g => {
     const a = AGE[g.age], best = bestOf(g.id);
-    return `<button type="button" class="gzCard" data-id="${g.id}">${NEW.has(g.id) || g.featured ? `<span class="gzNew">${T('NEW', 'NOUVEAU')}</span>` : ''}<span class="e">${g.e}</span><b>${T(g.en, g.fr)}</b><p>${T(g.descEn, g.descFr)}</p><span class="tags">${g.featured ? `<span style="background:#ffd66b;color:#1a1530">⭐ ${T('Top pick', 'Coup de cœur')}</span>` : ''}<span class="${a[3]}">${a[0]} ${T(a[1], a[2])}</span>${g.players === 2 ? `<span class="p">👥 ${T('1–2 players', '1–2 joueurs')}</span>` : ''}<span>📴</span></span>${best ? `<span class="best">🏆 ${g.bestLabel ? g.bestLabel(best) : ['blocks', 'brain', 'cards', 'battle', 'merge'].includes(g.id) ? `${T('Level', 'Niveau')} ${best}` : best}</span>` : ''}</button>`;
+    return `<button type="button" class="gzCard" data-id="${g.id}">${NEW.has(g.id) || g.featured ? `<span class="gzNew">${T('NEW', 'NOUVEAU')}</span>` : ''}<span class="e">${g.e}</span><b>${T(g.en, g.fr)}</b><p>${T(g.descEn, g.descFr)}</p><span class="tags">${g.featured ? `<span style="background:#ffd66b;color:#1a1530">⭐ ${T('Top pick', 'Coup de cœur')}</span>` : ''}<span class="${a[3]}">${a[0]} ${T(a[1], a[2])}</span>${g.players === 2 ? `<span class="p">👥 ${T('1–2 players', '1–2 joueurs')}</span>` : ''}<span>📴</span></span>${best ? `<span class="best">🏆 ${g.bestLabel ? g.bestLabel(best) : ['blocks', 'brain', 'cards', 'battle', 'merge', 'word'].includes(g.id) ? `${T('Level', 'Niveau')} ${best}` : best}</span>` : ''}</button>`;
   }).join('');
   HUB.querySelectorAll('.gzCard').forEach(b => b.onclick = () => launch(b.dataset.id));
 }

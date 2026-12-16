@@ -35,9 +35,9 @@ const galOf = l => Math.min(GALAXIES.length - 1, Math.floor((l - 1) / PER));
 // Level rules: score goal or space-dust goal, number of moves, number of colours
 function rules(l, daily) {
   if (daily) return { moves: 22, kind: 'score', goal: 4000, cols: 6, dust: 0 };
-  const g = galOf(l), k = (l - 1) % PER;
-  const dustLvl = g >= 1 && k % 3 === 2;
-  return { moves: dustLvl ? 19 + g : 15 + Math.floor(g / 2), kind: dustLvl ? 'dust' : 'score', goal: dustLvl ? 0 : 1100 + l * 160 + g * 350, cols: l <= 6 ? 5 : 6, dust: dustLvl ? Math.min(24, 8 + g * 2 + k) : 0 };
+  const g = galOf(l), k = (l - 1) % PER, d = k < 3 ? 0 : k < 7 ? 1 : 2;   // each galaxy: 3 normal, 4 hard, 3 extra hard levels
+  const dustLvl = k % 3 === 2;
+  return { d, moves: (dustLvl ? 18 : 14) + Math.floor(g / 2) - d, kind: dustLvl ? 'dust' : 'score', goal: dustLvl ? 0 : 1300 + l * 170 + g * 350 + d * 350, cols: l <= 2 ? 5 : 6, dust: dustLvl ? Math.min(28, 10 + g * 2 + k) : 0 };
 }
 
 // ---------- Look ----------
@@ -180,6 +180,11 @@ function startLevel(l, daily) {
   moves = R.moves; score = 0; sel = null; state = 'fall'; combo = 0; bits = []; floats = []; rocketMode = false; flashT = 0;
   W0.classList.add('playing'); layout(); fill(); hud();
   running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  const D = [['Normal', 'Normal', '#5fd38a'], ['Hard', 'Difficile', '#ff8a3d'], ['Extra hard', 'Très difficile', '#e0503a']][daily ? 1 : R.d];
+  const bs = say(`${isDaily ? '🌟 ' + T('Star of the day', 'Étoile du jour') : `🌌 ${T(GALAXIES[galOf(l)][0], GALAXIES[galOf(l)][1])}`}`,
+    `<div style="font:800 28px 'Space Grotesk',sans-serif;color:${D[2]}">${T(D[0], D[1]).toUpperCase()}</div><div style="height:14px;border-radius:99px;background:rgba(255,255,255,.15);margin:8px 10px 14px;overflow:hidden"><i style="display:block;height:100%;width:${[30, 65, 100][daily ? 1 : R.d]}%;background:${D[2]}"></i></div><p>${R.kind === 'dust' ? T(`🟣 Clean all ${R.dust} space dust`, `🟣 Nettoie les ${R.dust} poussières`) : T(`⭐ Get ${R.goal} points`, `⭐ Fais ${R.goal} points`)} · ${T('in', 'en')} ${R.moves} ${T('moves', 'coups')}</p>`,
+    [[`▶ ${T('PLAY', 'JOUER')}${isDaily ? '' : ' · ' + T('Level', 'Niveau') + ' ' + l}`]]);
+  bs[0].onclick = unsay;
   if (l === 1 && !daily && !save.stars[1]) flash(T('Swipe a planet to swap it with its neighbour. Make lines of 3!', 'Glisse une planète pour l\'échanger avec sa voisine. Fais des lignes de 3 !'));
 }
 
