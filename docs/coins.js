@@ -16,7 +16,7 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 // Paste each Ko-fi Shop item link here once it exists (e.g. 'https://ko-fi.com/s/abc123'). Empty = "coming soon".
 const PACKS = [
   { coins: 10, price: '£0.99', url: 'https://ko-fi.com/s/e42d9d46ab' },
-  { coins: 50, price: '£3.99', url: '', tag: ['Popular', 'Populaire'] },
+  { coins: 50, price: '£3.99', url: 'https://ko-fi.com/s/b8ea56e93f', tag: ['Popular', 'Populaire'] },
   { coins: 150, price: '£8.99', url: '', tag: ['Best value', 'Meilleure offre'] },
 ];
 const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co';
