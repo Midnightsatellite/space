@@ -47,7 +47,11 @@ css.textContent = `
 #gz .gzNew{position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;background:#ff7ab6;color:#fff;border-radius:999px;padding:2px 7px}
 #gzPlay .gzBody{position:relative;flex:1;min-height:0;overflow:hidden}
 #gzPlay canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#gzPlay .gzHelp{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#gzPlay .gzHelp{position:absolute;right:8px;top:var(--helpTop,8px);display:flex;flex-direction:column;gap:6px;z-index:3}
+#gzPlay .gzPad{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:3;touch-action:none}
+#gzPlay .gzPad button{width:min(16.5vw,74px);height:min(16.5vw,74px);border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(90,110,220,.35);color:#fff;font:800 26px 'Space Grotesk',sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+#gzPlay .gzPad button.on{background:#ffd66b;color:#1a1530}
+#gzPlay .gzPad button.big{background:rgba(255,214,107,.3);border-color:#ffd66b}
 #gzPlay .gzHelp button{font:700 12px 'Space Grotesk',sans-serif;border-radius:12px;border:1px solid rgba(255,214,107,.6);background:rgba(20,26,80,.85);color:#ffe08a;padding:7px 9px;cursor:pointer;text-align:left}
 #gzPlay .gzHtml{position:absolute;inset:0;overflow:auto;padding:10px 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
 #gzPlay .gzMsg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,7,26,.82);padding:16px;text-align:center;z-index:5;overflow:auto}
@@ -111,7 +115,7 @@ const bestOf = id => {
   if (id === 'battle') { try { return JSON.parse(store.get('ms_battle_top') || '[]')[0]?.s || 0; } catch { return 0; } }
   if (id === 'memory') { const m = +store.get('ms_mem_best'); return m ? m : 0; }
   if (id === 'lander') return +store.get('ms_lander_best') || 0;
-  if (['blocks', 'brain', 'cards', 'battle'].includes(id)) return +store.get('ms_lv_' + id) > 1 ? +store.get('ms_lv_' + id) : 0;
+  if (['blocks', 'brain', 'cards', 'battle', 'merge'].includes(id)) return +store.get('ms_lv_' + id) > 1 ? +store.get('ms_lv_' + id) : 0;
   if (id === 'match') { try { return JSON.parse(store.get('ms_gm') || '{}').lvl > 1 ? 1 : 0; } catch { return 0; } }
   return getTop(id)[0]?.s || 0;
 };
@@ -170,7 +174,7 @@ function say(h, p, buttons, extra = '') {
   return [...pMsgIn.querySelectorAll(':scope > button')];
 }
 function setupBody(g) {
-  pBody.querySelectorAll('canvas,.gzHtml').forEach(e => e.remove()); cv = ctx = html = null;
+  pBody.querySelectorAll('canvas,.gzHtml,.gzPad').forEach(e => e.remove()); pBody.style.removeProperty('--helpTop'); cv = ctx = html = null;
   if (g.kind === 'canvas') { cv = document.createElement('canvas'); ctx = cv.getContext('2d'); pBody.prepend(cv); sizeCanvas(); bindPointer(); }
   else { html = document.createElement('div'); html.className = 'gzHtml'; pBody.prepend(html); }
 }
@@ -200,7 +204,7 @@ function start(mode = 0) {
   pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false; cur.L = lvOf(cur);
   cur.reset?.(api, mode);
   pBody.querySelector('.gzHelp')?.remove();
-  if (cur.helpers) { const h = document.createElement('div'); h.className = 'gzHelp'; cur.helpers().forEach(([lab, cost, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${lab} · 🪙${cost}`; b.onclick = () => { if (running && SS.coins?.spend(cost, lab)) fn(api); }; h.append(b); }); pBody.append(h); }
+  if (cur.helpers) { const h = document.createElement('div'); h.className = 'gzHelp'; cur.helpers().forEach(([lab, cost, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.title = lab; b.setAttribute('aria-label', lab); b.textContent = `${[...lab][0] === '↩' ? '↩️' : lab.split(' ')[0]} 🪙${cost}`; b.onclick = () => { if (running && SS.coins?.spend(cost, lab)) fn(api); }; h.append(b); }); pBody.append(h); }
   if (cur.kind === 'canvas') { running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
   else { running = true; cur.run?.(api, mode); }
 }
@@ -519,7 +523,7 @@ GAMES.push((() => {
   return {
     id: 'brain', e: '🧠', en: 'Space brain', fr: 'Cerveau spatial', age: 'adult', kind: 'html', levels: true,
     descEn: '10 tricky space questions against the clock. Fast answers score more.', descFr: '10 questions difficiles sur l\'espace contre la montre. Les réponses rapides rapportent plus.',
-    howEn: '10 questions against the clock. Get enough right to pass the level: each level gives you less time and needs more right answers.', howFr: '10 questions contre la montre. Assez de bonnes réponses pour passer le niveau : à chaque niveau, moins de temps et plus de bonnes réponses demandées.',
+    howEn: 'Answer fast to pass the level.', howFr: 'Réponds vite pour passer le niveau.',
     run(a) { qs = shuffle(BRAIN).slice(0, 10); qi = 0; score = 0; right = 0; this.tm = Math.max(5, 13 - a.L); this.pass = Math.min(9, 5 + Math.ceil(a.L / 2)); this.ask(a); },
     stop() { clearInterval(tick); },
     ask(a) {
@@ -644,19 +648,28 @@ GAMES.push((() => {
   }
   function drop() { const t = { ...pc, y: pc.y + 1 }; if (fits(t)) pc = t; else lockIt(); }
   function hard() { while (fits({ ...pc, y: pc.y + 1 })) { pc.y++; score += 1; } lockIt(); }
-  function layout(a) { cell = Math.floor(Math.min((a.W - 110) / CW, (a.H - 30) / CH)); ox = Math.floor((a.W - cell * CW) / 2) - (a.W > 500 ? 40 : 30); oy = Math.floor((a.H - cell * CH) / 2); }
+  function layout(a) { cell = Math.floor(Math.min((a.W - 96) / CW, (a.H - 130) / CH)); ox = Math.max(8, Math.floor((a.W - cell * CW) / 2) - 40); oy = 10; }
+  function pad() {
+    if (pBody.querySelector('.gzPad')) return; const p = document.createElement('div'); p.className = 'gzPad';
+    const B = [['◀', () => move(-1), true], ['⟳', () => rot()], ['▼', () => { drop(); score++; }, true], ['⤓', () => hard(), false, 'big'], ['▶', () => move(1), true]];
+    for (const [t, fn, rep, cls] of B) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (cls) b.className = cls; let iv, to;
+      const stop = () => { clearTimeout(to); clearInterval(iv); b.classList.remove('on'); };
+      b.addEventListener('pointerdown', e => { e.preventDefault(); if (!running || !pc) return; b.classList.add('on'); fn(); navigator.vibrate?.(8); if (rep) to = setTimeout(() => iv = setInterval(() => running && fn(), 70), 220); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop)); p.append(b); }
+    pBody.append(p);
+  }
   function block(c, x, y, s, col, ghost) { c.globalAlpha = ghost ? .22 : 1; c.fillStyle = col; c.beginPath(); c.roundRect ? c.roundRect(x + 1, y + 1, s - 2, s - 2, s * .22) : c.rect(x + 1, y + 1, s - 2, s - 2); c.fill(); if (!ghost) { c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(x + s * .35, y + s * .35, s * .12, 0, 7); c.fill(); } c.globalAlpha = 1; }
   return {
     id: 'blocks', e: '🧩', en: 'Galaxy blocks', fr: 'Blocs galactiques', age: 'all', kind: 'canvas', levels: true,
     descEn: 'Stack the glowing star blocks and clear full lines, like Tetris in space.', descFr: 'Empile les blocs d\'étoiles et complète des lignes, comme Tetris dans l\'espace.',
-    howEn: 'Clear the number of lines shown to pass each level. Higher levels are faster and start with junk blocks!<br>Tap left or right to move, tap the middle to turn, swipe down to drop.<br>Keyboard: ← → to move, ↑ to turn, ↓ to go faster, Space to drop.', howFr: 'Fais le nombre de lignes demandé pour passer chaque niveau. Plus haut, ça va plus vite et des blocs gênants sont déjà là !<br>Touche à gauche ou à droite pour bouger, au milieu pour tourner, glisse vers le bas pour lâcher.<br>Clavier : ← → pour bouger, ↑ pour tourner, ↓ pour accélérer, Espace pour lâcher.',
-    reset(a) { grid = [...Array(CH)].map(() => Array(CW).fill(null)); score = 0; lines = 0; level = a.L; goal = 4 + a.L * 2; for (let r = 0; r < Math.min(8, Math.floor((a.L - 1) / 2)); r++) { const row = Array(CW).fill(null).map(() => Math.random() < .7 ? '#5a6278' : null); row[Math.floor(Math.random() * CW)] = null; grid[CH - 1 - r] = row; } acc = 0; flashRows = 0; nextK = null; bag = []; st = a.stars(90); layout(a); spawn(); },
+    howEn: 'Fill lines to clear them.', howFr: 'Remplis des lignes pour les effacer.',
+    reset(a) { pad(); pBody.style.setProperty('--helpTop', '120px'); grid = [...Array(CH)].map(() => Array(CW).fill(null)); score = 0; lines = 0; level = a.L; goal = 4 + a.L * 2; for (let r = 0; r < Math.min(8, Math.floor((a.L - 1) / 2)); r++) { const row = Array(CW).fill(null).map(() => Math.random() < .7 ? '#5a6278' : null); row[Math.floor(Math.random() * CW)] = null; grid[CH - 1 - r] = row; } acc = 0; flashRows = 0; nextK = null; bag = []; st = a.stars(90); layout(a); spawn(); },
     resize(a) { layout(a); },
     pointer(type, x, y) {
       const a = api;
       if (type === 'down') { start = [x, y, x]; return; }
       if (type === 'move' && start) { const dx = x - start[2]; if (Math.abs(dx) > cell) { move(Math.sign(dx)); start[2] = x; start.moved = true; } return; }
-      if (type === 'up' && start) { const dy = y - start[1]; if (dy > 60 && Math.abs(dy) > Math.abs(x - start[0])) hard(); else if (!start.moved) { if (x < a.W / 3) move(-1); else if (x > a.W * 2 / 3) move(1); else rot(); } start = null; }
+      if (type === 'up' && start) { const dy = y - start[1]; if (dy > 60 && Math.abs(dy) > Math.abs(x - start[0])) hard(); else if (!start.moved) rot(); start = null; }
     },
     key(type, k) { if (type !== 'down') return; ({ ArrowLeft: () => move(-1), ArrowRight: () => move(1), ArrowUp: rot, ArrowDown: () => { drop(); score++; }, ' ': hard })[k]?.(); },
     helpers: () => [[T('💣 Clear bottom row', '💣 Vider la ligne du bas'), 2, () => { grid.pop(); grid.unshift(Array(CW).fill(null)); flashRows = .25; }], [T('📏 Long bar next', '📏 Barre longue'), 1, () => { nextK = 'I'; }]],
@@ -691,7 +704,7 @@ GAMES.push((() => {
   return {
     id: 'cards', e: '🎴', en: 'Planet battle cards', fr: 'Cartes de bataille des planètes', age: 'all', kind: 'html', levels: true,
     descEn: 'Pick your planet\'s best number to beat Commander Comet\'s card. Real space facts!', descFr: 'Choisis le meilleur chiffre de ta planète pour battre la carte du Commandant Comète. De vrais chiffres de l\'espace !',
-    howEn: 'You and Commander Comet each get 8 cards. Comet always plays its best number! Pick a number on your card: bigger wins (for temperature, hotter wins). The winner takes both cards. Most cards after 10 rounds wins!', howFr: 'Toi et le Commandant Comète avez 8 cartes chacun. Comète joue toujours son meilleur chiffre ! Choisis un chiffre sur ta carte : le plus grand gagne (pour la température, le plus chaud gagne). Le gagnant prend les deux cartes. Celui qui a le plus de cartes après 10 manches gagne !',
+    howEn: 'Pick your best number to beat Comet.', howFr: 'Choisis ton meilleur chiffre pour battre Comète.',
     run(a) {
       if (!document.getElementById('pcardCss')) { const s = document.createElement('style'); s.id = 'pcardCss'; s.textContent = `.pBoard{display:flex;gap:12px;justify-content:center;align-items:flex-start;width:100%;max-width:560px;flex-wrap:wrap}.pcard{box-sizing:border-box;width:min(44vw,230px);border-radius:16px;background:linear-gradient(160deg,var(--c),#141a50 70%);border:2px solid rgba(255,255,255,.35);padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 22px rgba(0,0,0,.4)}.pcard .pe{font-size:42px;text-align:center}.pcard b{text-align:center;font-size:18px}.pcard.back{align-items:center;justify-content:center;min-height:260px;font-size:44px;color:#ffe08a;background:linear-gradient(135deg,#3a4bb3,#1b2470)}.pcard.back small{font-size:12px;color:#c9d0f5}.pst{display:flex;justify-content:space-between;gap:6px;font:600 13px 'Space Grotesk',sans-serif;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;text-align:left}.pst:not([disabled]){cursor:pointer;background:rgba(255,214,107,.18);border-color:#ffd66b}.pst.win{background:#3fae6a!important}.pst.lose{background:#b8413a!important}.pcard.won{box-shadow:0 0 0 3px #7dffa0,0 0 24px rgba(125,255,160,.5)}`; document.head.append(s); }
       const d = shuffle(CARDS); me = d.slice(0, 8); cpu = d.slice(8, 16);
@@ -768,7 +781,7 @@ GAMES.push((() => {
   return {
     id: 'sort', e: '🪐', en: 'Planet Sort', fr: 'Tri des planètes', age: 'all', kind: 'html', noNames: true, levels: true, getL: () => Math.max(1, +store.get('ms_sort_lvl') || 1),
     descEn: 'Stack the planet rings so each rod holds one colour. Gets very hard!', descFr: 'Empile les anneaux pour que chaque tige n\'ait qu\'une couleur. Ça devient très dur !',
-    howEn: 'Tap a rod to pick up its top rings, then tap another rod to drop them. Rings can only go on the same colour or on an empty rod. Fill every rod with one colour!', howFr: 'Touche une tige pour prendre les anneaux du dessus, puis une autre tige pour les poser. Un anneau ne va que sur la même couleur ou sur une tige vide. Remplis chaque tige d\'une seule couleur !',
+    howEn: 'Put one colour on each rod.', howFr: 'Une seule couleur par tige.',
     bestLabel: () => `${T('Level', 'Niveau')} ${getL()}`,
     run(a) {
       if (!document.getElementById('sortCss')) { const s = document.createElement('style'); s.id = 'sortCss'; s.textContent = `
@@ -833,6 +846,101 @@ GAMES.push((() => {
   };
 })());
 
+// ---------- 🪐 Planet Merge (drop and merge, smallest to biggest) ----------
+// Two of the same planet touching merge into the next bigger one: Pluto → Moon → Mercury → Mars → Venus → Earth → Neptune → Uranus → Saturn → Jupiter → Sun
+GAMES.push((() => {
+  // [EN, FR, colour, real diameter km]
+  const PL = [['Pluto', 'Pluton', '#d9c2a8', 2377], ['Moon', 'Lune', '#cfd3da', 3475], ['Mercury', 'Mercure', '#9a8f86', 4879], ['Mars', 'Mars', '#d9573b', 6779], ['Venus', 'Vénus', '#e9b44c', 12104],
+    ['Earth', 'Terre', '#2f7de1', 12742], ['Neptune', 'Neptune', '#3150d6', 49244], ['Uranus', 'Uranus', '#6fd6e3', 50724], ['Saturn', 'Saturne', '#e8c87a', 116460], ['Jupiter', 'Jupiter', '#d39c6b', 139820], ['Sun', 'Soleil', '#ffcc2e', 1392700]];
+  const SIZE = [.042, .055, .068, .083, .1, .118, .14, .163, .19, .22, .255], PTS = [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66];
+  let B, cur, queue, aimX, cool, score, bits, st, L0, R0, BOT, TOP, widthK, goal, made, snap, dangerT, lastDrop, won;
+  const rOf = t => SIZE[t] * (R0 - L0);
+  const pickT = () => { const r = Math.random(); return r < .3 ? 0 : r < .55 ? 1 : r < .75 ? 2 : r < .9 ? 3 : 4; };
+  function geo(a) { const w = Math.min(a.W - 24, (a.H - 230) * .78) * widthK; L0 = (a.W - w) / 2; R0 = L0 + w; BOT = a.H - 74; TOP = 128; }
+  function drawP(c, x, y, r, t, alpha = 1) {
+    c.save(); c.globalAlpha = alpha; c.translate(x, y);
+    if (t === 10) { const g = c.createRadialGradient(0, 0, r * .6, 0, 0, r * 1.35); g.addColorStop(0, 'rgba(255,200,60,.55)'); g.addColorStop(1, 'rgba(255,200,60,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 1.35, 0, 7); c.fill(); }
+    if (t === 8) { c.strokeStyle = 'rgba(240,215,150,.9)'; c.lineWidth = r * .14; c.beginPath(); c.ellipse(0, 0, r * 1.45, r * .42, -.35, Math.PI, 0); c.stroke(); }
+    const g = c.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r); g.addColorStop(0, '#ffffffb0'); g.addColorStop(.28, PL[t][2]); g.addColorStop(1, '#00000070'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+    c.save(); c.beginPath(); c.arc(0, 0, r, 0, 7); c.clip();
+    if (t === 5) { c.fillStyle = '#3fae5a'; [[-.35, -.2, .35], [.3, .25, .3], [.1, -.55, .2]].forEach(([u, v, s]) => { c.beginPath(); c.ellipse(u * r, v * r, s * r, s * r * .7, .6, 0, 7); c.fill(); }); }
+    if (t === 9) { c.fillStyle = 'rgba(140,80,40,.35)'; for (const v of [-.55, -.2, .15, .5]) c.fillRect(-r, v * r, 2 * r, r * .12); c.fillStyle = '#c0553a'; c.beginPath(); c.ellipse(r * .35, r * .3, r * .2, r * .11, 0, 0, 7); c.fill(); }
+    if (t === 8 || t === 4) { c.fillStyle = 'rgba(150,110,50,.25)'; for (const v of [-.4, 0, .4]) c.fillRect(-r, v * r, 2 * r, r * .1); }
+    if (t <= 3) { c.fillStyle = 'rgba(0,0,0,.16)'; [[.35, -.3, .16], [-.4, .35, .12], [.25, .45, .1]].forEach(([u, v, s]) => { c.beginPath(); c.arc(u * r, v * r, s * r, 0, 7); c.fill(); }); }
+    if (t === 6) { c.fillStyle = 'rgba(10,20,80,.45)'; c.beginPath(); c.ellipse(-r * .3, r * .35, r * .2, r * .12, 0, 0, 7); c.fill(); }
+    c.restore();
+    if (t === 8) { c.strokeStyle = 'rgba(240,215,150,.95)'; c.lineWidth = r * .14; c.beginPath(); c.ellipse(0, 0, r * 1.45, r * .42, -.35, 0, Math.PI); c.stroke(); }
+    // a happy face
+    const e = Math.max(1.5, r * .09); c.fillStyle = '#1a1530'; c.beginPath(); c.arc(-r * .28, -r * .05, e, 0, 7); c.arc(r * .28, -r * .05, e, 0, 7); c.fill();
+    c.strokeStyle = '#1a1530'; c.lineWidth = Math.max(1.2, r * .07); c.lineCap = 'round'; c.beginPath(); c.arc(0, r * .12, r * .22, .2 * Math.PI, .8 * Math.PI); c.stroke();
+    c.fillStyle = 'rgba(255,120,150,.35)'; c.beginPath(); c.arc(-r * .45, r * .18, r * .1, 0, 7); c.arc(r * .45, r * .18, r * .1, 0, 7); c.fill();
+    c.restore();
+  }
+  function add(t, x, y, vy = 0) { const r = rOf(t); B.push({ t, x, y, vx: 0, vy, r, m: r * r, age: 0 }); }
+  function merge(a, b) {
+    const t = a.t; B.splice(B.indexOf(a), 1); B.splice(B.indexOf(b), 1);
+    const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+    score += PTS[t + 1] ?? 100; api.boom(bits, x, y, t + 1 < 11 ? PL[t + 1][2] : '#ffe08a', 18);
+    if (t < 10) { add(t + 1, x, y, -60); made = Math.max(made, t + 1); navigator.vibrate?.(10); if (t + 1 >= goal && !won) won = setTimeout(() => api.win(score, T(`You made ${PL[t + 1][0]}!`, `Tu as fait ${PL[t + 1][1]} !`)), 500); }
+    else { score += 200; api.boom(bits, x, y, '#ffcc2e', 60); }
+  }
+  return {
+    id: 'merge', e: '🌞', en: 'Planet Merge', fr: 'Fusion des planètes', age: 'all', kind: 'canvas', levels: true,
+    descEn: 'Drop planets and merge two of the same into a bigger one, from tiny Pluto all the way to the Sun!', descFr: 'Lâche des planètes et fusionne deux pareilles en une plus grosse, de la petite Pluton jusqu\'au Soleil !',
+    howEn: 'Drop planets. Two the same merge into a bigger one!', howFr: 'Lâche des planètes. Deux pareilles en font une plus grosse !',
+    reset(a) { widthK = Math.max(.72, 1 - Math.max(0, a.L - 7) * .04); geo(a); B = []; queue = [pickT(), pickT(), pickT()]; cur = pickT(); aimX = a.W / 2; cool = 0; score = 0; bits = []; st = a.stars(70); goal = Math.min(10, 3 + a.L); made = 0; snap = null; dangerT = 0; lastDrop = 0; won = 0; },
+    resize(a) { geo(a); },
+    helpers: () => [[T('🧹 Sweep small planets', '🧹 Balayer les petites'), 2, () => { B = B.filter(b => b.t > 1); }], [T('↩️ Undo last drop', '↩️ Annuler'), 1, () => { if (snap) { B = snap.B.map(b => ({ ...b })); cur = snap.cur; queue = [...snap.queue]; score = snap.score; snap = null; } }]],
+    revive() { B.sort((x, y) => x.y - y.y); B.splice(0, 6); dangerT = 0; },
+    pointer(type, x) { if (type !== 'up') aimX = x; if (type === 'up' && cool <= 0) this.drop(); },
+    key(type, k) { if (type !== 'down') return; if (k === 'ArrowLeft') aimX -= 20; if (k === 'ArrowRight') aimX += 20; if (k === ' ' || k === 'ArrowDown') this.drop(); },
+    drop() {
+      if (cool > 0) return; const r = rOf(cur), x = Math.max(L0 + r, Math.min(R0 - r, aimX));
+      snap = { B: B.map(b => ({ ...b })), cur, queue: [...queue], score };
+      add(cur, x, TOP - r - 4, 80); cur = queue.shift(); queue.push(pickT()); cool = .45; lastDrop = 0;
+    },
+    step(dt) {
+      const a = api; cool -= dt; lastDrop += dt;
+      const g = 1500 * (a.H / 800);
+      for (let s = 0; s < 4; s++) {
+        const h = dt / 4;
+        for (const b of B) { b.vy += g * h; b.x += b.vx * h; b.y += b.vy * h; b.vx *= .999; b.age += h;
+          if (b.x - b.r < L0) { b.x = L0 + b.r; b.vx = Math.abs(b.vx) * .25; } if (b.x + b.r > R0) { b.x = R0 - b.r; b.vx = -Math.abs(b.vx) * .25; }
+          if (b.y + b.r > BOT) { b.y = BOT - b.r; b.vy = -Math.abs(b.vy) * .15; b.vx *= .9; } }
+        for (let it = 0; it < 2; it++) for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+          const p = B[i], q = B[j]; if (!p || !q) continue; const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || .01, o = p.r + q.r - d;
+          if (o <= 0) continue;
+          if (p.t === q.t) { merge(p, q); i = B.length; break; }
+          const nx = dx / d, ny = dy / d, tm = p.m + q.m; p.x -= nx * o * q.m / tm; p.y -= ny * o * q.m / tm; q.x += nx * o * p.m / tm; q.y += ny * o * p.m / tm;
+          const rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny; if (rv < 0) { const jv = -(1.1) * rv / (1 / p.m + 1 / q.m); p.vx -= jv * nx / p.m; p.vy -= jv * ny / p.m; q.vx += jv * nx / q.m; q.vy += jv * ny / q.m; }
+        }
+      }
+      const danger = B.some(b => b.age > 1.2 && b.y - b.r < TOP && Math.abs(b.vy) < 120);
+      dangerT = danger ? dangerT + dt : Math.max(0, dangerT - dt * 2);
+      if (dangerT > 2.2) return a.over(score, T(`Your biggest: ${PL[made][0]}.`, `Ta plus grosse : ${PL[made][1]}.`));
+      a.hud(`${T('Make', 'Fais')} ${T(PL[goal][0], PL[goal][1])} · ⭐ ${score}`);
+    },
+    draw() {
+      const a = api, c = a.ctx; a.drawStars(st);
+      c.fillStyle = 'rgba(20,26,80,.55)'; c.fillRect(L0, TOP - 10, R0 - L0, BOT - TOP + 10);
+      c.strokeStyle = '#7c96ff'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(L0 - 3, TOP - 40); c.lineTo(L0 - 3, BOT + 3); c.lineTo(R0 + 3, BOT + 3); c.lineTo(R0 + 3, TOP - 40); c.stroke();
+      c.setLineDash([12, 10]); c.strokeStyle = dangerT > 0 ? `rgba(255,90,90,${.5 + .5 * Math.sin(performance.now() / 90)})` : 'rgba(255,138,101,.8)'; c.lineWidth = 3; c.beginPath(); c.moveTo(L0, TOP); c.lineTo(R0, TOP); c.stroke(); c.setLineDash([]);
+      const r = rOf(cur), x = Math.max(L0 + r, Math.min(R0 - r, aimX));
+      c.fillStyle = 'rgba(255,255,255,.35)'; for (let y = TOP + 14; y < BOT; y += 22) { c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); }
+      drawP(c, x, TOP - r - 6, r, cur, cool > 0 ? .45 : 1);
+      for (const b of B) drawP(c, b.x, b.y, b.r, b.t);
+      a.drawBits(bits, 1 / 60);
+      // next planets
+      c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.roundRect ? c.roundRect(a.W - 118, 10, 108, 44, 22) : c.rect(a.W - 118, 10, 108, 44); c.fill();
+      a.text(T('NEXT', 'APRÈS'), a.W - 128, 38, 11, '#aab3e0', 'right', 700);
+      queue.forEach((t, i) => drawP(c, a.W - 95 + i * 34, 32, 13, t));
+      // goal and the size chain at the bottom
+      a.text(`🎯 ${T('Make', 'Fais')} ${T(PL[goal][0], PL[goal][1])}`, 14, 38, 15, '#ffe08a', 'left', 700);
+      const n = 11, cw = (a.W - 20) / n; for (let t = 0; t < n; t++) { const rr = Math.min(cw * .42, 6 + t * 1.3); drawP(c, 10 + cw * (t + .5), a.H - 34, rr, t, t <= made ? 1 : .35); if (t === goal) { c.strokeStyle = '#ffe08a'; c.lineWidth = 2; c.beginPath(); c.arc(10 + cw * (t + .5), a.H - 34, rr + 4, 0, 7); c.stroke(); } }
+    },
+  };
+})());
+
 // =====================================================================
 // The hub: Game Zone Galaxy
 // =====================================================================
@@ -841,9 +949,9 @@ const OLD = [
   { id: 'memory', e: '🃏', en: 'Space memory', fr: 'Mémoire de l\'espace', age: 'kids', descEn: 'Find the 8 pairs of cards and learn a fact with each one.', descFr: 'Trouve les 8 paires de cartes et apprends une info avec chacune.', open: () => SS.games?.memory(), bestLabel: n => `${n} ${T('moves', 'coups')}` },
   { id: 'lander', e: '🌙', en: 'Moon lander', fr: 'Atterrisseur lunaire', age: 'all', descEn: 'Land softly on the Moon, Mars, Titan… each with its real gravity.', descFr: 'Pose-toi doucement sur la Lune, Mars, Titan… chacun avec sa vraie gravité.', open: () => SS.games?.lander() },
 ];
-const KEEP = ['battle', 'sort', 'blocks', 'cards', 'brain'];   // fewer, harder games (Galaxy Match adds itself first)
+const KEEP = ['merge', 'sort', 'battle', 'blocks', 'cards', 'brain'];   // fewer, harder games (Galaxy Match adds itself first)
 const ALL = [...OLD, ...GAMES].filter(g => KEEP.includes(g.id)).sort((a, b) => KEEP.indexOf(a.id) - KEEP.indexOf(b.id));
-const NEW = new Set(['sort']);
+const NEW = new Set(['merge', 'sort']);
 const HUB = document.createElement('div'); HUB.id = 'gz'; HUB.setAttribute('role', 'dialog'); HUB.setAttribute('aria-modal', 'true');
 HUB.innerHTML = `<div class="gzTop"><h3></h3><span class="chipSlot"></span><button type="button" data-a="close">✕</button></div><div class="gzScroll"><p class="gzIntro"></p><div class="chips"></div><div class="gzGrid"></div></div>`;
 document.body.append(HUB);
@@ -860,7 +968,7 @@ function renderHub() {
   const list = ALL.filter(g => filter === 'all' || (filter === 'two' ? g.players === 2 : filter === 'kids' ? (g.age === 'kids' || g.age === 'all') : (g.age === 'adult' || g.age === 'all')));
   HUB.querySelector('.gzGrid').innerHTML = list.map(g => {
     const a = AGE[g.age], best = bestOf(g.id);
-    return `<button type="button" class="gzCard" data-id="${g.id}">${NEW.has(g.id) || g.featured ? `<span class="gzNew">${T('NEW', 'NOUVEAU')}</span>` : ''}<span class="e">${g.e}</span><b>${T(g.en, g.fr)}</b><p>${T(g.descEn, g.descFr)}</p><span class="tags">${g.featured ? `<span style="background:#ffd66b;color:#1a1530">⭐ ${T('Top pick', 'Coup de cœur')}</span>` : ''}<span class="${a[3]}">${a[0]} ${T(a[1], a[2])}</span>${g.players === 2 ? `<span class="p">👥 ${T('1–2 players', '1–2 joueurs')}</span>` : ''}<span>📴</span></span>${best ? `<span class="best">🏆 ${g.bestLabel ? g.bestLabel(best) : ['blocks', 'brain', 'cards', 'battle'].includes(g.id) ? `${T('Level', 'Niveau')} ${best}` : best}</span>` : ''}</button>`;
+    return `<button type="button" class="gzCard" data-id="${g.id}">${NEW.has(g.id) || g.featured ? `<span class="gzNew">${T('NEW', 'NOUVEAU')}</span>` : ''}<span class="e">${g.e}</span><b>${T(g.en, g.fr)}</b><p>${T(g.descEn, g.descFr)}</p><span class="tags">${g.featured ? `<span style="background:#ffd66b;color:#1a1530">⭐ ${T('Top pick', 'Coup de cœur')}</span>` : ''}<span class="${a[3]}">${a[0]} ${T(a[1], a[2])}</span>${g.players === 2 ? `<span class="p">👥 ${T('1–2 players', '1–2 joueurs')}</span>` : ''}<span>📴</span></span>${best ? `<span class="best">🏆 ${g.bestLabel ? g.bestLabel(best) : ['blocks', 'brain', 'cards', 'battle', 'merge'].includes(g.id) ? `${T('Level', 'Niveau')} ${best}` : best}</span>` : ''}</button>`;
   }).join('');
   HUB.querySelectorAll('.gzCard').forEach(b => b.onclick = () => launch(b.dataset.id));
 }
