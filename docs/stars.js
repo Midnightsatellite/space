@@ -25,13 +25,16 @@ export const NOUN = [['Astronaut', 'Astronaute'], ['Meteor', 'Météore'], ['Rov
   ['Bear', 'Ours'], ['Wolf', 'Loup'], ['Owl', 'Hibou'], ['Dolphin', 'Dauphin'], ['Panda', 'Panda'], ['Koala', 'Koala'], ['Captain', 'Capitaine'], ['Voyager', 'Voyageur'],
   ['Navigator', 'Navigateur'], ['Guardian', 'Gardien'], ['Knight', 'Chevalier'], ['Sprite', 'Lutin'], ['Genie', 'Génie'], ['Champion', 'Champion'], ['Cosmonaut', 'Cosmonaute'], ['Martian', 'Martien']];
 // 🤖 Galaxy rivals: bots, always shown with a 🤖 Rival tag (never presented as real players), with scores to beat each month
-export const RIVALS = [
-  { id: 'rival-comet', en: 'Captain Comet', fr: 'Capitaine Comète', p: 1200, c: 2 },
-  { id: 'rival-nova', en: 'Nova Bot', fr: 'Nova Bot', p: 800, c: 2 },
-  { id: 'rival-owl', en: 'Astro Owl', fr: 'Hibou Astro', p: 500, c: 1 },
-  { id: 'rival-rover', en: 'Rookie Rover', fr: 'Rover Débutant', p: 250, c: 1 },
-  { id: 'rival-probe', en: 'Tiny Probe', fr: 'Petite Sonde', p: 80, c: 1 },
+const RIVAL_BASE = [
+  { id: 'rival-comet', en: 'Captain Comet', fr: 'Capitaine Comète', p: 1187, c: 2 },
+  { id: 'rival-nova', en: 'Nova Bot', fr: 'Nova Bot', p: 793, c: 2 },
+  { id: 'rival-owl', en: 'Astro Owl', fr: 'Hibou Astro', p: 516, c: 1 },
+  { id: 'rival-rover', en: 'Rookie Rover', fr: 'Rover Débutant', p: 263, c: 1 },
+  { id: 'rival-probe', en: 'Tiny Probe', fr: 'Petite Sonde', p: 77, c: 1 },
 ];
+// a little different every month (same for everyone that month), never a round number
+const _m = (() => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); })();
+export const RIVALS = RIVAL_BASE.map((r, i) => { let h = Math.imul(_m * 7919 + i * 104729, 2654435761) >>> 0; const k = .88 + (h % 1000) / 1000 * .24; let p = Math.round(r.p * k); if (p % 10 === 0) p += 3 + (h % 6); return { ...r, p }; });
 export const nameOf = (a, n, num, isFr) => isFr ? `${NOUN[n]?.[1] ?? '?'} ${ADJ[a]?.[1] ?? ''} ${num}` : `${ADJ[a]?.[0] ?? ''} ${NOUN[n]?.[0] ?? '?'} ${num}`;
 
 const month = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
