@@ -220,7 +220,7 @@ const CITIES = [['London', 51.5, 'Europe/London'], ['Paris', 48.9, 'Europe/Paris
 const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
 const today = () => { const n = new Date(); return (Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(n.getFullYear(), 0, 1)) / 864e5; };
 const moonAge = () => (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % 29.530588 + 29.530588) % 29.530588;
-const S = { day: today(), play: false, live: true, city: Math.max(0, CITIES.findIndex(c => c[2] === tz)) };
+const S = { day: today(), play: false, live: true, city: (i => i < 0 || (fr && i === 0) ? (fr ? 1 : 0) : i)(CITIES.findIndex(c => c[2] === tz)) };
 const decl = d => 23.44 * Math.sin(TAU * (d - 80) / 365);
 const daylen = (lat, d) => { const v = -Math.tan(lat * Math.PI / 180) * Math.tan(decl(d) * Math.PI / 180); return v >= 1 ? 0 : v <= -1 ? 24 : 2 * Math.acos(v) * 12 / Math.PI; };
 const hm = v => `${Math.floor(v)}h ${String(Math.round((v % 1) * 60)).padStart(2, '0')}`;
@@ -251,7 +251,7 @@ function seasonsUI() { const d = S.day, dt = new Date(new Date().getFullYear(), 
   $('s-now').innerHTML = S.live ? `<i></i>${T('Today, live', 'Aujourd\'hui, en direct')}` : T('Back to today', 'Revenir à aujourd\'hui'); $('s-now').classList.toggle('on', S.live);
   const l = daylen(C[1], d), sy = daylen(O[1], d); $('s-d1').textContent = hm(l); $('s-b1').style.width = l / 24 * 100 + '%'; $('s-d2').textContent = hm(sy); $('s-b2').style.width = sy / 24 * 100 + '%';
   $('s-d3').textContent = Math.max(0, Math.round(90 - Math.abs(C[1] - dc))) + '°';
-  const dist = 149.6 * (1 - .0167 * Math.cos(TAU * (d - 3) / 365)); $('s-d4').textContent = dist.toFixed(1) + T('M km', ' M km');
+  const dist = 149.6 * (1 - .0167 * Math.cos(TAU * (d - 3) / 365)); $('s-d4').textContent = T(dist.toFixed(1) + 'M km', dist.toFixed(1).replace('.', ',') + ' M km');
   $('s-r').value = Math.round(d); }
 
 // ---------- moon ----------

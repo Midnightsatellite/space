@@ -89,24 +89,27 @@ const COL = { nasa: 0x5aa8ff, esa: 0xffd27a, ru: 0xff6a5a, cn: 0xff4040, in: 0xf
   const dropG = new THREE.BufferGeometry().setFromPoints([V(), V()]);
   const drop = new THREE.Line(dropG, new THREE.LineDashedMaterial({ color: 0xff8a8a, dashSize: 0.01, gapSize: 0.008, transparent: true, opacity: 0.8 })); earthMesh.add(drop); drop.visible = false;
   const from = V(), to = V(); let t0 = 0, last = null, timer = null, failed = false;
-  const LONDON = [51.5074, -0.1278];
+  // the visitor's city, from their time zone (Paris on the French site when nothing better is known)
+  const CITY = (() => { const C = { 'Europe/London': ['London', 'Londres', 51.507, -0.128], 'Europe/Paris': ['Paris', 'Paris', 48.857, 2.352], 'Europe/Brussels': ['Brussels', 'Bruxelles', 50.85, 4.35], 'Europe/Zurich': ['Geneva', 'Genève', 46.2, 6.14], 'Europe/Luxembourg': ['Luxembourg', 'Luxembourg', 49.61, 6.13], 'America/Toronto': ['Montreal', 'Montréal', 45.5, -73.57], 'America/Montreal': ['Montreal', 'Montréal', 45.5, -73.57], 'America/New_York': ['New York', 'New York', 40.71, -74.0], 'America/Los_Angeles': ['Los Angeles', 'Los Angeles', 34.05, -118.24], 'Asia/Tokyo': ['Tokyo', 'Tokyo', 35.68, 139.69], 'Africa/Dakar': ['Dakar', 'Dakar', 14.69, -17.44], 'Africa/Abidjan': ['Abidjan', 'Abidjan', 5.36, -4.0], 'Africa/Kinshasa': ['Kinshasa', 'Kinshasa', -4.32, 15.31], 'America/Sao_Paulo': ['São Paulo', 'São Paulo', -23.55, -46.63], 'Africa/Johannesburg': ['Johannesburg', 'Johannesburg', -26.2, 28.05], 'Australia/Sydney': ['Sydney', 'Sydney', -33.87, 151.21] };
+    let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { }
+    return () => { const c = C[tz]; return c && !(SS.lang === 'fr' && tz === 'Europe/London') ? c : SS.lang === 'fr' ? C['Europe/Paris'] : C['Europe/London']; }; })();
   const km = (a1, o1, a2, o2) => { const p = D2R; const h = Math.sin((a2 - a1) * p / 2) ** 2 + Math.cos(a1 * p) * Math.cos(a2 * p) * Math.sin((o2 - o1) * p / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(h)); };
   const fmt = n => Math.round(n).toLocaleString(SS.lang === 'fr' ? 'fr-FR' : 'en-GB');
   function card() {
     const fr = SS.lang === 'fr';
     let body;
     if (last) {
-      const lat = last.latitude, lon = last.longitude, d = km(LONDON[0], LONDON[1], lat, lon);
+      const lat = last.latitude, lon = last.longitude, ct = CITY(), d = km(ct[2], ct[3], lat, lon), cn = fr ? ct[1] : ct[0];
       const ns = fr ? (lat >= 0 ? 'N' : 'S') : (lat >= 0 ? 'N' : 'S'), ew = fr ? (lon >= 0 ? 'E' : 'O') : (lon >= 0 ? 'E' : 'W');
       const sun = last.visibility === 'daylight' ? (fr ? 'en plein soleil' : 'in sunlight') : (fr ? "dans l'ombre de la Terre" : "in Earth's shadow");
       body = fr
-        ? `En ce moment, l'ISS survole <b style="display:inline;font-size:13px">${Math.abs(lat).toFixed(1)}° ${ns}, ${Math.abs(lon).toFixed(1)}° ${ew}</b>, à ${fmt(last.altitude)} km d'altitude et ${fmt(last.velocity)} km/h, ${sun}. Elle est à ${fmt(d)} km de Londres.${d < 2000 ? ' Elle passe tout près : levez les yeux !' : ''} Position mise à jour toutes les 5 secondes.`
-        : `Right now the ISS is above <b style="display:inline;font-size:13px">${Math.abs(lat).toFixed(1)}° ${ns}, ${Math.abs(lon).toFixed(1)}° ${ew}</b>, ${fmt(last.altitude)} km up, flying at ${fmt(last.velocity)} km/h, ${sun}. It is ${fmt(d)} km from London.${d < 2000 ? ' It is passing close by: look up!' : ''} Position updated every 5 seconds.`;
+        ? `En ce moment, l'ISS survole <b style="display:inline;font-size:13px">${Math.abs(lat).toFixed(1)}° ${ns}, ${Math.abs(lon).toFixed(1)}° ${ew}</b>, à ${fmt(last.altitude)} km d'altitude et ${fmt(last.velocity)} km/h, ${sun}. Elle est à ${fmt(d)} km de ${cn}.${d < 2000 ? ' Elle passe tout près : levez les yeux !' : ''} Position mise à jour toutes les 5 secondes.`
+        : `Right now the ISS is above <b style="display:inline;font-size:13px">${Math.abs(lat).toFixed(1)}° ${ns}, ${Math.abs(lon).toFixed(1)}° ${ew}</b>, ${fmt(last.altitude)} km up, flying at ${fmt(last.velocity)} km/h, ${sun}. It is ${fmt(d)} km from ${cn}.${d < 2000 ? ' It is passing close by: look up!' : ''} Position updated every 5 seconds.`;
     } else body = failed ? (fr ? "Impossible de joindre le service de suivi de l'ISS pour le moment. Réessayez dans un instant." : 'The ISS tracking service cannot be reached right now. Try again in a moment.')
       : (fr ? "Recherche de l'ISS…" : 'Finding the ISS…');
     // a small live map: where the ISS is over Earth, with London marked (equirectangular, 0..360 x 0..180)
     let map = '';
-    if (last) { const X = lo => (lo + 180) / 360 * 220, Y = la => (90 - la) / 180 * 110, x = X(last.longitude), y = Y(last.latitude), lx = X(LONDON[1]), ly = Y(LONDON[0]);
+    if (last) { const X = lo => (lo + 180) / 360 * 220, Y = la => (90 - la) / 180 * 110, x = X(last.longitude), y = Y(last.latitude), lx = X(CITY()[3]), ly = Y(CITY()[2]);
       map = `<svg viewBox="0 0 220 110" style="display:block;width:100%;max-width:320px;margin:8px 0 4px;border-radius:10px;background:#06121f;border:1px solid rgba(95,211,176,.4)">
         ${[1, 2, 3, 4, 5].map(i => `<line x1="0" y1="${i * 110 / 6}" x2="220" y2="${i * 110 / 6}" stroke="rgba(95,211,176,.12)"/>`).join('')}${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<line x1="${i * 220 / 12}" y1="0" x2="${i * 220 / 12}" y2="110" stroke="rgba(95,211,176,.12)"/>`).join('')}
         <line x1="0" y1="55" x2="220" y2="55" stroke="rgba(95,211,176,.3)" stroke-dasharray="2 3"/>
@@ -115,7 +118,7 @@ const COL = { nasa: 0x5aa8ff, esa: 0xffd27a, ru: 0xff6a5a, cn: 0xff4040, in: 0xf
           for (let k = 0; k <= 90; k++) { const u = u0 + k / 90 * Math.PI * 2, la = inc * Math.sin(u), lo = ((last.longitude + (u - u0) * 180 / Math.PI * (360 - 22.5) / 360 + 540) % 360) - 180;
             const px = X(lo), py = Y(la); d += (prev !== null && Math.abs(px - prev) > 100 ? 'M' : (k ? 'L' : 'M')) + px.toFixed(1) + ' ' + py.toFixed(1) + ' '; prev = px; }
           return `<path d="${d}" fill="none" stroke="#5fd3b0" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 4" opacity=".8"><animate attributeName="stroke-dashoffset" from="0" to="-4.1" dur=".6s" repeatCount="indefinite"/></path>`; })()}
-        <circle cx="${lx}" cy="${ly}" r="2.2" fill="#ffd66b"/><text x="${lx + 4}" y="${ly - 3}" font-size="7" fill="#ffd66b">${fr ? 'Londres' : 'London'}</text>
+        <circle cx="${lx}" cy="${ly}" r="2.2" fill="#ffd66b"/><text x="${lx + 4}" y="${ly - 3}" font-size="7" fill="#ffd66b">${fr ? CITY()[1] : CITY()[0]}</text>
         <circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#5fd3b0" stroke-width="1.5"><animate attributeName="r" values="4;10;4" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>
         <circle cx="${x}" cy="${y}" r="3" fill="#7cf7ff"/><text x="${Math.min(x + 6, 196)}" y="${Math.max(y - 5, 8)}" font-size="7.5" font-weight="700" fill="#bff5e4">ISS</text>
         <text x="4" y="106" font-size="6.5" fill="rgba(191,245,228,.7)">${fr ? '··· trajet des 90 prochaines minutes (approx.)' : '··· path for the next 90 minutes (approx.)'}</text></svg>`; }
