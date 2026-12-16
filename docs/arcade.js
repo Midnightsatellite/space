@@ -678,8 +678,13 @@ GAMES.push((() => {
     for (const g of B) { const grp = document.createElement('div'); grp.className = 'grp'; p.append(grp);
     for (const [t, fn, rep, cls, lab] of g) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', lab); if (cls) b.className = cls; let iv, to;
       const stop = () => { clearTimeout(to); clearInterval(iv); b.classList.remove('on'); };
-      b.addEventListener('pointerdown', e => { e.preventDefault(); if (!running || !pc) return; b.classList.add('on'); fn(); navigator.vibrate?.(8); if (rep) to = setTimeout(() => iv = setInterval(() => running && fn(), 70), 220); });
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop)); grp.append(b); } }
+      // iPhone-safe: react to the finger's touch first (pointer events can be swallowed), and only auto-repeat on a real hold
+      let lastT = 0, lastType = '';
+      const press = e => { e.preventDefault(); const now = performance.now(); if (lastType && lastType !== e.type && now - lastT < 500) return; lastT = now; lastType = e.type;
+        if (!running || !pc) return; stop(); b.classList.add('on'); fn(); navigator.vibrate?.(8); if (rep) to = setTimeout(() => iv = setInterval(() => running && fn(), t === '⬇' ? 60 : 120), 380); };
+      b.addEventListener('touchstart', press, { passive: false }); b.addEventListener('pointerdown', press);
+      ['touchend', 'touchcancel', 'pointerup', 'pointercancel', 'pointerleave'].forEach(ev => b.addEventListener(ev, stop));
+      b.addEventListener('click', e => e.preventDefault()); grp.append(b); } }
     pBody.append(p);
   }
   function block(c, x, y, s, col, ghost) { c.globalAlpha = ghost ? .22 : 1; c.fillStyle = col; c.beginPath(); c.roundRect ? c.roundRect(x + 1, y + 1, s - 2, s - 2, s * .22) : c.rect(x + 1, y + 1, s - 2, s - 2); c.fill(); if (!ghost) { c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(x + s * .35, y + s * .35, s * .12, 0, 7); c.fill(); } c.globalAlpha = 1; }
@@ -809,28 +814,41 @@ GAMES.push((() => {
     bestLabel: () => `${T('Level', 'Niveau')} ${getL()}`,
     run(a) {
       if (!document.getElementById('sortCss')) { const s = document.createElement('style'); s.id = 'sortCss'; s.textContent = `
-.srtHead{text-align:center;margin:0 0 6px}.srtHead small{display:inline-block;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 14px;font-weight:800;letter-spacing:.08em;font-size:13px}.srtHead small.h{background:#ff8a3d}.srtHead small.x{background:#e0503a}.srtHead b{display:block;font-size:30px;margin-top:4px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-.srtKey{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px;max-width:520px}.srtKey span{font:700 12px 'Space Grotesk',sans-serif;border-radius:999px;padding:3px 9px 3px 4px;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:5px}.srtKey i{font-style:normal;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(0,0,0,.55);font-weight:800}
-.srtRods{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:22px 4px;width:100%;max-width:560px;flex:1}
-.srtRod{position:relative;width:calc((100% - var(--per) * 4px) / var(--per));max-width:92px;display:flex;flex-direction:column-reverse;align-items:center;padding:0 0 14px;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
-.srtRod .bolt{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:18%;min-width:12px;height:calc(var(--cap) * var(--rh) + 30px);border-radius:9px 9px 3px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.45) 40%,rgba(0,0,0,.35)),repeating-linear-gradient(0deg,#9aa3b5 0 4px,#e6ebf3 4px 8px)}
-.srtRod .base{position:absolute;bottom:0;left:4%;right:4%;height:22px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#fff,#c9ced8 45%,#8e95a3);box-shadow:0 4px 8px rgba(0,0,0,.45)}
-.srtRod.done .bolt{background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.6) 40%,rgba(0,0,0,.25)),repeating-linear-gradient(0deg,#d9a83a 0 4px,#ffe9a0 4px 8px)}
-.srtRod.done .base{background:radial-gradient(ellipse at 50% 30%,#fff7d0,#ffd66b 45%,#b98a1e)}
-.srtRing{--c:#888;position:relative;z-index:1;width:94%;height:var(--rh);margin-top:1px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:800 calc(var(--rh) * .62) 'Space Grotesk',sans-serif;color:rgba(0,0,0,.42);
- background:linear-gradient(90deg,rgba(0,0,0,.30) 0 13%,rgba(0,0,0,0) 13% 46%,rgba(255,255,255,.22) 46% 87%,rgba(0,0,0,.28) 87%),linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.25)),var(--c);
- box-shadow:0 3px 0 rgba(0,0,0,.28);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
-.srtRing.top::before{content:'';position:absolute;top:-5px;left:6%;right:6%;height:10px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45) 0 22%,var(--c) 24%);filter:brightness(1.15)}
-.srtRod.sel .srtRing.up{transform:translateY(-22px)}
-.srtRing.drop{animation:srtDrop .38s cubic-bezier(.3,1.5,.5,1)}
-@keyframes srtDrop{0%{transform:translateY(-46px) scale(1.05)}100%{transform:none}}
+.srtWrap{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding-top:4px}
+.srtHead{position:relative;text-align:center;margin:0 0 4px;width:100%;max-width:520px}.srtHead small{display:inline-block;background:rgba(0,0,0,.4);border-radius:999px;padding:4px 16px;font-weight:900;letter-spacing:.06em;font-size:13px}.srtHead small.h{background:#ff8a3d}.srtHead small.x{background:#e0503a}.srtHead b{display:block;font:900 32px 'Space Grotesk',sans-serif;margin-top:2px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.srtHead .rs{position:absolute;right:8px;top:4px;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:#c77dab;font:900 26px/50px sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.srtRods{display:grid;grid-template-columns:repeat(var(--per),1fr);justify-items:center;align-items:end;align-content:space-evenly;gap:18px 6px;width:100%;max-width:520px;flex:1;padding:0 6px}
+.srtRod{position:relative;width:100%;max-width:96px;display:flex;flex-direction:column-reverse;align-items:center;padding:0 0 16px;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.srtRod .bolt{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:26%;min-width:16px;height:calc(var(--cap) * var(--rh) + 26px);border-radius:10px 10px 2px 2px;
+ background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.55) 38%,rgba(255,255,255,.1) 60%,rgba(0,0,0,.45)),repeating-linear-gradient(170deg,#8d95a6 0 3px,#e9edf4 3px 7px)}
+.srtRod .bolt::before{content:'';position:absolute;top:-6px;left:-6%;right:-6%;height:14px;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#fff,#c6ccd8 55%,#8d95a6)}
+.srtRod .base{position:absolute;bottom:0;left:2%;right:2%;height:28px;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#fff 0,#dfe3ea 35%,#a7aebb 70%,#7b8291);box-shadow:0 6px 10px rgba(0,0,0,.5)}
+.srtRod.done .bolt{background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.6) 38%,rgba(0,0,0,.3)),repeating-linear-gradient(170deg,#d9a83a 0 3px,#ffe9a0 3px 7px)}
+.srtRod.done .base{background:radial-gradient(ellipse at 50% 25%,#fff7d0,#ffd66b 45%,#b98a1e)}
+/* a hexagon nut seen from the front: 3 faces, bevelled top and bottom edges, the planet symbol engraved in the middle face */
+.srtRing{--c:#888;position:relative;z-index:1;width:92%;height:var(--rh);margin-top:-1px;display:flex;align-items:center;justify-content:center;
+ font:900 calc(var(--rh) * .74) 'Space Grotesk',sans-serif;color:rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(255,255,255,.35);
+ clip-path:polygon(0 16%,7% 0,93% 0,100% 16%,100% 84%,93% 100%,7% 100%,0 84%);
+ background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 74%,rgba(0,0,0,.32)),
+  linear-gradient(90deg,rgba(0,0,0,.34) 0 24%,rgba(255,255,255,.14) 24% 76%,rgba(0,0,0,.2) 76%),var(--c);
+ transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.srtRing::after{content:'';position:absolute;top:0;bottom:0;left:24%;width:2px;background:rgba(255,255,255,.25)}
+.srtTop{position:relative;z-index:2;width:92%;height:calc(var(--rh) * .62);margin-bottom:-2px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+ background:radial-gradient(ellipse 22% 34% at 50% 52%,#3a3f4c 0 70%,#9aa1ae 72% 100%,transparent 100%),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.1)),var(--c);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.srtRod.sel .up{transform:translateY(-26px)}
+.srtRod.sel .srtTop{filter:drop-shadow(0 0 10px #ffd66b)}
+.srtRod.sel::before{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--h) - 4px);width:96%;height:26px;border-radius:50%;box-shadow:0 0 18px 6px rgba(255,190,60,.65);pointer-events:none}
+.srtRing.drop,.srtTop.drop{animation:srtDrop .38s cubic-bezier(.3,1.5,.5,1)}
+@keyframes srtDrop{0%{transform:translateY(-50px) scale(1.04)}100%{transform:none}}
 .srtRod.shake{animation:gzShake .35s}
-.srtCap{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:34%;height:16px;border-radius:50% 50% 30% 30%;background:radial-gradient(ellipse at 40% 30%,#fff,#ffd66b 50%,#b98a1e);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.srtRod .cap{position:relative;z-index:2;width:62%;height:calc(var(--rh) * .7);margin-bottom:-4px;border-radius:50% 50% 24% 24%;background:radial-gradient(ellipse at 45% 30%,#fff,#e9edf4 40%,#9aa1ae)}
 .srtSpark{position:absolute;z-index:3;pointer-events:none;font-size:18px;animation:srtSpark .8s ease-out forwards}
 @keyframes srtSpark{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
 .srtFall{position:fixed;top:-40px;z-index:4500;font-size:28px;pointer-events:none;animation:srtFall 1.8s linear forwards}
 @keyframes srtFall{to{transform:translateY(110vh) rotate(540deg)}}
-.srtBar{display:flex;gap:6px;justify-content:space-around;width:100%;max-width:460px;margin:16px 0 4px}.srtBar button{display:flex;flex-direction:column;align-items:center;font:800 13px 'Space Grotesk',sans-serif;color:#ffe08a;background:none;border:0;cursor:pointer}.srtBar button span{position:relative;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe9a0,#ffc928 60%,#e0a21a);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:5px;box-shadow:0 5px 0 #b98a1e,0 8px 14px rgba(0,0,0,.35)}.srtBar button span em{position:absolute;right:-6px;bottom:-4px;font-style:normal;font-size:12px;background:#33b84a;color:#fff;border-radius:999px;padding:2px 6px;border:2px solid #fff}.srtBar button[disabled]{opacity:.35}
+.srtBar{display:flex;justify-content:space-between;width:100%;max-width:460px;padding:0 14px;margin:10px 0 calc(6px + env(safe-area-inset-bottom))}.srtBar button{display:flex;flex-direction:column;align-items:center;font:900 15px 'Space Grotesk',sans-serif;color:#ffd66b;background:none;border:0;cursor:pointer}
+.srtBar button span{position:relative;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe9a0,#ffc928 60%,#e0a21a);display:flex;align-items:center;justify-content:center;font:900 32px/1 sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);margin-bottom:6px;box-shadow:0 5px 0 #b98a1e,0 9px 16px rgba(0,0,0,.35)}
+.srtBar button span em{position:absolute;right:-8px;bottom:-6px;font:900 12px 'Space Grotesk',sans-serif;font-style:normal;background:#33b84a;color:#fff;border-radius:999px;padding:3px 7px;border:2px solid #fff;text-shadow:none}.srtBar button[disabled]{opacity:.35}
 `; document.head.append(s); }
       this.level(a, a.L);
     },
@@ -838,14 +856,18 @@ GAMES.push((() => {
       L = l; const p = params(l); cap = p.cap; rods = gen(p); sel = null; hist = []; moves = 0; extra = 0; this.draw(a);
     },
     draw(a) {
-      const p = params(L), el = a.el, n = rods.length, per = n <= 5 ? n : Math.min(6, Math.ceil(n / 2)), rh = Math.max(20, Math.min(30, Math.floor(260 / cap)));
-      const used = [...new Set(rods.flat())].sort((x, y) => x - y);
+      const p = params(L), el = a.el, n = rods.length;
+      const per = n <= 5 ? n : n <= 8 ? Math.ceil(n / 2) : Math.min(5, Math.ceil(n / 3)), rows = Math.ceil(n / per);
+      const avail = Math.max(300, (a.el.clientHeight || 600) - 230);
+      const rh = Math.max(18, Math.min(36, Math.floor((avail / rows - 70) / cap)));
       a.hud(`${T('Moves', 'Coups')} ${moves} · 🪙 ${SS.coins?.get() ?? 0}`);
-      el.innerHTML = `<div class="srtHead"><small class="${L < 6 ? '' : L < 16 ? 'h' : 'x'}">${T(p.label[0], p.label[1]).toUpperCase()}</small><b>${T('Level', 'Niveau')} ${L}</b></div>
-      <div class="srtKey">${used.map(c => `<span><i style="background:${RINGS[c][0]}">${RINGS[c][1]}</i>${T(RINGS[c][2], RINGS[c][3])}</span>`).join('')}</div>
-      <div class="srtRods" style="--cap:${cap};--per:${per};--rh:${rh}px">${rods.map((r, i) => { const g = sel === i ? topGroup(r) : 0, full = r.length === cap && r.every(x => x === r[0]);
-        return `<button type="button" class="srtRod ${sel === i ? 'sel' : ''} ${full ? 'done' : ''} ${shake === i ? 'shake' : ''}" data-i="${i}" style="height:${cap * rh + 46}px" aria-label="${T('Rod', 'Tige')} ${i + 1}"><span class="bolt"></span><span class="base"></span>${r.map((c, k) => `<span class="srtRing ${k === r.length - 1 ? 'top' : ''} ${k >= r.length - g ? 'up' : ''} ${drop && drop[0] === i && k >= r.length - drop[1] ? 'drop' : ''}" style="--c:${RINGS[c][0]}" title="${T(RINGS[c][2], RINGS[c][3])}">${RINGS[c][1]}</span>`).join('')}${full ? `<span class="srtCap" style="bottom:${14 + cap * (rh + 1) + 2}px"></span>` : ''}</button>`; }).join('')}</div>
-      <div class="srtBar"><button type="button" data-h="undo" ${hist.length ? '' : 'disabled'}><span>↩️<em>🪙1</em></span>${T('Undo', 'Annuler')}</button><button type="button" data-h="restart"><span>🔄</span>${T('Restart', 'Recommencer')}</button><button type="button" data-h="hint"><span>💡<em>🪙1</em></span>${T('Hint', 'Indice')}</button><button type="button" data-h="add" ${extra >= 2 ? 'disabled' : ''}><span>➕<em>🪙3</em></span>${T('Extra rod', 'Tige en plus')}</button></div>`;
+      el.innerHTML = `<div class="srtWrap"><div class="srtHead"><small class="${L < 6 ? '' : L < 16 ? 'h' : 'x'}">${T(p.label[0], p.label[1]).toUpperCase()}</small><b>${T('Level', 'Niveau')} ${L}</b><button type="button" class="rs" data-h="restart" aria-label="${T('Restart', 'Recommencer')}">↻</button></div>
+      <div class="srtRods" style="--cap:${cap};--per:${per};--rh:${rh}px">${rods.map((r, i) => { const g = sel === i ? topGroup(r) : 0, full = r.length === cap && r.every(x => x === r[0]), h = cap * rh + 56;
+        const dropK = drop && drop[0] === i ? r.length - drop[1] : 99;
+        const nuts = r.map((c, k) => `<span class="srtRing ${k >= r.length - g ? 'up' : ''} ${k >= dropK ? 'drop' : ''}" style="--c:${RINGS[c][0]}" title="${T(RINGS[c][2], RINGS[c][3])}">${RINGS[c][1]}</span>`).join('');
+        const top = r.length ? `<span class="srtTop ${g ? 'up' : ''} ${dropK < r.length ? 'drop' : ''}" style="--c:${RINGS[r[r.length - 1]][0]}"></span>` : '';
+        return `<button type="button" class="srtRod ${sel === i ? 'sel' : ''} ${full ? 'done' : ''} ${shake === i ? 'shake' : ''}" data-i="${i}" style="height:${h}px;--h:${16 + r.length * rh}px" aria-label="${T('Rod', 'Tige')} ${i + 1}${r.length ? ': ' + r.map(c => T(RINGS[c][2], RINGS[c][3])).join(', ') : ''}"><span class="bolt"></span><span class="base"></span>${nuts}${top}${full ? '<span class="cap"></span>' : ''}</button>`; }).join('')}</div>
+      <div class="srtBar"><button type="button" data-h="undo" ${hist.length ? '' : 'disabled'}><span>↶<em>🪙1</em></span>${T('Undo', 'Annuler')}</button><button type="button" data-h="hint"><span>💡<em>🪙1</em></span>${T('Hint', 'Indice')}</button><button type="button" data-h="add" ${extra >= 2 ? 'disabled' : ''}><span>＋<em>🪙3</em></span>${T('Add rod', 'Tige')}</button></div></div>`;
       if (burst >= 0) { const rb = el.querySelectorAll('.srtRod')[burst]; if (rb) for (let k = 0; k < 8; k++) { const sp = document.createElement('span'); sp.className = 'srtSpark'; sp.textContent = k % 2 ? '✨' : '⭐'; const ang = k / 8 * 6.283; sp.style.cssText = `left:40%;bottom:${cap * rh * .6}px;--dx:${Math.cos(ang) * 50}px;--dy:${Math.sin(ang) * 50}px`; rb.append(sp); } burst = -1; }
       drop = null; shake = -1;
       el.querySelectorAll('.srtRod').forEach(b => b.onclick = () => {
