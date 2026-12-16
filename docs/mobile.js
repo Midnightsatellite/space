@@ -12,6 +12,7 @@ function build() {
   const fr = () => SS.lang === 'fr';
   const T = {
     explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], quests: ['Quests', 'Quêtes'], learn: ['Learn', 'Apprendre'], settings: ['Settings', 'Réglages'],
+    live: ['Live now', 'En direct'], games: ['More games', 'Autres jeux'], discover: ['Discover', 'Découvrir'], create: ['Create and share', 'Créer et partager'],
     back: ['‹ Back', '‹ Retour'], show: ['Show on screen', 'Afficher'], time: ['Time', 'Temps'], about: ['About', 'À propos'],
     solar: ['Solar System', 'Système solaire'], flight: ['Spaceflight', 'Vols spatiaux'], deep: ['Stars & beyond', 'Étoiles et au-delà'],
     events: ['Sky events', 'Événements du ciel'], earth: ['On Earth', 'Sur Terre'], other: ['More', 'Plus'],
@@ -122,12 +123,15 @@ function build() {
     for (const id of ids) { const b = $(id); if (b) { g.append(b); b.addEventListener('click', () => setTimeout(close, 50)); } }
     pane.append(h, g); };
   tiles(panes.watch, ['tourBtn', 'docBtn', 'doc2Btn', 'cineBtn'], 'watch');
+  tiles(panes.watch, ['todayBtn', 'launchBtn', 'boardBtn', 'stationsBtn', 'wxBtn', 'newsBtn'], 'live');
   // ⭐ Game Zone Galaxy: its own section at the top of Play, so the games are easy to find
   { const b = $('arcadeBtn'); if (b) { const h = document.createElement('h3'); h.id = 'gzHead'; const g = document.createElement('div'); g.className = 'grid'; for (const e of [$('gmBtn'), b]) if (e) { g.append(e); e.addEventListener('click', () => setTimeout(close, 50)); }
-    const q = document.createElement('button'); q.type = 'button'; q.id = 'questTile'; q.className = 'tile'; q.style.gridColumn = '1 / -1'; q.onclick = () => { close(); SS.quests?.open?.(); }; g.append(q);
-    const qLab = () => { const me = SS.quests?.me?.(); q.innerHTML = `🗺️ ${t('quests')}` + (me ? ` · ${String(me.avatar)} ${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}` : ''); }; qLab(); SS.questTileLabel = qLab;
+    const q = document.createElement('button'); q.type = 'button'; q.id = 'questTile'; q.className = 'gzEntry'; q.style.background = 'linear-gradient(120deg,rgba(95,211,176,.35),rgba(58,123,213,.35))'; q.style.borderColor = '#5fd3b0'; q.onclick = () => { close(); SS.quests?.open?.(); }; g.append(q);
+    const qLab = () => { const me = SS.quests?.me?.(); q.innerHTML = `<span class="e">🗺️</span><span>${t('quests')}<small>${me ? `${String(me.avatar)} ${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')} · ` : ''}${fr() ? 'Une nouvelle chasse au trésor chaque lundi' : 'A new treasure hunt every Monday'}</small></span><span class="go">›</span>`; }; qLab(); SS.questTileLabel = qLab;
     panes.play.append(h, g); SS.arcade?.label?.(); } }
-  tiles(panes.play, ['todayBtn', 'launchBtn', 'stationsBtn', 'boardBtn', 'rocketsBtn', 'newsBtn', 'factBtn', 'quizBtn', 'cmpBtn', 'ageBtn', 'photoBtn', 'viewsBtn', 'passBtn', 'shortBtn', 'postBtn', 'wxBtn'], 'play');
+  tiles(panes.play, ['quizBtn', 'passBtn'], 'games');
+  tiles(panes.play, ['factBtn', 'cmpBtn', 'ageBtn', 'rocketsBtn'], 'discover');
+  tiles(panes.play, ['photoBtn', 'viewsBtn', 'postBtn', 'shortBtn'], 'create');
 
   // Settings: time, then every switch, then app + credits
   { const p = panes.settings, ui = $('ui');
