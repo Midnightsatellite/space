@@ -65,6 +65,8 @@ section{padding:56px 0}
 .src a{color:var(--ink)}
 .seg{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
 .seg button{flex:1;background:none;color:var(--ink);min-height:40px}.seg button.on{background:var(--acc);color:#14081c}
+.now{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--acc)}.now.on{background:var(--acc);color:#111}.now i{width:8px;height:8px;border-radius:50%;background:#e8604c;animation:lv 1.2s infinite}@keyframes lv{50%{opacity:.2}}
+select{font:600 16px 'Space Grotesk',sans-serif;min-height:44px;border-radius:12px;background:rgba(255,255,255,.1);color:var(--ink);border:1px solid rgba(255,255,255,.25);padding:0 10px}select option{color:#000}
 .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:-6px}
 </style>
 
@@ -86,6 +88,7 @@ a.kc:hover{background:rgba(255,255,255,.1)}
   <div class="grid">
     <div class="stage"><canvas id="cv-s"></canvas></div>
     <div class="panel">
+      <div class="row" style="flex-wrap:wrap"><button class="pill now" id="s-now" type="button"></button><label class="lab" for="s-city" id="s-cl">Your city</label><select id="s-city"></select></div>
       <div><div class="lab" id="s-date"></div><div class="big" id="s-name"></div></div>
       <div class="row"><button class="pill play" id="s-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="s-r" min="0" max="364" value="171" aria-label="Day of the year"></div>
       <div class="ticks" id="s-ticks"></div>
@@ -109,11 +112,12 @@ a.kc:hover{background:rgba(255,255,255,.1)}
   <div class="grid">
     <div class="stage"><canvas id="cv-m"></canvas></div>
     <div class="panel">
+      <div class="row"><button class="pill now" id="m-now" type="button"></button></div>
       <div><div class="lab" id="m-day"></div><div class="big" id="m-name"></div></div>
       <div class="row"><button class="pill play" id="m-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="m-r" min="0" max="295" value="40" aria-label="Day of the lunar month"></div>
       <div class="facts">
         <div class="fact"><div class="lab" id="m-l1">Lit part we see</div><div class="big" id="m-d1"></div><div class="bar"><i id="m-b1"></i></div></div>
-        <div class="fact"><div class="lab" id="m-l2">Rises around</div><div class="big" id="m-d2"></div></div>
+        <div class="fact"><div class="lab" id="m-l2">Next full Moon</div><div class="big" id="m-d2"></div></div>
       </div>
       <p class="lab" id="m-note">Left: the view from above the North Pole, with sunlight coming from the left. Right: what you see from Earth.</p>
     </div>
@@ -212,7 +216,11 @@ const heroDraw = t => { const { x, w, h } = sky; x.clearRect(0, 0, w, h);
 };
 
 // ---------- seasons ----------
-const S = { day: 171, play: !RM };
+const CITIES = [['London', 51.5, 'Europe/London'], ['Paris', 48.9, 'Europe/Paris'], ['Brussels', 50.8, 'Europe/Brussels'], ['Geneva', 46.2, 'Europe/Zurich'], ['Montreal', 45.5, 'America/Toronto'], ['New York', 40.7, 'America/New_York'], ['Los Angeles', 34.1, 'America/Los_Angeles'], ['Tokyo', 35.7, 'Asia/Tokyo'], ['Dakar', 14.7, 'Africa/Dakar'], ['Abidjan', 5.3, 'Africa/Abidjan'], ['Kinshasa', -4.3, 'Africa/Kinshasa'], ['Rio de Janeiro', -22.9, 'America/Sao_Paulo'], ['Cape Town', -33.9, 'Africa/Johannesburg'], ['Sydney', -33.9, 'Australia/Sydney']];
+const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
+const today = () => { const n = new Date(); return (Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(n.getFullYear(), 0, 1)) / 864e5; };
+const moonAge = () => (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % 29.530588 + 29.530588) % 29.530588;
+const S = { day: today(), play: false, live: true, city: Math.max(0, CITIES.findIndex(c => c[2] === tz)) };
 const decl = d => 23.44 * Math.sin(TAU * (d - 80) / 365);
 const daylen = (lat, d) => { const v = -Math.tan(lat * Math.PI / 180) * Math.tan(decl(d) * Math.PI / 180); return v >= 1 ? 0 : v <= -1 ? 24 : 2 * Math.acos(v) * 12 / Math.PI; };
 const hm = v => `${Math.floor(v)}h ${String(Math.round((v % 1) * 60)).padStart(2, '0')}`;
@@ -235,16 +243,19 @@ function drawSeasons(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); sta
     x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -er * 1.55); x.lineTo(0, er * 1.55); x.stroke(); x.fillStyle = '#fff'; x.font = '700 12px Space Grotesk,sans-serif'; x.fillText('N', 0, -er * 1.6 - 4); x.restore(); };
   if (Math.sin(-a) < 0) { earth(); sun(); } else { sun(); earth(); }
 }
-function seasonsUI() { const d = S.day, dt = new Date(2026, 0, 1 + d);
+function seasonsUI() { const d = S.day, dt = new Date(new Date().getFullYear(), 0, 1 + Math.round(d));
   $('s-date').textContent = dt.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' });
   const dc = decl(d); $('s-name').textContent = Math.abs(dc) < 4 ? T('Equinox: equal day and night', 'Équinoxe : jour = nuit') : dc > 0 ? T('Summer up north', 'Été au nord') : T('Winter up north', 'Hiver au nord');
-  const l = daylen(51.5, d), sy = daylen(-33.9, d); $('s-d1').textContent = hm(l); $('s-b1').style.width = l / 24 * 100 + '%'; $('s-d2').textContent = hm(sy); $('s-b2').style.width = sy / 24 * 100 + '%';
-  $('s-d3').textContent = Math.round(90 - 51.5 + dc) + '°';
+  const C = CITIES[S.city], O = C[1] >= 0 ? CITIES[13] : CITIES[0];
+  $('s-l1').textContent = T(`Daylight in ${C[0]}`, `Jour à ${C[0]}`); $('s-l2').textContent = T(`Daylight in ${O[0]}`, `Jour à ${O[0]}`); $('s-l3').textContent = T(`Noon Sun in ${C[0]}`, `Soleil de midi à ${C[0]}`);
+  $('s-now').innerHTML = S.live ? `<i></i>${T('Today, live', 'Aujourd\'hui, en direct')}` : T('Back to today', 'Revenir à aujourd\'hui'); $('s-now').classList.toggle('on', S.live);
+  const l = daylen(C[1], d), sy = daylen(O[1], d); $('s-d1').textContent = hm(l); $('s-b1').style.width = l / 24 * 100 + '%'; $('s-d2').textContent = hm(sy); $('s-b2').style.width = sy / 24 * 100 + '%';
+  $('s-d3').textContent = Math.max(0, Math.round(90 - Math.abs(C[1] - dc))) + '°';
   const dist = 149.6 * (1 - .0167 * Math.cos(TAU * (d - 3) / 365)); $('s-d4').textContent = dist.toFixed(1) + T('M km', ' M km');
-  $('s-r').value = d; }
+  $('s-r').value = Math.round(d); }
 
 // ---------- moon ----------
-const M = { day: 4, play: !RM };
+const M = { day: moonAge(), play: false, live: true };
 const mkPH = () => [[0, T('New Moon', 'Nouvelle Lune')], [1, T('Waxing crescent', 'Premier croissant')], [6.7, T('First quarter', 'Premier quartier')], [8.1, T('Waxing gibbous', 'Gibbeuse croissante')], [13.8, T('Full Moon', 'Pleine Lune')], [15.8, T('Waning gibbous', 'Gibbeuse décroissante')], [21.4, T('Last quarter', 'Dernier quartier')], [22.9, T('Waning crescent', 'Dernier croissant')], [28.5, T('New Moon', 'Nouvelle Lune')]];
 let PH = mkPH();
 function moonShape(x, cx, cy, r, ph, lit, dark) { // ph 0 new → .5 full
@@ -279,7 +290,9 @@ function drawMoon(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); starfi
 function moonUI() { const d = M.day, ph = d / 29.53; let n = PH[0][1]; for (const [k, v] of PH) if (d >= k) n = v;
   $('m-day').textContent = T(`Day ${d.toFixed(1)} of 29.5`, `Jour ${d.toFixed(1).replace('.', ',')} sur 29,5`); $('m-name').textContent = n;
   const lit = (1 - Math.cos(ph * TAU)) / 2; $('m-d1').textContent = Math.round(lit * 100) + ' %'; $('m-b1').style.width = lit * 100 + '%';
-  const rise = (6 + ph * 24) % 24; $('m-d2').textContent = String(Math.floor(rise)).padStart(2, '0') + ':00'; $('m-r').value = Math.round(d * 10); }
+  const toFull = ((14.765 - d) % 29.530588 + 29.530588) % 29.530588, nf = new Date(Date.now() + (toFull - (M.live ? 0 : d - moonAge())) * 864e5);
+  $('m-d2').textContent = M.live ? nf.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' }) : T(`in ${Math.round(toFull)} days`, `dans ${Math.round(toFull)} jours`);
+  $('m-now').innerHTML = M.live ? `<i></i>${T('Tonight\'s Moon, live', 'La Lune ce soir, en direct')}` : T('Back to tonight', 'Revenir à ce soir'); $('m-now').classList.toggle('on', M.live); $('m-r').value = Math.round(d * 10); }
 
 // ---------- stars ----------
 const TR = { p: 300, kind: 0, play: !RM };
@@ -359,11 +372,11 @@ function texts() { document.documentElement.lang = fr ? 'fr' : 'en'; document.ti
   set('s-h', 'Seasons come from Earth\'s tilt, not its distance from the Sun', 'Les saisons viennent de l\'inclinaison de la Terre, pas de sa distance au Soleil');
   set('s-p', 'Earth\'s axis leans about 23.4° and keeps pointing the same way all year. In June the north leans toward the Sun, so days are long and the Sun climbs high. In December it leans away.', 'L\'axe de la Terre penche d\'environ 23,4° et garde la même direction toute l\'année. En juin, le nord penche vers le Soleil : jours longs, Soleil haut. En décembre, il penche à l\'opposé.');
   set('s-l1', 'Daylight in London', 'Jour à Londres'); set('s-l2', 'Daylight in Sydney', 'Jour à Sydney'); set('s-l3', 'Noon Sun in London', 'Soleil de midi à Londres'); set('s-l4', 'Earth to Sun', 'Terre–Soleil');
-  set('s-note', 'Earth is closest to the Sun in early January, in the middle of the northern winter.', 'La Terre est au plus près du Soleil début janvier, en plein hiver au nord.');
+  set('s-note', 'Earth is closest to the Sun in early January, in the middle of the northern winter. Opens on today\'s date; pick your city to see your own daylight.', 'La Terre est au plus près du Soleil début janvier, en plein hiver au nord. S\'ouvre à la date du jour ; choisissez votre ville.');
   $('s-ticks').innerHTML = (fr ? ['janv', 'avr', 'juil', 'oct', 'déc'] : ['Jan', 'Apr', 'Jul', 'Oct', 'Dec']).map(v => `<span>${v}</span>`).join('');
   set('m-h', 'The Moon is always half lit. We just see that half from different angles', 'La Lune est toujours à moitié éclairée. On voit simplement cette moitié sous différents angles');
   set('m-p', 'The Sun lights one side of the Moon. As the Moon circles Earth over about 29.5 days, we see more or less of that bright side.', 'Le Soleil éclaire une face de la Lune. En tournant autour de la Terre en 29,5 jours environ, elle nous montre plus ou moins cette face.');
-  set('m-l1', 'Lit part we see', 'Partie éclairée visible'); set('m-l2', 'Rises around', 'Se lève vers');
+  set('m-l1', 'Lit part we see', 'Partie éclairée visible'); set('m-l2', 'Next full Moon', 'Prochaine pleine Lune'); set('s-cl', 'Your city', 'Votre ville');
   set('m-note', 'Left: the view from above the North Pole, with sunlight coming from the left. Right: what you see from Earth.', 'À gauche : vue du dessus du pôle Nord, la lumière vient de la gauche. À droite : ce qu\'on voit depuis la Terre.');
   set('t-h', 'A star\'s weight decides how it ends', 'Le poids d\'une étoile décide de sa fin');
   set('t-p', 'Every star starts in a cloud of gas and dust and spends most of its life turning hydrogen into helium. Stars like the Sun fade into white dwarfs. Stars over about 8 times the Sun\'s mass blow up.', 'Chaque étoile naît dans un nuage de gaz et de poussière et passe l\'essentiel de sa vie à transformer l\'hydrogène en hélium. Les étoiles comme le Soleil finissent en naines blanches. Celles de plus de 8 fois la masse du Soleil explosent.');
@@ -401,9 +414,13 @@ function kits() { const K = KIT(), esc = v => String(v).replace(/[&<>"]/g, c => 
 
 // ---------- wiring ----------
 const playBtn = (id, o) => { const b = $(id), f = () => { b.textContent = o.play ? '❚❚' : '▶'; }; b.onclick = () => { o.play = !o.play; f(); }; f(); };
-playBtn('s-go', S); playBtn('m-go', M); playBtn('t-go', TR);
-$('s-r').oninput = e => { S.day = +e.target.value; S.play = false; $('s-go').textContent = '▶'; seasonsUI(); };
-$('m-r').oninput = e => { M.day = +e.target.value / 10; M.play = false; $('m-go').textContent = '▶'; moonUI(); };
+playBtn('s-go', S); playBtn('m-go', M);
+$('s-go').addEventListener('click', () => { S.live = false; seasonsUI(); }); $('m-go').addEventListener('click', () => { M.live = false; moonUI(); });
+$('s-now').onclick = () => { S.day = today(); S.live = true; S.play = false; $('s-go').textContent = '▶'; seasonsUI(); };
+$('m-now').onclick = () => { M.day = moonAge(); M.live = true; M.play = false; $('m-go').textContent = '▶'; moonUI(); };
+$('s-city').innerHTML = CITIES.map((c, i) => `<option value="${i}">${c[0]}</option>`).join(''); $('s-city').value = S.city; $('s-city').onchange = e => { S.city = +e.target.value; seasonsUI(); }; playBtn('t-go', TR);
+$('s-r').oninput = e => { S.day = +e.target.value; S.play = false; S.live = false; $('s-go').textContent = '▶'; seasonsUI(); };
+$('m-r').oninput = e => { M.day = +e.target.value / 10; M.play = false; M.live = false; $('m-go').textContent = '▶'; moonUI(); };
 $('t-r').oninput = e => { TR.p = +e.target.value; TR.play = false; $('t-go').textContent = '▶'; starUI(); };
 $('t-a').onclick = () => { TR.kind = 0; starUI(); }; $('t-b').onclick = () => { TR.kind = 1; starUI(); };
 $('h-r').oninput = setRay;
@@ -414,7 +431,7 @@ let last = performance.now(), slow = 0;
 function loop(t) { const dt = Math.min(100, t - last); last = t;
   if (sky.vis) heroDraw(t);
   if (sS.vis) { if (S.play) { S.day = (S.day + dt * .012) % 365; if ((slow += dt) > 120) { seasonsUI(); slow = 0; } } drawSeasons(sS, t); }
-  if (sM.vis) { if (M.play) { M.day = (M.day + dt * .0025) % 29.53; moonUI(); } drawMoon(sM, t); }
+  if (sM.vis) { if (M.live) M.day = moonAge(); if (M.play) { M.day = (M.day + dt * .0025) % 29.53; moonUI(); } drawMoon(sM, t); }
   if (sT.vis) { if (TR.play) { const before = Math.round(TR.p / 1000 * 5); TR.p = (TR.p + dt * .05) % 1001; if (Math.round(TR.p / 1000 * 5) !== before || TR.p < 2) starUI(); } drawStar(sT, t); }
   if (sH.vis) drawHole(sH, t);
   requestAnimationFrame(loop); }
