@@ -97,7 +97,7 @@ async function load() {
   players = rows.map((x, i) => {
     const h = hash(x.id), t = tier(x.points), ship = x.kind === 'ship';
     const arm = Math.floor(h * 2), rr = .18 + .74 * Math.sqrt((i + .5) / Math.max(rows.length, 8)), ang = arm * Math.PI + rr * 5.2 + (hash(x.id + 'j') - .5) * .5;
-    return { ...x, name: x.bot ? x.rname : nameOf(x.adj, x.noun, x.num, fr), t, ship: ship || x.bot, rank: i + 1, r: rr * (ship ? 1.05 : 1), a: ang, sp: ship ? .06 + hash(x.id + 's') * .08 : 0, tw: h * 6.28, me: !!me && (x.id === myH || x.id === 'me') };
+    return { ...x, name: x.bot ? x.rname : nameOf(x.adj, x.noun, x.num, fr), t, ship: ship || x.bot, rank: i + 1, r: rr * (ship ? 1.05 : 1), a: ang, sp: ship ? .06 + hash(x.id + 's') * .08 : x.bot ? .05 + hash(x.id + 's') * .05 : 0, tw: h * 6.28, me: !!me && (x.id === myH || x.id === 'me') };
   });
   $('empty').classList.toggle('on', false);
   $('emptyTx').innerHTML = mOff === 0 ? T('No stars yet this month. Play in the Game Zone, join the galaxy with your space name, and be the first to shine!', 'Pas encore d\'étoiles ce mois-ci. Joue dans la zone de jeux, rejoins la galaxie avec ton nom de l\'espace, et sois le premier à briller !') : T('Nobody shone that month.', 'Personne n\'a brillé ce mois-là.');
@@ -118,16 +118,20 @@ function makeDust() {
   for (let i = 0; i < 9000; i++) { const arm = i % 2, rr = Math.pow(Math.random(), .7), a = arm * Math.PI + rr * 5.2 + (Math.random() - .5) * (.9 - rr * .4), x = c + Math.cos(a) * rr * R, y = c + Math.sin(a) * rr * R * .92;
     g.fillStyle = `hsla(${Math.random() < .5 ? 220 + Math.random() * 60 : 30 + Math.random() * 20},80%,${70 + Math.random() * 25}%,${.08 + Math.random() * .25})`; g.fillRect(x, y, Math.random() * 1.8 + .4, Math.random() * 1.8 + .4); }
 }
-function pos(p, time) { const a = p.a + (p.ship ? time * p.sp : time * .004); return [Math.cos(a) * p.r * R, Math.sin(a) * p.r * R * .92]; }
+const SPIN = .035;
+function pos(p, time) { const a = p.a + (p.ship ? time * p.sp : time * SPIN); return [Math.cos(a) * p.r * R, Math.sin(a) * p.r * R * .92]; }
 function draw(now) {
-  const time = (now - t0) / 1000; ctx.setTransform(D, 0, 0, D, 0, 0); ctx.fillStyle = '#03040d'; ctx.fillRect(0, 0, W, H);
+  const time = (now - t0) / 1000; ctx.setTransform(D, 0, 0, D, 0, 0); ctx.fillStyle = '#03040d'; ctx.fillRect(0, 0, W, H); sky(time);
   ctx.save(); ctx.translate(W / 2 + cam.x, H / 2 + cam.y); ctx.scale(cam.z, cam.z);
-  ctx.save(); ctx.rotate(time * .004); ctx.drawImage(dust, -dust.width / 2, -dust.height / 2); ctx.restore();
+  const pulse = .85 + .15 * Math.sin(time * 1.3), cg = ctx.createRadialGradient(0, 0, 0, 0, 0, R * .5 * pulse); cg.addColorStop(0, 'rgba(255,214,150,.35)'); cg.addColorStop(1, 'rgba(255,180,120,0)'); ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(0, 0, R * .5 * pulse, 0, 7); ctx.fill();
+  ctx.save(); ctx.rotate(time * SPIN); ctx.drawImage(dust, -dust.width / 2, -dust.height / 2); ctx.restore();
+  ctx.save(); ctx.globalAlpha = .45; ctx.rotate(time * SPIN * 1.6 + 1.2); ctx.scale(.82, .82); ctx.drawImage(dust, -dust.width / 2, -dust.height / 2); ctx.restore();
   const list = shown();
   for (const p of list) {
     const [x, y] = pos(p, time), tw = .75 + .25 * Math.sin(time * 2 + p.tw);
+    if (p.ship) { const col = p.bot ? RIVC[p.rank % RIVC.length] : SHIP[p.t][2]; for (let k = 1; k <= 14; k++) { const [tx, ty] = pos(p, time - k * .09); ctx.fillStyle = col + Math.round(160 * (1 - k / 15)).toString(16).padStart(2, '0'); ctx.beginPath(); ctx.arc(tx, ty, (4 + p.t) * (1 - k / 16) / Math.sqrt(cam.z), 0, 7); ctx.fill(); } }
     if (p.bot) {
-      ctx.save(); ctx.translate(x, y); const s = 4 + p.t * 1.5; ctx.fillStyle = '#b58cff'; ctx.beginPath(); ctx.ellipse(0, 0, s * 1.8, s * .7, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(time * 2 + p.tw) * .15); const s = 4 + p.t * 1.5; ctx.fillStyle = RIVC[p.rank % RIVC.length]; ctx.beginPath(); ctx.ellipse(0, 0, s * 1.8, s * .7, 0, 0, 7); ctx.fill();
       ctx.fillStyle = '#7cf7ff'; ctx.beginPath(); ctx.arc(0, -s * .45, s * .75, Math.PI, 0); ctx.fill(); ctx.restore();
     } else if (p.ship) {
       const ang = p.a + time * p.sp + Math.PI / 2, s = 3 + p.t * 1.6, col = SHIP[p.t][2];
@@ -144,11 +148,34 @@ function draw(now) {
     if (!p.bot && !p.me && (p.rank <= 8 || cam.z > 2.2)) { ctx.font = `700 ${12 / cam.z}px 'Space Grotesk',sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = p.me ? '#7dffa0' : p.bot ? '#c9b3ff' : '#e6ebff'; ctx.fillText(p.bot ? '🤖 ' + p.name : p.name, x, y - 12 / cam.z - 6); }
   }
   ctx.restore();
-  overlay(time, list);
+  overlay(time, list); fx(time, list);
   requestAnimationFrame(draw);
 }
 // ---------- schematic overlay: glowing boxes, ticks for beaten rivals, a moving dotted path to the next rival ----------
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TEAL = '#5fd3b0';
+const RIVC = ['#ff8fd0', '#ffd66b', '#7cf7ff', '#b58cff', '#7dffa0', '#ff9a5c'];
+// ---------- effects: twinkling sky, shooting stars, fireworks ----------
+const SKY = Array.from({ length: 220 }, () => [Math.random(), Math.random(), Math.random() * 1.4 + .3, Math.random() * 6.28]);
+const SPARK = [], SHOOT = []; let nextFw = 1.2, nextShoot = 2;
+function sky(time) { for (const [a, b, r, p] of SKY) { ctx.globalAlpha = .25 + .75 * Math.abs(Math.sin(time * 1.5 + p)); ctx.fillStyle = '#fff'; ctx.fillRect(a * W, b * H, r, r); } ctx.globalAlpha = 1; }
+function burst(x, y, big) { const hue = Math.random() * 360, n = big ? 110 : 60; for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = (big ? 240 : 160) * (.4 + Math.random() * .8); SPARK.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue: hue + Math.random() * 40 - 20 }); } SPARK.push({ x, y, ring: 1, life: 1, hue }); }
+let lastT = 0;
+function fx(time, list) { const dt = Math.min(.05, time - lastT); lastT = time;
+  if (!RM && time > nextFw && list.length) { // fireworks around the leader, and now and then around another rival
+    const p = Math.random() < .6 ? list[0] : list[Math.floor(Math.random() * Math.min(list.length, 6))], [x, y] = scr(p, time);
+    burst(x + (Math.random() - .5) * 70, y - 20 - Math.random() * 50, p === list[0]); nextFw = time + 1.1 + Math.random() * 1.4; }
+  if (!RM && time > nextShoot) { const a = .5 + Math.random() * .4; SHOOT.push({ x: Math.random() * W * .7, y: Math.random() * H * .3, a, life: 1 }); nextShoot = time + 2.5 + Math.random() * 3; }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = SPARK.length - 1; i >= 0; i--) { const s = SPARK[i]; s.life -= dt * (s.ring ? 1.6 : .75); if (s.life <= 0) { SPARK.splice(i, 1); continue; }
+    if (s.ring) { ctx.strokeStyle = `hsla(${s.hue},100%,75%,${s.life * .8})`; ctx.lineWidth = 3 * s.life; ctx.beginPath(); ctx.arc(s.x, s.y, (1 - s.life) * 110, 0, 7); ctx.stroke(); continue; }
+    s.vx *= .985; s.vy = s.vy * .985 + 40 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+    ctx.fillStyle = `hsla(${s.hue},100%,${60 + 30 * s.life}%,${s.life})`; ctx.beginPath(); ctx.arc(s.x, s.y, 1.5 + 2.8 * s.life, 0, 7); ctx.fill();
+    if (Math.random() < .08) { ctx.fillStyle = '#fff'; ctx.fillRect(s.x, s.y, 2, 2); } }
+  for (let i = SHOOT.length - 1; i >= 0; i--) { const m = SHOOT[i]; m.life -= dt * 1.2; if (m.life <= 0) { SHOOT.splice(i, 1); continue; }
+    m.x += Math.cos(m.a) * 700 * dt; m.y += Math.sin(m.a) * 700 * dt; const g = ctx.createLinearGradient(m.x, m.y, m.x - Math.cos(m.a) * 140, m.y - Math.sin(m.a) * 140);
+    g.addColorStop(0, `rgba(255,255,255,${m.life})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - Math.cos(m.a) * 140, m.y - Math.sin(m.a) * 140); ctx.stroke(); }
+  ctx.restore(); }
 const scr = (p, time) => { const [x, y] = pos(p, time); return [W / 2 + cam.x + x * cam.z, H / 2 + cam.y + y * cam.z]; };
 function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function tick(x, y, r) { ctx.fillStyle = TEAL; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x - r * .45, y); ctx.lineTo(x - r * .1, y + r * .38); ctx.lineTo(x + r * .5, y - r * .38); ctx.stroke(); }
@@ -169,6 +196,7 @@ function overlay(time, list) {
     const lab = q.bot ? `🤖 ${q.name} · ${q.points}` : `${q.ship ? '🚀' : '⭐'} ${q.name} · ${q.points}`;
     ctx.font = "700 12px 'Space Grotesk',sans-serif"; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(3,4,13,.85)';
     ctx.strokeText(lab, x, y - h / 2 - 7); ctx.fillStyle = q.me ? '#7dffa0' : '#c9f2e6'; ctx.fillText(lab, x, y - h / 2 - 7);
+    if (q === list[0]) { ctx.font = '24px serif'; ctx.fillText('👑', x, y - h / 2 - 26 + Math.sin(time * 3) * 3); }
   }
   // moving dotted path from you to the next rival to beat
   if (mine) {
