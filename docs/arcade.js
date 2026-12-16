@@ -65,6 +65,10 @@ css.textContent = `
 #gzPlay .gzMsg ol{margin:6px auto 12px;padding:0;list-style:none;text-align:left;max-width:240px}
 #gzPlay .gzMsg li{display:flex;justify-content:space-between;padding:4px 10px;border-radius:8px}
 #gzPlay .gzMsg li.me{background:rgba(255,214,107,.2)}
+#gzPlay .lvPick input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:16px;border-radius:99px;background:linear-gradient(90deg,var(--c,#5fd38a) var(--p,100%),rgba(255,255,255,.15) var(--p,100%));outline:none}
+#gzPlay .lvPick input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--c,#5fd38a);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#gzPlay .lvPick input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--c,#5fd38a)}
+#gzPlay .lvB{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer}
 #gzPlay .gzMsg small{display:block;color:#aab3e0;font-size:12px;margin-top:8px}
 .gzB{font:700 15px 'Space Grotesk',system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:0;background:#ffd66b;color:#1a1530;cursor:pointer;margin:4px}
 .gzB.ghost{background:rgba(255,255,255,.12);color:#fff}
@@ -115,7 +119,7 @@ const bestOf = id => {
   if (id === 'battle') { try { return JSON.parse(store.get('ms_battle_top') || '[]')[0]?.s || 0; } catch { return 0; } }
   if (id === 'memory') { const m = +store.get('ms_mem_best'); return m ? m : 0; }
   if (id === 'lander') return +store.get('ms_lander_best') || 0;
-  if (['blocks', 'brain', 'cards', 'battle', 'merge', 'word'].includes(id)) return +store.get('ms_lv_' + id) > 1 ? +store.get('ms_lv_' + id) : 0;
+  if (['blocks', 'brain', 'cards', 'battle', 'word'].includes(id)) return +store.get('ms_lv_' + id) > 1 ? +store.get('ms_lv_' + id) : 0;
   if (id === 'match') { try { return JSON.parse(store.get('ms_gm') || '{}').lvl > 1 ? 1 : 0; } catch { return 0; } }
   return getTop(id)[0]?.s || 0;
 };
@@ -186,7 +190,15 @@ function bindPointer() {
 }
 const lvOf = g => g.getL ? g.getL() : Math.max(1, +store.get('ms_lv_' + g.id) || 1);
 const diff = L => L < 4 ? ['Normal', 'Normal', '#5fd38a'] : L < 9 ? ['Hard', 'Difficile', '#ff8a3d'] : ['Extra hard', 'Très difficile', '#e0503a'];
-function levelBox(g) { const L = lvOf(g), d = diff(L); return `<div style="margin:6px 0 14px"><div style="font:800 28px 'Space Grotesk',sans-serif;color:${d[2]};letter-spacing:.04em">${T(d[0], d[1]).toUpperCase()}</div><div style="height:14px;border-radius:99px;background:rgba(255,255,255,.15);margin:8px 10px 0;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100, 8 + L * 8)}%;background:${d[2]};border-radius:99px"></i></div></div>`; }
+// The level picker on the start screen: slide (or tap ◀ ▶) to replay any level you have unlocked
+function levelBox(g) { const top = lvOf(g); g.pickL = top; return `<div class="lvPick" style="margin:6px 0 14px"><div class="lvD" style="font:800 28px 'Space Grotesk',sans-serif;letter-spacing:.04em"></div>
+  <div style="display:flex;align-items:center;gap:8px;margin:10px 0 4px"><button type="button" class="lvB" data-d="-1">◀</button><input type="range" min="1" max="${top}" value="${top}" step="1" aria-label="${T('Level', 'Niveau')}" ${top === 1 ? 'disabled' : ''}><button type="button" class="lvB" data-d="1">▶</button></div>
+  <small style="color:#aab3e0">${top > 1 ? T(`Slide to replay any of your ${top} levels`, `Glisse pour rejouer un de tes ${top} niveaux`) : T('Pass this level to unlock the next one', 'Réussis ce niveau pour débloquer le suivant')}</small></div>`; }
+function bindLevelBox(g, btn) {
+  const box = pMsgIn.querySelector('.lvPick'); if (!box) return; const r = box.querySelector('input'), dEl = box.querySelector('.lvD');
+  const show = () => { const L = +r.value, d = diff(L); g.pickL = L; dEl.textContent = T(d[0], d[1]).toUpperCase(); dEl.style.color = d[2]; r.style.setProperty('--c', d[2]); r.style.setProperty('--p', (r.max > 1 ? (L - 1) / (r.max - 1) * 100 : 100) + '%'); btn.textContent = `▶ ${T('PLAY', 'JOUER')} · ${T('Level', 'Niveau')} ${L}`; };
+  r.oninput = show; box.querySelectorAll('.lvB').forEach(b => b.onclick = () => { r.value = Math.max(1, Math.min(+r.max, +r.value + +b.dataset.d)); show(); }); show();
+}
 function openGame(g, opts = {}) {
   closeLoop(); cur = g; chal = opts.chal || null;
   pTitle.textContent = `${g.e} ${T(g.en, g.fr)}`; pSc.textContent = '';
@@ -198,10 +210,11 @@ function openGame(g, opts = {}) {
   const btns = g.modes ? g.modes() : g.levels ? [[`▶ ${T('PLAY', 'JOUER')} · ${T('Level', 'Niveau')} ${lvOf(g)}`]] : [[T('▶ Play', '▶ Jouer')]];
   const bs = say(`${g.e} ${T(g.en, g.fr)}`, T(g.howEn, g.howFr), btns, extra + (g.levels ? levelBox(g) : ''));
   bs.forEach((b, i) => b.onclick = () => start(i));
+  if (g.levels) bindLevelBox(g, bs[0]);
   if (g.kind === 'canvas') { g.reset?.(api, 0); g.draw?.(); }
 }
 function start(mode = 0) {
-  pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false; cur.L = lvOf(cur);
+  pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false; cur.L = cur.pickL || lvOf(cur);
   cur.reset?.(api, mode);
   pBody.querySelector('.gzHelp')?.remove();
   if (cur.helpers) { const h = document.createElement('div'); h.className = 'gzHelp'; cur.helpers().forEach(([lab, cost, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.title = lab; b.setAttribute('aria-label', lab); b.textContent = `${[...lab][0] === '↩' ? '↩️' : lab.split(' ')[0]} 🪙${cost}`; b.onclick = () => { if (running && SS.coins?.spend(cost, lab)) fn(api); }; h.append(b); }); pBody.append(h); }
@@ -808,7 +821,7 @@ GAMES.push((() => {
 @keyframes srtFall{to{transform:translateY(110vh) rotate(540deg)}}
 .srtBar{display:flex;gap:6px;justify-content:space-around;width:100%;max-width:460px;margin:16px 0 4px}.srtBar button{display:flex;flex-direction:column;align-items:center;font:800 13px 'Space Grotesk',sans-serif;color:#ffe08a;background:none;border:0;cursor:pointer}.srtBar button span{position:relative;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe9a0,#ffc928 60%,#e0a21a);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:5px;box-shadow:0 5px 0 #b98a1e,0 8px 14px rgba(0,0,0,.35)}.srtBar button span em{position:absolute;right:-6px;bottom:-4px;font-style:normal;font-size:12px;background:#33b84a;color:#fff;border-radius:999px;padding:2px 6px;border:2px solid #fff}.srtBar button[disabled]{opacity:.35}
 `; document.head.append(s); }
-      this.level(a, getL());
+      this.level(a, a.L);
     },
     level(a, l) {
       L = l; const p = params(l); cap = p.cap; rods = gen(p); sel = null; hist = []; moves = 0; extra = 0; this.draw(a);
@@ -853,7 +866,7 @@ GAMES.push((() => {
   const PL = [['Pluto', 'Pluton', '#d9c2a8', 2377], ['Moon', 'Lune', '#cfd3da', 3475], ['Mercury', 'Mercure', '#9a8f86', 4879], ['Mars', 'Mars', '#d9573b', 6779], ['Venus', 'Vénus', '#e9b44c', 12104],
     ['Earth', 'Terre', '#2f7de1', 12742], ['Neptune', 'Neptune', '#3150d6', 49244], ['Uranus', 'Uranus', '#6fd6e3', 50724], ['Saturn', 'Saturne', '#e8c87a', 116460], ['Jupiter', 'Jupiter', '#d39c6b', 139820], ['Sun', 'Soleil', '#ffcc2e', 1392700]];
   const SIZE = [.042, .055, .068, .083, .1, .118, .14, .163, .19, .22, .255], PTS = [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66];
-  let B, cur, queue, aimX, cool, score, bits, st, L0, R0, BOT, TOP, widthK, goal, made, snap, dangerT, lastDrop, won;
+  let B, cur, queue, aimX, cool, score, bits, st, L0, R0, BOT, TOP, widthK, goal, made, snap, dangerT, lastDrop, won, best = 0;
   const rOf = t => SIZE[t] * (R0 - L0);
   const pickT = () => { const r = Math.random(); return r < .3 ? 0 : r < .55 ? 1 : r < .75 ? 2 : r < .9 ? 3 : 4; };
   function geo(a) { const w = Math.min(a.W - 24, (a.H - 230) * .78) * widthK; L0 = (a.W - w) / 2; R0 = L0 + w; BOT = a.H - 74; TOP = 128; }
@@ -881,14 +894,14 @@ GAMES.push((() => {
     const t = a.t; B.splice(B.indexOf(a), 1); B.splice(B.indexOf(b), 1);
     const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
     score += PTS[t + 1] ?? 100; api.boom(bits, x, y, t + 1 < 11 ? PL[t + 1][2] : '#ffe08a', 18);
-    if (t < 10) { add(t + 1, x, y, -60); made = Math.max(made, t + 1); navigator.vibrate?.(10); if (t + 1 >= goal && !won) won = setTimeout(() => api.win(score, T(`You made ${PL[t + 1][0]}!`, `Tu as fait ${PL[t + 1][1]} !`)), 500); }
+    if (t < 10) { add(t + 1, x, y, -60); navigator.vibrate?.(10); if (t + 1 > made) { made = t + 1; if (made >= 7) { SS.coins?.add(1, T(`you made ${PL[made][0]}!`, `tu as fait ${PL[made][1]} !`)); api.boom(bits, x, y, '#ffe08a', 40); } } }
     else { score += 200; api.boom(bits, x, y, '#ffcc2e', 60); }
   }
   return {
-    id: 'merge', e: '🌞', en: 'Planet Merge', fr: 'Fusion des planètes', age: 'all', kind: 'canvas', levels: true,
+    id: 'merge', e: '🌞', en: 'Planet Merge', fr: 'Fusion des planètes', age: 'all', kind: 'canvas',
     descEn: 'Drop planets and merge two of the same into a bigger one, from tiny Pluto all the way to the Sun!', descFr: 'Lâche des planètes et fusionne deux pareilles en une plus grosse, de la petite Pluton jusqu\'au Soleil !',
-    howEn: 'Drop planets. Two the same merge into a bigger one!', howFr: 'Lâche des planètes. Deux pareilles en font une plus grosse !',
-    reset(a) { widthK = Math.max(.72, 1 - Math.max(0, a.L - 7) * .04); geo(a); B = []; queue = [pickT(), pickT(), pickT()]; cur = pickT(); aimX = a.W / 2; cool = 0; score = 0; bits = []; st = a.stars(70); goal = Math.min(10, 3 + a.L); made = 0; snap = null; dangerT = 0; lastDrop = 0; won = 0; },
+    howEn: 'Two the same merge into a bigger one. Don\'t fill up to the line!', howFr: 'Deux pareilles en font une plus grosse. Ne dépasse pas la ligne !',
+    reset(a) { widthK = 1; best = getTop('merge')[0]?.s || 0; geo(a); B = []; queue = [pickT(), pickT(), pickT()]; cur = pickT(); aimX = a.W / 2; cool = 0; score = 0; bits = []; st = a.stars(70); goal = Math.min(10, 3 + a.L); made = 0; snap = null; dangerT = 0; lastDrop = 0; won = 0; },
     resize(a) { geo(a); },
     helpers: () => [[T('🧹 Sweep small planets', '🧹 Balayer les petites'), 2, () => { B = B.filter(b => b.t > 1); }], [T('↩️ Undo last drop', '↩️ Annuler'), 1, () => { if (snap) { B = snap.B.map(b => ({ ...b })); cur = snap.cur; queue = [...snap.queue]; score = snap.score; snap = null; } }]],
     revive() { B.sort((x, y) => x.y - y.y); B.splice(0, 6); dangerT = 0; },
@@ -918,7 +931,7 @@ GAMES.push((() => {
       const danger = B.some(b => b.age > 1.2 && b.y - b.r < TOP && Math.abs(b.vy) < 120);
       dangerT = danger ? dangerT + dt : Math.max(0, dangerT - dt * 2);
       if (dangerT > 2.2) return a.over(score, T(`Your biggest: ${PL[made][0]}.`, `Ta plus grosse : ${PL[made][1]}.`));
-      a.hud(`${T('Make', 'Fais')} ${T(PL[goal][0], PL[goal][1])} · ⭐ ${score}`);
+      a.hud(`⭐ ${score} · 🏆 ${Math.max(best, score)}`);
     },
     draw() {
       const a = api, c = a.ctx; a.drawStars(st);
@@ -935,8 +948,8 @@ GAMES.push((() => {
       a.text(T('NEXT', 'APRÈS'), a.W - 128, 38, 11, '#aab3e0', 'right', 700);
       queue.forEach((t, i) => drawP(c, a.W - 95 + i * 34, 32, 13, t));
       // goal and the size chain at the bottom
-      a.text(`🎯 ${T('Make', 'Fais')} ${T(PL[goal][0], PL[goal][1])}`, 14, 38, 15, '#ffe08a', 'left', 700);
-      const n = 11, cw = (a.W - 20) / n; for (let t = 0; t < n; t++) { const rr = Math.min(cw * .42, 6 + t * 1.3); drawP(c, 10 + cw * (t + .5), a.H - 34, rr, t, t <= made ? 1 : .35); if (t === goal) { c.strokeStyle = '#ffe08a'; c.lineWidth = 2; c.beginPath(); c.arc(10 + cw * (t + .5), a.H - 34, rr + 4, 0, 7); c.stroke(); } }
+      a.text(`⭐ ${score}`, 14, 30, 20, '#fff', 'left', 800); a.text(`${T('ALL TIME', 'RECORD')} 🏆 ${Math.max(best, score)}`, 14, 50, 12, '#7dffa0', 'left', 800);
+      const n = 11, cw = (a.W - 20) / n; for (let t = 0; t < n; t++) { const rr = Math.min(cw * .42, 6 + t * 1.3); drawP(c, 10 + cw * (t + .5), a.H - 34, rr, t, t <= made ? 1 : .35); if (t === made) { c.strokeStyle = '#ffe08a'; c.lineWidth = 2; c.beginPath(); c.arc(10 + cw * (t + .5), a.H - 34, rr + 4, 0, 7); c.stroke(); } }
     },
   };
 })());
@@ -1036,7 +1049,7 @@ function renderHub() {
   const list = ALL.filter(g => filter === 'all' || (filter === 'two' ? g.players === 2 : filter === 'kids' ? (g.age === 'kids' || g.age === 'all') : (g.age === 'adult' || g.age === 'all')));
   HUB.querySelector('.gzGrid').innerHTML = list.map(g => {
     const a = AGE[g.age], best = bestOf(g.id);
-    return `<button type="button" class="gzCard" data-id="${g.id}">${NEW.has(g.id) || g.featured ? `<span class="gzNew">${T('NEW', 'NOUVEAU')}</span>` : ''}<span class="e">${g.e}</span><b>${T(g.en, g.fr)}</b><p>${T(g.descEn, g.descFr)}</p><span class="tags">${g.featured ? `<span style="background:#ffd66b;color:#1a1530">⭐ ${T('Top pick', 'Coup de cœur')}</span>` : ''}<span class="${a[3]}">${a[0]} ${T(a[1], a[2])}</span>${g.players === 2 ? `<span class="p">👥 ${T('1–2 players', '1–2 joueurs')}</span>` : ''}<span>📴</span></span>${best ? `<span class="best">🏆 ${g.bestLabel ? g.bestLabel(best) : ['blocks', 'brain', 'cards', 'battle', 'merge', 'word'].includes(g.id) ? `${T('Level', 'Niveau')} ${best}` : best}</span>` : ''}</button>`;
+    return `<button type="button" class="gzCard" data-id="${g.id}">${NEW.has(g.id) || g.featured ? `<span class="gzNew">${T('NEW', 'NOUVEAU')}</span>` : ''}<span class="e">${g.e}</span><b>${T(g.en, g.fr)}</b><p>${T(g.descEn, g.descFr)}</p><span class="tags">${g.featured ? `<span style="background:#ffd66b;color:#1a1530">⭐ ${T('Top pick', 'Coup de cœur')}</span>` : ''}<span class="${a[3]}">${a[0]} ${T(a[1], a[2])}</span>${g.players === 2 ? `<span class="p">👥 ${T('1–2 players', '1–2 joueurs')}</span>` : ''}<span>📴</span></span>${best ? `<span class="best">🏆 ${g.bestLabel ? g.bestLabel(best) : ['blocks', 'brain', 'cards', 'battle', 'word'].includes(g.id) ? `${T('Level', 'Niveau')} ${best}` : best}</span>` : ''}</button>`;
   }).join('');
   HUB.querySelectorAll('.gzCard').forEach(b => b.onclick = () => launch(b.dataset.id));
 }
