@@ -62,8 +62,8 @@ document.addEventListener('error', e => { if (/^(AUDIO|VIDEO|SOURCE|IFRAME)$/.te
 const ok = 'serviceWorker' in navigator && 'caches' in window && location.protocol === 'https:' || location.hostname === 'localhost';
 const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'offlineBtn';
 let busy = false, mb = 30;
-const LIMITS = () => T('Works offline: map, planets, Passport · Needs internet: live launches, news, videos, Quests',
-  'Hors ligne : carte, planètes, Passeport · Avec internet : lancements, actus, vidéos, Quêtes');
+const LIMITS = () => T('Works offline: map, planets, Passport, Game Zone, coins · Needs internet: live launches, news, videos, buying coins',
+  'Hors ligne : carte, planètes, Passeport, zone de jeux, pièces · Avec internet : lancements, actus, vidéos, achat de pièces');
 const label = () => {
   if (busy) return;
   const saved = get(KEY);
@@ -101,6 +101,19 @@ btn.onclick = async () => {
   }
 };
 
+
+// ---------- Commuters: keep a copy automatically ----------
+// Every visit with signal quietly keeps what the app uses (map, games, code) on the phone,
+// so it still opens and plays on the Tube or a plane, even if nobody pressed "Save for offline".
+// The full pack (more pictures and voices, ~30 MB) stays on the button above.
+if (ok && navigator.onLine) setTimeout(async () => {
+  try {
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    const list = await fetch('offline-list.json', { cache: 'no-cache' }).then(r => r.json());
+    const code = list.files.filter(f => /^(\.\/|index\.html|manifest\.webmanifest|icon-192\.png|[\w-]+\.js(\?|$)|three\/|data\/(stars|positions|constellations)\.json)/.test(f));
+    (reg.active || navigator.serviceWorker.controller)?.postMessage({ type: 'precache', files: code });
+  } catch { }
+}, 15000);
 // ---------- One-time notice: the app now works offline, with limits ----------
 const introCss = document.createElement('style');
 introCss.textContent = `#offIntro{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:75;width:min(380px,calc(100vw - 28px));box-sizing:border-box;

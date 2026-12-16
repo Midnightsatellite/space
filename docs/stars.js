@@ -101,3 +101,5 @@ function banner() {
 SS.pg = { add, join, banner, points: getP, me: () => me, name: myName };
 // a month changed or points were not sent yet: try again when the app opens
 if (me && store.get('ms_gp_sent') !== month() + ':' + getP()) setTimeout(send, 3000);
+// back from the Tube: send the points saved while offline
+addEventListener('online', () => { if (me && store.get('ms_gp_sent') !== month() + ':' + getP()) setTimeout(send, 2000); });

@@ -112,7 +112,14 @@ function grownUp(then) {
   const inp = inner.querySelector('input'), go = () => { if (+inp.value === a * b) then(); else { inner.querySelector('.err').textContent = T('Not quite. Ask a grown-up!', 'Pas tout à fait. Demande à un adulte !'); inp.value = ''; } };
   inner.querySelector('.gzB').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => inp.focus(), 50);
 }
+function needNet() {
+  inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button><h3>📶 ${T('No signal right now', 'Pas de réseau pour le moment')}</h3>
+  <p class="use">${T('Buying and collecting coins needs internet. Your coins, energy and games all keep working offline!', 'Acheter et recevoir des pièces demande internet. Tes pièces, ton énergie et les jeux marchent hors ligne !')}</p>
+  <button type="button" class="gzB">${T('OK', 'OK')}</button>`;
+  inner.querySelector('.x').onclick = close; inner.querySelector('.gzB').onclick = close; box.classList.add('on');
+}
 function buy(p) {
+  if (!navigator.onLine) return needNet();
   window.open(p.url, '_blank', 'noopener');
   inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button><h3>🪙 ${p.coins} ${T('coins', 'pièces')}</h3>
   <p class="use">${T('Ko-fi has opened in a new tab. Pay there and remember the email you use.', 'Ko-fi s\'est ouvert dans un nouvel onglet. Paie là-bas et retiens l\'e-mail utilisé.')}</p>
@@ -125,6 +132,7 @@ function buy(p) {
 let sb = null;
 async function client() { if (!sb) { const { createClient } = await import('./supabase.js?v=2.119.2'); sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'ms_coins_auth' } }); } return sb; }
 function claimStart() {
+  if (!navigator.onLine) return needNet();
   const last = store.get('ms_coins_email') || '';
   inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button><h3>✅ ${T('Get my coins', 'Recevoir mes pièces')}</h3>
   <p class="use">${T('Type the email you used to pay on Ko-fi. We\'ll send a 6-digit code to it, so only you can collect the coins.', 'Écris l\'e-mail utilisé pour payer sur Ko-fi. On y envoie un code à 6 chiffres, pour que toi seul puisses récupérer les pièces.')}</p>
