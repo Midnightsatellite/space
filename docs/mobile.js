@@ -11,7 +11,7 @@ function build() {
   const $ = id => document.getElementById(id);
   const fr = () => SS.lang === 'fr';
   const T = {
-    explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], quests: ['Quests', 'Quêtes'], settings: ['Settings', 'Réglages'],
+    explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], quests: ['Quests', 'Quêtes'], learn: ['Learn', 'Apprendre'], settings: ['Settings', 'Réglages'],
     back: ['‹ Back', '‹ Retour'], show: ['Show on screen', 'Afficher'], time: ['Time', 'Temps'], about: ['About', 'À propos'],
     solar: ['Solar System', 'Système solaire'], flight: ['Spaceflight', 'Vols spatiaux'], deep: ['Stars & beyond', 'Étoiles et au-delà'],
     events: ['Sky events', 'Événements du ciel'], earth: ['On Earth', 'Sur Terre'], other: ['More', 'Plus'],
@@ -123,8 +123,11 @@ function build() {
     pane.append(h, g); };
   tiles(panes.watch, ['tourBtn', 'docBtn', 'doc2Btn', 'cineBtn'], 'watch');
   // ⭐ Game Zone Galaxy: its own section at the top of Play, so the games are easy to find
-  { const b = $('arcadeBtn'); if (b) { const h = document.createElement('h3'); h.id = 'gzHead'; const g = document.createElement('div'); g.className = 'grid'; for (const e of [$('gmBtn'), b]) if (e) { g.append(e); e.addEventListener('click', () => setTimeout(close, 50)); } panes.play.append(h, g); SS.arcade?.label?.(); } }
-  tiles(panes.play, ['todayBtn', 'launchBtn', 'stationsBtn', 'boardBtn', 'rocketsBtn', 'newsBtn', 'factBtn', 'quizBtn', 'cmpBtn', 'ageBtn', 'photoBtn', 'viewsBtn', 'questBtn', 'passBtn', 'shortBtn', 'postBtn', 'wxBtn'], 'play');
+  { const b = $('arcadeBtn'); if (b) { const h = document.createElement('h3'); h.id = 'gzHead'; const g = document.createElement('div'); g.className = 'grid'; for (const e of [$('gmBtn'), b]) if (e) { g.append(e); e.addEventListener('click', () => setTimeout(close, 50)); }
+    const q = document.createElement('button'); q.type = 'button'; q.id = 'questTile'; q.className = 'tile'; q.style.gridColumn = '1 / -1'; q.onclick = () => { close(); SS.quests?.open?.(); }; g.append(q);
+    const qLab = () => { const me = SS.quests?.me?.(); q.innerHTML = `🗺️ ${t('quests')}` + (me ? ` · ${String(me.avatar)} ${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}` : ''); }; qLab(); SS.questTileLabel = qLab;
+    panes.play.append(h, g); SS.arcade?.label?.(); } }
+  tiles(panes.play, ['todayBtn', 'launchBtn', 'stationsBtn', 'boardBtn', 'rocketsBtn', 'newsBtn', 'factBtn', 'quizBtn', 'cmpBtn', 'ageBtn', 'photoBtn', 'viewsBtn', 'passBtn', 'shortBtn', 'postBtn', 'wxBtn'], 'play');
 
   // Settings: time, then every switch, then app + credits
   { const p = panes.settings, ui = $('ui');
@@ -164,11 +167,11 @@ function build() {
 
   // ---------- tabs ----------
   let cur = null;
-  const TABS = [['explore', '🔭'], ['watch', '🎬'], ['play', '✨'], ['quests', '🗺️'], ['settings', '⚙️']];
+  const TABS = [['explore', '🔭'], ['watch', '🎬'], ['play', '🎮'], ['learn', '🧪'], ['settings', '⚙️']];
   function drawBar() { bar.innerHTML = ''; for (const [k, ic] of TABS) { const b = document.createElement('button'); b.type = 'button'; b.className = cur === k ? 'on' : '';
-      const me = k === 'quests' ? SS.quests?.me?.() : null; b.innerHTML = me ? `<span>${me.avatar}</span><em>${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}</em>` : `<span>${ic}</span>${t(k)}`; if (me) b.title = t(k); b.onclick = () => k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); bar.append(b); } }
+      const me = k === 'quests' ? SS.quests?.me?.() : null; b.innerHTML = me ? `<span>${me.avatar}</span><em>${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}</em>` : `<span>${ic}</span>${t(k)}`; if (me) b.title = t(k); b.onclick = () => k === 'learn' ? (location.href = 'explain.html' + (SS.lang === 'fr' ? '?lang=fr' : '')) : k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); bar.append(b); } }
   SS.redrawTabs = () => drawBar();
-  function relabel() { for (const h of sheet.querySelectorAll('h3[data-k]')) h.textContent = t(h.dataset.k); drawBar(); if (cur === 'explore') showSections(); }
+  function relabel() { for (const h of sheet.querySelectorAll('h3[data-k]')) h.textContent = t(h.dataset.k); SS.questTileLabel?.(); drawBar(); if (cur === 'explore') showSections(); }
   function open(k) { cur = k; for (const [n, p] of Object.entries(panes)) p.hidden = n !== k; if (k === 'explore') { showSections(); if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('search')?.focus(), 260); } sheet.classList.add('open'); sheet.scrollTop = 0; drawBar(); }
   function close() { cur = null; sheet.classList.remove('open'); drawBar(); }
   // closing by touching the 3D view

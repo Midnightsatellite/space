@@ -568,7 +568,8 @@ function updTrack() {
   if (!show) { track.style.display = 'none'; return; }
   const { w, q, f, i } = nextItem();
   let html;
-  if (i < 0 && f.size >= size(w)) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
+  if (i < 0 && f.size >= size(w)) { track.style.display = 'none'; return; }   // week done: nothing floats over the map; the quests stay in 🎮 Play
+  if (false) html = `<div class="r"><span class="tx">🏆 <b>${T('Week', 'Semaine')} ${w}</b> ${T('complete! A new quest opens on Monday.', 'terminée ! Nouvelle quête lundi.')}</span><span class="bt"><button type="button" data-a="list">🏅 ${T('Badges', 'Badges')}</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else if (i < 0) html = `<div class="r"><span class="tx">🔒 ${T(`You found the free treasures! ${size(w) - FREE_TRIES} more are waiting with Explorer Pro.`, `Tu as trouvé les trésors gratuits ! ${size(w) - FREE_TRIES} autres t'attendent avec Explorer Pro.`)}</span><span class="bt"><button type="button" class="y" data-a="kofi">☕ Pro</button>${who()}<button type="button" class="x" data-a="hide" aria-label="${T('Hide', 'Masquer')}">×</button></span></div>`;
   else {
     const key = q.items[i][0], clue = clueOf(q.items[i]), lvl = hintLvl(w, i);
