@@ -170,6 +170,14 @@ function codeStep(email) {
 // ---------- A coin chip to put anywhere ----------
 function chip() { const b = document.createElement('button'); b.type = 'button'; b.className = 'coinChip'; const upd = () => b.textContent = `🪙 ${get()}`; upd(); addEventListener('coins', upd); b.onclick = () => open(); return b; }
 
+
+// No iPhone "Copy / Look Up / Translate" menu or text selection while playing (long presses are part of the games)
+{ const s = document.createElement('style');
+  s.textContent = `#gz,#gzPlay,#gm,#battle,#coinShop,#gpJoin,#gz *,#gzPlay *,#gm *,#battle *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  #gz input,#gzPlay input,#gm input,#coinShop input{-webkit-user-select:text;user-select:text}`;
+  document.head.append(s);
+  document.addEventListener('contextmenu', e => { if (e.target.closest?.('#gz,#gzPlay,#gm,#battle')) e.preventDefault(); });
+  document.addEventListener('selectstart', e => { if (e.target.closest?.('#gzPlay,#gm,#battle') && !e.target.closest('input')) e.preventDefault(); }); }
 SS.coins = { get, add, spend, open, close, chip };
 
 // ---------- ⚡ Energy: free plays that refill ----------

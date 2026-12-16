@@ -930,6 +930,8 @@ GAMES.push((() => {
           const nx = dx / d, ny = dy / d, tm = p.m + q.m; p.x -= nx * o * q.m / tm; p.y -= ny * o * q.m / tm; q.x += nx * o * p.m / tm; q.y += ny * o * p.m / tm;
           const rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny; if (rv < 0) { const jv = -(1.1) * rv / (1 / p.m + 1 / q.m); p.vx -= jv * nx / p.m; p.vy -= jv * ny / p.m; q.vx += jv * nx / q.m; q.vy += jv * ny / q.m; }
         }
+        // keep everything inside the box after the pushes (a squeezed small planet could slip through the floor)
+        for (const b of B) { if (b.x - b.r < L0) b.x = L0 + b.r; if (b.x + b.r > R0) b.x = R0 - b.r; if (b.y + b.r > BOT) { b.y = BOT - b.r; if (b.vy > 0) b.vy = 0; } }
       }
       const danger = B.some(b => b.age > 1.2 && b.y - b.r < TOP && Math.abs(b.vy) < 120);
       dangerT = danger ? dangerT + dt : Math.max(0, dangerT - dt * 2);
