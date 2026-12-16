@@ -38,6 +38,16 @@ css.textContent = `
 #gz .gzGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 #gz .gzCard{position:relative;text-align:left;border-radius:16px;border:1px solid rgba(124,150,255,.35);background:linear-gradient(160deg,rgba(60,80,200,.35),rgba(20,26,80,.6));color:#fff;padding:12px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:4px;min-height:150px}
 #gz .gzCard:active{transform:scale(.98)}
+#gz .gzScroll{background-image:linear-gradient(rgba(95,211,176,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(95,211,176,.05) 1px,transparent 1px);background-size:28px 28px}
+#gz .gzCard{overflow:hidden;animation:gzGlow 3.2s ease-in-out infinite}
+#gz .gzCard:nth-child(2n){animation-delay:-.8s}#gz .gzCard:nth-child(3n){animation-delay:-1.6s}#gz .gzCard:nth-child(4n){animation-delay:-2.4s}
+@keyframes gzGlow{0%,100%{box-shadow:0 0 0 1px rgba(95,211,176,.15),0 0 0 rgba(95,211,176,0)}50%{box-shadow:0 0 0 1px rgba(95,211,176,.55),0 0 18px rgba(95,211,176,.28)}}
+#gz .gzCard::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);animation:gzSweep 5s ease-in-out infinite;pointer-events:none}
+#gz .gzCard:nth-child(2n)::after{animation-delay:-1.3s}#gz .gzCard:nth-child(3n)::after{animation-delay:-2.6s}
+@keyframes gzSweep{0%,60%{left:-60%}100%{left:130%}}
+#gz .gzCard .e{display:inline-block;animation:gzBob 2.6s ease-in-out infinite}#gz .gzCard:nth-child(2n) .e{animation-delay:-1.3s}
+@keyframes gzBob{50%{transform:translateY(-4px) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){#gz .gzCard,#gz .gzCard::after,#gz .gzCard .e{animation:none}}
 #gz .gzCard .e{font-size:34px;line-height:1}
 #gz .gzCard b{font-size:16px}
 #gz .gzCard p{margin:0;font-size:12.5px;color:#c9d0f5;line-height:1.35;flex:1}

@@ -79,7 +79,14 @@ css.textContent = `
 #gpJoin .nm{font:800 22px 'Space Grotesk',sans-serif;color:#7cf7ff;margin:6px 0 4px;min-height:1.3em}
 #gpJoin .gzB{font:700 15px 'Space Grotesk',system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:0;background:#ffd66b;color:#1a1530;cursor:pointer;margin:4px}#gpJoin .gzB.ghost{background:rgba(255,255,255,.12);color:#fff}
 .gpBanner{grid-column:1/-1;display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;margin:0 0 12px;background:radial-gradient(ellipse at 10% 0%,rgba(138,92,255,.55),rgba(20,26,80,.9) 70%);border:1px solid rgba(181,140,255,.6);color:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%}
-.gpBanner .e{font-size:34px}.gpBanner b{display:block;font-size:16px}.gpBanner small{color:#c9d0f5;font-size:12.5px}
+.gpBanner .e{font-size:34px}
+.gpBanner{position:relative;overflow:hidden;border-color:rgba(95,211,176,.6)!important;box-shadow:0 0 18px rgba(95,211,176,.18)}
+.gpBanner .lv{position:absolute;top:8px;right:10px;display:flex;align-items:center;gap:4px;background:#e8604c;color:#fff;font:800 10px 'Space Grotesk',sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px}
+.gpBanner .lv i{width:6px;height:6px;border-radius:50%;background:#fff;animation:gpLv 1.2s ease-in-out infinite}@keyframes gpLv{50%{opacity:.2}}
+.gpTrack{display:flex;align-items:center;gap:6px;margin-top:6px;font:700 11px ui-monospace,Menlo,monospace;color:#bff5e4}
+.gpTrack .bar{position:relative;flex:1;height:8px;border-radius:999px;background:rgba(95,211,176,.12);overflow:hidden}
+.gpTrack .bar b{position:absolute;inset:0 auto 0 0;border-radius:999px;background:repeating-linear-gradient(90deg,#5fd3b0 0 6px,transparent 6px 11px);background-size:22px 100%;animation:gpDots 1s linear infinite}
+@keyframes gpDots{to{background-position:22px 0}}.gpBanner b{display:block;font-size:16px}.gpBanner small{color:#c9d0f5;font-size:12.5px}
 `;
 document.head.append(css);
 
@@ -104,10 +111,12 @@ function join() {
   draw(); box.classList.add('on');
 }
 const viewUrl = () => `players.html${fr() ? '?lang=fr' : ''}`;
+const track = () => { const asc = [...RIVALS].sort((a, b) => a.p - b.p), i = asc.findIndex(r => r.p >= getP()); if (i < 0) return ''; const from = i ? asc[i - 1].p : 0, r = asc[i], pc = Math.max(4, Math.min(100, (getP() - from) / (r.p - from) * 100));
+  return `<span class="gpTrack">⭐<span class="bar"><b style="width:${pc.toFixed(0)}%"></b></span>🤖 ${fr() ? r.fr : r.en}</span>`; };
 const nextRival = () => { const r = [...RIVALS].reverse().find(r => r.p >= getP()); return r ? ` · ${T('next', 'prochain')}: 🤖 ${fr() ? r.fr : r.en} (${r.p - getP() + 1} ${T('to go', 'à faire')})` : ` · ${T('all rivals beaten! 🏆', 'tous les rivaux battus ! 🏆')}`; };
 function banner() {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'gpBanner';
-  const upd = () => { b.innerHTML = me ? `<span class="e">${me.k === 'ship' ? '🚀' : '⭐'}</span><span><b>${myName()}</b><small>${getP()} ${T('points this month', 'points ce mois-ci')}${nextRival()} · ${T('Tap to see the galaxy', 'Touche pour voir la galaxie')}</small></span>`
+  const upd = () => { b.innerHTML = me ? `<span class="e">${me.k === 'ship' ? '🚀' : '⭐'}</span><span><b>${myName()}</b><small>${getP()} ${T('points this month', 'points ce mois-ci')}${nextRival()} · ${T('Tap to see the galaxy', 'Touche pour voir la galaxie')}</small>${track()}</span><span class="lv"><i></i>LIVE</span>`
     : `<span class="e">🌌</span><span><b>${T('Players\' Galaxy: become a star!', 'Galaxie des joueurs : deviens une étoile !')}</b><small>${T('Join with a space name. Your points make you shine. New galaxy every month.', 'Rejoins-la avec un nom de l\'espace. Tes points te font briller. Une nouvelle galaxie chaque mois.')}</small></span>`; };
   upd(); addEventListener('gpoints', upd);
   b.onclick = () => me ? open(viewUrl(), '_blank', 'noopener') : join();

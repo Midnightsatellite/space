@@ -53,7 +53,7 @@ body:has(#card.on) #cap,body:has(#board.on) #cap{display:none}
 // Players' Galaxy viewer: every player is a ⭐ star (grown-ups) or a 🚀 spaceship (kids); size and brightness come from this month's points.
 const lang = new URLSearchParams(location.search).get('lang') || (/\/explorateur/.test(document.referrer) ? 'fr' : null) || (() => { try { return localStorage.getItem('ss_lang'); } catch { return null; } })() || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
 window.SS = window.SS || { lang };
-const { ADJ, NOUN, nameOf, RIVALS } = await import('./stars.js?v=4');
+const { ADJ, NOUN, nameOf, RIVALS } = await import('./stars.js?v=5');
 const fr = lang === 'fr', T = (e, f) => fr ? f : e;
 document.documentElement.lang = lang;
 const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co', KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';
