@@ -135,7 +135,7 @@ function endCard(me) {
 }
 
 function levelCard() {
-  const first = L >= LV(); if (first) { store.set('ms_lv_battle', String(L + 1)); SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !')); }
+  const first = L >= LV(); if (first) { store.set('ms_lv_battle', String(L + 1)); SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !')); } SS.pg?.add(first ? 15 + L * 3 : 3);
   ov.classList.add('on');
   card.innerHTML = `<h4>🎉 ${T('Level', 'Niveau')} ${L} ${T('complete!', 'réussi !')}</h4><p>⭐ ${score} · ${'❤️'.repeat(Math.max(0, lives))}</p><button type="button" data-a="next">▶ ${T('Level', 'Niveau')} ${L + 1}</button>`;
   card.querySelector('[data-a=next]').onclick = () => { reset(); human = true; };

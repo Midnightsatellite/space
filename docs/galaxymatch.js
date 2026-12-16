@@ -100,7 +100,7 @@ const galCard = (g, lock) => `<div class="gcard ${lock ? 'lock' : ''}" style="ba
 function daily() {
   const d = today(); if (save.day === d) return false;
   save.streak = save.day === yesterday() ? save.streak + 1 : 1; save.day = d;
-  const big = save.streak % 7 === 0; save.boost.rocket += big ? 3 : 1; save.boost.shuffle += big ? 2 : 1; persist(); SS.coins?.add(big ? 10 : 3);
+  const big = save.streak % 7 === 0; save.boost.rocket += big ? 3 : 1; save.boost.shuffle += big ? 2 : 1; persist(); SS.coins?.add(big ? 10 : 3); SS.pg?.add(5);
   const g = GALAXIES[(new Date().getDate()) % GALAXIES.length];
   const bs = say(`🔥 ${T('Day', 'Jour')} ${save.streak}!`, `<p>${big ? T('A whole week! Big reward:', 'Une semaine entière ! Grosse récompense :') : T('Welcome back, explorer! Your daily reward:', 'Content de te revoir, explorateur ! Ta récompense du jour :')}</p><div class="big">🚀×${big ? 3 : 1} 🌀×${big ? 2 : 1} 🪙×${big ? 10 : 3}</div><p>${T('Come back tomorrow to keep your streak going!', 'Reviens demain pour garder ta série !')}</p><p style="font-size:13px">🌌 ${T('Fact of the day', 'Info du jour')}: ${T(g[6], g[7])}</p>`, [[T('Let\'s play!', 'On joue !')]]);
   bs[0].onclick = () => { unsay(); renderMap(); };
@@ -243,6 +243,7 @@ function finish(win) {
   if (isDaily) { if (save.daily !== today()) { save.daily = today(); save.boost.rocket += 2; extra = `<p>🎁 ${T('Star of the day done: +2 🚀', 'Étoile du jour réussie : +2 🚀')}</p>`; } }
   else {
     if (!save.stars[level]) SS.coins?.add(1);
+    SS.pg?.add(save.stars[level] ? 3 : 10 + star * 10);
     save.stars[level] = Math.max(save.stars[level] || 0, star); save.best[level] = Math.max(save.best[level] || 0, score);
     if (level === save.lvl && save.lvl < MAXL) save.lvl++;
     if (level % PER === 0) { const gi = galOf(level); if (!save.cards.includes(gi)) { save.cards.push(gi); save.boost.rocket += 2; save.boost.shuffle += 1; SS.coins?.add(5); extra = `<p>🎉 ${T('New galaxy card! +2 🚀 +1 🌀 +5 🪙', 'Nouvelle carte galaxie ! +2 🚀 +1 🌀 +5 🪙')}</p>${galCard(GALAXIES[gi])}`; } }

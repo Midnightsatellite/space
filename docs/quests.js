@@ -631,7 +631,7 @@ setInterval(updTrack, 700);
 tr.addEventListener('click', () => {
   if (!hunt) return;
   const { w, i, key } = hunt, q = quest(w);
-  found(w).add(i); saveCache(); pushWeek(w); SS.coins?.add(2, T('treasure found!', 'trésor trouvé !'));
+  found(w).add(i); saveCache(); pushWeek(w); SS.coins?.add(2, T('treasure found!', 'trésor trouvé !')); SS.pg?.add(20);
   const tb = tr.getBoundingClientRect(); burst(tb.left + tb.width / 2, tb.top + tb.height / 2, q.icon);
   hunt = null; tr.style.display = hot.style.display = arrow.style.display = 'none';
   const n = found(w).size, all = total();

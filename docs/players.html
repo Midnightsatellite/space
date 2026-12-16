@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Players' Galaxy · Space Explorer</title>
+<meta name="description" content="Every Space Explorer player becomes a star or a spaceship. The more points this month, the bigger and brighter they shine.">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#03040d;color:#fff;font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;display:flex;flex-direction:column;gap:8px;pointer-events:none;background:linear-gradient(#03040dee,#03040d00)}
+.top>*{pointer-events:auto}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{margin:0;font-size:20px;color:#ffe08a;flex:1;min-width:180px}
+h1 small{display:block;font-size:12px;color:#c9d0f5;font-weight:500;margin-top:2px}
+.b{font:700 13px 'Space Grotesk',sans-serif;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(20,26,80,.75);color:#fff;padding:8px 12px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b.on{background:#ffd66b;color:#1a1530;border-color:#ffd66b}
+.b.play{background:linear-gradient(120deg,#8a5cff,#3a7bd5);border:0}
+.mo{font:800 14px 'Space Grotesk',sans-serif;min-width:120px;text-align:center}
+#card{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,360px);border-radius:18px;padding:14px 16px;background:rgba(14,18,60,.94);border:1px solid rgba(181,140,255,.6);display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#card.on{display:block}
+#card b{font-size:19px;color:#7cf7ff}#card p{margin:4px 0 0;color:#c9d0f5;font-size:14px}#card .x{position:absolute;top:8px;right:10px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
+#board{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));width:min(260px,44vw);max-height:46vh;overflow:auto;border-radius:16px;padding:10px 12px;background:rgba(14,18,60,.8);border:1px solid rgba(255,255,255,.15);font-size:13px}
+#board h3{margin:0 0 6px;font-size:14px;color:#ffe08a}#board ol{margin:0;padding:0 0 0 20px}#board li{margin:3px 0;cursor:pointer}#board li span{color:#aab3e0}
+#empty{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(90vw,380px);display:none;background:rgba(14,18,60,.85);border-radius:18px;padding:18px;border:1px solid rgba(255,214,107,.4)}
+#empty.on{display:block}#empty p{color:#c9d0f5;line-height:1.45}
+@media (max-width:640px){#board{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Players' Galaxy"></canvas>
+<div class="top">
+  <div class="row"><h1 id="t"></h1><a class="b play" id="playBtn" href="./?open=games"></a></div>
+  <div class="row"><button class="b" id="prev" aria-label="Previous month">◀</button><span class="mo" id="mo"></span><button class="b" id="next" aria-label="Next month">▶</button>
+    <button class="b on" data-f="all" id="fAll"></button><button class="b" data-f="star" id="fStar"></button><button class="b" data-f="ship" id="fShip"></button><button class="b" id="findMe" style="display:none"></button></div>
+</div>
+<div id="board"><h3 id="bt"></h3><ol id="bl"></ol></div>
+<div id="card"><button class="x" aria-label="Close">✕</button><div id="cardIn"></div></div>
+<div id="empty"><div style="font-size:42px">🌌</div><p id="emptyTx"></p><a class="b play" href="./?open=games" id="emptyBtn"></a></div>
+<script type="module">
+// Players' Galaxy viewer: every player is a ⭐ star (grown-ups) or a 🚀 spaceship (kids); size and brightness come from this month's points.
+const lang = new URLSearchParams(location.search).get('lang') || (/\/explorateur/.test(document.referrer) ? 'fr' : null) || (() => { try { return localStorage.getItem('ss_lang'); } catch { return null; } })() || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
+window.SS = window.SS || { lang };
+const { ADJ, NOUN, nameOf } = await import('./stars.js?v=1');
+const fr = lang === 'fr', T = (e, f) => fr ? f : e;
+document.documentElement.lang = lang;
+const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co', KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';
+const $ = id => document.getElementById(id);
+let me = null; try { me = JSON.parse(localStorage.getItem('ms_gp_me') || 'null'); } catch { }
+
+// ---------- texts ----------
+$('t').innerHTML = `🌌 ${T('Players\' Galaxy', 'Galaxie des joueurs')}<small>${T('⭐ grown-ups · 🚀 kids · more points = bigger and brighter', '⭐ adultes · 🚀 enfants · plus de points = plus gros et plus brillant')}</small>`;
+$('playBtn').textContent = T('🎮 Play to shine', '🎮 Joue pour briller'); $('playBtn').href = `./?open=games${fr ? '&lang=fr' : ''}`;
+$('emptyBtn').textContent = T('🎮 Go to the Game Zone', '🎮 Aller à la zone de jeux'); $('emptyBtn').href = $('playBtn').href;
+$('fAll').textContent = T('All', 'Tous'); $('fStar').textContent = T('⭐ Stars', '⭐ Étoiles'); $('fShip').textContent = T('🚀 Spaceships', '🚀 Vaisseaux');
+$('findMe').textContent = T('📍 Find me', '📍 Me trouver'); $('bt').textContent = T('🏆 Brightest this month', '🏆 Les plus brillants du mois');
+document.title = `${T('Players\' Galaxy', 'Galaxie des joueurs')} · Space Explorer`;
+
+// ---------- months ----------
+const now = new Date(); let mOff = 0;
+const mKey = o => { const d = new Date(now.getFullYear(), now.getMonth() - o, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+const mName = o => new Date(now.getFullYear(), now.getMonth() - o, 1).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' });
+
+// ---------- tiers ----------
+const tier = p => p >= 1000 ? 5 : p >= 400 ? 4 : p >= 150 ? 3 : p >= 50 ? 2 : 1;
+const STAR = [null, ['Red dwarf', 'Naine rouge', '#ff7a5a'], ['Orange star', 'Étoile orange', '#ffb15a'], ['Yellow star', 'Étoile jaune', '#ffe08a'], ['White star', 'Étoile blanche', '#f3f6ff'], ['Blue giant', 'Géante bleue', '#9cc8ff']];
+const SHIP = [null, ['Little probe', 'Petite sonde', '#c9d0f5'], ['Shuttle', 'Navette', '#ffe08a'], ['Rocket', 'Fusée', '#ff9a5a'], ['Starship', 'Vaisseau étoile', '#7cf7ff'], ['Mothership', 'Vaisseau mère', '#b58cff']];
+
+// ---------- data ----------
+let players = [], filter = 'all';
+const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+async function load() {
+  $('mo').textContent = mName(mOff); $('next').disabled = mOff === 0; $('card').classList.remove('on');
+  let rows = [];
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/galaxy_public?month=eq.${mKey(mOff)}&select=id,adj,noun,num,kind,points&order=points.desc&limit=600`, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } });
+    if (r.ok) rows = await r.json();
+  } catch { }
+  // you, even before the galaxy is set up or your points are sent
+  let myH = '';
+  if (me) { try { myH = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(me.id)))].map(b => b.toString(16).padStart(2, '0')).join(''); } catch { } }
+  if (me && mOff === 0) { const mine = rows.find(x => x.id === myH), p = +localStorage.getItem('ms_gp_' + mKey(0)) || 0; if (!mine && p > 0) rows.push({ id: myH || 'me', adj: me.a, noun: me.n, num: me.num, kind: me.k, points: p }); }
+  rows.sort((a, b) => b.points - a.points);
+  players = rows.map((x, i) => {
+    const h = hash(x.id), t = tier(x.points), ship = x.kind === 'ship';
+    const arm = Math.floor(h * 2), rr = .1 + .82 * Math.sqrt((i + .5) / Math.max(rows.length, 30)), ang = arm * Math.PI + rr * 5.2 + (hash(x.id + 'j') - .5) * .5;
+    return { ...x, name: nameOf(x.adj, x.noun, x.num, fr), t, ship, rank: i + 1, r: rr * (ship ? 1.05 : 1), a: ang, sp: ship ? .06 + hash(x.id + 's') * .08 : 0, tw: h * 6.28, me: !!me && (x.id === myH || x.id === 'me') };
+  });
+  $('empty').classList.toggle('on', !players.length);
+  $('emptyTx').innerHTML = mOff === 0 ? T('No stars yet this month. Play in the Game Zone, join the galaxy with your space name, and be the first to shine!', 'Pas encore d\'étoiles ce mois-ci. Joue dans la zone de jeux, rejoins la galaxie avec ton nom de l\'espace, et sois le premier à briller !') : T('Nobody shone that month.', 'Personne n\'a brillé ce mois-là.');
+  $('findMe').style.display = players.some(p => p.me) ? '' : 'none';
+  board();
+}
+function shown() { return players.filter(p => filter === 'all' || (filter === 'ship' ? p.ship : !p.ship)); }
+function board() { $('bl').innerHTML = shown().slice(0, 20).map(p => `<li data-id="${p.id}">${p.ship ? '🚀' : '⭐'} ${p.name}${p.me ? ' 📍' : ''} <span>${p.points}</span></li>`).join(''); $('bl').querySelectorAll('li').forEach(li => li.onclick = () => focusOn(players.find(p => p.id === li.dataset.id))); }
+
+// ---------- the galaxy ----------
+const cv = $('c'), ctx = cv.getContext('2d'); let W, H, D, R, cam = { x: 0, y: 0, z: 1 }, dust, t0 = performance.now();
+function size() { D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; R = Math.min(W, H) * .46; makeDust(); }
+function makeDust() {
+  const s = Math.ceil(R * 2.4); dust = document.createElement('canvas'); dust.width = dust.height = s; const g = dust.getContext('2d'), c = s / 2;
+  const core = g.createRadialGradient(c, c, 0, c, c, R * .35); core.addColorStop(0, 'rgba(255,230,180,.55)'); core.addColorStop(1, 'rgba(255,200,140,0)'); g.fillStyle = core; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 9000; i++) { const arm = i % 2, rr = Math.pow(Math.random(), .7), a = arm * Math.PI + rr * 5.2 + (Math.random() - .5) * (.9 - rr * .4), x = c + Math.cos(a) * rr * R, y = c + Math.sin(a) * rr * R * .92;
+    g.fillStyle = `hsla(${Math.random() < .5 ? 220 + Math.random() * 60 : 30 + Math.random() * 20},80%,${70 + Math.random() * 25}%,${.08 + Math.random() * .25})`; g.fillRect(x, y, Math.random() * 1.8 + .4, Math.random() * 1.8 + .4); }
+}
+function pos(p, time) { const a = p.a + (p.ship ? time * p.sp : time * .004); return [Math.cos(a) * p.r * R, Math.sin(a) * p.r * R * .92]; }
+function draw(now) {
+  const time = (now - t0) / 1000; ctx.setTransform(D, 0, 0, D, 0, 0); ctx.fillStyle = '#03040d'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W / 2 + cam.x, H / 2 + cam.y); ctx.scale(cam.z, cam.z);
+  ctx.save(); ctx.rotate(time * .004); ctx.drawImage(dust, -dust.width / 2, -dust.height / 2); ctx.restore();
+  const list = shown();
+  for (const p of list) {
+    const [x, y] = pos(p, time), tw = .75 + .25 * Math.sin(time * 2 + p.tw);
+    if (p.ship) {
+      const ang = p.a + time * p.sp + Math.PI / 2, s = 3 + p.t * 1.6, col = SHIP[p.t][2];
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      ctx.strokeStyle = col + '55'; ctx.lineWidth = s * .6; ctx.beginPath(); ctx.moveTo(0, s); ctx.lineTo(0, s * (3 + p.t)); ctx.stroke();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, -s * 1.4); ctx.lineTo(s * .8, s); ctx.lineTo(-s * .8, s); ctx.closePath(); ctx.fill(); ctx.restore();
+    } else {
+      const s = 1.2 + p.t * 1.5, col = STAR[p.t][2], g = ctx.createRadialGradient(x, y, 0, x, y, s * (3 + p.t) * tw);
+      g.addColorStop(0, col); g.addColorStop(.25, col + 'aa'); g.addColorStop(1, col + '00'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s * (3 + p.t) * tw, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, s * .6, 0, 7); ctx.fill();
+      if (p.t >= 4) { ctx.strokeStyle = col + '88'; ctx.lineWidth = 1 / cam.z; ctx.beginPath(); ctx.moveTo(x - s * 6, y); ctx.lineTo(x + s * 6, y); ctx.moveTo(x, y - s * 6); ctx.lineTo(x, y + s * 6); ctx.stroke(); }
+    }
+    if (p.me) { ctx.strokeStyle = '#7dffa0'; ctx.lineWidth = 2 / cam.z; ctx.beginPath(); ctx.arc(x, y, 14 / cam.z + 4, 0, 7); ctx.stroke(); }
+    if (p.rank <= 8 || p.me || cam.z > 2.2) { ctx.font = `700 ${12 / cam.z}px 'Space Grotesk',sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = p.me ? '#7dffa0' : '#e6ebff'; ctx.fillText(p.name, x, y - 12 / cam.z - 6); }
+  }
+  ctx.restore();
+  requestAnimationFrame(draw);
+}
+// ---------- move around: drag, wheel, pinch, tap ----------
+const ptrs = new Map(); let pinch = 0, moved = 0;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+cv.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; const [px, py] = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = d; moved = 9; }
+  else { cam.x += e.clientX - px; cam.y += e.clientY - py; moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py); } });
+cv.addEventListener('pointerup', e => { ptrs.delete(e.pointerId); pinch = 0; if (moved < 6) tap(e.clientX, e.clientY); });
+cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
+function zoom(f, mx, my) { const z = Math.max(.6, Math.min(8, cam.z * f)); f = z / cam.z; cam.x = (cam.x - (mx - W / 2)) * f + (mx - W / 2); cam.y = (cam.y - (my - H / 2)) * f + (my - H / 2); cam.z = z; }
+function tap(mx, my) { const time = (performance.now() - t0) / 1000; let best = null, bd = 28; for (const p of shown()) { const [x, y] = pos(p, time), sx = W / 2 + cam.x + x * cam.z, sy = H / 2 + cam.y + y * cam.z, d = Math.hypot(sx - mx, sy - my); if (d < bd) { bd = d; best = p; } } if (best) show(best); else $('card').classList.remove('on'); }
+function show(p) { const k = p.ship ? SHIP[p.t] : STAR[p.t]; $('cardIn').innerHTML = `<b>${p.ship ? '🚀' : '⭐'} ${p.name}${p.me ? ' 📍' : ''}</b><p>${T(k[0], k[1])} · ${p.points} ${T('points', 'points')} · #${p.rank}</p><p>${p.ship ? T('A kid explorer\'s spaceship', 'Le vaisseau d\'un jeune explorateur') : T('A grown-up explorer\'s star', 'L\'étoile d\'un explorateur adulte')}</p>`; $('card').classList.add('on'); }
+function focusOn(p) { if (!p) return; const [x, y] = pos(p, (performance.now() - t0) / 1000); cam.z = 3; cam.x = -x * cam.z; cam.y = -y * cam.z; show(p); }
+$('card').querySelector('.x').onclick = () => $('card').classList.remove('on');
+$('findMe').onclick = () => focusOn(players.find(p => p.me));
+$('prev').onclick = () => { if (mOff < 11) { mOff++; load(); } }; $('next').onclick = () => { if (mOff > 0) { mOff--; load(); } };
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); board(); });
+addEventListener('resize', size); size(); requestAnimationFrame(draw); load();
+</script>
+</body>
+</html>

@@ -113,3 +113,56 @@ from "Coming soon" to the prices.
 - Free Supabase projects pause after a week with no activity: if purchases stop arriving, open Supabase and press *Restore*.
 - Coins are kept on the device. A grown-up login (optional, kids still play without it) can later keep coins and scores on any device.
 - A grown-up check (a times-table question) appears before the Ko-fi page opens.
+
+
+## 6. Supabase: the Players' Galaxy (2 minutes)
+
+Every player who joins becomes a ⭐ star (grown-ups) or a 🚀 spaceship (kids) on the page **players.html**.
+Only a space name made of two word numbers (e.g. "Brave Comet 42") and the month's points are stored. No emails, no real names, nothing typed by the player.
+
+In Supabase, open **SQL Editor → New query**, paste this, press **Run**:
+
+```sql
+create table if not exists galaxy_players (
+  id uuid not null,
+  month text not null,
+  adj smallint not null check (adj between 0 and 31),
+  noun smallint not null check (noun between 0 and 31),
+  num smallint not null check (num between 1 and 99),
+  kind text not null check (kind in ('star','ship')),
+  points int not null default 0 check (points between 0 and 20000),
+  updated_at timestamptz not null default now(),
+  primary key (id, month)
+);
+alter table galaxy_players enable row level security;
+revoke all on galaxy_players from anon, authenticated;
+
+-- the public list: the private id is replaced by a scrambled one, so nobody can take over someone's star
+create or replace view galaxy_public as
+  select encode(sha256(id::text::bytea), 'hex') as id, month, adj, noun, num, kind, points
+  from galaxy_players;
+grant select on galaxy_public to anon, authenticated;
+
+-- the only way to add or update a star: this month only, points can only go up, and not too fast
+create or replace function galaxy_submit(p_id uuid, p_month text, p_adj int, p_noun int, p_num int, p_kind text, p_points int)
+returns void language plpgsql security definer set search_path = public as $$
+declare old galaxy_players;
+begin
+  if p_month <> to_char(now() at time zone 'utc', 'YYYY-MM') then return; end if;
+  select * into old from galaxy_players where id = p_id and month = p_month;
+  if found then
+    if now() - old.updated_at < interval '3 seconds' then return; end if;
+    update galaxy_players set adj = p_adj, noun = p_noun, num = p_num, kind = p_kind,
+      points = greatest(old.points, least(p_points, old.points + 1500, 20000)), updated_at = now()
+      where id = p_id and month = p_month;
+  else
+    insert into galaxy_players (id, month, adj, noun, num, kind, points)
+      values (p_id, p_month, p_adj, p_noun, p_num, p_kind, least(greatest(p_points, 0), 1500));
+  end if;
+end $$;
+revoke all on function galaxy_submit from public;
+grant execute on function galaxy_submit to anon, authenticated;
+```
+
+That's it: players.html starts showing stars as soon as people join. Until then it shows an empty galaxy with a "be the first" message (never fake players).
+To remove a rude or broken entry: **Table editor → galaxy_players → delete the row**.

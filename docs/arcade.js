@@ -225,7 +225,8 @@ function closeLoop() { running = false; cancelAnimationFrame(raf); cur?.stop?.()
 function gameOver(score, line = '') {
   closeLoop(); score = Math.max(0, Math.round(score));
   const g = cur, top = getTop(g.id), qualifies = score > 0 && (top.length < 5 || score > top[top.length - 1].s);
-  if (top.length && score > top[0].s && !g.noNames) SS.coins?.add(1, T('new record!', 'nouveau record !'));
+  if (top.length && score > top[0].s && !g.noNames) { SS.coins?.add(1, T('new record!', 'nouveau record !')); SS.pg?.add(5); }
+  if (g.id === 'merge') SS.pg?.add(Math.min(40, Math.round(score / 25)));
   const beat = chal && score > chal.beat ? `<div class="chal">🎉 ${T('You beat', 'Tu as battu')} ${chal.by ? esc(chal.by) : T('your friend', 'ton ami')}!</div>` : '';
   const board = (me, list) => list.length ? `<b>${T('🏆 Top pilots', '🏆 Meilleurs pilotes')}</b><ol>${list.map((r, i) => `<li${i === me ? ' class="me"' : ''}><span>${i + 1}. ${esc(r.n)}</span><span>⭐ ${r.s}</span></li>`).join('')}</ol>` : '';
   const end = me => {
@@ -249,6 +250,7 @@ function gameOver(score, line = '') {
 function levelWin(score, line = '') {
   closeLoop(); const g = cur, L = g.L || 1, first = L >= lvOf(g);
   if (first) { store.set('ms_lv_' + g.id, String(L + 1)); SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !')); }
+  SS.pg?.add(first ? 10 + Math.min(50, L * 2) : 3);
   const bs = say(`🎉 ${T('Level', 'Niveau')} ${L} ${T('complete!', 'réussi !')}`, `${line}${line ? '<br>' : ''}⭐ ${Math.round(score)}`, [[`▶ ${T('Level', 'Niveau')} ${L + 1}`], [T('📣 Challenge a friend', '📣 Défier un ami'), 'blue'], [T('🎮 Game Zone', '🎮 Zone de jeux'), 'ghost']]);
   bs[0].onclick = () => openGame(g); bs[1].onclick = () => challenge(g, Math.round(score)); bs[2].onclick = () => showHub();
 }
@@ -853,7 +855,7 @@ GAMES.push((() => {
     win(a) {
       const first = L >= getL(); if (first) store.set(lvlKey, String(L + 1));
       for (let k = 0; k < 26; k++) { const f = document.createElement('span'); f.className = 'srtFall'; f.textContent = pick(['🪐', '🌍', '☀️', '⭐', '🌙', '✨', '🔴']); f.style.left = Math.random() * 100 + 'vw'; f.style.animationDelay = Math.random() * .6 + 's'; document.body.append(f); setTimeout(() => f.remove(), 2600); }
-      if (first) SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !'));
+      if (first) SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !')); SS.pg?.add(first ? 10 + Math.min(50, L * 2) : 3);
       setTimeout(() => { const bs = say(`🎉 ${T('Level', 'Niveau')} ${L}!`, T(`Sorted in ${moves} moves.`, `Rangé en ${moves} coups.`), [[T('Next level ▶', 'Niveau suivant ▶')], [T('🎮 Game Zone', '🎮 Zone de jeux'), 'ghost']]); bs[0].onclick = () => { pMsg.classList.remove('on'); this.level(a, L + 1); }; bs[1].onclick = () => showHub(); }, 350);
     },
   };
@@ -1034,9 +1036,10 @@ const KEEP = ['merge', 'sort', 'word', 'battle', 'blocks', 'cards', 'brain'];   
 const ALL = [...OLD, ...GAMES].filter(g => KEEP.includes(g.id)).sort((a, b) => KEEP.indexOf(a.id) - KEEP.indexOf(b.id));
 const NEW = new Set(['merge', 'sort', 'word']);
 const HUB = document.createElement('div'); HUB.id = 'gz'; HUB.setAttribute('role', 'dialog'); HUB.setAttribute('aria-modal', 'true');
-HUB.innerHTML = `<div class="gzTop"><h3></h3><span class="chipSlot"></span><button type="button" data-a="close">✕</button></div><div class="gzScroll"><p class="gzIntro"></p><div class="chips"></div><div class="gzGrid"></div></div>`;
+HUB.innerHTML = `<div class="gzTop"><h3></h3><span class="chipSlot"></span><button type="button" data-a="close">✕</button></div><div class="gzScroll"><p class="gzIntro"></p><div class="gpSlot"></div><div class="chips"></div><div class="gzGrid"></div></div>`;
 document.body.append(HUB);
 if (SS.coins) HUB.querySelector('.chipSlot').append(SS.coins.chip());
+if (SS.pg) HUB.querySelector('.gpSlot').append(SS.pg.banner());
 let filter = 'all';
 const AGE = { kids: ['🧒', 'Kids', 'Enfants', 'k'], all: ['🌍', 'All ages', 'Tous âges', ''], adult: ['🧑', 'Teens & adults', 'Ados & adultes', 'a'] };
 function renderHub() {
