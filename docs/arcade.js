@@ -27,6 +27,9 @@ css.textContent = `
 .gzTop h3{margin:0;flex:1;font-size:18px;color:#ffe08a}
 .gzTop .sc{font-size:13px;color:#ffe08a;text-align:right}
 .gzTop button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:18px;cursor:pointer}
+.gzTop h3{min-width:0;font-size:clamp(15px,4.4vw,18px)!important;line-height:1.15}
+.gzTop .chipSlot{display:flex;gap:6px;flex:none}
+.gzTop .chipSlot button.coinChip{width:auto;height:34px;border-radius:999px;padding:0 10px;font:800 14px 'Space Grotesk',sans-serif;display:inline-flex;align-items:center;gap:4px}
 #gz .gzScroll{flex:1;overflow:auto;padding:0 14px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 #gz .gzIntro{margin:2px 0 12px;color:#c9d0f5;font-size:14px;line-height:1.4}
 #gz .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
@@ -1055,7 +1058,12 @@ function renderHub() {
   HUB.querySelector('h3').textContent = T('⭐ Game Zone Galaxy', '⭐ Zone de jeux Galaxie');
   HUB.querySelector('[data-a=close]').setAttribute('aria-label', T('Close', 'Fermer'));
   HUB.querySelector('.gzIntro').innerHTML = T(`${ALL.length} free space games. 📴 They all work offline. Beat your best score, then 📣 challenge a friend with a link!`, `${ALL.length} jeux spatiaux gratuits. 📴 Ils marchent tous sans internet. Bats ton record, puis 📣 défie un ami avec un lien !`);
-  const chips = [['all', T('All', 'Tous')], ['kids', T('🧒 Kids', '🧒 Enfants')], ['adult', T('🧑 Teens & adults', '🧑 Ados & adultes')], ['two', T('👥 2 players', '👥 2 joueurs')]];
+  // only show filters that change the list (today every game is for all ages and 1 player, so none show)
+  const fl = k => ALL.filter(g => k === 'all' || (k === 'two' ? g.players === 2 : k === 'kids' ? (g.age === 'kids' || g.age === 'all') : (g.age === 'adult' || g.age === 'all')));
+  const chips = [['all', T('All', 'Tous')], ['kids', T('🧒 Kids', '🧒 Enfants')], ['adult', T('🧑 Teens & adults', '🧑 Ados & adultes')], ['two', T('👥 2 players', '👥 2 joueurs')]]
+    .filter(([k]) => k === 'all' || (fl(k).length && fl(k).length < ALL.length));
+  if (chips.length < 2) filter = 'all';
+  HUB.querySelector('.chips').style.display = chips.length < 2 ? 'none' : '';
   HUB.querySelector('.chips').innerHTML = chips.map(([k, l]) => `<button type="button" data-f="${k}" class="${k === filter ? 'on' : ''}">${l}</button>`).join('');
   HUB.querySelectorAll('.chips button').forEach(b => b.onclick = () => { filter = b.dataset.f; renderHub(); });
   const list = ALL.filter(g => filter === 'all' || (filter === 'two' ? g.players === 2 : filter === 'kids' ? (g.age === 'kids' || g.age === 'all') : (g.age === 'adult' || g.age === 'all')));
@@ -1077,7 +1085,7 @@ SS.arcade = { open: showHub, play: launch, games: ALL, label: () => lab() };
 
 // ---------- Entry in Play: a big gold banner, separate from the other tiles ----------
 const entry = document.createElement('button'); entry.type = 'button'; entry.id = 'arcadeBtn'; entry.className = 'gzEntry';
-const lab = () => { const hd = $('gzHead'); if (hd) hd.textContent = T('⭐ GAME ZONE', '⭐ ZONE DE JEUX'); entry.innerHTML = `<span class="e">🎮</span><span>${T('Game Zone Galaxy', 'Zone de jeux Galaxie')}<small>⭐ ${ALL.length} ${T('games · kids, adults, 2 players · offline', 'jeux · enfants, adultes, 2 joueurs · hors ligne')}</small></span><span class="go">›</span>`; };
+const lab = () => { const hd = $('gzHead'); if (hd) hd.textContent = T('⭐ GAME ZONE', '⭐ ZONE DE JEUX'); entry.innerHTML = `<span class="e">🎮</span><span>${T('Game Zone Galaxy', 'Zone de jeux Galaxie')}<small>⭐ ${ALL.length} ${T('games · all ages · offline', 'jeux · tous âges · hors ligne')}</small></span><span class="go">›</span>`; };
 lab(); entry.onclick = showHub;
 ($('questBtn') || $('factBtn'))?.before(entry);
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); lab(); if (HUB.classList.contains('on')) renderHub(); if (P.classList.contains('on') && cur) pTitle.textContent = `${cur.e} ${T(cur.en, cur.fr)}`; return r; }; }
