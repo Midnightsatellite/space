@@ -979,9 +979,10 @@ GAMES.push((() => {
       for (const b of B) drawP(c, b.x, b.y, b.r, b.t);
       a.drawBits(bits, 1 / 60);
       // next planets
-      c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.roundRect ? c.roundRect(a.W - 118, 10, 108, 44, 22) : c.rect(a.W - 118, 10, 108, 44); c.fill();
-      a.text(T('NEXT', 'APRÈS'), a.W - 128, 38, 11, '#aab3e0', 'right', 700);
-      queue.forEach((t, i) => drawP(c, a.W - 95 + i * 34, 32, 13, t));
+      // on the left, under the score, so the helper buttons on the right never cover it
+      c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.roundRect ? c.roundRect(10, 60, 150, 40, 20) : c.rect(10, 60, 150, 40); c.fill();
+      a.text(T('NEXT', 'APRÈS'), 24, 85, 11, '#aab3e0', 'left', 800);
+      queue.forEach((t, i) => drawP(c, 80 + i * 30, 80, 12, t));
       // goal and the size chain at the bottom
       a.text(`⭐ ${score}`, 14, 30, 20, '#fff', 'left', 800); a.text(`${T('ALL TIME', 'RECORD')} 🏆 ${Math.max(best, score)}`, 14, 50, 12, '#7dffa0', 'left', 800);
       const n = 11, cw = (a.W - 20) / n; for (let t = 0; t < n; t++) { const rr = Math.min(cw * .42, 6 + t * 1.3); drawP(c, 10 + cw * (t + .5), a.H - 34, rr, t, t <= made ? 1 : .35); if (t === made) { c.strokeStyle = '#ffe08a'; c.lineWidth = 2; c.beginPath(); c.arc(10 + cw * (t + .5), a.H - 34, rr + 4, 0, 7); c.stroke(); } }
