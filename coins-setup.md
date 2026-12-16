@@ -92,7 +92,7 @@ Then in the function's settings:
 - **Turn OFF "Verify JWT"** (Ko-fi can't send one).
 - **Secrets** (Edge Functions → Secrets):
   - `KOFI_TOKEN` = the verification token from Ko-fi → Settings → **API** (Webhooks)
-  - `COIN_PACKS` = `{"<code1>":10,"<code2>":50,"<code3>":150}` with your 3 codes
+  - `COIN_PACKS` = `{"e42d9d46ab":10,"b8ea56e93f":50,"5b99b4cfc7":150}` (your 3 Ko-fi items, already filled in)
 
 Copy the function URL: `https://ymsrxdfpnuoarbyoxdxk.supabase.co/functions/v1/kofi-webhook`
 
@@ -102,7 +102,7 @@ Ko-fi → Settings → **API** → Webhook URL → paste the function URL → **
 Use "Send Single Shop Order Test" to check: a test row should appear in the `coin_purchases` table
 (delete it afterwards).
 
-## 5. Tell Claude the 3 shop links
+## 5. Tell Claude the 3 shop links (done 16 Dec 2026)
 
 Send the 3 links (`https://ko-fi.com/s/...`). They go into `docs/coins.js` (`PACKS`), and the buttons switch
 from "Coming soon" to the prices.
