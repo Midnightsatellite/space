@@ -2,162 +2,424 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How space works · Space Explorer</title>
-<meta name="description" content="Animated diagrams that show how space works: seasons, Moon phases, the life of a star and black holes, with real sources.">
+<meta name="claude:search" content="Four interactive space explainers: drag through the year to see why seasons happen, through a month to see the Moon's phases, through a star's life from nebula to white dwarf or black hole, and aim light rays past a black hole. Big animated night-sky scenes with live numbers and NASA and Event Horizon Telescope sources, in English or French. Like a planetarium show you can control.">
+<meta name="description" content="Interactive animations of how space works: seasons, Moon phases, the life of a star and black holes, with real sources.">
 <link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--teal:#5fd3b0;--paper:#f4f1ea}
-*{box-sizing:border-box}
-body{margin:0;background:#0b0d1c;color:#fff;font-family:'Space Grotesk',system-ui,-apple-system,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom))}
-header{max-width:880px;margin:0 auto 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header h1{flex:1;margin:0;font-size:24px;color:#ffe08a;min-width:200px}
-header h1 small{display:block;font-size:13px;color:#c9d0f5;font-weight:500;margin-top:3px}
-.btn{font:700 14px 'Space Grotesk',sans-serif;border-radius:999px;border:0;padding:9px 14px;cursor:pointer;text-decoration:none;color:#1a1530;background:#ffd66b}
-.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
-.tabs{max-width:880px;margin:0 auto 12px;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.tabs button{flex:none;font:700 14px 'Space Grotesk',sans-serif;border-radius:999px;border:1px solid rgba(95,211,176,.4);background:rgba(95,211,176,.08);color:#d9f6ed;padding:9px 14px;cursor:pointer}
-.tabs button.on{background:var(--teal);color:#06231b;border-color:var(--teal)}
-.card{max-width:880px;margin:0 auto}
-.win{border-radius:22px;background:var(--paper);padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.bar{display:flex;align-items:center;gap:8px;padding:4px 6px 10px}.bar i{width:11px;height:11px;border-radius:50%;background:#ec6a5e}.bar i:nth-child(2){background:#f4bf4f}.bar i:nth-child(3){background:#61c554}
-.bar span{flex:1;margin-left:8px;background:#e7e2d8;border-radius:999px;padding:5px 14px;font:600 13px 'Space Grotesk',sans-serif;color:#3a3a3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scr{position:relative;border-radius:14px;overflow:hidden;background:#05070d;background-image:linear-gradient(rgba(95,211,176,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(95,211,176,.06) 1px,transparent 1px);background-size:24px 24px}
-.scr svg{display:block;width:100%;height:auto}
-.live{flex:none;display:flex;align-items:center;gap:6px;background:#e8604c;color:#fff;font:800 12px 'Space Grotesk',sans-serif;letter-spacing:.08em;padding:5px 11px;border-radius:999px;z-index:2}
-.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:lv 1.2s infinite}@keyframes lv{50%{opacity:.2}}
-.cap{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 14px 12px;font:600 14px ui-monospace,'SF Mono',Menlo,monospace;color:#e6f7f1;background:#05070d;border-radius:0 0 14px 14px;margin-top:-1px;transition:opacity .35s}
-.q{margin:14px auto 0;display:flex;align-items:center;gap:10px;background:var(--paper);color:#222;border-radius:16px;padding:12px 16px;font:600 15px 'Space Grotesk',sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.q em{font-style:normal;background:var(--teal);color:#fff;border-radius:10px;padding:4px 8px}
-.refs{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.ref{display:flex;align-items:center;gap:12px;background:var(--paper);color:#1a1a1a;border-radius:16px;padding:11px 14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.ref b{display:block;font-size:15px}.ref small{display:block;font-style:italic;color:#666;font-size:13px}
-.ref .ic{flex:none;width:38px;height:38px;border-radius:10px;background:#1b1b1b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
-.badge{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;background:var(--teal);color:#fff;font:800 15px 'Space Grotesk',sans-serif;border-radius:999px;padding:10px 18px}
-.center{text-align:center}
-/* diagram parts */
-svg text{font-family:ui-monospace,'SF Mono',Menlo,monospace;fill:#cfeee4}
-svg .lbl{font-size:10px}
-svg .box{fill:rgba(95,211,176,.07);stroke:rgba(95,211,176,.45);stroke-width:1.6;transition:all .5s}
-svg .step.on .box{stroke:#8ff0d2;fill:rgba(95,211,176,.16);filter:drop-shadow(0 0 6px rgba(95,211,176,.8))}
-svg .tick{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:all .35s cubic-bezier(.3,1.7,.5,1)}
-svg .step.done .tick,svg .step.on .tick{opacity:1;transform:scale(1)}
-svg .flow{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 8;animation:dots 1s linear infinite}
-@keyframes dots{to{stroke-dashoffset:-8.1}}
-@media (prefers-reduced-motion:reduce){svg .flow,svg animateMotion{animation:none}}
+:root{color-scheme:dark;--ink:#eef1ff;--dim:#aab3d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#070914;color:var(--ink);font:16px/1.55 'Space Grotesk',system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0;font-weight:700}h2{font-size:clamp(28px,5vw,44px)}
+a{color:inherit}canvas{display:block;width:100%;touch-action:pan-y}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button,.pill{font:700 15px 'Space Grotesk',sans-serif;min-height:44px;border-radius:999px;border:0;padding:0 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc,#ffd66b)}
+.big{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1}.lab{color:var(--dim);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1 id="h1"></h1><a class="btn ghost" id="back" href="./"></a><a class="btn" id="play" href="./?open=games"></a></header>
-<div class="tabs" id="tabs"></div>
-<div class="card">
-  <div class="win"><div class="bar"><i></i><i></i><i></i><span id="url">midnightsatellite.space/space/explain</span><b class="live"><i></i>LIVE</b></div>
-    <div class="scr"><div id="dia"></div></div>
-    <div class="cap" id="cap"></div>
+
+<style>
+.hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden;background:#070914}
+.hero canvas{position:absolute;inset:0;height:100%}
+.hero .wrap{position:relative;width:100%;padding-bottom:28px}
+.hero h1{font-size:clamp(40px,8vw,76px);max-width:11ch}
+.hero p{max-width:52ch;color:#cfd6f5;font-size:17px;margin:14px 0 18px}
+.top{position:absolute;top:0;left:0;right:0;z-index:2}.top .wrap{display:flex;gap:8px;align-items:center;padding-top:14px;flex-wrap:wrap}
+.top b{flex:1;font-size:15px}.top .wrap>*:nth-child(2){margin-left:auto}@media(max-width:600px){.top b{display:none}}
+.pill.dark{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.pill.gold{background:#ffd66b;color:#1a1530}
+nav.ch{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+nav.ch a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);text-decoration:none;font-weight:700}
+</style>
+<header class="hero">
+  <canvas id="sky"></canvas>
+  <div class="top"><div class="wrap"><b>Midnight Satellite · Space Explorer</b>
+    <button class="pill dark" id="lang" type="button">FR</button>
+    <a class="pill dark" id="back" href="./">Open the map</a><a class="pill gold" id="play" href="./?open=games">Play games</a></div></div>
+  <div class="wrap">
+    <h1 id="h1">How space works</h1>
+    <p id="intro">A space science class in four lessons. Drive each scene yourself, watch NASA's videos, see the real thing, try it at home, then take the quiz.</p>
+    <nav class="ch" id="nav"></nav>
   </div>
-  <div class="q"><em>🧪</em><span id="ask"></span></div>
-  <div class="refs" id="refs"></div>
-  <p class="center"><span class="badge">✓ <span id="real"></span></span></p>
-</div>
+</header>
+
+<style>
+section{padding:56px 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+.flip .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.flip .stage{order:2}
+@media(max-width:820px){.grid,.flip .grid{grid-template-columns:minmax(0,1fr)}.flip .stage{order:0}}
+.lead{max-width:62ch;font-size:17px;margin:12px 0 0}
+.panel{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:10px;align-items:center}
+.play{background:var(--acc);color:#0b0b14;flex:none;width:44px;padding:0;justify-content:center;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fact{border-top:2px solid var(--acc);padding-top:8px}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .2s}
+.src{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:var(--dim)}
+.src a{color:var(--ink)}
+.seg{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.seg button{flex:1;background:none;color:var(--ink);min-height:40px}.seg button.on{background:var(--acc);color:#14081c}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:-6px}
+</style>
+
+<style>
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:34px}
+.kc{border-radius:18px;padding:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.kc h3{margin:0;font-size:18px;line-height:1.2}.kc .lab{margin:0}
+a.kc:hover{background:rgba(255,255,255,.1)}
+.vid{aspect-ratio:16/9;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,var(--acc),transparent 60%),#000}
+.vid i{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;color:#000;font-size:20px}
+.tag{font-size:13px;font-weight:700;color:var(--acc)}
+.qz button{background:rgba(255,255,255,.1);color:var(--ink);justify-content:flex-start;text-align:left;border-radius:12px;padding:8px 12px;width:100%}
+.qz button.ok{background:#2fbf71;color:#04210f}.qz button.no{background:#e8604c;color:#fff}
+</style>
+<style>#seasons{background:#0c1a3a;--acc:#ffc94a}</style>
+<section id="seasons"><div class="wrap">
+  <h2 id="s-h">Seasons come from Earth's tilt, not its distance from the Sun</h2>
+  <p class="lead" id="s-p">Earth's axis leans about 23.4° and keeps pointing the same way all year. In June the north leans toward the Sun, so days are long and the Sun climbs high. In December it leans away.</p>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-s"></canvas></div>
+    <div class="panel">
+      <div><div class="lab" id="s-date"></div><div class="big" id="s-name"></div></div>
+      <div class="row"><button class="pill play" id="s-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="s-r" min="0" max="364" value="171" aria-label="Day of the year"></div>
+      <div class="ticks" id="s-ticks"></div>
+      <div class="facts">
+        <div class="fact"><div class="lab" id="s-l1">Daylight in London</div><div class="big" id="s-d1"></div><div class="bar"><i id="s-b1"></i></div></div>
+        <div class="fact"><div class="lab" id="s-l2">Daylight in Sydney</div><div class="big" id="s-d2"></div><div class="bar"><i id="s-b2"></i></div></div>
+        <div class="fact"><div class="lab" id="s-l3">Noon Sun in London</div><div class="big" id="s-d3"></div></div>
+        <div class="fact"><div class="lab" id="s-l4">Earth to Sun</div><div class="big" id="s-d4"></div></div>
+      </div>
+      <p class="lab" id="s-note">Earth is closest to the Sun in early January, in the middle of the northern winter.</p>
+    </div>
+  </div>
+  <div class="kit" data-k="seasons"></div>
+  <div class="src"><span id="src1">Sources:</span><a href="https://spaceplace.nasa.gov/seasons/en/" target="_blank" rel="noopener">NASA Space Place: What causes the seasons?</a><a href="https://science.nasa.gov/helio-and-you-seasons-on-earth-mars-and-beyond/" target="_blank" rel="noopener">NASA Science: Seasons on Earth, Mars and beyond</a></div>
+</div></section>
+
+<style>#moon{background:#0a0a0d;--acc:#e8e9f2}</style>
+<section id="moon" class="flip"><div class="wrap">
+  <h2 id="m-h">The Moon is always half lit. We just see that half from different angles</h2>
+  <p class="lead" id="m-p">The Sun lights one side of the Moon. As the Moon circles Earth over about 29.5 days, we see more or less of that bright side.</p>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-m"></canvas></div>
+    <div class="panel">
+      <div><div class="lab" id="m-day"></div><div class="big" id="m-name"></div></div>
+      <div class="row"><button class="pill play" id="m-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="m-r" min="0" max="295" value="40" aria-label="Day of the lunar month"></div>
+      <div class="facts">
+        <div class="fact"><div class="lab" id="m-l1">Lit part we see</div><div class="big" id="m-d1"></div><div class="bar"><i id="m-b1"></i></div></div>
+        <div class="fact"><div class="lab" id="m-l2">Rises around</div><div class="big" id="m-d2"></div></div>
+      </div>
+      <p class="lab" id="m-note">Left: the view from above the North Pole, with sunlight coming from the left. Right: what you see from Earth.</p>
+    </div>
+  </div>
+  <div class="kit" data-k="moon"></div>
+  <div class="src"><span id="src2">Sources:</span><a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener">NASA Science: Moon phases</a><a href="https://spaceplace.nasa.gov/moon-phases/" target="_blank" rel="noopener">NASA Space Place: What are the Moon's phases?</a></div>
+</div></section>
+
+<style>#stars{background:#1d0b2e;--acc:#ff8fd0}.rail{display:flex;gap:6px;overflow-x:auto;margin-top:10px}.rail span{flex:1 0 auto;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.07);font-size:14px;font-weight:700;color:var(--dim);text-align:center}.rail span.on{background:var(--acc);color:#2a0b3c}.rail span.past{color:var(--ink)}</style>
+<section id="stars"><div class="wrap">
+  <h2 id="t-h">A star's weight decides how it ends</h2>
+  <p class="lead" id="t-p">Every star starts in a cloud of gas and dust and spends most of its life turning hydrogen into helium. Stars like the Sun fade into white dwarfs. Stars over about 8 times the Sun's mass blow up.</p>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-t"></canvas><div class="rail" id="t-rail"></div></div>
+    <div class="panel">
+      <div class="seg" role="group"><button type="button" class="on" id="t-a">Like the Sun</button><button type="button" id="t-b">Massive star</button></div>
+      <div><div class="lab" id="t-age"></div><div class="big" id="t-name"></div></div>
+      <div class="row"><button class="pill play" id="t-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="t-r" min="0" max="1000" value="300" aria-label="Stage of the star's life"></div>
+      <p id="t-txt" style="margin:0;font-size:17px"></p>
+      <div class="fact"><div class="lab" id="t-l1">Size compared with the Sun</div><div class="big" id="t-d1"></div></div>
+    </div>
+  </div>
+  <div class="kit" data-k="stars"></div>
+  <div class="src"><span id="src3">Sources:</span><a href="https://science.nasa.gov/universe/stars/" target="_blank" rel="noopener">NASA Science: Stars</a><a href="https://imagine.gsfc.nasa.gov/educators/lifecycles/LC_main3.html" target="_blank" rel="noopener">NASA Imagine the Universe: Life cycles of stars</a></div>
+</div></section>
+
+<style>#hole{background:#000;--acc:#ff9a3d}</style>
+<section id="hole" class="flip"><div class="wrap">
+  <h2 id="h-h">Near a black hole, light bends, loops, or falls in for good</h2>
+  <p class="lead" id="h-p">Gravity curves the path of light. Aim a ray closer and it bends more. Closer than about 2.6 times the horizon's size, it can never get out.</p>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-h"></canvas></div>
+    <div class="panel">
+      <div><div class="lab" id="h-l0">Your ray</div><div class="big" id="h-name"></div></div>
+      <div class="row"><input type="range" id="h-r" min="0" max="1000" value="560" aria-label="How close the ray passes"></div>
+      <div class="ticks"><span id="h-t1">close</span><span id="h-t2">far</span></div>
+      <div class="facts">
+        <div class="fact"><div class="lab" id="h-l1">Bent by</div><div class="big" id="h-d1"></div></div>
+        <div class="fact"><div class="lab" id="h-l2">Aimed at</div><div class="big" id="h-d2"></div></div>
+      </div>
+      <p class="lab" id="h-note">In 2019 the Event Horizon Telescope took the first picture of a black hole's shadow, M87*, about 6.5 billion times the Sun's mass.</p>
+    </div>
+  </div>
+  <div class="kit" data-k="hole"></div>
+  <div class="src"><span id="src4">Sources:</span><a href="https://doi.org/10.3847/2041-8213/ab0ec7" target="_blank" rel="noopener">Event Horizon Telescope Collaboration, 2019, ApJL 875 L1</a><a href="https://science.nasa.gov/universe/black-holes/" target="_blank" rel="noopener">NASA Science: Black holes</a></div>
+</div></section>
+
+<style>footer{background:#070914;padding:40px 0 calc(40px + env(safe-area-inset-bottom));text-align:center}footer p{color:var(--dim)}</style>
+<footer><div class="wrap"><p id="f-p">Made for Space Explorer by Midnight Satellite.</p><a class="pill gold" id="play2" href="./?open=games">Play games</a></div></footer>
+
 <script>
-const lang = new URLSearchParams(location.search).get('lang') || (/\/explorateur/.test(document.referrer) ? 'fr' : null) || (() => { try { return localStorage.getItem('ss_lang'); } catch { return null; } })() || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
-const fr = lang === 'fr', T = (e, f) => fr ? f : e, $ = id => document.getElementById(id);
-document.documentElement.lang = lang;
-$('h1').innerHTML = `🧪 ${T('How space works', 'Comment marche l\'espace')}<small>${T('Animated diagrams with real sources', 'Des schémas animés avec de vraies sources')}</small>`;
-$('back').textContent = T('🗺️ Map', '🗺️ Carte'); $('play').textContent = T('🎮 Games', '🎮 Jeux'); $('real').textContent = T('real sources on every diagram', 'de vraies sources pour chaque schéma');
-document.title = `${T('How space works', 'Comment marche l\'espace')} · Space Explorer`;
-const tick = (x, y) => `<g class="tick"><circle cx="${x}" cy="${y}" r="7" fill="#5fd3b0"/><path d="M${x - 3.2} ${y} l2.3 2.6 l4.2 -4.8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`;
-const box = (i, x, y, w, h, label, sub = '') => `<g class="step" data-i="${i}"><rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>${tick(x + w - 2, y + 2)}<text class="lbl" x="${x + w / 2}" y="${y + (sub ? h / 2 - 2 : h / 2 + 3.5)}" text-anchor="middle">${label}</text>${sub ? `<text class="lbl" x="${x + w / 2}" y="${y + h / 2 + 11}" text-anchor="middle" style="fill:#8fc9b8;font-size:9px">${sub}</text>` : ''}</g>`;
+{
+const $ = id => document.getElementById(id);
+let lang = new URLSearchParams(location.search).get('lang') || (/\/explorateur/.test(document.referrer) ? 'fr' : null);
+try { lang = lang || localStorage.getItem('ss_lang'); } catch {}
+lang = lang || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en');
+let fr = lang === 'fr';
+const T = (e, f) => fr ? f : e;
+const onSite = /midnightsatellite/.test(location.hostname) || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const BASE = onSite ? './' : 'https://midnightsatellite.space/space/';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2, rnd = (a => () => (a = (a * 16807) % 2147483647) / 2147483647)(7);
 
-const TOPICS = [
-  { id: 'seasons', icon: '🌍', name: T('Seasons', 'Les saisons'), ask: T('Why is it hot in summer and cold in winter?', 'Pourquoi fait-il chaud l\'été et froid l\'hiver ?'),
-    svg: () => `<svg viewBox="0 0 360 240" role="img" aria-label="${T('Earth going round the Sun with its axis always tilted the same way', 'La Terre tourne autour du Soleil, son axe toujours penché pareil')}">
-      <ellipse cx="180" cy="125" rx="135" ry="62" fill="none" stroke="rgba(95,211,176,.35)" stroke-dasharray="2 5"/>
-      <circle cx="180" cy="125" r="22" fill="#ffd66b" style="filter:drop-shadow(0 0 14px #ffb347)"/><text class="lbl" x="180" y="129" text-anchor="middle" style="fill:#5a3a00;font-weight:700">${T('Sun', 'Soleil')}</text>
-      <g><animateMotion dur="16s" repeatCount="indefinite" path="M315,125 A135,62 0 1,1 45,125 A135,62 0 1,1 315,125" rotate="0"/>
-        <circle r="13" fill="#3a7bd5"/><path d="M-6,-5 q4,-4 8,0 q-2,5 -8,0z" fill="#6fd58a"/><line x1="-6" y1="15" x2="6" y2="-15" stroke="#fff" stroke-width="1.6"/><text class="lbl" x="9" y="-17" style="font-size:8px">N</text></g>
-      ${box(0, 275, 14, 80, 30, T('June', 'Juin'), T('north summer', 'été au nord'))}
-      ${box(1, 140, 196, 80, 30, T('September', 'Septembre'), T('equinox', 'équinoxe'))}
-      ${box(2, 5, 14, 80, 30, T('December', 'Décembre'), T('north winter', 'hiver au nord'))}
-      ${box(3, 140, 20, 80, 30, T('March', 'Mars'), T('equinox', 'équinoxe'))}
-      <text class="lbl" x="10" y="232" style="fill:#8fc9b8">${T('axis tilt ≈ 23.4°, always pointing the same way', 'axe penché ≈ 23,4°, toujours dans la même direction')}</text></svg>`,
-    caps: [T('Earth\'s axis is tilted about 23.4°', 'L\'axe de la Terre est penché d\'environ 23,4°'), T('in June the north leans toward the Sun: summer up north', 'en juin, le nord penche vers le Soleil : c\'est l\'été au nord'),
-      T('in December it leans away: winter up north, summer down south', 'en décembre, il penche à l\'opposé : hiver au nord, été au sud'), T('it\'s the tilt, not the distance to the Sun', 'c\'est l\'inclinaison, pas la distance au Soleil')],
-    refs: [['NASA Space Place', T('What Causes the Seasons?', 'Qu\'est-ce qui cause les saisons ?'), 'https://spaceplace.nasa.gov/seasons/en/'], ['NASA Science', 'Helio and You: Seasons on Earth, Mars and Beyond', 'https://science.nasa.gov/helio-and-you-seasons-on-earth-mars-and-beyond/']] },
-  { id: 'moon', icon: '🌙', name: T('Moon phases', 'Phases de la Lune'), ask: T('Why does the Moon change shape?', 'Pourquoi la Lune change de forme ?'),
-    svg: () => `<svg viewBox="0 0 360 240" role="img" aria-label="${T('The Moon going round the Earth, lit by the Sun', 'La Lune qui tourne autour de la Terre, éclairée par le Soleil')}">
-      ${[40, 80, 120, 160, 200].map(y => `<path class="flow" d="M2 ${y} L60 ${y}"/>`).join('')}<text class="lbl" x="6" y="22" style="fill:#ffd66b">${T('sunlight →', 'lumière du Soleil →')}</text>
-      <circle cx="170" cy="120" r="78" fill="none" stroke="rgba(95,211,176,.35)" stroke-dasharray="2 5"/>
-      <circle cx="170" cy="120" r="18" fill="#3a7bd5"/><text class="lbl" x="170" y="147" text-anchor="middle">${T('Earth', 'Terre')}</text>
-      <g id="moonG"><circle id="moonDot" r="10" fill="#d8dbe3"/><path id="moonDark" fill="#1a1d29"/></g>
-      ${box(0, 268, 12, 86, 26, T('New Moon', 'Nouvelle Lune'))}${box(1, 268, 44, 86, 26, T('First quarter', 'Premier quartier'))}${box(2, 268, 76, 86, 26, T('Full Moon', 'Pleine Lune'))}${box(3, 268, 108, 86, 26, T('Last quarter', 'Dernier quartier'))}
-      <rect x="276" y="148" width="70" height="78" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(95,211,176,.35)"/><text class="lbl" x="311" y="162" text-anchor="middle" style="font-size:8.5px">${T('seen from Earth', 'vu de la Terre')}</text>
-      <circle cx="311" cy="195" r="24" fill="#1a1d29"/><path id="moonView" fill="#e9ebf0"/></svg>`,
-    caps: [T('the Sun always lights half of the Moon', 'le Soleil éclaire toujours une moitié de la Lune'), T('as it goes round Earth we see more or less of that lit half', 'en tournant autour de la Terre, on voit plus ou moins cette moitié éclairée'),
-      T('full Moon: the whole lit side faces us', 'pleine Lune : toute la face éclairée est tournée vers nous'), T('a full cycle takes about 29.5 days', 'un cycle complet dure environ 29,5 jours')],
-    refs: [['NASA Science', T('Moon Phases', 'Les phases de la Lune'), 'https://science.nasa.gov/moon/moon-phases/'], ['NASA Space Place', T('What Are the Moon\'s Phases?', 'Quelles sont les phases de la Lune ?'), 'https://spaceplace.nasa.gov/moon-phases/']] },
-  { id: 'stars', icon: '⭐', name: T('Life of a star', 'La vie d\'une étoile'), ask: T('How are stars born, and how do they die?', 'Comment naissent et meurent les étoiles ?'),
-    svg: () => `<svg viewBox="0 0 360 250" role="img" aria-label="${T('Life cycle of Sun-like and massive stars', 'Cycle de vie des étoiles comme le Soleil et des étoiles massives')}">
-      <path class="flow" d="M60 44 L116 44"/><path class="flow" d="M178 44 L230 44"/><path class="flow" d="M262 60 C 262 90, 120 80, 90 106"/><path class="flow" d="M262 60 C 262 90, 270 90, 270 106"/>
-      <path class="flow" d="M90 136 L90 160"/><path class="flow" d="M90 190 L90 210"/><path class="flow" d="M270 136 L270 160"/><path class="flow" d="M250 190 C 240 205, 220 205, 215 214"/><path class="flow" d="M290 190 C 300 205, 315 205, 318 214"/>
-      ${box(0, 4, 28, 56, 32, T('Nebula', 'Nébuleuse'), T('gas + dust', 'gaz + poussière'))}${box(1, 116, 28, 62, 32, T('Protostar', 'Protoétoile'))}${box(2, 230, 28, 66, 32, T('Main seq.', 'Séq. principale'), T('H → He', 'H → He'))}
-      <text class="lbl" x="56" y="100" style="fill:#ffd66b;font-size:9px">${T('Sun-like', 'Comme le Soleil')}</text><text class="lbl" x="240" y="100" style="fill:#ff9a7a;font-size:9px">${T('Massive (8+ ×Sun)', 'Massive (8+ ×Soleil)')}</text>
-      ${box(3, 50, 106, 80, 30, T('Red giant', 'Géante rouge'))}${box(4, 50, 160, 80, 30, T('Planetary neb.', 'Nébuleuse plan.'))}${box(5, 50, 210, 80, 30, T('White dwarf', 'Naine blanche'), T('Earth-sized', 'taille de la Terre'))}
-      ${box(6, 226, 106, 88, 30, T('Red supergiant', 'Supergéante rouge'))}${box(7, 226, 160, 88, 30, T('Supernova 💥', 'Supernova 💥'))}${box(8, 182, 214, 70, 30, T('Neutron star', 'Étoile à neutrons'))}${box(9, 286, 214, 70, 30, T('Black hole', 'Trou noir'))}</svg>`,
-    caps: [T('stars are born in clouds of gas and dust', 'les étoiles naissent dans des nuages de gaz et de poussière'), T('main sequence: fusing hydrogen into helium, the longest stage', 'séquence principale : l\'hydrogène fusionne en hélium, l\'étape la plus longue'),
-      T('our Sun is about halfway: ~5 billion years to go', 'notre Soleil est à mi-chemin : encore ~5 milliards d\'années'), T('Sun-like stars end as white dwarfs', 'les étoiles comme le Soleil finissent en naines blanches'),
-      T('massive stars explode as supernovae', 'les étoiles massives explosent en supernovae'), T('leaving a neutron star or a black hole', 'et laissent une étoile à neutrons ou un trou noir')],
-    steps: [[0], [1, 2], [2], [3, 4, 5], [6, 7], [8, 9]],
-    refs: [['NASA Science', T('Stars', 'Les étoiles'), 'https://science.nasa.gov/universe/stars/'], ['NASA Imagine the Universe', T('Life Cycles of Stars', 'Le cycle de vie des étoiles'), 'https://imagine.gsfc.nasa.gov/educators/lifecycles/LC_main3.html']] },
-  { id: 'blackhole', icon: '🕳️', name: T('Black holes', 'Trous noirs'), ask: T('What happens to light near a black hole?', 'Que devient la lumière près d\'un trou noir ?'),
-    svg: () => `<svg viewBox="0 0 360 240" role="img" aria-label="${T('Light bending around a black hole', 'La lumière qui se courbe autour d\'un trou noir')}">
-      <g transform="translate(180 122)"><ellipse rx="112" ry="26" fill="none" stroke="#ff9a3d" stroke-width="9" opacity=".6" stroke-dasharray="130 20" style="filter:drop-shadow(0 0 8px #ff7a1a)"><animate attributeName="stroke-dashoffset" from="0" to="-260" dur="4s" repeatCount="indefinite"/></ellipse>
-        <circle r="44" fill="none" stroke="#ffd9a0" stroke-width="3" style="filter:drop-shadow(0 0 10px #ffb347)"/><circle r="34" fill="#000"/></g>
-      <path class="flow" d="M0 70 C 120 70, 150 78, 180 76 C 214 74, 230 60, 360 40"/><path class="flow" d="M0 175 C 120 175, 150 166, 180 168 C 214 170, 232 186, 360 205"/><path class="flow" d="M0 104 C 110 104, 150 110, 166 118"/>
-      ${box(0, 6, 8, 92, 28, T('Accretion disk', 'Disque d\'accrétion'))}${box(1, 262, 8, 92, 28, T('Photon ring', 'Anneau de photons'))}${box(2, 132, 204, 96, 28, T('Event horizon', 'Horizon des événements'))}${box(3, 262, 204, 92, 28, T('Shadow', 'Ombre'), 'M87*')}</svg>`,
-    caps: [T('gas swirling in falls toward the black hole and glows', 'le gaz qui tourbillonne tombe vers le trou noir et brille'), T('gravity bends light that passes close by', 'la gravité courbe la lumière qui passe tout près'),
-      T('inside the event horizon, nothing escapes, not even light', 'derrière l\'horizon des événements, rien ne s\'échappe, même pas la lumière'), T('2019: first image of a black hole\'s shadow, M87*', '2019 : première image de l\'ombre d\'un trou noir, M87*')],
-    refs: [['Event Horizon Telescope Collaboration, 2019', 'The Astrophysical Journal Letters 875, L1', 'https://doi.org/10.3847/2041-8213/ab0ec7'], ['NASA Science', T('Black Holes', 'Les trous noirs'), 'https://science.nasa.gov/universe/black-holes/']] },
-];
+// ---------- canvas helper ----------
+function stage(id, ratio, draw) {
+  const c = $(id), x = c.getContext('2d'), s = { c, x, w: 0, h: 0, draw, vis: true };
+  const fit = () => { const w = c.clientWidth, h = ratio ? Math.round(Math.min(w * ratio, innerHeight * .7)) : c.parentNode.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+    if (ratio) c.style.height = h + 'px'; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); s.w = w; s.h = h; draw(s); };
+  const ro = new ResizeObserver(fit); ro.observe(c);
+  const io = new IntersectionObserver(e => { s.vis = e[0].isIntersecting; }); io.observe(c);
+  return s;
+}
+const STARS = Array.from({ length: 260 }, () => [rnd(), rnd(), rnd() * 1.3 + .2, rnd()]);
+function starfield(s, alpha = 1, t = 0) { const { x, w, h } = s;
+  for (const [a, b, r, p] of STARS) { x.globalAlpha = alpha * (.35 + .65 * Math.abs(Math.sin(t / 1400 + p * 9))); x.fillStyle = '#fff'; x.beginPath(); x.arc(a * w, b * h, r, 0, TAU); x.fill(); }
+  x.globalAlpha = 1; }
+function glow(x, cx, cy, r, inner, outer) { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, inner); g.addColorStop(1, outer); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fill(); }
 
-let cur = 0, step = 0, timer = 0, raf = 0;
-function render(i) {
-  cur = i; step = 0; const t = TOPICS[i];
-  $('tabs').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
-  $('dia').innerHTML = t.svg(); $('ask').textContent = t.ask; $('url').textContent = `midnightsatellite.space/space/explain#${t.id}`;
-  $('refs').innerHTML = t.refs.map(([a, b, u]) => `<a class="ref" href="${u}" target="_blank" rel="noopener"><span class="ic">📖</span><span><b>${a}</b><small>${b}</small></span></a>`).join('');
-  history.replaceState(null, '', `#${t.id}${fr ? '' : ''}`);
-  clearInterval(timer); advance(); timer = setInterval(advance, 3200);
-  cancelAnimationFrame(raf); if (t.id === 'moon') moonLoop();
+// ---------- hero sky ----------
+const sky = stage('sky', 0, () => {});
+const heroDraw = t => { const { x, w, h } = sky; x.clearRect(0, 0, w, h);
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#070914'); g.addColorStop(1, '#141a46'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  // milky way band
+  x.save(); x.translate(w * .6, h * .45); x.rotate(-.5); for (let i = 0; i < 5; i++) { x.globalAlpha = .08; glow(x, (i - 2) * w * .2, 0, w * .25, '#b9a6ff', 'rgba(185,166,255,0)'); } x.restore(); x.globalAlpha = 1;
+  starfield(sky, 1, t);
+  // ringed planet + moon
+  const px = w * .78, py = h * .32, pr = Math.min(w, h) * .16;
+  glow(x, px, py, pr * 2.2, 'rgba(255,170,90,.25)', 'rgba(255,170,90,0)');
+  x.save(); x.translate(px, py); x.rotate(-.35);
+  x.strokeStyle = 'rgba(255,214,150,.55)'; x.lineWidth = pr * .12; x.beginPath(); x.ellipse(0, 0, pr * 1.9, pr * .45, 0, Math.PI, TAU); x.stroke();
+  const pg = x.createLinearGradient(-pr, -pr, pr, pr); pg.addColorStop(0, '#ffd59a'); pg.addColorStop(.5, '#e07b4f'); pg.addColorStop(1, '#4a1d3a'); x.fillStyle = pg; x.beginPath(); x.arc(0, 0, pr, 0, TAU); x.fill();
+  x.beginPath(); x.ellipse(0, 0, pr * 1.9, pr * .45, 0, 0, Math.PI); x.stroke(); x.restore();
+  const a = t / 6000, mx = px + Math.cos(a) * pr * 2.6, my = py + Math.sin(a) * pr * .7; x.fillStyle = '#dfe3f5'; x.beginPath(); x.arc(mx, my, pr * .14, 0, TAU); x.fill();
+  // shooting star
+  const k = (t / 4200) % 1; if (k < .25) { const q = k / .25, sx = w * (.1 + q * .5), sy = h * (.08 + q * .25); const lg = x.createLinearGradient(sx, sy, sx - 80, sy - 40); lg.addColorStop(0, 'rgba(255,255,255,.9)'); lg.addColorStop(1, 'rgba(255,255,255,0)'); x.strokeStyle = lg; x.lineWidth = 2; x.beginPath(); x.moveTo(sx, sy); x.lineTo(sx - 80, sy - 40); x.stroke(); }
+};
+
+// ---------- seasons ----------
+const S = { day: 171, play: !RM };
+const decl = d => 23.44 * Math.sin(TAU * (d - 80) / 365);
+const daylen = (lat, d) => { const v = -Math.tan(lat * Math.PI / 180) * Math.tan(decl(d) * Math.PI / 180); return v >= 1 ? 0 : v <= -1 ? 24 : 2 * Math.acos(v) * 12 / Math.PI; };
+const hm = v => `${Math.floor(v)}h ${String(Math.round((v % 1) * 60)).padStart(2, '0')}`;
+const sS = stage('cv-s', .68, s => drawSeasons(s, 0));
+function drawSeasons(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); starfield(s, .6, t);
+  const cx = w / 2, cy = h * .52, rx = w * .4, ry = h * .26, a = TAU * (S.day - 172) / 365;
+  const ex = cx + rx * Math.cos(a), ey = cy - ry * Math.sin(a), depth = (1 + Math.sin(-a)) / 2, er = Math.min(w, h) * (.075 + .045 * depth);
+  x.strokeStyle = 'rgba(255,201,74,.35)'; x.setLineDash([3, 7]); x.lineWidth = 1.5; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, TAU); x.stroke(); x.setLineDash([]);
+  // month marks
+  x.fillStyle = 'rgba(238,241,255,.55)'; x.font = '600 12px Space Grotesk,sans-serif'; x.textAlign = 'center';
+  [[172, T('Jun', 'juin')], [264, T('Sep', 'sept')], [355, T('Dec', 'déc')], [80, T('Mar', 'mars')]].forEach(([d, n]) => { const b = TAU * (d - 172) / 365; x.fillText(n, cx + (rx + 22) * Math.cos(b), cy - (ry + 16) * Math.sin(b) + 4); });
+  const sun = () => { glow(x, cx, cy, h * .3, 'rgba(255,190,60,.55)', 'rgba(255,190,60,0)'); glow(x, cx, cy, h * .1, '#fff6c8', '#ffb43a'); };
+  const earth = () => { // sunlight ray
+    x.strokeStyle = 'rgba(255,201,74,.25)'; x.lineWidth = er * .9; x.beginPath(); x.moveTo(cx, cy); x.lineTo(ex, ey); x.stroke();
+    const dx = cx - ex, dy = cy - ey, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+    const g = x.createLinearGradient(ex - ux * er, ey - uy * er, ex + ux * er, ey + uy * er); g.addColorStop(0, '#0b1630'); g.addColorStop(.47, '#123a7a'); g.addColorStop(.53, '#3d8ff0'); g.addColorStop(1, '#a9dcff');
+    x.fillStyle = g; x.beginPath(); x.arc(ex, ey, er, 0, TAU); x.fill();
+    const tilt = -23.44 * Math.PI / 180; // north leans left, always
+    x.save(); x.translate(ex, ey); x.rotate(tilt); x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 1.2; x.beginPath(); x.ellipse(0, 0, er, er * .22, 0, 0, Math.PI); x.stroke();
+    x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -er * 1.55); x.lineTo(0, er * 1.55); x.stroke(); x.fillStyle = '#fff'; x.font = '700 12px Space Grotesk,sans-serif'; x.fillText('N', 0, -er * 1.6 - 4); x.restore(); };
+  if (Math.sin(-a) < 0) { earth(); sun(); } else { sun(); earth(); }
 }
-function advance() {
-  const t = TOPICS[cur], n = t.caps.length, k = step % n, steps = t.steps || t.caps.map((_, j) => [j]);
-  const on = new Set(steps[k] || []), done = new Set(steps.slice(0, k).flat());
-  $('dia').querySelectorAll('.step').forEach(g => { const j = +g.dataset.i; g.classList.toggle('on', on.has(j)); g.classList.toggle('done', done.has(j) && !on.has(j)); });
-  const c = $('cap'); c.style.opacity = 0; setTimeout(() => { c.textContent = t.caps[k]; c.style.opacity = 1; }, 250);
-  step++;
+function seasonsUI() { const d = S.day, dt = new Date(2026, 0, 1 + d);
+  $('s-date').textContent = dt.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' });
+  const dc = decl(d); $('s-name').textContent = Math.abs(dc) < 4 ? T('Equinox: equal day and night', 'Équinoxe : jour = nuit') : dc > 0 ? T('Summer up north', 'Été au nord') : T('Winter up north', 'Hiver au nord');
+  const l = daylen(51.5, d), sy = daylen(-33.9, d); $('s-d1').textContent = hm(l); $('s-b1').style.width = l / 24 * 100 + '%'; $('s-d2').textContent = hm(sy); $('s-b2').style.width = sy / 24 * 100 + '%';
+  $('s-d3').textContent = Math.round(90 - 51.5 + dc) + '°';
+  const dist = 149.6 * (1 - .0167 * Math.cos(TAU * (d - 3) / 365)); $('s-d4').textContent = dist.toFixed(1) + T('M km', ' M km');
+  $('s-r').value = d; }
+
+// ---------- moon ----------
+const M = { day: 4, play: !RM };
+const mkPH = () => [[0, T('New Moon', 'Nouvelle Lune')], [1, T('Waxing crescent', 'Premier croissant')], [6.7, T('First quarter', 'Premier quartier')], [8.1, T('Waxing gibbous', 'Gibbeuse croissante')], [13.8, T('Full Moon', 'Pleine Lune')], [15.8, T('Waning gibbous', 'Gibbeuse décroissante')], [21.4, T('Last quarter', 'Dernier quartier')], [22.9, T('Waning crescent', 'Dernier croissant')], [28.5, T('New Moon', 'Nouvelle Lune')]];
+let PH = mkPH();
+function moonShape(x, cx, cy, r, ph, lit, dark) { // ph 0 new → .5 full
+  x.fillStyle = dark; x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fill();
+  const k = Math.cos(ph * TAU), rx = Math.abs(k) * r; if (ph < .004 || ph > .996) return;
+  x.fillStyle = lit; x.beginPath();
+  if (ph < .5) { x.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, false); x.ellipse(cx, cy, rx, r, 0, Math.PI / 2, -Math.PI / 2, k > 0); }
+  else { x.arc(cx, cy, r, Math.PI / 2, Math.PI * 1.5, false); x.ellipse(cx, cy, rx, r, 0, -Math.PI / 2, Math.PI / 2, k > 0); }
+  x.fill(); }
+const sM = stage('cv-m', .62, s => drawMoon(s, 0));
+function drawMoon(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); starfield(s, .5, t);
+  const ph = M.day / 29.53, half = w * .52, cx = half * .55, cy = h / 2, R = Math.min(half * .4, h * .38);
+  // sunlight
+  for (let i = 0; i < 7; i++) { const y = h * (.12 + i * .13), o = ((t / 30) + i * 17) % 60; x.strokeStyle = 'rgba(255,214,107,.35)'; x.setLineDash([10, 14]); x.lineDashOffset = -o; x.lineWidth = 2; x.beginPath(); x.moveTo(0, y); x.lineTo(cx - R - 20, y); x.stroke(); }
+  x.setLineDash([]); x.fillStyle = 'rgba(255,214,107,.9)'; x.font = '700 12px Space Grotesk,sans-serif'; x.textAlign = 'left'; x.fillText(T('sunlight', 'lumière du Soleil') + ' →', 8, 18);
+  x.strokeStyle = 'rgba(232,233,242,.3)'; x.setLineDash([2, 6]); x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.stroke(); x.setLineDash([]);
+  for (let i = 0; i < 8; i++) { const b = i / 8 * TAU; x.globalAlpha = .25; moonShape(x, cx - R * Math.cos(b), cy + R * Math.sin(b), 5, 0, '#fff', '#555'); x.globalAlpha = 1; }
+  // earth
+  const eg = x.createLinearGradient(cx - 18, 0, cx + 18, 0); eg.addColorStop(0, '#7fc3ff'); eg.addColorStop(.5, '#2f6fd0'); eg.addColorStop(.55, '#0c1d3d'); eg.addColorStop(1, '#0c1d3d'); x.fillStyle = eg; x.beginPath(); x.arc(cx, cy, Math.max(12, R * .17), 0, TAU); x.fill();
+  // moon on orbit: lit half faces the Sun (left)
+  const a = ph * TAU, mx = cx - R * Math.cos(a), my = cy + R * Math.sin(a), mr = Math.max(8, R * .1);
+  x.fillStyle = '#2a2c36'; x.beginPath(); x.arc(mx, my, mr, 0, TAU); x.fill(); x.fillStyle = '#f2f3fa'; x.beginPath(); x.arc(mx, my, mr, Math.PI / 2, Math.PI * 1.5); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.5)'; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(cx, cy); x.lineTo(mx, my); x.stroke(); x.setLineDash([]);
+  // big view from Earth
+  const bx = w * .78, by = h / 2, br = Math.min(w * .19, h * .4);
+  glow(x, bx, by, br * 1.5, `rgba(230,232,245,${.08 + .25 * (1 - Math.cos(a)) / 2})`, 'rgba(230,232,245,0)');
+  moonShape(x, bx, by, br, ph, '#eef0f8', '#16171f');
+  x.save(); x.beginPath(); x.arc(bx, by, br, 0, TAU); x.clip(); x.globalAlpha = .13; x.fillStyle = '#000';
+  [[-.3, -.25, .22], [.25, .1, .3], [-.1, .4, .15], [.4, -.4, .12], [-.45, .15, .1]].forEach(([u, v, q]) => { x.beginPath(); x.arc(bx + u * br, by + v * br, q * br, 0, TAU); x.fill(); }); x.restore(); x.globalAlpha = 1;
+  x.fillStyle = 'rgba(238,241,255,.7)'; x.textAlign = 'center'; x.font = '600 12px Space Grotesk,sans-serif'; x.fillText(T('seen from Earth', 'vu de la Terre'), bx, by + br + 20); x.fillText(T('from above', 'vu d\'en haut'), cx, cy + R + 22);
 }
-// Moon: position on its orbit and the shape we see from Earth
-function moonLoop() {
-  const t0 = performance.now();
-  const f = now => {
-    const a = ((now - t0) / 12800) * Math.PI * 2, ph = (a % (Math.PI * 2)) / (Math.PI * 2);   // 0 new, .5 full
-    const mx = 170 - Math.cos(a) * 78, my = 120 - Math.sin(a) * 78;                         // new Moon on the Sun's side (left)
-    const g = document.getElementById('moonG'); if (!g) return;
-    g.setAttribute('transform', `translate(${mx} ${my})`);
-    document.getElementById('moonDark').setAttribute('d', 'M0 -10 A10 10 0 0 1 0 10 Z');   // dark half away from the Sun (right)
-    // view from Earth: lit fraction
-    const k = Math.cos(ph * Math.PI * 2), r = 24, cx = 311, cy = 195, waxing = ph < .5, rx = Math.abs(k) * r;
-    const outer = waxing ? 1 : 0, sweep = (waxing ? k <= 0 : k > 0) ? 1 : 0;
-    document.getElementById('moonView').setAttribute('d', ph < .01 || ph > .99 ? '' : `M${cx} ${cy - r} A${r} ${r} 0 0 ${outer} ${cx} ${cy + r} A${rx} ${r} 0 0 ${sweep} ${cx} ${cy - r}`);
-    raf = requestAnimationFrame(f);
-  };
-  raf = requestAnimationFrame(f);
+function moonUI() { const d = M.day, ph = d / 29.53; let n = PH[0][1]; for (const [k, v] of PH) if (d >= k) n = v;
+  $('m-day').textContent = T(`Day ${d.toFixed(1)} of 29.5`, `Jour ${d.toFixed(1).replace('.', ',')} sur 29,5`); $('m-name').textContent = n;
+  const lit = (1 - Math.cos(ph * TAU)) / 2; $('m-d1').textContent = Math.round(lit * 100) + ' %'; $('m-b1').style.width = lit * 100 + '%';
+  const rise = (6 + ph * 24) % 24; $('m-d2').textContent = String(Math.floor(rise)).padStart(2, '0') + ':00'; $('m-r').value = Math.round(d * 10); }
+
+// ---------- stars ----------
+const TR = { p: 300, kind: 0, play: !RM };
+const mkLife = () => [
+  [ { n: T('Nebula', 'Nébuleuse'), age: T('the start', 'le début'), size: '—', c: [255, 140, 200], r: 0, cloud: 1, txt: T('A cold cloud of gas and dust starts to collapse under its own gravity.', 'Un nuage froid de gaz et de poussière s\'effondre sous sa propre gravité.') },
+    { n: T('Protostar', 'Protoétoile'), age: T('~100,000 years', '~100 000 ans'), size: T('bigger, dimmer', 'plus grosse, plus pâle'), c: [255, 120, 70], r: .14, cloud: .6, txt: T('The centre gets hot and dense, glowing red inside the cloud.', 'Le centre devient chaud et dense, et rougeoie dans le nuage.') },
+    { n: T('Main sequence', 'Séquence principale'), age: T('~10 billion years', '~10 milliards d\'années'), size: '1 ×', c: [255, 222, 120], r: .16, cloud: 0, txt: T('Hydrogen fuses into helium. Our Sun is here, about halfway through.', 'L\'hydrogène fusionne en hélium. Notre Soleil est ici, à mi-vie.') },
+    { n: T('Red giant', 'Géante rouge'), age: T('~1 billion years', '~1 milliard d\'années'), size: T('~100 ×', '~100 ×'), c: [255, 100, 60], r: .42, cloud: 0, txt: T('Out of hydrogen in its core, it swells hugely and cools.', 'Sans hydrogène au cœur, elle gonfle énormément et refroidit.') },
+    { n: T('Planetary nebula', 'Nébuleuse planétaire'), age: T('~10,000 years', '~10 000 ans'), size: T('shell of gas', 'coquille de gaz'), c: [200, 240, 255], r: .05, ring: 1, txt: T('Its outer layers drift away in a glowing shell.', 'Ses couches externes s\'éloignent en une coquille lumineuse.') },
+    { n: T('White dwarf', 'Naine blanche'), age: T('fades for billions of years', 's\'éteint pendant des milliards d\'années'), size: T('about Earth\'s size', 'la taille de la Terre'), c: [210, 230, 255], r: .03, txt: T('A hot, Earth-sized core is left, slowly cooling.', 'Il reste un cœur chaud de la taille de la Terre, qui refroidit.') } ],
+  [ { n: T('Nebula', 'Nébuleuse'), age: T('the start', 'le début'), size: '—', c: [255, 140, 200], r: 0, cloud: 1, txt: T('A big, dense cloud collapses.', 'Un grand nuage dense s\'effondre.') },
+    { n: T('Protostar', 'Protoétoile'), age: T('fast', 'rapide'), size: '—', c: [255, 130, 80], r: .16, cloud: .6, txt: T('A heavy core forms quickly.', 'Un cœur lourd se forme vite.') },
+    { n: T('Main sequence', 'Séquence principale'), age: T('a few million years', 'quelques millions d\'années'), size: T('~5–10 ×', '~5–10 ×'), c: [160, 200, 255], r: .22, txt: T('Hot and blue, it burns its fuel far faster than the Sun.', 'Chaude et bleue, elle brûle son carburant bien plus vite que le Soleil.') },
+    { n: T('Red supergiant', 'Supergéante rouge'), age: T('short', 'courte'), size: T('up to ~1,000 ×', 'jusqu\'à ~1 000 ×'), c: [255, 80, 50], r: .5, txt: T('It grows into one of the biggest stars there is.', 'Elle devient l\'une des plus grandes étoiles qui soient.') },
+    { n: 'Supernova', age: T('seconds to weeks', 'quelques secondes à semaines'), size: T('brighter than a galaxy', 'plus brillante qu\'une galaxie'), c: [255, 250, 220], r: .1, burst: 1, txt: T('The core collapses and the star explodes.', 'Le cœur s\'effondre et l\'étoile explose.') },
+    { n: T('Neutron star or black hole', 'Étoile à neutrons ou trou noir'), age: T('what\'s left', 'ce qui reste'), size: T('~20 km, or a black hole', '~20 km, ou un trou noir'), c: [170, 210, 255], r: .02, hole: 1, txt: T('A city-sized neutron star stays behind, or, for the heaviest, a black hole.', 'Il reste une étoile à neutrons de la taille d\'une ville, ou un trou noir pour les plus lourdes.') } ] ];
+let LIFE = mkLife();
+const CLOUD = Array.from({ length: 70 }, () => [rnd() * TAU, rnd(), rnd() * .5 + .3, rnd()]);
+const sT = stage('cv-t', .62, s => drawStar(s, 0));
+function drawStar(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); starfield(s, .5, t);
+  const L = LIFE[TR.kind], f = TR.p / 1000 * (L.length - 1), i = Math.min(L.length - 2, Math.floor(f)), q = f - i, A = L[i], B = L[i + 1], e = q * q * (3 - 2 * q);
+  const lerp = (a, b) => a + (b - a) * e, col = A.c.map((v, k) => Math.round(lerp(v, B.c[k]))), r = lerp(A.r, B.r) * Math.min(w, h), cx = w / 2, cy = h / 2, M = Math.min(w, h);
+  const cloud = lerp(A.cloud || 0, B.cloud || 0); if (cloud > .01) for (const [an, d, sz, p] of CLOUD) { const rr = M * (.12 + d * .42) * (1 - .3 * (1 - cloud)); x.globalAlpha = cloud * .18; glow(x, cx + Math.cos(an + t / 20000) * rr, cy + Math.sin(an + t / 20000) * rr * .7, M * .12 * sz, p > .5 ? '#ff7ac6' : '#8a7dff', 'rgba(0,0,0,0)'); }
+  x.globalAlpha = 1;
+  const ring = lerp(A.ring || 0, B.ring || 0); if (ring > .01) { for (let k = 0; k < 3; k++) { x.globalAlpha = ring * (.5 - k * .12); x.strokeStyle = k ? '#ff7ac6' : '#7fe3ff'; x.lineWidth = M * (.05 - k * .012); x.beginPath(); x.ellipse(cx, cy, M * (.25 + k * .04 + (1 - e) * .1), M * (.21 + k * .04), .3, 0, TAU); x.stroke(); } x.globalAlpha = 1; }
+  const burst = lerp(A.burst || 0, B.burst || 0); if (burst > .01) { const R = M * (.1 + .4 * (i === 4 ? q : 1 - burst * .2)); glow(x, cx, cy, R * 1.4, `rgba(255,240,200,${burst * .8})`, 'rgba(255,120,60,0)'); for (let k = 0; k < 40; k++) { const an = k / 40 * TAU; x.fillStyle = `rgba(255,${150 + k * 2},120,${burst})`; x.beginPath(); x.arc(cx + Math.cos(an) * R, cy + Math.sin(an) * R, 2.5, 0, TAU); x.fill(); } }
+  if (r > .5) { const cs = `rgb(${col})`; glow(x, cx, cy, r * 2.6, `rgba(${col},.45)`, `rgba(${col},0)`); const g = x.createRadialGradient(cx - r * .3, cy - r * .3, r * .1, cx, cy, r); g.addColorStop(0, '#fff'); g.addColorStop(.35, cs); g.addColorStop(1, `rgba(${col.map(v => v * .6 | 0)},1)`); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fill(); }
+  const hole = lerp(A.hole || 0, B.hole || 0); if (hole > .5) { x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 13px Space Grotesk,sans-serif'; x.textAlign = 'center'; x.fillText(T('tiny, but heavier than the Sun', 'minuscule, mais plus lourde que le Soleil'), cx, cy + M * .12); }
+  // Sun for scale
+  if (TR.p > 0) { const sr = .16 * M * .25; x.globalAlpha = .9; x.fillStyle = '#ffde78'; x.beginPath(); x.arc(w - 40, h - 34, sr, 0, TAU); x.fill(); x.fillStyle = 'rgba(238,241,255,.75)'; x.font = '600 12px Space Grotesk,sans-serif'; x.textAlign = 'right'; x.fillText(T('Sun, ¼ scale', 'Soleil, échelle ¼'), w - 40 - sr - 8, h - 30); x.globalAlpha = 1; }
 }
-$('tabs').innerHTML = TOPICS.map((t, i) => `<button type="button">${t.icon} ${t.name}</button>`).join('');
-$('tabs').querySelectorAll('button').forEach((b, i) => b.onclick = () => render(i));
-const start = Math.max(0, TOPICS.findIndex(t => '#' + t.id === location.hash));
-render(start);
+function starUI() { const L = LIFE[TR.kind], k = Math.round(TR.p / 1000 * (L.length - 1)), st = L[k];
+  $('t-name').textContent = st.n; $('t-age').textContent = st.age; $('t-txt').textContent = st.txt; $('t-d1').textContent = st.size;
+  $('t-rail').innerHTML = L.map((v, j) => `<span class="${j === k ? 'on' : j < k ? 'past' : ''}">${v.n}</span>`).join(''); $('t-r').value = TR.p;
+  $('t-a').classList.toggle('on', !TR.kind); $('t-b').classList.toggle('on', !!TR.kind); }
+
+// ---------- black hole (real light paths: u'' + u = 3Mu², M = 1) ----------
+const BH = { b: 0, paths: [], mine: null };
+function ray(b) { let phi = Math.PI - Math.asin(Math.min(1, b / 60)), u = Math.sin(phi) / b, du = Math.cos(phi) / b; const pts = [], h = -.004;
+  const f = (u) => -u + 3 * u * u;
+  for (let n = 0; n < 6000; n++) { pts.push([Math.cos(phi) / u, Math.sin(phi) / u]);
+    const k1u = du, k1v = f(u), k2u = du + h / 2 * k1v, k2v = f(u + h / 2 * k1u), k3u = du + h / 2 * k2v, k3v = f(u + h / 2 * k2u), k4u = du + h * k3v, k4v = f(u + h * k3u);
+    u += h / 6 * (k1u + 2 * k2u + 2 * k3u + k4u); du += h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v); phi += h;
+    if (u >= .5) return { pts, fell: true, bend: 0 };
+    if (u <= 1 / 60) return { pts, fell: false, bend: -phi }; }
+  return { pts, fell: false, bend: -phi }; }
+const sH = stage('cv-h', .72, s => drawHole(s, 0));
+function bFromSlider(v) { return 1.2 + (v / 1000) ** 1.6 * 22; }
+function setRay() { BH.b = bFromSlider(+$('h-r').value); BH.mine = ray(BH.b); holeUI(); }
+BH.paths = [2, 3.5, 4.6, 5.25, 5.4, 6.2, 8, 11, 15, 20].map(ray);
+function drawHole(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); starfield(s, .45, t);
+  const sc = Math.min(w / 34, h / 22), cx = w * .55, cy = h / 2, P = ([a, b]) => [cx + a * sc, cy - b * sc];
+  const path = (r, col, lw, sign) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); r.pts.forEach((p, i) => { const [a, b] = P([p[0], p[1] * sign]); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.stroke(); };
+  glow(x, cx, cy, 9 * sc, 'rgba(255,140,40,.35)', 'rgba(255,140,40,0)');
+  // disk, seen edge on
+  x.save(); x.translate(cx, cy); x.strokeStyle = '#ff9a3d'; x.lineWidth = Math.max(3, sc * .5); x.setLineDash([sc * 2, sc * .6]); x.lineDashOffset = -t / 40; x.globalAlpha = .7; x.beginPath(); x.ellipse(0, 0, 8 * sc, 1.1 * sc, 0, 0, TAU); x.stroke(); x.restore(); x.globalAlpha = 1; x.setLineDash([]);
+  for (const r of BH.paths) for (const sg of [1, -1]) path(r, r.fell ? 'rgba(255,90,60,.35)' : 'rgba(160,200,255,.28)', 1.2, sg);
+  // photon sphere + horizon
+  x.strokeStyle = 'rgba(255,217,160,.8)'; x.setLineDash([4, 5]); x.lineWidth = 1.5; x.beginPath(); x.arc(cx, cy, 3 * sc, 0, TAU); x.stroke(); x.setLineDash([]);
+  x.fillStyle = '#000'; x.beginPath(); x.arc(cx, cy, 2 * sc, 0, TAU); x.fill(); x.strokeStyle = '#ffd9a0'; x.lineWidth = 2; x.stroke();
+  // your ray, with a travelling photon
+  if (BH.mine) { path(BH.mine, BH.mine.fell ? '#ff5a3c' : '#ffd66b', 3, 1); const n = BH.mine.pts.length, k = Math.floor(((t / 9) % n)), p = P(BH.mine.pts[RM ? n - 1 : k]); glow(x, p[0], p[1], 9, '#fff', 'rgba(255,214,107,0)'); }
+  x.fillStyle = 'rgba(255,217,160,.9)'; x.font = '600 12px Space Grotesk,sans-serif'; x.textAlign = 'left';
+  x.fillText(T('event horizon', 'horizon des événements'), cx + 2.2 * sc, cy + 3.6 * sc + 12); x.fillText(T('photon ring: light can orbit here', 'anneau de photons : la lumière peut tourner ici'), Math.min(cx + 3.2 * sc, w - 230), cy - 3.4 * sc);
+  x.fillStyle = 'rgba(238,241,255,.7)'; x.fillText(T('light comes in from the left →', 'la lumière arrive par la gauche →'), 8, 18);
+}
+function holeUI() { const r = BH.mine, crit = 3 * Math.sqrt(3);
+  $('h-name').textContent = r.fell ? T('Falls in. Gone for good', 'Tombe dedans. Perdue pour toujours') : r.bend > Math.PI * .9 ? T('Loops around and comes back', 'Fait le tour et revient') : r.bend > .5 ? T('Bent sharply', 'Fortement déviée') : T('Bent a little', 'Un peu déviée');
+  $('h-d1').textContent = r.fell ? '—' : Math.round(r.bend * 180 / Math.PI) + '°';
+  $('h-d2').textContent = (BH.b / 2).toFixed(1) + ' ×'; $('h-l2').textContent = T('Aim, in horizon sizes', 'Visée, en tailles d\'horizon'); }
+
+// ---------- text ----------
+function texts() { document.documentElement.lang = fr ? 'fr' : 'en'; document.title = T('How space works · Space Explorer', 'Comment marche l\'espace · Space Explorer');
+  const set = (id, e, f) => { const n = $(id); if (n) n.textContent = T(e, f); };
+  set('lang', 'FR', 'EN'); set('back', 'Open the map', 'Ouvrir la carte'); set('play', 'Play games', 'Jouer'); set('play2', 'Play games', 'Jouer');
+  set('h1', 'How space works', 'Comment marche l\'espace'); set('intro', 'A space science class in four lessons. Drive each scene yourself, watch NASA\'s videos, see the real thing, try it at home, then take the quiz.', 'Un cours de sciences de l\'espace en quatre leçons. Pilotez chaque scène, regardez les vidéos de la NASA, voyez les vraies images, essayez chez vous, puis faites le quiz.');
+  set('s-h', 'Seasons come from Earth\'s tilt, not its distance from the Sun', 'Les saisons viennent de l\'inclinaison de la Terre, pas de sa distance au Soleil');
+  set('s-p', 'Earth\'s axis leans about 23.4° and keeps pointing the same way all year. In June the north leans toward the Sun, so days are long and the Sun climbs high. In December it leans away.', 'L\'axe de la Terre penche d\'environ 23,4° et garde la même direction toute l\'année. En juin, le nord penche vers le Soleil : jours longs, Soleil haut. En décembre, il penche à l\'opposé.');
+  set('s-l1', 'Daylight in London', 'Jour à Londres'); set('s-l2', 'Daylight in Sydney', 'Jour à Sydney'); set('s-l3', 'Noon Sun in London', 'Soleil de midi à Londres'); set('s-l4', 'Earth to Sun', 'Terre–Soleil');
+  set('s-note', 'Earth is closest to the Sun in early January, in the middle of the northern winter.', 'La Terre est au plus près du Soleil début janvier, en plein hiver au nord.');
+  $('s-ticks').innerHTML = (fr ? ['janv', 'avr', 'juil', 'oct', 'déc'] : ['Jan', 'Apr', 'Jul', 'Oct', 'Dec']).map(v => `<span>${v}</span>`).join('');
+  set('m-h', 'The Moon is always half lit. We just see that half from different angles', 'La Lune est toujours à moitié éclairée. On voit simplement cette moitié sous différents angles');
+  set('m-p', 'The Sun lights one side of the Moon. As the Moon circles Earth over about 29.5 days, we see more or less of that bright side.', 'Le Soleil éclaire une face de la Lune. En tournant autour de la Terre en 29,5 jours environ, elle nous montre plus ou moins cette face.');
+  set('m-l1', 'Lit part we see', 'Partie éclairée visible'); set('m-l2', 'Rises around', 'Se lève vers');
+  set('m-note', 'Left: the view from above the North Pole, with sunlight coming from the left. Right: what you see from Earth.', 'À gauche : vue du dessus du pôle Nord, la lumière vient de la gauche. À droite : ce qu\'on voit depuis la Terre.');
+  set('t-h', 'A star\'s weight decides how it ends', 'Le poids d\'une étoile décide de sa fin');
+  set('t-p', 'Every star starts in a cloud of gas and dust and spends most of its life turning hydrogen into helium. Stars like the Sun fade into white dwarfs. Stars over about 8 times the Sun\'s mass blow up.', 'Chaque étoile naît dans un nuage de gaz et de poussière et passe l\'essentiel de sa vie à transformer l\'hydrogène en hélium. Les étoiles comme le Soleil finissent en naines blanches. Celles de plus de 8 fois la masse du Soleil explosent.');
+  set('t-a', 'Like the Sun', 'Comme le Soleil'); set('t-b', 'Massive star', 'Étoile massive'); set('t-l1', 'Size compared with the Sun', 'Taille comparée au Soleil');
+  set('h-h', 'Near a black hole, light bends, loops, or falls in for good', 'Près d\'un trou noir, la lumière se courbe, fait des boucles ou tombe pour toujours');
+  set('h-p', 'Gravity curves the path of light. Aim a ray closer and it bends more. Closer than about 2.6 times the horizon\'s size, it can never get out.', 'La gravité courbe le trajet de la lumière. Plus un rayon passe près, plus il est dévié. À moins d\'environ 2,6 fois la taille de l\'horizon, il ne ressort jamais.');
+  set('h-l0', 'Your ray', 'Votre rayon'); set('h-l1', 'Bent by', 'Déviation'); set('h-t1', 'close', 'près'); set('h-t2', 'far', 'loin');
+  set('h-note', 'In 2019 the Event Horizon Telescope took the first picture of a black hole\'s shadow, M87*, about 6.5 billion times the Sun\'s mass.', 'En 2019, l\'Event Horizon Telescope a pris la première image de l\'ombre d\'un trou noir, M87*, environ 6,5 milliards de fois la masse du Soleil.');
+  ['src1', 'src2', 'src3', 'src4'].forEach(i => set(i, 'Sources:', 'Sources :')); set('f-p', 'Made for Space Explorer by Midnight Satellite.', 'Fait pour Space Explorer par Midnight Satellite.');
+  $('nav').innerHTML = [['seasons', T('Seasons', 'Les saisons')], ['moon', T('Moon phases', 'Phases de la Lune')], ['stars', T('Life of a star', 'Vie d\'une étoile')], ['hole', T('Black holes', 'Trous noirs')]].map(([i, n]) => `<a href="#${i}">${n}</a>`).join('');
+  const q = fr ? '?lang=fr' : ''; $('back').href = BASE + q; $('play').href = $('play2').href = BASE + '?open=games' + (fr ? '&lang=fr' : '');
+}
+
+// ---------- class kit: video, real pictures, try it, quiz ----------
+const KIT = () => ({
+  seasons: { v: ['https://svs.gsfc.nasa.gov/11664/', T('A reason for the seasons', 'La raison des saisons'), 'NASA Goddard'], p: ['https://svs.gsfc.nasa.gov/11353', T('Real satellite time-lapse: watch day and night shift over a year', 'Vrai time-lapse satellite : le jour et la nuit qui bougent sur un an'), 'NASA SVS · Meteosat-9'],
+    t: T('In a dark room, shine a torch on a ball with a pencil stuck through it. Keep the pencil leaning the same way and walk the ball round the torch.', 'Dans le noir, éclairez une balle traversée d\'un crayon. Gardez le crayon penché pareil et faites tourner la balle autour de la lampe.'),
+    q: [[T('When is Earth closest to the Sun?', 'Quand la Terre est-elle au plus près du Soleil ?'), [T('January', 'En janvier'), T('July', 'En juillet')], 0], [T('If it\'s summer in London, what is it in Sydney?', 'Si c\'est l\'été à Londres, c\'est quoi à Sydney ?'), [T('Summer too', 'L\'été aussi'), T('Winter', 'L\'hiver')], 1]] },
+  moon: { v: ['https://svs.gsfc.nasa.gov/5415', T('A whole year of Moon phases, hour by hour', 'Une année de phases de la Lune, heure par heure'), 'NASA SVS'], p: ['https://science.nasa.gov/moon/moon-phases/', T('Real photos of each phase', 'Vraies photos de chaque phase'), 'NASA Science'],
+    t: T('Hold a ball at arm\'s length near a lamp and turn slowly on the spot. Watch the lit part of the ball grow and shrink.', 'Tenez une balle à bout de bras près d\'une lampe et tournez sur vous-même. La partie éclairée grandit puis rétrécit.'),
+    q: [[T('Does Earth\'s shadow make the phases?', 'L\'ombre de la Terre fait-elle les phases ?'), [T('Yes', 'Oui'), T('No, it\'s the angle we see the lit half from', 'Non, c\'est l\'angle sous lequel on voit la moitié éclairée')], 1], [T('Where is the Moon at full Moon?', 'Où est la Lune à la pleine Lune ?'), [T('Opposite the Sun', 'À l\'opposé du Soleil'), T('Between Earth and the Sun', 'Entre la Terre et le Soleil')], 0]] },
+  stars: { v: ['https://science.nasa.gov/eclips/videos/life-cycle-of-a-star', T('Launchpad: life cycle of a star', 'Launchpad : le cycle de vie d\'une étoile'), 'NASA eClips'], p: ['https://science.nasa.gov/asset/hubble/a-stars-life', T('Hubble: a star\'s life, from cloud to end', 'Hubble : la vie d\'une étoile, du nuage à la fin'), 'NASA Hubble'],
+    t: T('On a clear night, look at Betelgeuse in Orion (orange) and Rigel (blue-white). Colour tells you how hot a star is.', 'Par nuit claire, comparez Bételgeuse dans Orion (orange) et Rigel (blanc-bleu). La couleur dit la chaleur d\'une étoile.'),
+    q: [[T('How will our Sun end?', 'Comment finira notre Soleil ?'), [T('As a white dwarf', 'En naine blanche'), T('In a supernova', 'En supernova')], 0], [T('Which star lives longer?', 'Quelle étoile vit le plus longtemps ?'), [T('A massive blue star', 'Une grosse étoile bleue'), T('A small star like the Sun', 'Une petite étoile comme le Soleil')], 1]] },
+  hole: { v: ['https://svs.gsfc.nasa.gov/14576', T('Fly into a black hole (NASA visualization)', 'Plonger dans un trou noir (visualisation NASA)'), 'NASA Goddard'], p: ['https://svs.gsfc.nasa.gov/13326', T('How a black hole warps its glowing disk', 'Comment un trou noir déforme son disque lumineux'), 'NASA SVS'],
+    t: T('Roll a marble across a stretched sheet with a heavy ball in the middle. Its path curves, a bit like light near a black hole.', 'Faites rouler une bille sur un drap tendu avec une boule lourde au milieu. Sa trajectoire se courbe, un peu comme la lumière.'),
+    q: [[T('Can light escape from inside the event horizon?', 'La lumière peut-elle sortir de l\'horizon des événements ?'), [T('Yes, slowly', 'Oui, lentement'), T('No, never', 'Non, jamais')], 1], [T('What did astronomers photograph in 2019?', 'Qu\'ont photographié les astronomes en 2019 ?'), [T('The shadow of M87*', 'L\'ombre de M87*'), T('The inside of a black hole', 'L\'intérieur d\'un trou noir')], 0]] } });
+function kits() { const K = KIT(), esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  document.querySelectorAll('.kit').forEach(el => { const k = K[el.dataset.k];
+    el.innerHTML = `<a class="kc" href="${k.v[0]}" target="_blank" rel="noopener"><div class="vid"><i>▶</i></div><span class="tag">${T('Watch', 'Regarder')}</span><h3>${esc(k.v[1])}</h3><p class="lab">${k.v[2]}</p></a>`
+      + `<a class="kc" href="${k.p[0]}" target="_blank" rel="noopener"><span class="tag">${T('See the real thing', 'Voir en vrai')}</span><h3>${esc(k.p[1])}</h3><p class="lab">${k.p[2]}</p></a>`
+      + `<div class="kc"><span class="tag">${T('Try it at home', 'À essayer chez soi')}</span><p style="margin:0">${esc(k.t)}</p></div>`
+      + `<div class="kc qz"><span class="tag">${T('Quick quiz', 'Petit quiz')}</span>${k.q.map(([q, o, a], i) => `<p style="margin:4px 0 0;font-weight:700">${esc(q)}</p>${o.map((t, j) => `<button type="button" data-q="${i}" data-ok="${j === a ? 1 : 0}">${esc(t)}</button>`).join('')}`).join('')}</div>`;
+    el.querySelectorAll('.qz button').forEach(b => b.onclick = () => { el.querySelectorAll(`.qz button[data-q="${b.dataset.q}"]`).forEach(x => x.classList.remove('ok', 'no')); b.classList.add(b.dataset.ok === '1' ? 'ok' : 'no'); }); }); }
+
+// ---------- wiring ----------
+const playBtn = (id, o) => { const b = $(id), f = () => { b.textContent = o.play ? '❚❚' : '▶'; }; b.onclick = () => { o.play = !o.play; f(); }; f(); };
+playBtn('s-go', S); playBtn('m-go', M); playBtn('t-go', TR);
+$('s-r').oninput = e => { S.day = +e.target.value; S.play = false; $('s-go').textContent = '▶'; seasonsUI(); };
+$('m-r').oninput = e => { M.day = +e.target.value / 10; M.play = false; $('m-go').textContent = '▶'; moonUI(); };
+$('t-r').oninput = e => { TR.p = +e.target.value; TR.play = false; $('t-go').textContent = '▶'; starUI(); };
+$('t-a').onclick = () => { TR.kind = 0; starUI(); }; $('t-b').onclick = () => { TR.kind = 1; starUI(); };
+$('h-r').oninput = setRay;
+$('lang').onclick = () => { fr = !fr; try { localStorage.setItem('ss_lang', fr ? 'fr' : 'en'); } catch {} PH = mkPH(); LIFE = mkLife(); texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay(); };
+texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay();
+
+let last = performance.now(), slow = 0;
+function loop(t) { const dt = Math.min(100, t - last); last = t;
+  if (sky.vis) heroDraw(t);
+  if (sS.vis) { if (S.play) { S.day = (S.day + dt * .012) % 365; if ((slow += dt) > 120) { seasonsUI(); slow = 0; } } drawSeasons(sS, t); }
+  if (sM.vis) { if (M.play) { M.day = (M.day + dt * .0025) % 29.53; moonUI(); } drawMoon(sM, t); }
+  if (sT.vis) { if (TR.play) { const before = Math.round(TR.p / 1000 * 5); TR.p = (TR.p + dt * .05) % 1001; if (Math.round(TR.p / 1000 * 5) !== before || TR.p < 2) starUI(); } drawStar(sT, t); }
+  if (sH.vis) drawHole(sH, t);
+  requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+}
 </script>
 </body>
 </html>
