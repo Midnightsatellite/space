@@ -165,7 +165,8 @@ function shuffleBoard() { const all = B.flat(); do { all.sort(() => rnd() - .5);
 function hud() {
   const g = GALAXIES[galOf(level || 1)];
   title.textContent = isDaily ? `🌟 ${T('Star of the day', 'Étoile du jour')}` : `🌌 ${T(g[0], g[1])} · ${level}`;
-  boostEl.innerHTML = `<button type="button" data-b="rocket" class="${rocketMode ? 'on' : ''}">🚀 ${save.boost.rocket || '🪙2'}</button><button type="button" data-b="shuffle">🌀 ${save.boost.shuffle || '🪙2'}</button><button type="button" data-b="coins">🪙 ${SS.coins?.get() ?? 0}</button>`;
+  boostEl.innerHTML = `<button type="button" data-b="rocket" class="${rocketMode ? 'on' : ''}">🚀 ${save.boost.rocket || '🪙2'}</button><button type="button" data-b="shuffle">🌀 ${save.boost.shuffle || '🪙2'}</button><button type="button" data-b="moves">➕5 · 🪙3</button><button type="button" data-b="coins">🪙 ${SS.coins?.get() ?? 0}</button>`;
+  boostEl.querySelector('[data-b=moves]').onclick = () => { if (state !== 'idle' && state !== 'over') return; if (!SS.coins?.spend(3, T('+5 moves', '+5 coups'))) return; moves += 5; hud(); };
   boostEl.querySelector('[data-b=coins]').onclick = () => SS.coins?.open();
   boostEl.querySelector('[data-b=rocket]').onclick = () => { if (state !== 'idle') return; if (!rocketMode && save.boost.rocket <= 0) { if (!SS.coins?.spend(2, '🚀')) return; save.boost.rocket++; persist(); } rocketMode = !rocketMode; hud(); };
   boostEl.querySelector('[data-b=shuffle]').onclick = () => { if (state !== 'idle') return; if (save.boost.shuffle <= 0) { if (!SS.coins?.spend(2, '🌀')) return; save.boost.shuffle++; } save.boost.shuffle--; persist(); shuffleBoard(); B.flat().forEach(g => g.off = .6); state = 'fall'; hud(); };

@@ -111,6 +111,7 @@ const bestOf = id => {
   if (id === 'battle') { try { return JSON.parse(store.get('ms_battle_top') || '[]')[0]?.s || 0; } catch { return 0; } }
   if (id === 'memory') { const m = +store.get('ms_mem_best'); return m ? m : 0; }
   if (id === 'lander') return +store.get('ms_lander_best') || 0;
+  if (['blocks', 'brain', 'cards', 'battle'].includes(id)) return +store.get('ms_lv_' + id) > 1 ? +store.get('ms_lv_' + id) : 0;
   if (id === 'match') { try { return JSON.parse(store.get('ms_gm') || '{}').lvl > 1 ? 1 : 0; } catch { return 0; } }
   return getTop(id)[0]?.s || 0;
 };
@@ -145,6 +146,8 @@ const api = {
   get W() { return W; }, get H() { return H; }, get ctx() { return ctx; }, get el() { return html; },
   hud: s => { pSc.textContent = s; },
   over: (score, line) => gameOver(score, line),
+  get L() { return cur?.L || 1; },
+  win: (score, line) => levelWin(score, line),
   stars(n) { return [...Array(n)].map(() => ({ x: Math.random(), y: Math.random(), s: Math.random() * 1.5 + .3, v: Math.random() * .6 + .2 })); },
   drawStars(st, speed = 0, dt = 0) { ctx.fillStyle = '#05071a'; ctx.fillRect(0, 0, W, H); for (const s of st) { s.y += s.v * speed * dt; if (s.y > 1) { s.y = 0; s.x = Math.random(); } ctx.globalAlpha = .4 + .6 * s.s / 1.8; ctx.fillStyle = '#fff'; ctx.fillRect(s.x * W, s.y * H, s.s, s.s); } ctx.globalAlpha = 1; },
   boom(list, x, y, c, n = 16) { for (let k = 0; k < n; k++) { const a = Math.random() * 7, v = rnd(40, 200); list.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: .6, c }); } },
@@ -177,6 +180,9 @@ function bindPointer() {
   cv.addEventListener('pointermove', e => { if (!running) return; cur.pointer?.('move', ...pos(e), e); });
   ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, e => { if (running) cur.pointer?.('up', ...pos(e), e); }));
 }
+const lvOf = g => g.getL ? g.getL() : Math.max(1, +store.get('ms_lv_' + g.id) || 1);
+const diff = L => L < 4 ? ['Normal', 'Normal', '#5fd38a'] : L < 9 ? ['Hard', 'Difficile', '#ff8a3d'] : ['Extra hard', 'Très difficile', '#e0503a'];
+function levelBox(g) { const L = lvOf(g), d = diff(L); return `<div style="margin:6px 0 14px"><div style="font:800 28px 'Space Grotesk',sans-serif;color:${d[2]};letter-spacing:.04em">${T(d[0], d[1]).toUpperCase()}</div><div style="height:14px;border-radius:99px;background:rgba(255,255,255,.15);margin:8px 10px 0;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100, 8 + L * 8)}%;background:${d[2]};border-radius:99px"></i></div></div>`; }
 function openGame(g, opts = {}) {
   closeLoop(); cur = g; chal = opts.chal || null;
   pTitle.textContent = `${g.e} ${T(g.en, g.fr)}`; pSc.textContent = '';
@@ -185,13 +191,13 @@ function openGame(g, opts = {}) {
   $('sheet')?.classList.remove('open'); P.classList.add('on'); document.body.classList.add('gzOn');
   setupBody(g);
   const extra = chal ? `<div class="chal">🏆 ${chal.by ? esc(chal.by) : T('A friend', 'Un ami')} ${T('scored', 'a fait')} <b>${chal.beat}</b>. ${T('Can you beat it?', 'Tu peux faire mieux ?')}</div>` : '';
-  const btns = g.modes ? g.modes() : [[T('▶ Play', '▶ Jouer')]];
-  const bs = say(`${g.e} ${T(g.en, g.fr)}`, T(g.howEn, g.howFr), btns, extra);
+  const btns = g.modes ? g.modes() : g.levels ? [[`▶ ${T('PLAY', 'JOUER')} · ${T('Level', 'Niveau')} ${lvOf(g)}`]] : [[T('▶ Play', '▶ Jouer')]];
+  const bs = say(`${g.e} ${T(g.en, g.fr)}`, T(g.howEn, g.howFr), btns, extra + (g.levels ? levelBox(g) : ''));
   bs.forEach((b, i) => b.onclick = () => start(i));
   if (g.kind === 'canvas') { g.reset?.(api, 0); g.draw?.(); }
 }
 function start(mode = 0) {
-  pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false;
+  pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false; cur.L = lvOf(cur);
   cur.reset?.(api, mode);
   pBody.querySelector('.gzHelp')?.remove();
   if (cur.helpers) { const h = document.createElement('div'); h.className = 'gzHelp'; cur.helpers().forEach(([lab, cost, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${lab} · 🪙${cost}`; b.onclick = () => { if (running && SS.coins?.spend(cost, lab)) fn(api); }; h.append(b); }); pBody.append(h); }
@@ -222,6 +228,12 @@ function gameOver(score, line = '') {
     const rec = { n, s: score }, list = getTop(g.id); list.push(rec); list.sort((a, b) => b.s - a.s); const t5 = list.slice(0, 5); store.set(topKey(g.id), JSON.stringify(t5));
     end(t5.findIndex(r => r === rec || (r.n === n && r.s === score)));
   };
+}
+function levelWin(score, line = '') {
+  closeLoop(); const g = cur, L = g.L || 1, first = L >= lvOf(g);
+  if (first) { store.set('ms_lv_' + g.id, String(L + 1)); SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !')); }
+  const bs = say(`🎉 ${T('Level', 'Niveau')} ${L} ${T('complete!', 'réussi !')}`, `${line}${line ? '<br>' : ''}⭐ ${Math.round(score)}`, [[`▶ ${T('Level', 'Niveau')} ${L + 1}`], [T('📣 Challenge a friend', '📣 Défier un ami'), 'blue'], [T('🎮 Game Zone', '🎮 Zone de jeux'), 'ghost']]);
+  bs[0].onclick = () => openGame(g); bs[1].onclick = () => challenge(g, Math.round(score)); bs[2].onclick = () => showHub();
 }
 function closePlay() { closeLoop(); P.classList.remove('on'); if (!$('gz').classList.contains('on')) document.body.classList.remove('gzOn'); }
 P.querySelector('[data-a=close]').onclick = () => { closePlay(); hideHub(); };
@@ -505,24 +517,24 @@ const BRAIN = [
 GAMES.push((() => {
   let qs, qi, score, right, left, tick;
   return {
-    id: 'brain', e: '🧠', en: 'Space brain', fr: 'Cerveau spatial', age: 'adult', kind: 'html',
+    id: 'brain', e: '🧠', en: 'Space brain', fr: 'Cerveau spatial', age: 'adult', kind: 'html', levels: true,
     descEn: '10 tricky space questions against the clock. Fast answers score more.', descFr: '10 questions difficiles sur l\'espace contre la montre. Les réponses rapides rapportent plus.',
-    howEn: '10 questions, 10 seconds each. A right answer gives 10 points plus a speed bonus.', howFr: '10 questions, 10 secondes chacune. Une bonne réponse donne 10 points plus un bonus de vitesse.',
-    run(a) { qs = shuffle(BRAIN).slice(0, 10); qi = 0; score = 0; right = 0; this.ask(a); },
+    howEn: '10 questions against the clock. Get enough right to pass the level: each level gives you less time and needs more right answers.', howFr: '10 questions contre la montre. Assez de bonnes réponses pour passer le niveau : à chaque niveau, moins de temps et plus de bonnes réponses demandées.',
+    run(a) { qs = shuffle(BRAIN).slice(0, 10); qi = 0; score = 0; right = 0; this.tm = Math.max(5, 13 - a.L); this.pass = Math.min(9, 5 + Math.ceil(a.L / 2)); this.ask(a); },
     stop() { clearInterval(tick); },
     ask(a) {
-      const q = qs[qi], opts = shuffle(q[2].map((x, i) => i)); left = 10;
-      a.el.innerHTML = `<div class="gzBar"><i style="width:100%"></i></div><p class="gzSmall">${T('Question', 'Question')} ${qi + 1}/10</p><p class="gzQ">${T(q[0], q[1])}</p><div class="gzOpts">${opts.map(i => `<button type="button" data-i="${i}">${T(q[2][i], q[3][i])}</button>`).join('')}</div><p><button type="button" class="gzB ghost" data-a="half">✂️ 50/50 · 🪙 1</button></p>`;
+      const q = qs[qi], opts = shuffle(q[2].map((x, i) => i)); left = this.tm;
+      a.el.innerHTML = `<div class="gzBar"><i style="width:100%"></i></div><p class="gzSmall">${T('Question', 'Question')} ${qi + 1}/10 · ${T(`pass: ${this.pass} right`, `pour passer : ${this.pass} bonnes`)}</p><p class="gzQ">${T(q[0], q[1])}</p><div class="gzOpts">${opts.map(i => `<button type="button" data-i="${i}">${T(q[2][i], q[3][i])}</button>`).join('')}</div><p><button type="button" class="gzB ghost" data-a="half">✂️ 50/50 · 🪙 1</button></p>`;
       const bar = a.el.querySelector('.gzBar i'), btns = [...a.el.querySelectorAll('.gzOpts button')];
       const done = pickI => {
         clearInterval(tick); btns.forEach(b => { b.disabled = true; if (+b.dataset.i === q[4]) b.classList.add('ok'); });
         if (pickI === q[4]) { right++; score += 10 + Math.round(left); } else if (pickI != null) btns.find(b => +b.dataset.i === pickI)?.classList.add('no');
         a.hud(`✅ ${right} · ⭐ ${score}`);
-        setTimeout(() => { qi++; if (qi < 10) this.ask(a); else a.over(score, T(`${right} right answers out of 10.`, `${right} bonnes réponses sur 10.`)); }, 1100);
+        setTimeout(() => { qi++; if (qi < 10) this.ask(a); else if (right >= this.pass) a.win(score, T(`${right} right answers out of 10.`, `${right} bonnes réponses sur 10.`)); else a.over(score, T(`${right} right out of 10. You needed ${this.pass} to pass.`, `${right} bonnes sur 10. Il en fallait ${this.pass} pour passer.`)); }, 1100);
       };
       btns.forEach(b => b.onclick = () => done(+b.dataset.i));
       const half = a.el.querySelector('[data-a=half]'); half.onclick = () => { if (!SS.coins?.spend(1, '50/50')) return; half.remove(); btns.filter(b => +b.dataset.i !== q[4]).sort(() => Math.random() - .5).slice(0, 2).forEach(b => { b.disabled = true; b.style.opacity = .25; }); };
-      clearInterval(tick); tick = setInterval(() => { left -= .1; bar.style.width = Math.max(0, left / 10 * 100) + '%'; if (left <= 0) done(null); }, 100);
+      clearInterval(tick); tick = setInterval(() => { left -= .1; bar.style.width = Math.max(0, left / this.tm * 100) + '%'; if (left <= 0) done(null); }, 100);
       a.hud(`✅ ${right} · ⭐ ${score}`);
     },
   };
@@ -617,7 +629,7 @@ GAMES.push((() => {
   const SH = { I: [[0, 1], [1, 1], [2, 1], [3, 1]], O: [[1, 0], [2, 0], [1, 1], [2, 1]], T: [[1, 0], [0, 1], [1, 1], [2, 1]], S: [[1, 0], [2, 0], [0, 1], [1, 1]], Z: [[0, 0], [1, 0], [1, 1], [2, 1]], J: [[0, 0], [0, 1], [1, 1], [2, 1]], L: [[2, 0], [0, 1], [1, 1], [2, 1]] };
   const COL = { I: '#7cf7ff', O: '#ffd66b', T: '#b58cff', S: '#7dffa0', Z: '#ff7ab6', J: '#5aa8ff', L: '#ffb347' };
   const CW = 10, CH = 20;
-  let grid, pc, nextK, acc, score, lines, level, st, cell, ox, oy, start, flashRows, bag = [];
+  let grid, pc, nextK, acc, score, lines, level, st, cell, ox, oy, start, flashRows, goal = 6, bag = [];
   const take = () => { if (!bag.length) bag = shuffle(Object.keys(SH)); return bag.pop(); };
   const cells = p => p.b.map(([x, y]) => [p.x + x, p.y + y]);
   const fits = p => cells(p).every(([x, y]) => x >= 0 && x < CW && y < CH && (y < 0 || !grid[y][x]));
@@ -627,7 +639,7 @@ GAMES.push((() => {
   function lockIt() {
     for (const [x, y] of cells(pc)) { if (y < 0) return api.over(score, T(`${lines} lines cleared, level ${level}.`, `${lines} lignes, niveau ${level}.`)); grid[y][x] = COL[pc.k]; }
     const full = grid.map((r, i) => r.every(Boolean) ? i : -1).filter(i => i >= 0);
-    if (full.length) { for (const i of full) { grid.splice(i, 1); grid.unshift(Array(CW).fill(null)); } lines += full.length; score += [0, 10, 30, 50, 80][full.length] * level; level = 1 + Math.floor(lines / 6); flashRows = .25; }
+    if (full.length) { for (const i of full) { grid.splice(i, 1); grid.unshift(Array(CW).fill(null)); } lines += full.length; score += [0, 10, 30, 50, 80][full.length] * level; flashRows = .25; if (lines >= goal) return api.win(score, T(`${lines} lines cleared!`, `${lines} lignes faites !`)); }
     spawn();
   }
   function drop() { const t = { ...pc, y: pc.y + 1 }; if (fits(t)) pc = t; else lockIt(); }
@@ -635,10 +647,10 @@ GAMES.push((() => {
   function layout(a) { cell = Math.floor(Math.min((a.W - 110) / CW, (a.H - 30) / CH)); ox = Math.floor((a.W - cell * CW) / 2) - (a.W > 500 ? 40 : 30); oy = Math.floor((a.H - cell * CH) / 2); }
   function block(c, x, y, s, col, ghost) { c.globalAlpha = ghost ? .22 : 1; c.fillStyle = col; c.beginPath(); c.roundRect ? c.roundRect(x + 1, y + 1, s - 2, s - 2, s * .22) : c.rect(x + 1, y + 1, s - 2, s - 2); c.fill(); if (!ghost) { c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(x + s * .35, y + s * .35, s * .12, 0, 7); c.fill(); } c.globalAlpha = 1; }
   return {
-    id: 'blocks', e: '🧩', en: 'Galaxy blocks', fr: 'Blocs galactiques', age: 'all', kind: 'canvas',
+    id: 'blocks', e: '🧩', en: 'Galaxy blocks', fr: 'Blocs galactiques', age: 'all', kind: 'canvas', levels: true,
     descEn: 'Stack the glowing star blocks and clear full lines, like Tetris in space.', descFr: 'Empile les blocs d\'étoiles et complète des lignes, comme Tetris dans l\'espace.',
-    howEn: 'Tap left or right to move, tap the middle to turn, swipe down to drop.<br>Keyboard: ← → to move, ↑ to turn, ↓ to go faster, Space to drop.', howFr: 'Touche à gauche ou à droite pour bouger, au milieu pour tourner, glisse vers le bas pour lâcher.<br>Clavier : ← → pour bouger, ↑ pour tourner, ↓ pour accélérer, Espace pour lâcher.',
-    reset(a) { grid = [...Array(CH)].map(() => Array(CW).fill(null)); score = 0; lines = 0; level = 1; acc = 0; flashRows = 0; nextK = null; bag = []; st = a.stars(90); layout(a); spawn(); },
+    howEn: 'Clear the number of lines shown to pass each level. Higher levels are faster and start with junk blocks!<br>Tap left or right to move, tap the middle to turn, swipe down to drop.<br>Keyboard: ← → to move, ↑ to turn, ↓ to go faster, Space to drop.', howFr: 'Fais le nombre de lignes demandé pour passer chaque niveau. Plus haut, ça va plus vite et des blocs gênants sont déjà là !<br>Touche à gauche ou à droite pour bouger, au milieu pour tourner, glisse vers le bas pour lâcher.<br>Clavier : ← → pour bouger, ↑ pour tourner, ↓ pour accélérer, Espace pour lâcher.',
+    reset(a) { grid = [...Array(CH)].map(() => Array(CW).fill(null)); score = 0; lines = 0; level = a.L; goal = 4 + a.L * 2; for (let r = 0; r < Math.min(8, Math.floor((a.L - 1) / 2)); r++) { const row = Array(CW).fill(null).map(() => Math.random() < .7 ? '#5a6278' : null); row[Math.floor(Math.random() * CW)] = null; grid[CH - 1 - r] = row; } acc = 0; flashRows = 0; nextK = null; bag = []; st = a.stars(90); layout(a); spawn(); },
     resize(a) { layout(a); },
     pointer(type, x, y) {
       const a = api;
@@ -648,7 +660,7 @@ GAMES.push((() => {
     },
     key(type, k) { if (type !== 'down') return; ({ ArrowLeft: () => move(-1), ArrowRight: () => move(1), ArrowUp: rot, ArrowDown: () => { drop(); score++; }, ' ': hard })[k]?.(); },
     helpers: () => [[T('💣 Clear bottom row', '💣 Vider la ligne du bas'), 2, () => { grid.pop(); grid.unshift(Array(CW).fill(null)); flashRows = .25; }], [T('📏 Long bar next', '📏 Barre longue'), 1, () => { nextK = 'I'; }]],
-    step(dt) { acc += dt; const sp = Math.max(.05, .6 - (level - 1) * .06); if (acc > sp) { acc = 0; drop(); } if (flashRows > 0) flashRows -= dt; api.hud(`⭐ ${score} · ${T('Lines', 'Lignes')} ${lines} · ${T('Lvl', 'Niv')} ${level}`); },
+    step(dt) { acc += dt; const sp = Math.max(.06, .62 - (level - 1) * .045 - lines * .008); if (acc > sp) { acc = 0; drop(); } if (flashRows > 0) flashRows -= dt; api.hud(`${T('Lvl', 'Niv')} ${level} · ${T('Lines', 'Lignes')} ${lines}/${goal} · ⭐ ${score}`); },
     draw() {
       const a = api, c = a.ctx; a.drawStars(st);
       c.fillStyle = flashRows > 0 ? 'rgba(255,214,107,.25)' : 'rgba(10,16,50,.75)'; c.fillRect(ox, oy, cell * CW, cell * CH);
@@ -677,16 +689,19 @@ GAMES.push((() => {
   const face = (c, hidden, cls = '', tap = false) => hidden ? `<div class="pcard back ${cls}">✦<small>${T('Commander Comet', 'Commandant Comète')}</small></div>` :
     `<div class="pcard ${cls}" style="--c:${c[3]}"><div class="pe">${c[2]}</div><b>${T(c[0], c[1])}</b>${STATS.map((s, i) => `<button type="button" class="pst" data-s="${i}" ${tap ? '' : 'disabled'}><span>${s[0]} ${T(s[1], s[2])}</span><span>${s[4](c[s[3]])}</span></button>`).join('')}</div>`;
   return {
-    id: 'cards', e: '🎴', en: 'Planet battle cards', fr: 'Cartes de bataille des planètes', age: 'all', kind: 'html',
+    id: 'cards', e: '🎴', en: 'Planet battle cards', fr: 'Cartes de bataille des planètes', age: 'all', kind: 'html', levels: true,
     descEn: 'Pick your planet\'s best number to beat Commander Comet\'s card. Real space facts!', descFr: 'Choisis le meilleur chiffre de ta planète pour battre la carte du Commandant Comète. De vrais chiffres de l\'espace !',
     howEn: 'You and Commander Comet each get 8 cards. Comet always plays its best number! Pick a number on your card: bigger wins (for temperature, hotter wins). The winner takes both cards. Most cards after 10 rounds wins!', howFr: 'Toi et le Commandant Comète avez 8 cartes chacun. Comète joue toujours son meilleur chiffre ! Choisis un chiffre sur ta carte : le plus grand gagne (pour la température, le plus chaud gagne). Le gagnant prend les deux cartes. Celui qui a le plus de cartes après 10 manches gagne !',
     run(a) {
       if (!document.getElementById('pcardCss')) { const s = document.createElement('style'); s.id = 'pcardCss'; s.textContent = `.pBoard{display:flex;gap:12px;justify-content:center;align-items:flex-start;width:100%;max-width:560px;flex-wrap:wrap}.pcard{box-sizing:border-box;width:min(44vw,230px);border-radius:16px;background:linear-gradient(160deg,var(--c),#141a50 70%);border:2px solid rgba(255,255,255,.35);padding:10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 22px rgba(0,0,0,.4)}.pcard .pe{font-size:42px;text-align:center}.pcard b{text-align:center;font-size:18px}.pcard.back{align-items:center;justify-content:center;min-height:260px;font-size:44px;color:#ffe08a;background:linear-gradient(135deg,#3a4bb3,#1b2470)}.pcard.back small{font-size:12px;color:#c9d0f5}.pst{display:flex;justify-content:space-between;gap:6px;font:600 13px 'Space Grotesk',sans-serif;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;text-align:left}.pst:not([disabled]){cursor:pointer;background:rgba(255,214,107,.18);border-color:#ffd66b}.pst.win{background:#3fae6a!important}.pst.lose{background:#b8413a!important}.pcard.won{box-shadow:0 0 0 3px #7dffa0,0 0 24px rgba(125,255,160,.5)}`; document.head.append(s); }
-      const d = shuffle(CARDS); me = d.slice(0, 8); cpu = d.slice(8, 16); pot = []; round = 0; busy = false; this.turn(a, true);
+      const d = shuffle(CARDS); me = d.slice(0, 8); cpu = d.slice(8, 16);
+      const power = c => STATS.reduce((t, s) => t + CARDS.filter(k => k[s[3]] < c[s[3]]).length, 0);   // Comet swaps its weak cards for your strong ones, more each level
+      for (let k = 0; k < Math.min(6, a.L - 1); k++) { me.sort((x, y) => power(y) - power(x)); cpu.sort((x, y) => power(x) - power(y)); if (power(me[0]) > power(cpu[0])) [me[0], cpu[0]] = [cpu[0], me[0]]; } me = shuffle(me); cpu = shuffle(cpu); pot = []; round = 0; busy = false; this.turn(a, true);
     },
     hud(a) { a.hud(`🃏 ${T('You', 'Toi')} ${me.length} – ${cpu.length} ☄️ · ${T('Round', 'Manche')} ${Math.min(round + 1, 10)}/10`); },
     turn(a, mine) {
       this.hud(a);
+      if ((!me.length || !cpu.length || round >= 10) && me.length > cpu.length) return a.win(me.length * 10, T(`🎉 You beat Commander Comet ${me.length}–${cpu.length}!`, `🎉 Tu as battu le Commandant Comète ${me.length}–${cpu.length} !`));
       if (!me.length || !cpu.length || round >= 10) return a.over(me.length * 10, me.length > cpu.length ? T(`🎉 You beat Commander Comet ${me.length}–${cpu.length}!`, `🎉 Tu as battu le Commandant Comète ${me.length}–${cpu.length} !`) : me.length === cpu.length ? T(`Draw ${me.length}–${cpu.length}!`, `Égalité ${me.length}–${cpu.length} !`) : T(`Commander Comet wins ${cpu.length}–${me.length}. Try again!`, `Le Commandant Comète gagne ${cpu.length}–${me.length}. Réessaie !`));
       a.el.innerHTML = `<p class="gzSmall">${mine ? T('👇 Your turn: tap the number you think will win', '👇 À toi : touche le chiffre qui va gagner selon toi') : T('☄️ Commander Comet is choosing…', '☄️ Le Commandant Comète choisit…')}</p><div class="pBoard">${face(me[0], false, '', mine)}${face(cpu[0], true)}</div><p class="gzSmall" data-r></p>${mine ? `<p><button type="button" class="gzB ghost" data-a="peek">🔍 ${T('Peek at Comet\'s card', 'Regarder la carte de Comète')} · 🪙 1</button></p>` : ''}`;
       const pk = a.el.querySelector('[data-a=peek]'); if (pk) pk.onclick = () => { if (!SS.coins?.spend(1, '🔍')) return; const bd = a.el.querySelector('.pBoard'); bd.lastElementChild.outerHTML = face(cpu[0], false); pk.remove(); };
@@ -711,7 +726,10 @@ GAMES.push((() => {
 
 // ---------- 🪐 Planet Sort (rings on rods, like a nut sort puzzle) ----------
 GAMES.push((() => {
-  const RINGS = [['#e2553f', '♥'], ['#3a7bd5', '◆'], ['#ffd54f', '★'], ['#5fd38a', '♣'], ['#b58cff', '☾'], ['#ff8a3d', '⚡'], ['#ff7ab6', '♛'], ['#7cf7ff', '●'], ['#8b6a4f', '☁'], ['#e9eef7', '✦']];
+  // [colour, symbol, EN name, FR name]: each ring is a planet, with its astronomy symbol
+  const RINGS = [['#e0503a', '♂', 'Mars', 'Mars'], ['#2f6fe1', '♆', 'Neptune', 'Neptune'], ['#ffc928', '☉', 'Sun', 'Soleil'], ['#35b45a', '⊕', 'Earth', 'Terre'], ['#ff7fb0', '♇', 'Pluto', 'Pluton'],
+    ['#ff8a2a', '♀', 'Venus', 'Vénus'], ['#4fd3e6', '⛢', 'Uranus', 'Uranus'], ['#a8683a', '♃', 'Jupiter', 'Jupiter'], ['#eef1f8', '☾', 'Moon', 'Lune'], ['#8e96a3', '☿', 'Mercury', 'Mercure']];
+  let drop = null, shake = -1, burst = -1;
   let L, cap, rods, sel, hist, moves, extra;
   const lvlKey = 'ms_sort_lvl', getL = () => Math.max(1, +store.get(lvlKey) || 1);
   const params = l => ({ colors: Math.min(10, 3 + Math.floor(l / 3)), cap: l < 6 ? 4 : l < 16 ? 5 : 6, empty: l >= 24 ? 1 : 2, mix: 80 + l * 25, label: l < 6 ? ['Normal', 'Normal'] : l < 16 ? ['Hard', 'Difficile'] : ['Extra hard', 'Très difficile'] });
@@ -748,28 +766,56 @@ GAMES.push((() => {
     hist.push(rods.map(r => [...r])); const m = Math.min(topGroup(a), cap - b.length); for (let t = 0; t < m; t++) b.push(a.pop()); moves++; return true;
   }
   return {
-    id: 'sort', e: '🪐', en: 'Planet Sort', fr: 'Tri des planètes', age: 'all', kind: 'html', noNames: true,
+    id: 'sort', e: '🪐', en: 'Planet Sort', fr: 'Tri des planètes', age: 'all', kind: 'html', noNames: true, levels: true, getL: () => Math.max(1, +store.get('ms_sort_lvl') || 1),
     descEn: 'Stack the planet rings so each rod holds one colour. Gets very hard!', descFr: 'Empile les anneaux pour que chaque tige n\'ait qu\'une couleur. Ça devient très dur !',
     howEn: 'Tap a rod to pick up its top rings, then tap another rod to drop them. Rings can only go on the same colour or on an empty rod. Fill every rod with one colour!', howFr: 'Touche une tige pour prendre les anneaux du dessus, puis une autre tige pour les poser. Un anneau ne va que sur la même couleur ou sur une tige vide. Remplis chaque tige d\'une seule couleur !',
     bestLabel: () => `${T('Level', 'Niveau')} ${getL()}`,
     run(a) {
-      if (!document.getElementById('sortCss')) { const s = document.createElement('style'); s.id = 'sortCss'; s.textContent = `.srtHead{text-align:center;margin:2px 0 10px}.srtHead small{display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;font-weight:700;letter-spacing:.06em;font-size:12px}.srtHead b{display:block;font-size:26px;margin-top:4px}.srtRods{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;width:100%;max-width:560px;flex:1;align-content:center}.srtRod{position:relative;width:62px;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:10px;cursor:pointer;border:0;background:none}.srtRod::before{content:'';position:absolute;bottom:10px;width:12px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#9aa3b5,#e9eef7,#9aa3b5);height:calc(var(--cap)*26px + 22px)}.srtRod::after{content:'';position:absolute;bottom:0;width:62px;height:14px;border-radius:50%;background:linear-gradient(#e9eef7,#9aa3b5)}.srtRing{position:relative;z-index:1;width:56px;height:24px;margin-top:2px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;color:rgba(0,0,0,.45);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.35);transition:transform .15s}.srtRod.sel .srtRing.up{transform:translateY(-16px)}.srtRod.done::before{background:linear-gradient(90deg,#ffd66b,#fff4c2,#ffd66b)}.srtBar{display:flex;gap:10px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}.srtBar button{display:flex;flex-direction:column;align-items:center;font:700 13px 'Space Grotesk',sans-serif;color:#ffe08a;background:none;border:0;cursor:pointer}.srtBar button span{width:54px;height:54px;border-radius:50%;background:#ffd66b;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:4px;box-shadow:0 4px 0 #c9a23e}.srtBar button[disabled]{opacity:.4}`; document.head.append(s); }
+      if (!document.getElementById('sortCss')) { const s = document.createElement('style'); s.id = 'sortCss'; s.textContent = `
+.srtHead{text-align:center;margin:0 0 6px}.srtHead small{display:inline-block;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 14px;font-weight:800;letter-spacing:.08em;font-size:13px}.srtHead small.h{background:#ff8a3d}.srtHead small.x{background:#e0503a}.srtHead b{display:block;font-size:30px;margin-top:4px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.srtKey{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px;max-width:520px}.srtKey span{font:700 12px 'Space Grotesk',sans-serif;border-radius:999px;padding:3px 9px 3px 4px;background:rgba(255,255,255,.08);display:flex;align-items:center;gap:5px}.srtKey i{font-style:normal;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(0,0,0,.55);font-weight:800}
+.srtRods{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:22px 4px;width:100%;max-width:560px;flex:1}
+.srtRod{position:relative;width:calc((100% - var(--per) * 4px) / var(--per));max-width:92px;display:flex;flex-direction:column-reverse;align-items:center;padding:0 0 14px;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+.srtRod .bolt{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:18%;min-width:12px;height:calc(var(--cap) * var(--rh) + 30px);border-radius:9px 9px 3px 3px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.45) 40%,rgba(0,0,0,.35)),repeating-linear-gradient(0deg,#9aa3b5 0 4px,#e6ebf3 4px 8px)}
+.srtRod .base{position:absolute;bottom:0;left:4%;right:4%;height:22px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#fff,#c9ced8 45%,#8e95a3);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+.srtRod.done .bolt{background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(255,255,255,.6) 40%,rgba(0,0,0,.25)),repeating-linear-gradient(0deg,#d9a83a 0 4px,#ffe9a0 4px 8px)}
+.srtRod.done .base{background:radial-gradient(ellipse at 50% 30%,#fff7d0,#ffd66b 45%,#b98a1e)}
+.srtRing{--c:#888;position:relative;z-index:1;width:94%;height:var(--rh);margin-top:1px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:800 calc(var(--rh) * .62) 'Space Grotesk',sans-serif;color:rgba(0,0,0,.42);
+ background:linear-gradient(90deg,rgba(0,0,0,.30) 0 13%,rgba(0,0,0,0) 13% 46%,rgba(255,255,255,.22) 46% 87%,rgba(0,0,0,.28) 87%),linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 35%,rgba(0,0,0,0) 70%,rgba(0,0,0,.25)),var(--c);
+ box-shadow:0 3px 0 rgba(0,0,0,.28);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.srtRing.top::before{content:'';position:absolute;top:-5px;left:6%;right:6%;height:10px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45) 0 22%,var(--c) 24%);filter:brightness(1.15)}
+.srtRod.sel .srtRing.up{transform:translateY(-22px)}
+.srtRing.drop{animation:srtDrop .38s cubic-bezier(.3,1.5,.5,1)}
+@keyframes srtDrop{0%{transform:translateY(-46px) scale(1.05)}100%{transform:none}}
+.srtRod.shake{animation:gzShake .35s}
+.srtCap{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:34%;height:16px;border-radius:50% 50% 30% 30%;background:radial-gradient(ellipse at 40% 30%,#fff,#ffd66b 50%,#b98a1e);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.srtSpark{position:absolute;z-index:3;pointer-events:none;font-size:18px;animation:srtSpark .8s ease-out forwards}
+@keyframes srtSpark{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.srtFall{position:fixed;top:-40px;z-index:4500;font-size:28px;pointer-events:none;animation:srtFall 1.8s linear forwards}
+@keyframes srtFall{to{transform:translateY(110vh) rotate(540deg)}}
+.srtBar{display:flex;gap:6px;justify-content:space-around;width:100%;max-width:460px;margin:16px 0 4px}.srtBar button{display:flex;flex-direction:column;align-items:center;font:800 13px 'Space Grotesk',sans-serif;color:#ffe08a;background:none;border:0;cursor:pointer}.srtBar button span{position:relative;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffe9a0,#ffc928 60%,#e0a21a);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:5px;box-shadow:0 5px 0 #b98a1e,0 8px 14px rgba(0,0,0,.35)}.srtBar button span em{position:absolute;right:-6px;bottom:-4px;font-style:normal;font-size:12px;background:#33b84a;color:#fff;border-radius:999px;padding:2px 6px;border:2px solid #fff}.srtBar button[disabled]{opacity:.35}
+`; document.head.append(s); }
       this.level(a, getL());
     },
     level(a, l) {
       L = l; const p = params(l); cap = p.cap; rods = gen(p); sel = null; hist = []; moves = 0; extra = 0; this.draw(a);
     },
     draw(a) {
-      const p = params(L), el = a.el;
+      const p = params(L), el = a.el, n = rods.length, per = n <= 5 ? n : Math.min(6, Math.ceil(n / 2)), rh = Math.max(20, Math.min(30, Math.floor(260 / cap)));
+      const used = [...new Set(rods.flat())].sort((x, y) => x - y);
       a.hud(`${T('Moves', 'Coups')} ${moves} · 🪙 ${SS.coins?.get() ?? 0}`);
-      el.innerHTML = `<div class="srtHead"><small>${T(p.label[0], p.label[1]).toUpperCase()}</small><b>${T('Level', 'Niveau')} ${L}</b></div>
-      <div class="srtRods" style="--cap:${cap}">${rods.map((r, i) => { const g = sel === i ? topGroup(r) : 0, full = r.length === cap && r.every(x => x === r[0]); return `<button type="button" class="srtRod ${sel === i ? 'sel' : ''} ${full ? 'done' : ''}" data-i="${i}" style="height:${cap * 26 + 34}px" aria-label="${T('Rod', 'Tige')} ${i + 1}">${r.map((c, k) => `<span class="srtRing ${k >= r.length - g ? 'up' : ''}" style="background:${RINGS[c][0]}">${RINGS[c][1]}</span>`).join('')}</button>`; }).join('')}</div>
-      <div class="srtBar"><button type="button" data-h="undo" ${hist.length ? '' : 'disabled'}><span>↩️</span>${T('Undo', 'Annuler')} · 🪙1</button><button type="button" data-h="restart"><span>🔄</span>${T('Restart', 'Recommencer')}</button><button type="button" data-h="hint"><span>💡</span>${T('Hint', 'Indice')} · 🪙1</button><button type="button" data-h="add" ${extra >= 2 ? 'disabled' : ''}><span>➕</span>${T('Extra rod', 'Tige en plus')} · 🪙3</button></div>`;
+      el.innerHTML = `<div class="srtHead"><small class="${L < 6 ? '' : L < 16 ? 'h' : 'x'}">${T(p.label[0], p.label[1]).toUpperCase()}</small><b>${T('Level', 'Niveau')} ${L}</b></div>
+      <div class="srtKey">${used.map(c => `<span><i style="background:${RINGS[c][0]}">${RINGS[c][1]}</i>${T(RINGS[c][2], RINGS[c][3])}</span>`).join('')}</div>
+      <div class="srtRods" style="--cap:${cap};--per:${per};--rh:${rh}px">${rods.map((r, i) => { const g = sel === i ? topGroup(r) : 0, full = r.length === cap && r.every(x => x === r[0]);
+        return `<button type="button" class="srtRod ${sel === i ? 'sel' : ''} ${full ? 'done' : ''} ${shake === i ? 'shake' : ''}" data-i="${i}" style="height:${cap * rh + 46}px" aria-label="${T('Rod', 'Tige')} ${i + 1}"><span class="bolt"></span><span class="base"></span>${r.map((c, k) => `<span class="srtRing ${k === r.length - 1 ? 'top' : ''} ${k >= r.length - g ? 'up' : ''} ${drop && drop[0] === i && k >= r.length - drop[1] ? 'drop' : ''}" style="--c:${RINGS[c][0]}" title="${T(RINGS[c][2], RINGS[c][3])}">${RINGS[c][1]}</span>`).join('')}${full ? `<span class="srtCap" style="bottom:${14 + cap * (rh + 1) + 2}px"></span>` : ''}</button>`; }).join('')}</div>
+      <div class="srtBar"><button type="button" data-h="undo" ${hist.length ? '' : 'disabled'}><span>↩️<em>🪙1</em></span>${T('Undo', 'Annuler')}</button><button type="button" data-h="restart"><span>🔄</span>${T('Restart', 'Recommencer')}</button><button type="button" data-h="hint"><span>💡<em>🪙1</em></span>${T('Hint', 'Indice')}</button><button type="button" data-h="add" ${extra >= 2 ? 'disabled' : ''}><span>➕<em>🪙3</em></span>${T('Extra rod', 'Tige en plus')}</button></div>`;
+      if (burst >= 0) { const rb = el.querySelectorAll('.srtRod')[burst]; if (rb) for (let k = 0; k < 8; k++) { const sp = document.createElement('span'); sp.className = 'srtSpark'; sp.textContent = k % 2 ? '✨' : '⭐'; const ang = k / 8 * 6.283; sp.style.cssText = `left:40%;bottom:${cap * rh * .6}px;--dx:${Math.cos(ang) * 50}px;--dy:${Math.sin(ang) * 50}px`; rb.append(sp); } burst = -1; }
+      drop = null; shake = -1;
       el.querySelectorAll('.srtRod').forEach(b => b.onclick = () => {
         const i = +b.dataset.i;
         if (sel === null) { if (rods[i].length) sel = i; }
         else if (sel === i) sel = null;
-        else { if (!move(sel, i)) { sel = rods[i].length ? i : null; } else sel = null; }
+        else { const before = rods[i].length, from = sel; if (!move(sel, i)) { if (rods[i].length && rods[i][rods[i].length - 1] !== rods[from][rods[from].length - 1] && rods[i].length < cap) { shake = i; navigator.vibrate?.(30); } sel = rods[i].length ? i : null; } else { sel = null; drop = [i, rods[i].length - before]; navigator.vibrate?.(12); const r = rods[i]; if (r.length === cap && r.every(x => x === r[0])) { burst = i; navigator.vibrate?.([20, 40, 20]); } } }
         this.draw(a);
         if (solved()) this.win(a);
       });
@@ -780,6 +826,7 @@ GAMES.push((() => {
     },
     win(a) {
       const first = L >= getL(); if (first) store.set(lvlKey, String(L + 1));
+      for (let k = 0; k < 26; k++) { const f = document.createElement('span'); f.className = 'srtFall'; f.textContent = pick(['🪐', '🌍', '☀️', '⭐', '🌙', '✨', '🔴']); f.style.left = Math.random() * 100 + 'vw'; f.style.animationDelay = Math.random() * .6 + 's'; document.body.append(f); setTimeout(() => f.remove(), 2600); }
       if (first) SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !'));
       setTimeout(() => { const bs = say(`🎉 ${T('Level', 'Niveau')} ${L}!`, T(`Sorted in ${moves} moves.`, `Rangé en ${moves} coups.`), [[T('Next level ▶', 'Niveau suivant ▶')], [T('🎮 Game Zone', '🎮 Zone de jeux'), 'ghost']]); bs[0].onclick = () => { pMsg.classList.remove('on'); this.level(a, L + 1); }; bs[1].onclick = () => showHub(); }, 350);
     },
@@ -813,7 +860,7 @@ function renderHub() {
   const list = ALL.filter(g => filter === 'all' || (filter === 'two' ? g.players === 2 : filter === 'kids' ? (g.age === 'kids' || g.age === 'all') : (g.age === 'adult' || g.age === 'all')));
   HUB.querySelector('.gzGrid').innerHTML = list.map(g => {
     const a = AGE[g.age], best = bestOf(g.id);
-    return `<button type="button" class="gzCard" data-id="${g.id}">${NEW.has(g.id) || g.featured ? `<span class="gzNew">${T('NEW', 'NOUVEAU')}</span>` : ''}<span class="e">${g.e}</span><b>${T(g.en, g.fr)}</b><p>${T(g.descEn, g.descFr)}</p><span class="tags">${g.featured ? `<span style="background:#ffd66b;color:#1a1530">⭐ ${T('Top pick', 'Coup de cœur')}</span>` : ''}<span class="${a[3]}">${a[0]} ${T(a[1], a[2])}</span>${g.players === 2 ? `<span class="p">👥 ${T('1–2 players', '1–2 joueurs')}</span>` : ''}<span>📴</span></span>${best ? `<span class="best">🏆 ${g.bestLabel ? g.bestLabel(best) : best}</span>` : ''}</button>`;
+    return `<button type="button" class="gzCard" data-id="${g.id}">${NEW.has(g.id) || g.featured ? `<span class="gzNew">${T('NEW', 'NOUVEAU')}</span>` : ''}<span class="e">${g.e}</span><b>${T(g.en, g.fr)}</b><p>${T(g.descEn, g.descFr)}</p><span class="tags">${g.featured ? `<span style="background:#ffd66b;color:#1a1530">⭐ ${T('Top pick', 'Coup de cœur')}</span>` : ''}<span class="${a[3]}">${a[0]} ${T(a[1], a[2])}</span>${g.players === 2 ? `<span class="p">👥 ${T('1–2 players', '1–2 joueurs')}</span>` : ''}<span>📴</span></span>${best ? `<span class="best">🏆 ${g.bestLabel ? g.bestLabel(best) : ['blocks', 'brain', 'cards', 'battle'].includes(g.id) ? `${T('Level', 'Niveau')} ${best}` : best}</span>` : ''}</button>`;
   }).join('');
   HUB.querySelectorAll('.gzCard').forEach(b => b.onclick = () => launch(b.dataset.id));
 }

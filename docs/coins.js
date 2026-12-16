@@ -60,6 +60,20 @@ css.textContent = `
 `;
 document.head.append(css);
 
+// Every 🪙 on the page becomes a shiny gold coin (the 🪙 emoji looks silver on iPhone)
+const gcCss = document.createElement('style');
+gcCss.textContent = `.gcoin{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;vertical-align:-.17em;margin:0 .06em;position:relative;background:radial-gradient(circle at 34% 28%,#fff8d2 0,#ffd84a 38%,#f0a812 72%,#c47f06 100%);box-shadow:inset 0 0 0 .08em #b5730a,0 .05em .12em rgba(0,0,0,.35)}.gcoin::after{content:'★';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.62em;color:#b5730a;font-style:normal;line-height:1}`;
+document.head.append(gcCss);
+const COIN = '\u{1FA99}';
+function coinify(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes(COIN) && !n.parentElement?.closest('input,textarea,script,style,title,option') ? 1 : 2 });
+  const list = []; while (w.nextNode()) list.push(w.currentNode);
+  for (const n of list) { const f = document.createDocumentFragment(); n.nodeValue.split(COIN).forEach((part, i) => { if (i) { const s = document.createElement('i'); s.className = 'gcoin'; s.setAttribute('aria-label', 'coin'); f.append(s); } if (part) f.append(part); }); n.replaceWith(f); }
+}
+new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') { if (m.target.nodeValue?.includes(COIN) && m.target.parentNode) coinify(m.target.parentNode); } else m.addedNodes.forEach(n => { if (n.nodeType === 1) coinify(n); else if (n.nodeType === 3 && n.nodeValue.includes(COIN) && n.parentNode) coinify(n.parentNode); }); } })
+  .observe(document.body, { subtree: true, childList: true, characterData: true });
+coinify(document.body);
+
 const pop = msg => { let p = $('coinPop'); if (!p) { p = document.createElement('div'); p.id = 'coinPop'; document.body.append(p); } p.textContent = msg; p.style.display = 'block'; clearTimeout(pop.k); pop.k = setTimeout(() => p.style.display = 'none', 1800); };
 
 const box = document.createElement('div'); box.id = 'coinShop'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');

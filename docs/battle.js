@@ -50,6 +50,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---------- Game state ----------
 let W = 0, H = 0, run = false, t = 0, score = 0, lives = 3, lvl = 1, over = false, hurt = 0, human = false, raf = 0, revived = false;
 const zaps = [];   // UFO lasers aimed at you
+// Levels: reach the target score to pass. Each level starts faster, with more UFOs.
+const LV = () => Math.max(1, +store.get('ms_lv_battle') || 1);
+let L = 1, target = 18;
 let top = []; try { top = JSON.parse(store.get('ms_battle_top') || '[]'); } catch { }
 const S = { x: 0, tx: null }, shots = [], foes = [], fx = [], bg = [];
 
@@ -62,7 +65,7 @@ function texts() {
 }
 function hud() {
   const b = top[0];
-  sc.textContent = (lives > 0 ? '❤️'.repeat(lives) : '💥') + ' ⭐ ' + score + ' · ' + T('Level', 'Niveau') + ' ' + lvl + (b ? ' · 🏆 ' + b.n + ' ' + b.s : '');
+  sc.textContent = (lives > 0 ? '❤️'.repeat(lives) : '💥') + ' ⭐ ' + score + '/' + target + ' · ' + T('Level', 'Niveau') + ' ' + L + (b ? ' · 🏆 ' + b.n + ' ' + b.s : '');
 }
 function size() {
   const r = play.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
@@ -70,9 +73,10 @@ function size() {
   bg.length = 0; for (let i = 0; i < Math.round(W * H / 700); i++) bg.push({ x: Math.random() * W, y: Math.random() * H, s: Math.random() * 1.5 + .3, v: Math.random() * 1.2 + .3 });
   if (!S.x || S.x > W) S.x = W / 2;
 }
-function reset() { ov.classList.remove('on'); score = 0; lives = 3; lvl = 1; over = false; hurt = 0; revived = false; foes.length = 0; shots.length = 0; zaps.length = 0; S.tx = null; hud(); }
+function reset() { ov.classList.remove('on'); L = LV(); target = 10 + L * 8; score = 0; lives = 3; lvl = L; over = false; hurt = 0; revived = false; foes.length = 0; shots.length = 0; zaps.length = 0; S.tx = null; hud(); }
 
-function aim(e) { const r = play.getBoundingClientRect(); S.tx = e.clientX - r.left; human = true; hint.style.opacity = 0; }
+function aim(e) { const r = play.getBoundingClientRect(); if (!human && !over) { reset(); }   // the demo's points don't count: the level starts at the first touch
+  S.tx = e.clientX - r.left; human = true; hint.style.opacity = 0; }
 play.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) aim(e); });
 play.addEventListener('pointerdown', e => { if (ov.classList.contains('on')) return; if (over) { reset(); return; } aim(e); });
 addEventListener('keydown', e => {
@@ -130,6 +134,13 @@ function endCard(me) {
   const rv = card.querySelector('[data-a=revive]'); if (rv) rv.onclick = () => { if (!SS.coins.spend(3, T('keep going', 'continuer'))) return; revived = true; ov.classList.remove('on'); over = false; lives = 1; hurt = 90; foes.length = 0; zaps.length = 0; hud(); };
 }
 
+function levelCard() {
+  const first = L >= LV(); if (first) { store.set('ms_lv_battle', String(L + 1)); SS.coins?.add(L % 5 === 0 ? 3 : 1, T('level done!', 'niveau réussi !')); }
+  ov.classList.add('on');
+  card.innerHTML = `<h4>🎉 ${T('Level', 'Niveau')} ${L} ${T('complete!', 'réussi !')}</h4><p>⭐ ${score} · ${'❤️'.repeat(Math.max(0, lives))}</p><button type="button" data-a="next">▶ ${T('Level', 'Niveau')} ${L + 1}</button>`;
+  card.querySelector('[data-a=next]').onclick = () => { reset(); human = true; };
+}
+
 // ---------- Main loop ----------
 function frame() {
   t++; ctx.clearRect(0, 0, W, H); const sy = H - 90;
@@ -140,7 +151,8 @@ function frame() {
     if (t % 12 === 0) shots.push({ x: S.x, y: sy - 24 });
     if (t % Math.max(14, 48 - lvl * 5) === 0) spawn();
     if (lvl >= 2) foes.forEach(o => { if (o.ufo && o.y > 20 && o.y < H * .6 && Math.random() < .006 + lvl * .002) { const dx = S.x - o.x, dy = (H - 90) - o.y, d = Math.hypot(dx, dy); zaps.push({ x: o.x, y: o.y + 6, vx: dx / d * 3.2, vy: dy / d * 3.2 }); } });
-    if (score >= lvl * 10) { lvl++; hud(); boom(W / 2, H / 2, '#ffe08a', 30); }
+    if (score >= (lvl - L + 1) * 10) { lvl++; hud(); }
+    if (human && score >= target) { over = true; boom(W / 2, H / 2, '#7dffa0', 50); setTimeout(levelCard, 600); }
   }
   for (let i = zaps.length - 1; i >= 0; i--) { const z = zaps[i]; z.x += z.vx; z.y += z.vy; ctx.fillStyle = '#ff5ab0'; ctx.beginPath(); ctx.arc(z.x, z.y, 4, 0, 7); ctx.fill(); if (z.y > H + 10 || z.x < -10 || z.x > W + 10) { zaps.splice(i, 1); continue; } if (!over && !hurt && Math.hypot(z.x - S.x, z.y - sy) < 14) { zaps.splice(i, 1); boom(S.x, sy, '#ff5ab0', 16); lives--; hurt = 60; hud(); if (lives <= 0) { over = true; boom(S.x, sy, '#ffe08a', 40); if (human) setTimeout(endCard, 700); } } }
   for (let i = shots.length - 1; i >= 0; i--) { const b = shots[i]; b.y -= 7; ctx.fillStyle = '#7cf7ff'; ctx.fillRect(b.x - 1.5, b.y, 3, 11); if (b.y < -12) shots.splice(i, 1); }
