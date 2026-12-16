@@ -39,7 +39,7 @@ css.textContent = `
 #coinShop.on{display:flex}
 #coinShop .box{width:100%;max-width:380px;max-height:100%;overflow:auto;border-radius:22px;background:radial-gradient(ellipse at 30% 0%,#3b2a7a,#0b1030 70%);border:1px solid rgba(255,214,107,.45);padding:18px 16px calc(18px + env(safe-area-inset-bottom));position:relative;text-align:center}
 #coinShop .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer}
-#coinShop h3{margin:4px 0 2px;font-size:24px;color:#ffe08a}
+#coinShop h3{margin:4px 30px 2px;font-size:24px;color:#ffe08a}
 #coinShop .bal{font-size:34px;font-weight:700;margin:6px 0}
 #coinShop .use{font-size:13px;color:#c9d0f5;margin:0 0 12px;line-height:1.4}
 #coinShop .need{background:rgba(255,138,101,.18);border:1px solid #ff8a65;border-radius:12px;padding:8px;margin:0 0 12px;font-size:14px}
@@ -56,6 +56,7 @@ css.textContent = `
 #coinShop .small{font-size:12px;color:#aab3e0;margin-top:10px;line-height:1.4}
 #coinShop .err{color:#ff8a65;font-size:14px;min-height:1.2em}
 #coinPop{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:4300;background:#ffd66b;color:#1a1530;font:800 15px 'Space Grotesk',sans-serif;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4);display:none;pointer-events:none}
+.eChip{margin-right:6px;background:rgba(124,247,255,.15)!important;color:#7cf7ff!important}
 .coinChip{font:700 14px 'Space Grotesk',sans-serif;border-radius:999px;border:1px solid #ffd66b;background:rgba(255,214,107,.18);color:#ffe08a;padding:7px 12px;cursor:pointer;white-space:nowrap}
 `;
 document.head.append(css);
@@ -162,4 +163,64 @@ function codeStep(email) {
 function chip() { const b = document.createElement('button'); b.type = 'button'; b.className = 'coinChip'; const upd = () => b.textContent = `🪙 ${get()}`; upd(); addEventListener('coins', upd); b.onclick = () => open(); return b; }
 
 SS.coins = { get, add, spend, open, close, chip };
+
+// ---------- ⚡ Energy: free plays that refill ----------
+// MAX plays, 1 comes back every REFILL minutes. Each new game or level uses 1. Keep going / extra moves do not.
+// Out of energy: grown-ups can buy plays with coins; kids (🚀 in the Players' Galaxy) get a "recharge" screen and
+// only a grown-up (times-table check) can unlock more.
+const MAX = 5, REFILL = 20 * 60000, EKEY = 'ms_energy';
+function eState() {
+  let e; try { e = JSON.parse(store.get(EKEY) || 'null'); } catch { }
+  if (!e || typeof e.n !== 'number') e = { n: MAX, t: Date.now() };
+  if (e.n >= MAX) e.t = Date.now();
+  else { const k = Math.floor((Date.now() - e.t) / REFILL); if (k > 0) { e.n = Math.min(MAX, e.n + k); e.t = e.n >= MAX ? Date.now() : e.t + k * REFILL; } }
+  return e;
+}
+const eSave = e => { store.set(EKEY, JSON.stringify(e)); dispatchEvent(new CustomEvent('energy', { detail: e.n })); };
+const eGet = () => eState().n;
+const eNext = () => { const e = eState(); return e.n >= MAX ? 0 : Math.max(0, REFILL - (Date.now() - e.t)); };
+const eAdd = k => { const e = eState(); e.n += k; eSave(e); };
+const mmss = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function take(retry) {
+  const e = eState();
+  if (e.n > 0) { if (e.n === MAX) e.t = Date.now(); e.n--; eSave(e); return true; }
+  outOf(retry); return false;
+}
+let eTick = 0;
+function outOf(retry) {
+  const kid = SS.pg?.me?.()?.k === 'ship';
+  const buyPlay = (k, c) => { if (spend(c, '⚡')) { eAdd(k); close(); retry?.(); } };
+  inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button>
+  <h3>⚡ ${kid ? T('Your rocket needs to recharge!', 'Ta fusée doit se recharger !') : T('Out of energy!', 'Plus d\'énergie !')}</h3>
+  <p style="font-size:44px;margin:6px 0">${kid ? '🚀🔋' : '🔋'}</p>
+  <p class="use">${T('Next free play in', 'Prochaine partie gratuite dans')} <b class="eT" style="color:#ffe08a">${mmss(eNext())}</b></p>
+  <p class="small">${T(`You get ${MAX} free plays. One comes back every 20 minutes.`, `Tu as ${MAX} parties gratuites. Une revient toutes les 20 minutes.`)}</p>
+  ${kid ? `<p class="use">${T('Take a little break and come back soon! 🌟', 'Fais une petite pause et reviens vite ! 🌟')}</p>
+    <button type="button" class="gzB ghost" data-e="gu">👨‍👩‍👧 ${T('Grown-up: add plays', 'Adulte : ajouter des parties')}</button>`
+  : `<button type="button" class="gzB" data-e="1">⚡ ${T('1 play', '1 partie')} · 🪙 1</button><button type="button" class="gzB" data-e="5">⚡ ${T('Full energy', 'Énergie pleine')} (${MAX}) · 🪙 4</button>`}
+  <p class="small">${T('Quests and the map are always free.', 'Les quêtes et la carte sont toujours gratuites.')}</p>`;
+  inner.querySelector('.x').onclick = close;
+  const bind = () => { inner.querySelector('[data-e="1"]')?.addEventListener('click', () => buyPlay(1, 1)); inner.querySelector('[data-e="5"]')?.addEventListener('click', () => buyPlay(MAX, 4)); };
+  bind();
+  inner.querySelector('[data-e=gu]')?.addEventListener('click', () => grownUp(() => {
+    inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button><h3>⚡ ${T('Add plays', 'Ajouter des parties')}</h3><p class="use">${T('Coins in the wallet:', 'Pièces dans le porte-monnaie :')} 🪙 ${get()}</p>
+    <button type="button" class="gzB" data-e="1">⚡ ${T('1 play', '1 partie')} · 🪙 1</button><button type="button" class="gzB" data-e="5">⚡ ${T('Full energy', 'Énergie pleine')} (${MAX}) · 🪙 4</button>`;
+    inner.querySelector('.x').onclick = close; bind();
+  }));
+  box.classList.add('on');
+  clearInterval(eTick); eTick = setInterval(() => {
+    const t = inner.querySelector('.eT'); if (!box.classList.contains('on') || !t) return clearInterval(eTick);
+    if (eGet() > 0) { clearInterval(eTick); close(); retry?.(); return; }
+    t.textContent = mmss(eNext());
+  }, 1000);
+}
+function eChip() {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'coinChip eChip';
+  const upd = () => { const n = eGet(); b.textContent = `⚡ ${n}/${MAX}`; b.title = n < MAX ? `${T('Next', 'Prochaine')} ⚡ ${mmss(eNext())}` : T('Full energy', 'Énergie pleine'); };
+  upd(); addEventListener('energy', upd); setInterval(upd, 30000);
+  b.onclick = () => { if (eGet() > 0) { pop(`⚡ ${eGet()}/${MAX} · ${eGet() < MAX ? T('next in', 'prochaine dans') + ' ' + mmss(eNext()) : T('full!', 'pleine !')}`); } else outOf(); };
+  return b;
+}
+SS.energy = { get: eGet, take, add: eAdd, chip: eChip, max: MAX, next: eNext };
+
 if (new URLSearchParams(location.search).get('open') === 'coins') setTimeout(() => open(), 700);

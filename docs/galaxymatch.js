@@ -109,7 +109,7 @@ function daily() {
 function renderMap() {
   W0.classList.remove('playing'); title.textContent = T('🌌 Galaxy Match', '🌌 Galaxie Match');
   const starsAll = Object.values(save.stars).reduce((a, b) => a + b, 0), doneDaily = save.daily === today();
-  let h = `<div class="gmBar"><span>🔥 ${save.streak} ${T('day streak', 'jours de suite')}</span><span>⭐ ${starsAll}</span><span>🚀 ${save.boost.rocket} · 🌀 ${save.boost.shuffle}</span><span>🌌 ${save.cards.length}/${GALAXIES.length}</span><button type="button" data-a="coins" style="background:rgba(255,214,107,.18);color:#ffe08a">🪙 ${SS.coins?.get() ?? 0}</button></div>
+  let h = `<div class="gmBar"><span>🔥 ${save.streak} ${T('day streak', 'jours de suite')}</span><span>⭐ ${starsAll}</span><span>🚀 ${save.boost.rocket} · 🌀 ${save.boost.shuffle}</span><span>🌌 ${save.cards.length}/${GALAXIES.length}</span><span style="color:#7cf7ff">⚡ ${SS.energy?.get() ?? 5}/5</span><button type="button" data-a="coins" style="background:rgba(255,214,107,.18);color:#ffe08a">🪙 ${SS.coins?.get() ?? 0}</button></div>
   <div class="gmBar"><button type="button" data-a="dailyLvl">${doneDaily ? '✅' : '🌟'} ${T('Star of the day', 'Étoile du jour')}</button><button type="button" data-a="cards" style="background:#b58cff;border-color:#b58cff">🎴 ${T('My galaxy cards', 'Mes cartes galaxies')}</button></div>`;
   GALAXIES.forEach((g, gi) => {
     const first = gi * PER + 1; const open = save.lvl >= first;
@@ -175,6 +175,7 @@ let flashMsg = '', flashT = 0; const flash = s => { flashMsg = s; flashT = 2.2; 
 function layout() { const r = playEl.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); cell = Math.floor(Math.min((W - 16) / N, (H - 170) / N)); ox = Math.floor((W - cell * N) / 2); oy = Math.max(86, Math.floor((H - cell * N) / 2) + 10); }
 
 function startLevel(l, daily) {
+  if (!daily && SS.energy && !SS.energy.take(() => startLevel(l, daily))) return;
   unsay(); isDaily = !!daily; level = l; R = rules(l, daily);
   rng = daily ? seeded(+today().replace(/-/g, '')) : Math.random;
   moves = R.moves; score = 0; sel = null; state = 'fall'; combo = 0; bits = []; floats = []; rocketMode = false; flashT = 0;

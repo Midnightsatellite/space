@@ -214,6 +214,7 @@ function openGame(g, opts = {}) {
   if (g.kind === 'canvas') { g.reset?.(api, 0); g.draw?.(); }
 }
 function start(mode = 0) {
+  if (SS.energy && !SS.energy.take(() => start(mode))) return;
   pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false; cur.L = cur.pickL || lvOf(cur);
   cur.reset?.(api, mode);
   pBody.querySelector('.gzHelp')?.remove();
@@ -1038,6 +1039,7 @@ const NEW = new Set(['merge', 'sort', 'word']);
 const HUB = document.createElement('div'); HUB.id = 'gz'; HUB.setAttribute('role', 'dialog'); HUB.setAttribute('aria-modal', 'true');
 HUB.innerHTML = `<div class="gzTop"><h3></h3><span class="chipSlot"></span><button type="button" data-a="close">✕</button></div><div class="gzScroll"><p class="gzIntro"></p><div class="gpSlot"></div><div class="chips"></div><div class="gzGrid"></div></div>`;
 document.body.append(HUB);
+if (SS.energy) HUB.querySelector('.chipSlot').append(SS.energy.chip());
 if (SS.coins) HUB.querySelector('.chipSlot').append(SS.coins.chip());
 if (SS.pg) HUB.querySelector('.gpSlot').append(SS.pg.banner());
 let filter = 'all';
