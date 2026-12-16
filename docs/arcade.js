@@ -48,10 +48,11 @@ css.textContent = `
 #gzPlay .gzBody{position:relative;flex:1;min-height:0;overflow:hidden}
 #gzPlay canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #gzPlay .gzHelp{position:absolute;right:8px;top:var(--helpTop,8px);display:flex;flex-direction:column;gap:6px;z-index:3}
-#gzPlay .gzPad{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:3;touch-action:none}
-#gzPlay .gzPad button{width:min(16.5vw,74px);height:min(16.5vw,74px);border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(90,110,220,.35);color:#fff;font:800 26px 'Space Grotesk',sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
-#gzPlay .gzPad button.on{background:#ffd66b;color:#1a1530}
-#gzPlay .gzPad button.big{background:rgba(255,214,107,.3);border-color:#ffd66b}
+#gzPlay .gzPad{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 12px;z-index:3;touch-action:none}
+#gzPlay .gzPad .grp{display:flex;gap:8px}
+#gzPlay .gzPad button{width:min(21vw,86px);height:min(17vw,70px);border-radius:18px;border:2px solid rgba(124,247,255,.55);background:rgba(40,60,160,.55);color:#fff;font:900 30px/1 'Space Grotesk',sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+#gzPlay .gzPad button.on{background:#ffd66b;color:#1a1530;transform:translateY(2px)}
+#gzPlay .gzPad button.big{background:rgba(255,214,107,.28);border-color:#ffd66b}
 #gzPlay .gzHelp button{font:700 12px 'Space Grotesk',sans-serif;border-radius:12px;border:1px solid rgba(255,214,107,.6);background:rgba(20,26,80,.85);color:#ffe08a;padding:7px 9px;cursor:pointer;text-align:left}
 #gzPlay .gzHtml{position:absolute;inset:0;overflow:auto;padding:10px 14px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
 #gzPlay .gzMsg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,7,26,.82);padding:16px;text-align:center;z-index:5;overflow:auto}
@@ -664,21 +665,25 @@ GAMES.push((() => {
   }
   function drop() { const t = { ...pc, y: pc.y + 1 }; if (fits(t)) pc = t; else lockIt(); }
   function hard() { while (fits({ ...pc, y: pc.y + 1 })) { pc.y++; score += 1; } lockIt(); }
-  function layout(a) { cell = Math.floor(Math.min((a.W - 96) / CW, (a.H - 130) / CH)); ox = Math.max(8, Math.floor((a.W - cell * CW) / 2) - 40); oy = 10; }
+  function layout(a) { cell = Math.floor(Math.min((a.W - 96) / CW, (a.H - 104) / CH)); ox = Math.max(8, Math.floor((a.W - cell * CW) / 2) - 40); oy = 10; }
   function pad() {
     if (pBody.querySelector('.gzPad')) return; const p = document.createElement('div'); p.className = 'gzPad';
-    const B = [['◀', () => move(-1), true], ['⟳', () => rot()], ['▼', () => { drop(); score++; }, true], ['⤓', () => hard(), false, 'big'], ['▶', () => move(1), true]];
-    for (const [t, fn, rep, cls] of B) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (cls) b.className = cls; let iv, to;
+    // like a handheld: move on the left thumb, turn and drop on the right thumb. ⬇ held = fall fast, quick double tap = drop to the bottom
+    let lastDown = 0;
+    const B = [[['⬅', () => move(-1), true, '', 'Left'], ['➡', () => move(1), true, '', 'Right']],
+      [['⟳', () => rot(), false, 'big', 'Turn'], ['⬇', () => { const n = performance.now(); if (n - lastDown < 300) { hard(); lastDown = 0; return; } lastDown = n; drop(); score++; }, true, '', 'Down']]];
+    for (const g of B) { const grp = document.createElement('div'); grp.className = 'grp'; p.append(grp);
+    for (const [t, fn, rep, cls, lab] of g) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', lab); if (cls) b.className = cls; let iv, to;
       const stop = () => { clearTimeout(to); clearInterval(iv); b.classList.remove('on'); };
       b.addEventListener('pointerdown', e => { e.preventDefault(); if (!running || !pc) return; b.classList.add('on'); fn(); navigator.vibrate?.(8); if (rep) to = setTimeout(() => iv = setInterval(() => running && fn(), 70), 220); });
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop)); p.append(b); }
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stop)); grp.append(b); } }
     pBody.append(p);
   }
   function block(c, x, y, s, col, ghost) { c.globalAlpha = ghost ? .22 : 1; c.fillStyle = col; c.beginPath(); c.roundRect ? c.roundRect(x + 1, y + 1, s - 2, s - 2, s * .22) : c.rect(x + 1, y + 1, s - 2, s - 2); c.fill(); if (!ghost) { c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.arc(x + s * .35, y + s * .35, s * .12, 0, 7); c.fill(); } c.globalAlpha = 1; }
   return {
     id: 'blocks', e: '🧩', en: 'Galaxy blocks', fr: 'Blocs galactiques', age: 'all', kind: 'canvas', levels: true,
     descEn: 'Stack the glowing star blocks and clear full lines, like Tetris in space.', descFr: 'Empile les blocs d\'étoiles et complète des lignes, comme Tetris dans l\'espace.',
-    howEn: 'Fill lines to clear them.', howFr: 'Remplis des lignes pour les effacer.',
+    howEn: 'Fill lines to clear them. Tap the board to turn, swipe to move.', howFr: 'Remplis des lignes. Touche le jeu pour tourner, glisse pour bouger.',
     reset(a) { pad(); pBody.style.setProperty('--helpTop', '120px'); grid = [...Array(CH)].map(() => Array(CW).fill(null)); score = 0; lines = 0; level = a.L; goal = 4 + a.L * 2; for (let r = 0; r < Math.min(8, Math.floor((a.L - 1) / 2)); r++) { const row = Array(CW).fill(null).map(() => Math.random() < .7 ? '#5a6278' : null); row[Math.floor(Math.random() * CW)] = null; grid[CH - 1 - r] = row; } acc = 0; flashRows = 0; nextK = null; bag = []; st = a.stars(90); layout(a); spawn(); },
     resize(a) { layout(a); },
     pointer(type, x, y) {
