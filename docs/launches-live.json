@@ -1,19 +1,7 @@
 {
- "updated": "2026-12-16T23:35:17Z",
+ "updated": "2026-12-17T11:55:21Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "USSF-491",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-17T04:16:56Z",
-   "prec": "SEC",
-   "st": "Go",
-   "type": "Government/Top Secret",
-   "orbit": "LEO",
-   "pad": "Space Launch Complex 4E",
-   "loc": "Vandenberg SFB, CA, USA"
-  },
   {
    "n": "Metop-SG B1",
    "r": "Ariane 62",
@@ -136,6 +124,18 @@
   },
   {
    "n": "SDA Tranche 1 Tracking Layer A",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2026-12-31T00:00:00Z",
+   "prec": "Q4",
+   "st": "TBD",
+   "type": "Government/Top Secret",
+   "orbit": "PO",
+   "pad": "Space Launch Complex 4E",
+   "loc": "Vandenberg SFB, CA, USA"
+  },
+  {
+   "n": "SDA Tranche 1 Tracking Layer C",
    "r": "Falcon 9",
    "p": "SpaceX",
    "t": "2026-12-31T00:00:00Z",
