@@ -1,0 +1,20 @@
+name: Update moon counts
+on:
+  schedule:
+    - cron: '23 6 * * 1'   # every Monday
+  workflow_dispatch:       # "Run workflow" button for an instant check
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read NASA's moon counts
+        run: python3 scripts/update_moons.py
+      - name: Save if something changed
+        run: |
+          git config user.name "moon-bot"
+          git config user.email "moon-bot@users.noreply.github.com"
+          git add docs/data/moons.json
+          git diff --cached --quiet || (git commit -m "Update moon counts from NASA" && git push)
