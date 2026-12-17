@@ -14,10 +14,12 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 
 // ---------- ✏️ Settings ----------
 // Paste each Ko-fi Shop item link here once it exists (e.g. 'https://ko-fi.com/s/abc123'). Empty = "coming soon".
+// stripe: paste each Stripe Payment Link here (e.g. 'https://buy.stripe.com/abc123'). When set, the pack is paid in one tap
+// with Apple Pay / Google Pay / card and the coins arrive by themselves. Empty = the Ko-fi Shop link (url) is used instead.
 const PACKS = [
-  { coins: 10, price: '£0.99', url: 'https://ko-fi.com/s/e42d9d46ab' },
-  { coins: 50, price: '£3.99', url: 'https://ko-fi.com/s/b8ea56e93f', tag: ['Popular', 'Populaire'] },
-  { coins: 150, price: '£8.99', url: 'https://ko-fi.com/s/5b99b4cfc7', tag: ['Best value', 'Meilleure offre'] },
+  { coins: 10, price: '£0.99', url: 'https://ko-fi.com/s/e42d9d46ab', stripe: '' },
+  { coins: 50, price: '£3.99', url: 'https://ko-fi.com/s/b8ea56e93f', stripe: '', tag: ['Popular', 'Populaire'] },
+  { coins: 150, price: '£8.99', url: 'https://ko-fi.com/s/5b99b4cfc7', stripe: '', tag: ['Best value', 'Meilleure offre'] },
 ];
 const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';   // publishable key: safe to be public
@@ -95,7 +97,7 @@ function open(needed) {
   <p><button type="button" class="gzB ghost" data-a="claim">✅ ${T('I\'ve paid: get my coins', 'J\'ai payé : recevoir mes pièces')}</button></p>
   <div class="or">${T('OR, FREE', 'OU, GRATUIT')}</div>
   <div class="free">🗺️ ${T('Find a Space Quest treasure: +2 🪙 (5 a week)', 'Trouve un trésor des Quêtes spatiales : +2 🪙 (5 par semaine)')}<br>🎁 ${T('Daily reward in Galaxy Match: +3 🪙 (+10 on day 7)', 'Récompense du jour dans Galaxie Match : +3 🪙 (+10 le 7e jour)')}<br>⭐ ${T('Win a Galaxy Match level: +1 🪙', 'Réussis un niveau de Galaxie Match : +1 🪙')}<br>🎴 ${T('Collect a galaxy card: +5 🪙', 'Gagne une carte galaxie : +5 🪙')}<br>🏆 ${T('Beat your best score in any game: +1 🪙', 'Bats ton record dans un jeu : +1 🪙')}</div>
-  <p class="small">${T('Coins are kept on this device. Payments are made on Ko-fi by a grown-up (card or PayPal).', 'Les pièces sont gardées sur cet appareil. Le paiement se fait sur Ko-fi par un adulte (carte ou PayPal).')}</p>`;
+  <p class="small">${T(PACKS.some(p => p.stripe) ? 'Coins are kept on this device. A grown-up pays on a secure Stripe page (Apple Pay, Google Pay or card).' : 'Coins are kept on this device. Payments are made on Ko-fi by a grown-up (card or PayPal).', PACKS.some(p => p.stripe) ? 'Les pièces sont gardées sur cet appareil. Un adulte paie sur une page sécurisée Stripe (Apple Pay, Google Pay ou carte).' : 'Les pièces sont gardées sur cet appareil. Le paiement se fait sur Ko-fi par un adulte (carte ou PayPal).')}</p>`;
   inner.querySelector('.x').onclick = close;
   inner.querySelectorAll('.pk button[data-i]').forEach(b => b.onclick = () => grownUp(() => buy(PACKS[+b.dataset.i])));
   inner.querySelector('[data-a=claim]').onclick = claimStart;
@@ -120,6 +122,7 @@ function needNet() {
 }
 function buy(p) {
   if (!navigator.onLine) return needNet();
+  if (p.stripe) return buyStripe(p);
   window.open(p.url, '_blank', 'noopener');
   inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button><h3>🪙 ${p.coins} ${T('coins', 'pièces')}</h3>
   <p class="use">${T('Ko-fi has opened in a new tab. Pay there and remember the email you use.', 'Ko-fi s\'est ouvert dans un nouvel onglet. Paie là-bas et retiens l\'e-mail utilisé.')}</p>
@@ -166,6 +169,44 @@ function codeStep(email) {
     } catch (e) { btn.disabled = false; err.textContent = T('That code did not work. Check it, or ask for a new one.', 'Ce code ne marche pas. Vérifie-le, ou demande-en un nouveau.'); console.warn(e); }
   };
 }
+
+// ---------- Stripe Payment Links: one tap with Apple Pay / Google Pay, coins arrive by themselves ----------
+// Before opening the link the app makes a long random ticket (client_reference_id). Stripe tells Supabase when it is paid
+// (stripe-webhook function), and the app swaps the ticket for the coins once (claim_ref). No email, no code to type.
+const PKEY = 'ms_coins_pending';
+const pending = () => { try { return JSON.parse(store.get(PKEY) || '[]').filter(x => x && x.ref && Date.now() - x.t < 14 * 864e5); } catch { return []; } };
+const savePending = a => store.set(PKEY, JSON.stringify(a));
+const ticket = () => { const b = new Uint8Array(18); crypto.getRandomValues(b); return 'ms' + Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); };
+function buyStripe(p) {
+  const ref = ticket(); savePending([...pending(), { ref, coins: p.coins, t: Date.now() }]);
+  const url = `${p.stripe}${p.stripe.includes('?') ? '&' : '?'}client_reference_id=${ref}`;
+  window.open(url, '_blank', 'noopener');
+  inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button><h3>🪙 ${p.coins} ${T('coins', 'pièces')}</h3>
+  <p class="use">${T('The secure payment page has opened. Pay with Apple Pay, Google Pay or a card.', 'La page de paiement sécurisée s\'est ouverte. Paie avec Apple Pay, Google Pay ou une carte.')}</p>
+  <div class="bal" data-w>⏳</div><p class="use" data-m>${T('Your coins will appear here by themselves as soon as the payment goes through.', 'Tes pièces apparaîtront ici toutes seules dès que le paiement est passé.')}</p>
+  <button type="button" class="gzB" data-a="chk">🔄 ${T('Check now', 'Vérifier maintenant')}</button>
+  <p class="small"><a href="${url}" target="_blank" rel="noopener" style="color:#ffe08a">${T('Payment page did not open? Tap here', 'La page de paiement ne s\'est pas ouverte ? Touche ici')} ↗</a></p>`;
+  inner.querySelector('.x').onclick = close; inner.querySelector('[data-a=chk]').onclick = () => checkPending(true);
+  box.classList.add('on'); watch(Date.now());
+}
+let busy = false;
+async function checkPending(loud) {
+  const list = pending(); if (!list.length || busy || !navigator.onLine) return 0;
+  busy = true; let got = 0;
+  try {
+    const c = await client();
+    for (const x of list) { const { data, error } = await c.rpc('claim_ref', { p_ref: x.ref }); if (!error && +data > 0) { got += +data; savePending(pending().filter(y => y.ref !== x.ref)); } }
+  } catch (e) { console.warn(e); }
+  busy = false;
+  if (got > 0) { add(got, T('thank you!', 'merci !')); inner.innerHTML = `<h3>🎉 +${got} 🪙</h3><p class="use">${T('Thank you for supporting Space Explorer!', 'Merci de soutenir Space Explorer !')}</p><div class="bal">🪙 ${get()}</div><button type="button" class="gzB">${T('Back to the games', 'Retour aux jeux')}</button>`; inner.querySelector('.gzB').onclick = close; box.classList.add('on'); }
+  else if (loud) { const m = inner.querySelector('[data-m]'); if (m) m.textContent = T('Not through yet. If you have just paid, it can take a few seconds.', 'Pas encore arrivé. Si tu viens de payer, ça peut prendre quelques secondes.'); }
+  return got;
+}
+// while the waiting screen is open, look every 4 s for 5 minutes; also whenever the app comes back to the front
+function watch(t0) { clearTimeout(watch.k); if (!box.classList.contains('on') || !inner.querySelector('[data-w]') || Date.now() - t0 > 3e5) return; watch.k = setTimeout(async () => { if (!(await checkPending(false))) watch(t0); }, 4000); }
+addEventListener('focus', () => checkPending(false));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkPending(false); });
+setTimeout(() => checkPending(false), 1500);
 
 // ---------- A coin chip to put anywhere ----------
 function chip() { const b = document.createElement('button'); b.type = 'button'; b.className = 'coinChip'; const upd = () => b.textContent = `🪙 ${get()}`; upd(); addEventListener('coins', upd); b.onclick = () => open(); return b; }

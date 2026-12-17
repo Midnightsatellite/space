@@ -166,3 +166,57 @@ grant execute on function galaxy_submit to anon, authenticated;
 
 That's it: players.html starts showing stars as soon as people join. Until then it shows an empty galaxy with a "be the first" message (never fake players).
 To remove a rude or broken entry: **Table editor → galaxy_players → delete the row**.
+
+
+## 7. One-tap packs with Stripe (Apple Pay / Google Pay), added 17 Dec 2026
+
+Paying through Stripe Payment Links instead of the Ko-fi Shop: one tap with Apple Pay / Google Pay / card,
+only Stripe's card fee (no Ko-fi 5% shop fee), and the coins arrive in the app by themselves (no email or code).
+Until the 3 links are pasted into `docs/coins.js`, the app keeps using the Ko-fi Shop as before.
+
+**a) Supabase, SQL Editor → New query → Run:**
+
+```sql
+alter table public.coin_purchases add column if not exists ref text;
+alter table public.coin_purchases alter column email drop not null;
+create unique index if not exists coin_purchases_ref on public.coin_purchases (ref) where ref is not null;
+
+-- The app swaps its long random ticket for the coins, once.
+create or replace function public.claim_ref(p_ref text) returns int
+language plpgsql security definer set search_path = public as $$
+declare total int;
+begin
+  if p_ref is null or length(p_ref) < 30 then return 0; end if;
+  with c as (
+    update coin_purchases set claimed_at = now()
+    where ref = p_ref and claimed_at is null
+    returning coins)
+  select coalesce(sum(coins), 0) into total from c;
+  return total;
+end $$;
+revoke all on function public.claim_ref(text) from public;
+grant execute on function public.claim_ref(text) to anon, authenticated;
+```
+
+**b) Stripe → Payment Links → New**, three times (one-time, GBP):
+| Product | Price |
+|---|---|
+| 10 Galaxy coins | £0.99 |
+| 50 Galaxy coins | £3.99 |
+| 150 Galaxy coins | £8.99 |
+- Leave "Let customers adjust quantity" **off**.
+- After payment → **Don't show confirmation page** → redirect to `https://midnightsatellite.space/space/paid.html`
+- Apple Pay and Google Pay show by themselves when they're on in Stripe → Settings → Payment methods.
+- Note each link's URL (`https://buy.stripe.com/...`) and its ID (`plink_...`, shown on the link's page).
+
+**c) Supabase → Edge Functions → Deploy a new function `stripe-webhook`**: paste `supabase/functions/stripe-webhook/index.ts`
+from this repo. Turn **off "Verify JWT"**. URL: `https://ymsrxdfpnuoarbyoxdxk.supabase.co/functions/v1/stripe-webhook`
+
+**d) Stripe → Developers → Webhooks → Add endpoint**: that URL, events `checkout.session.completed` and
+`checkout.session.async_payment_succeeded`. Copy its **signing secret** (`whsec_...`).
+
+**e) Supabase → Edge Functions → Secrets:**
+- `STRIPE_WEBHOOK_SECRET` = the `whsec_...` from step d
+- `STRIPE_PACKS` = `{"plink_AAA":10,"plink_BBB":50,"plink_CCC":150}` with your 3 link IDs
+
+**f) Tell Claude the 3 `buy.stripe.com` links**: they go into `docs/coins.js` (`stripe:` on each pack).
