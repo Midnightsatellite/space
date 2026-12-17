@@ -34,7 +34,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc,#ffd66b)}
 .kick{display:inline-block;margin:0 0 10px!important;padding:6px 14px;border-radius:999px;background:rgba(255,214,107,.14);color:#ffd66b!important;font-weight:700;font-size:14px!important}
 .livebar{display:flex;flex-wrap:wrap;gap:8px}.livebar span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:600}
 .livebar i{width:8px;height:8px;border-radius:50%;background:#e8604c;animation:lv 1.2s infinite}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(min-width:900px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.tile{border-radius:18px}.tile .tx{left:10px;right:8px;bottom:9px}.tile .tx b{font-size:13px}}@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12);transition:transform .25s,box-shadow .25s}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 14s ease-in-out infinite alternate}
 .tile:nth-child(2) img{animation-delay:-4s}.tile:nth-child(3) img{animation-delay:-8s}.tile:nth-child(4) img{animation-delay:-11s}.tile:nth-child(5) img{object-position:center 45%}
@@ -50,8 +50,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc,#ffd66b)}
 .top{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .25s,box-shadow .25s}.top.stuck{background:rgba(7,9,20,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.1)}.top .wrap{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}.brand .lg{width:36px;height:36px;border-radius:50%;background:#ffd66b;display:grid;place-items:center;font-size:18px}
 .lmenu{position:relative;margin-left:auto}#lbtn{gap:8px}#lbtn i{font-style:normal;opacity:.7}
-.lpanel{position:absolute;right:0;top:calc(100% + 10px);width:min(560px,92vw);display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px;border-radius:20px;background:rgba(10,12,28,.97);border:1px solid rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.lpanel.on{display:grid}@media(max-width:600px){.lpanel{grid-template-columns:repeat(2,minmax(0,1fr));position:fixed;left:4vw;right:4vw;width:auto;top:64px}}
+.lpanel{position:absolute;right:0;top:calc(100% + 10px);width:min(680px,92vw);display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px;border-radius:20px;background:rgba(10,12,28,.97);border:1px solid rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.lpanel.on{display:grid}@media(max-width:600px){.lpanel{grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;left:4vw;right:4vw;width:auto;top:64px;max-height:calc(100vh - 80px);overflow:auto}}
 .lpanel a{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 0 0 2px transparent;transition:box-shadow .2s,transform .2s}
 .lpanel a:hover{transform:translateY(-2px)}.lpanel a.on{box-shadow:0 0 0 3px var(--c)}
 .lpanel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lpanel a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(3,5,18,.9))}
@@ -60,7 +60,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc,#ffd66b)}
 .lnav a{flex:none;display:flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:#d7dcf5}
 .lnav a i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(255,255,255,.12)}
 .lnav a:hover,.lnav a.on{background:rgba(255,255,255,.1);color:#fff}.lnav a.on i{background:var(--c);color:#111}
-@media(max-width:900px){.brand span:last-child{display:none}}
+@media(max-width:900px){.brand span:last-child{display:none}}@media(max-width:600px){#lbtn i{display:none}}
 @media(max-width:600px){#back{padding:0 12px;font-size:14px}#back .t{display:none}}
 .pill.dark{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
 .pill.gold{background:#ffd66b;color:#1a1530}
@@ -75,9 +75,9 @@ nav.ch a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16p
     <a class="pill gold" id="back" href="./">🗺️ Explore the 3D map</a></div></div>
   <div class="wrap hgrid">
     <div>
-      <p class="kick" id="kick">🧪 Space science class · 8 lessons</p>
+      <p class="kick" id="kick">🧪 Space science class · 14 lessons</p>
       <h1 id="h1">How space works</h1>
-      <p id="intro">A space science class in eight lessons. Drive each scene yourself, watch NASA's videos, see the real thing, try it at home, then take the quiz.</p>
+      <p id="intro">A space science class in fourteen lessons. Drive each scene yourself, watch NASA's videos, see the real thing, try it at home, then take the quiz.</p>
       <div class="livebar"><span><i></i><b id="hl-moon"></b></span><span id="hl-day"></span></div>
     </div>
     <nav class="tiles" id="nav"></nav>
@@ -266,6 +266,109 @@ a.kc:hover{background:rgba(255,255,255,.1)}
   <div class="wl"><div class="wcard" id="moons-card"></div><div class="bars" id="moons-bars"></div></div>
   <div class="kit" data-k="moons"></div>
   <div class="src" id="moons-src"></div>
+</div></section>
+
+<style>.chips9{display:flex;flex-wrap:wrap;gap:8px}.chips9 button{background:rgba(255,255,255,.08);color:var(--ink);min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}.chips9 button img{width:30px;height:30px;border-radius:50%;object-fit:cover;margin-left:-10px}.chips9 button.on{background:var(--acc);color:#14101e}
+.elist{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}.elist li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.06)}.elist li.on{background:var(--acc);color:#1a1530;font-weight:700}.elist em{font-style:normal;opacity:.8}
+.fl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.fl li{font-size:15px;padding-left:22px;position:relative}.fl li::before{content:"✦";position:absolute;left:0;color:var(--acc)}</style>
+
+<style>#eclipse{background:#08081a;--acc:#ffe08a}</style>
+<section id="eclipse"><div class="wrap">
+  <h2 id="e-h"></h2><p class="lead" id="e-p"></p>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-e"></canvas></div>
+    <div class="panel">
+      <div><div class="lab" id="e-l0"></div><div class="big" id="e-cov"></div><div class="bar"><i id="e-bar"></i></div></div>
+      <div class="row"><button class="pill play" id="e-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="e-r" min="0" max="1000" value="380" aria-label="Move the Moon"></div>
+      <p id="e-txt" style="margin:0;font-size:17px"></p>
+      <div><div class="lab" id="e-l1"></div><ul class="elist" id="e-list"></ul></div>
+    </div>
+  </div>
+  <div class="kit" data-k="eclipse"></div>
+  <div class="src"><span class="srcl">Sources:</span><a href="https://science.nasa.gov/eclipses/future-eclipses/" target="_blank" rel="noopener">NASA: Future eclipses</a><a href="https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html" target="_blank" rel="noopener">NASA GSFC: Solar eclipses 2021–2030</a></div>
+</div></section>
+
+<style>#comet{background:#04141c;--acc:#8fe3ff}</style>
+<section id="comet" class="flip"><div class="wrap">
+  <h2 id="c-h"></h2><p class="lead" id="c-p"></p>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-c"></canvas></div>
+    <div class="panel">
+      <div><div class="lab" id="c-l0"></div><div class="big" id="c-d"></div></div>
+      <div class="row"><button class="pill play" id="c-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="c-r" min="0" max="1000" value="0" aria-label="Where the comet is on its orbit"></div>
+      <p id="c-txt" style="margin:0;font-size:17px"></p>
+      <ul class="fl" id="c-fl"></ul>
+    </div>
+  </div>
+  <div class="kit" data-k="comet"></div>
+  <div class="src"><span class="srcl">Sources:</span><a href="https://science.nasa.gov/solar-system/comets/" target="_blank" rel="noopener">NASA Science: Comets</a><a href="https://www.esa.int/Science_Exploration/Space_Science/Rosetta" target="_blank" rel="noopener">ESA: Rosetta</a></div>
+</div></section>
+
+<style>#rings{background:#191408;--acc:#f0d999}</style>
+<section id="rings"><div class="wrap">
+  <h2 id="r-h"></h2><p class="lead" id="r-p"></p>
+  <div class="chips9" id="r-chips" style="margin-top:22px"></div>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-r"></canvas></div>
+    <div class="panel">
+      <div><span class="badge2" id="r-kind" style="background:rgba(240,217,153,.15)"></span><div class="big" id="r-name" style="margin-top:8px"></div></div>
+      <div class="row"><button class="pill play" id="r-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="r-r" min="0" max="1000" value="760" aria-label="Tilt your view"></div>
+      <div class="ticks"><span id="r-t1"></span><span id="r-t2"></span></div>
+      <ul class="fl" id="r-fl"></ul>
+    </div>
+  </div>
+  <div class="kit" data-k="rings"></div>
+  <div class="src"><span class="srcl">Sources:</span><a href="https://science.nasa.gov/saturn/rings/" target="_blank" rel="noopener">NASA Science: Saturn's rings</a><a href="https://science.nasa.gov/mission/cassini/" target="_blank" rel="noopener">NASA: Cassini</a></div>
+</div></section>
+
+<style>#lightyear{background:#0d0a24;--acc:#b9a6ff}</style>
+<section id="lightyear" class="flip"><div class="wrap">
+  <h2 id="ly-h"></h2><p class="lead" id="ly-p"></p>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-ly"></canvas></div>
+    <div class="panel">
+      <div><div class="lab" id="ly-l0"></div><div class="big" id="ly-t"></div></div>
+      <div class="row"><button class="pill play" id="ly-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="ly-r" min="0" max="1000" value="0" aria-label="How long the light has travelled"></div>
+      <div class="facts"><div class="fact"><div class="lab" id="ly-l1"></div><div class="big" id="ly-d" style="font-size:24px"></div></div><div class="fact"><div class="lab" id="ly-l2"></div><div class="big" id="ly-n" style="font-size:24px"></div></div></div>
+      <p id="ly-txt" style="margin:0;font-size:17px"></p>
+    </div>
+  </div>
+  <div class="kit" data-k="lightyear"></div>
+  <div class="src"><span class="srcl">Sources:</span><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" target="_blank" rel="noopener">NASA: Basics of space flight, distances</a><a href="https://science.nasa.gov/universe/galaxies/" target="_blank" rel="noopener">NASA Science: Galaxies</a></div>
+</div></section>
+
+<style>#exoplanet{background:#1c0f06;--acc:#ffb86b}</style>
+<section id="exoplanet"><div class="wrap">
+  <h2 id="x-h"></h2><p class="lead" id="x-p"></p>
+  <div class="chips9" id="x-chips" style="margin-top:22px"></div>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-x"></canvas></div>
+    <div class="panel">
+      <div><div class="lab" id="x-l0"></div><div class="big" id="x-dep"></div></div>
+      <p id="x-txt" style="margin:0;font-size:17px"></p>
+      <div class="facts"><div class="fact"><div class="lab" id="x-l1"></div><div class="big" id="x-n" style="font-size:28px"></div></div><div class="fact"><div class="lab" id="x-l2"></div><div class="big" style="font-size:28px">1992 · 1995</div></div></div>
+      <p class="lab" id="x-note"></p>
+    </div>
+  </div>
+  <div class="kit" data-k="exoplanet"></div>
+  <div class="src"><span class="srcl">Sources:</span><a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">NASA Science: Exoplanets</a><a href="https://www.jpl.nasa.gov/news/nasas-tally-of-planets-outside-our-solar-system-reaches-6000/" target="_blank" rel="noopener">NASA JPL: 6,000 exoplanets (2025)</a></div>
+</div></section>
+
+<style>#orbit{background:#041226;--acc:#7fd1ff}</style>
+<section id="orbit" class="flip"><div class="wrap">
+  <h2 id="o-h"></h2><p class="lead" id="o-p"></p>
+  <div class="grid">
+    <div class="stage"><canvas id="cv-o"></canvas></div>
+    <div class="panel">
+      <div><div class="lab" id="o-l0"></div><div class="big" id="o-v"></div><div class="lab" id="o-kmh" style="margin-top:6px"></div></div>
+      <div class="row"><input type="range" id="o-r" min="0" max="1200" value="767" aria-label="Launch speed"></div>
+      <div class="ticks"><span id="o-t1"></span><span id="o-t2"></span></div>
+      <p id="o-txt" style="margin:0;font-size:17px"></p>
+      <div class="seg" role="group"><button type="button" id="o-b1"></button><button type="button" id="o-b2"></button><button type="button" id="o-b3"></button></div>
+    </div>
+  </div>
+  <div class="kit" data-k="orbit"></div>
+  <div class="src"><span class="srcl">Sources:</span><a href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" target="_blank" rel="noopener">NASA: Space station facts and figures</a><a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" target="_blank" rel="noopener">NASA: Basics of space flight, orbits</a></div>
 </div></section>
 
 <style>footer{background:#070914;padding:56px 0 calc(44px + env(safe-area-inset-bottom))}footer h2{font-size:clamp(26px,4vw,38px)}footer .lead{color:#cfd6f5}
@@ -475,11 +578,11 @@ function texts() { document.documentElement.lang = fr ? 'fr' : 'en'; document.ti
   const set = (id, e, f) => { const n = $(id); if (n) n.textContent = T(e, f); };
   set('lang', 'FR', 'EN'); set('back', '🗺️ Explore the 3D map', '🗺️ Explorer la carte 3D'); set('back2', '🗺️ Explore the 3D map', '🗺️ Explorer la carte 3D'); set('brand', 'How space works', 'Comment marche l\'espace'); window.__setB?.(); set('totop', '↑ Back to the top', '↑ Retour en haut');
   set('f-h', '🎓 That\'s the class!', '🎓 Le cours est fini !'); set('f-s', 'Made by Midnight Satellite, with NASA, ESA/Hubble and Event Horizon Telescope pictures and videos.', 'Fait par Midnight Satellite, avec les images et vidéos de la NASA, de l\'ESA/Hubble et de l\'Event Horizon Telescope.');
-  const LS = [['seasons', T('Seasons', 'Saisons'), '#ffc94a', 'video/seasons-photo.jpg'], ['moon', T('Moon phases', 'Phases de la Lune'), '#e8e9f2', 'video/moon-photo.jpg'], ['stars', T('Life of a star', 'Vie d\'une étoile'), '#ff8fd0', 'video/stars-photo.jpg'], ['hole', T('Black holes', 'Trous noirs'), '#ff9a3d', 'video/hole-photo.jpg'], ['inside', T('Inside planets', 'Intérieur des planètes'), '#7cf7ff', 'video/inside-photo.jpg'], ['volcano', T('Volcanoes', 'Volcans'), '#ff8a4c', 'video/volcano-photo.jpg'], ['quake', T('Quakes', 'Séismes'), '#ffd66b', 'video/quake-photo.jpg'], ['moons', T('Moons', 'Les lunes'), '#c9d4ff', 'video/moons-photo.jpg']];
+  const LS = [['seasons', T('Seasons', 'Saisons'), '#ffc94a', 'video/seasons-photo.jpg'], ['moon', T('Moon phases', 'Phases de la Lune'), '#e8e9f2', 'video/moon-photo.jpg'], ['stars', T('Life of a star', 'Vie d\'une étoile'), '#ff8fd0', 'video/stars-photo.jpg'], ['hole', T('Black holes', 'Trous noirs'), '#ff9a3d', 'video/hole-photo.jpg'], ['inside', T('Inside planets', 'Intérieur des planètes'), '#7cf7ff', 'video/inside-photo.jpg'], ['volcano', T('Volcanoes', 'Volcans'), '#ff8a4c', 'video/volcano-photo.jpg'], ['quake', T('Quakes', 'Séismes'), '#ffd66b', 'video/quake-photo.jpg'], ['moons', T('Moons', 'Les lunes'), '#c9d4ff', 'video/moons-photo.jpg'], ['eclipse', T('Eclipses', 'Éclipses'), '#ffe08a', 'video/eclipse-photo.jpg'], ['comet', T('Comets', 'Comètes'), '#8fe3ff', 'video/comet-photo.jpg'], ['rings', T('Rings', 'Anneaux'), '#f0d999', 'video/rings-photo.jpg'], ['lightyear', T('Light-years', 'Années-lumière'), '#b9a6ff', 'video/lightyear-photo.jpg'], ['exoplanet', T('Exoplanets', 'Exoplanètes'), '#ffb86b', 'video/exoplanet-photo.jpg'], ['orbit', T('Orbits', 'Orbites'), '#7fd1ff', 'video/orbit-photo.jpg']];
   window.__LS = LS;
   $('lnav').innerHTML = LS.map(([i, n, c, im], k) => `<a href="#${i}" data-s="${i}" style="--c:${c}"><img src="${im}" alt=""><i>${k + 1}</i><b>${n}</b></a>`).join('');
   $('fdone').innerHTML = LS.map(([i, n, c, im], k) => `<a href="#${i}"><img src="${im}" alt="">${k + 1}. ${n}</a>`).join('');
-  set('h1', 'How space works', 'Comment marche l\'espace'); set('intro', 'A space science class in eight lessons. Drive each scene yourself, watch NASA\'s videos, see the real thing, try it at home, then take the quiz.', 'Un cours de sciences de l\'espace en huit leçons. Pilotez chaque scène, regardez les vidéos de la NASA, voyez les vraies images, essayez chez vous, puis faites le quiz.');
+  set('h1', 'How space works', 'Comment marche l\'espace'); set('intro', 'A space science class in fourteen lessons. Drive each scene yourself, watch NASA\'s videos, see the real thing, try it at home, then take the quiz.', 'Un cours de sciences de l\'espace en quatorze leçons. Pilotez chaque scène, regardez les vidéos de la NASA, voyez les vraies images, essayez chez vous, puis faites le quiz.');
   set('s-h', 'Seasons come from Earth\'s tilt, not its distance from the Sun', 'Les saisons viennent de l\'inclinaison de la Terre, pas de sa distance au Soleil');
   set('s-p', 'Earth\'s axis leans about 23.4° and keeps pointing the same way all year. In June the north leans toward the Sun, so days are long and the Sun climbs high. In December it leans away.', 'L\'axe de la Terre penche d\'environ 23,4° et garde la même direction toute l\'année. En juin, le nord penche vers le Soleil : jours longs, Soleil haut. En décembre, il penche à l\'opposé.');
   set('s-l1', 'Daylight in London', 'Jour à Londres'); set('s-l2', 'Daylight in Sydney', 'Jour à Sydney'); set('s-l3', 'Noon Sun in London', 'Soleil de midi à Londres'); set('s-l4', 'Earth to Sun', 'Terre–Soleil');
@@ -498,7 +601,7 @@ function texts() { document.documentElement.lang = fr ? 'fr' : 'en'; document.ti
   set('h-note', 'In 2019 the Event Horizon Telescope took the first picture of a black hole\'s shadow, M87*, about 6.5 billion times the Sun\'s mass.', 'En 2019, l\'Event Horizon Telescope a pris la première image de l\'ombre d\'un trou noir, M87*, environ 6,5 milliards de fois la masse du Soleil.');
   ['src1', 'src2', 'src3', 'src4'].forEach(i => set(i, 'Sources:', 'Sources :')); set('f-p', 'Go back to any lesson, try the experiments at home, or explore all of it for real in the 3D map: the planets, the Moon and thousands of stars, where they are right now.', 'Revenez à une leçon, faites les expériences chez vous, ou explorez tout cela en vrai sur la carte 3D : les planètes, la Lune et des milliers d\'étoiles, là où elles sont en ce moment.');
   $('nav').innerHTML = LS.map(([i, n, c, im], k) => `<a class="tile" href="#${i}" style="--g:${c}"><img src="${im}" alt=""><span class="no">${k + 1}</span><span class="tx"><b>${n}</b></span></a>`).join('');
-  set('kick', '🧪 Space science class · 8 lessons', '🧪 Cours de sciences de l\'espace · 8 leçons');
+  set('kick', '🧪 Space science class · 14 lessons', '🧪 Cours de sciences de l\'espace · 14 leçons');
   set('i-h', 'Every world is layered inside, and no two are the same', 'Chaque monde a des couches à l\'intérieur, et aucun ne se ressemble');
   set('i-p', 'Nobody has ever dug deeper than about 12 km into Earth. Scientists look inside planets with earthquake waves, gravity and magnetic fields measured by space missions. Pick a world, then dig down to its centre.', 'Personne n\'a jamais creusé à plus de 12 km environ dans la Terre. Les scientifiques regardent l\'intérieur des planètes grâce aux ondes des séismes, à la gravité et aux champs magnétiques mesurés par les missions spatiales. Choisissez un monde, puis creusez jusqu\'au centre.');
   set('i-t1', 'surface', 'surface'); set('i-t2', 'centre', 'centre'); set('src5', 'Sources:', 'Sources :');
@@ -528,16 +631,28 @@ const KIT = () => ({
   inside: { v: ['', '', ''], p: ['', '', ''],
     t: T('Cut a hard-boiled egg in half. The shell is like Earth\'s crust, the white like the mantle and the yolk like the core. For its size, Earth\'s crust is even thinner than the shell!', 'Coupez un œuf dur en deux. La coquille, c\'est comme la croûte de la Terre, le blanc comme le manteau et le jaune comme le noyau. À cette échelle, la croûte terrestre est encore plus fine que la coquille !'),
     q: [[T('Which planet has no solid surface at all?', 'Quelle planète n\'a aucune surface solide ?'), [T('Jupiter', 'Jupiter'), T('Mars', 'Mars')], 0], [T('What makes Earth\'s magnetic field?', 'Qu\'est-ce qui crée le champ magnétique de la Terre ?'), [T('Swirling liquid iron in the outer core', 'Le fer liquide qui tourbillonne dans le noyau externe'), T('Volcanoes', 'Les volcans')], 0]] },
+  eclipse: { v: ['', '', ''], p: ['', '', ''], t: T('Hold a coin at arm\'s length and close one eye: it can hide a whole lamp across the room, just like the small Moon hides the big Sun. Never look at the real Sun without proper eclipse glasses.', 'Tenez une pièce à bout de bras et fermez un œil : elle peut cacher une lampe entière au fond de la pièce, comme la petite Lune cache le grand Soleil. Ne regardez jamais le vrai Soleil sans lunettes d\'éclipse.'),
+    q: [[T('Why isn\'t there an eclipse every month?', 'Pourquoi n\'y a-t-il pas une éclipse chaque mois ?'), [T('The Moon\'s orbit is tilted', 'L\'orbite de la Lune est inclinée'), T('The Moon is too small', 'La Lune est trop petite')], 0], [T('What can you only see during totality?', 'Que voit-on seulement pendant la totalité ?'), [T('The Sun\'s glowing corona', 'La couronne lumineuse du Soleil'), T('The inside of the Sun', 'L\'intérieur du Soleil')], 0]] },
+  comet: { v: ['', '', ''], p: ['', '', ''], t: T('Tape a few strips of tissue to a pencil and point a hair-dryer at them on the cold setting. However you move the pencil, the strips blow away from the dryer, just as a comet\'s tail always points away from the Sun.', 'Collez quelques bandes de mouchoir sur un crayon et soufflez dessus avec un sèche-cheveux en air froid. Quel que soit le mouvement du crayon, les bandes partent à l\'opposé du sèche-cheveux, comme la queue d\'une comète à l\'opposé du Soleil.'),
+    q: [[T('Which way does a comet\'s tail point?', 'Dans quelle direction pointe la queue d\'une comète ?'), [T('Away from the Sun', 'À l\'opposé du Soleil'), T('Always behind the comet', 'Toujours derrière la comète')], 0], [T('What is a comet\'s nucleus made of?', 'De quoi est fait le noyau d\'une comète ?'), [T('Ice and dust', 'De glace et de poussière'), T('Molten rock', 'De roche en fusion')], 0]] },
+  rings: { v: ['', '', ''], p: ['', '', ''], t: T('Hold a plate level with your eyes and slowly tilt it. Edge-on, it almost disappears. That\'s how Saturn\'s rings seem to vanish when Earth sees them edge-on, every 13 to 15 years.', 'Tenez une assiette à hauteur des yeux et inclinez-la doucement. Par la tranche, elle disparaît presque. C\'est ainsi que les anneaux de Saturne semblent disparaître quand la Terre les voit par la tranche, tous les 13 à 15 ans.'),
+    q: [[T('What are Saturn\'s rings made of?', 'De quoi sont faits les anneaux de Saturne ?'), [T('Billions of pieces of ice', 'De milliards de morceaux de glace'), T('One solid sheet of rock', 'D\'une seule plaque de roche')], 0], [T('Which other planets have rings?', 'Quelles autres planètes ont des anneaux ?'), [T('Jupiter, Uranus and Neptune', 'Jupiter, Uranus et Neptune'), T('None', 'Aucune')], 0]] },
+  lightyear: { v: ['', '', ''], p: ['', '', ''], t: T('Tonight, find the brightest star you can see. Look it up in the 3D map: its light left it years, maybe centuries, before you were born.', 'Ce soir, trouvez l\'étoile la plus brillante que vous voyez. Cherchez-la sur la carte 3D : sa lumière en est partie des années, peut-être des siècles, avant votre naissance.'),
+    q: [[T('What is a light-year?', 'Qu\'est-ce qu\'une année-lumière ?'), [T('A distance', 'Une distance'), T('A length of time', 'Une durée')], 0], [T('How long does sunlight take to reach us?', 'Combien de temps met la lumière du Soleil pour nous atteindre ?'), [T('About 8 minutes', 'Environ 8 minutes'), T('No time at all', 'Pas de temps du tout')], 0]] },
+  exoplanet: { v: ['', '', ''], p: ['', '', ''], t: T('Shine a torch at a wall in a dark room and pass a ball in front of it: the wall dims a little. Now try a pea. Astronomers catch Earth-size planets with a dip even tinier than that.', 'Dans le noir, éclairez un mur avec une lampe et passez une balle devant : le mur pâlit un peu. Essayez avec un petit pois. Les astronomes repèrent des planètes comme la Terre avec une baisse encore plus petite.'),
+    q: [[T('How have most exoplanets been found?', 'Comment a-t-on trouvé la plupart des exoplanètes ?'), [T('Their star dims as they pass in front', 'Leur étoile pâlit quand elles passent devant'), T('By photographing them', 'En les photographiant')], 0], [T('When was the first planet around a Sun-like star found?', 'Quand a-t-on trouvé la première planète autour d\'une étoile comme le Soleil ?'), [T('1995', '1995'), T('1895', '1895')], 0]] },
+  orbit: { v: ['', '', ''], p: ['', '', ''], t: T('Outside, swing a soft ball on a string in a circle. The string pulls it inwards, like gravity. Let go and it flies off in a straight line.', 'Dehors, faites tourner une balle molle au bout d\'une ficelle. La ficelle la tire vers le centre, comme la gravité. Lâchez : elle part tout droit.'),
+    q: [[T('Why don\'t astronauts on the ISS fall to the ground?', 'Pourquoi les astronautes de l\'ISS ne tombent-ils pas au sol ?'), [T('They are falling, around Earth', 'Ils tombent, autour de la Terre'), T('There is no gravity up there', 'Il n\'y a pas de gravité là-haut')], 0], [T('How long is one lap of the ISS?', 'Combien dure un tour de l\'ISS ?'), [T('About 90 minutes', 'Environ 90 minutes'), T('One day', 'Une journée')], 0]] },
   hole: { v: ['https://svs.gsfc.nasa.gov/14576', T('Fly into a black hole (NASA visualization)', 'Plonger dans un trou noir (visualisation NASA)'), 'NASA Goddard'], p: ['https://svs.gsfc.nasa.gov/13326', T('How a black hole warps its glowing disk', 'Comment un trou noir déforme son disque lumineux'), 'NASA SVS'],
     t: T('Roll a marble across a stretched sheet with a heavy ball in the middle. Its path curves, a bit like light near a black hole.', 'Faites rouler une bille sur un drap tendu avec une boule lourde au milieu. Sa trajectoire se courbe, un peu comme la lumière.'),
     q: [[T('Can light escape from inside the event horizon?', 'La lumière peut-elle sortir de l\'horizon des événements ?'), [T('Yes, slowly', 'Oui, lentement'), T('No, never', 'Non, jamais')], 1], [T('What did astronomers photograph in 2019?', 'Qu\'ont photographié les astronomes en 2019 ?'), [T('The shadow of M87*', 'L\'ombre de M87*'), T('The inside of a black hole', 'L\'intérieur d\'un trou noir')], 0]] } });
-const GO = {"volcano": ["Io", "Io, live in the 3D map", "Io sur la carte 3D"], "quake": ["Mars", "Mars, live in the 3D map", "Mars sur la carte 3D"], "moons": ["Saturn", "Saturn and its moons in the 3D map", "Saturne et ses lunes sur la carte 3D"], "inside": ["Jupiter", "Jupiter, live in the 3D map: tap Inside", "Jupiter sur la carte 3D : touchez Intérieur"], "seasons": ["Earth", "Earth, live in the 3D map", "La Terre, en direct sur la carte 3D"], "moon": ["Moon", "Tonight's Moon in the 3D map", "La Lune de ce soir sur la carte 3D"], "stars": ["Crab", "The Crab Nebula in the 3D map", "La nébuleuse du Crabe sur la carte 3D"], "hole": ["M87BH", "The M87* black hole in the 3D map", "Le trou noir M87* sur la carte 3D"]};
-const PHO = {"seasons": ["Earth from Apollo 17, 1972", "La Terre vue d'Apollo 17, 1972", "NASA"], "moon": ["The full Moon", "La pleine Lune", "Gregory H. Revera, CC BY-SA 3.0"], "stars": ["The Crab Nebula today, seen by Hubble", "La nébuleuse du Crabe aujourd'hui, vue par Hubble", "NASA, ESA, J. Hester, A. Loll"], "hole": ["M87*: the first photo of a black hole, 2019", "M87* : la première photo d'un trou noir, 2019", "Event Horizon Telescope, CC BY 4.0"], "inside": ["InSight's seismometer, placed on Mars on 19 Dec 2018", "Le sismomètre d'InSight, posé sur Mars le 19 déc. 2018", "NASA/JPL-Caltech"], "volcano": ["Io in true colour, seen by the Galileo spacecraft", "Io en vraies couleurs, vue par la sonde Galileo", "NASA/JPL/University of Arizona"], "quake": ["Buzz Aldrin beside Apollo 11's seismometer, 1969", "Buzz Aldrin à côté du sismomètre d'Apollo 11, 1969", "NASA"], "moons": ["Jupiter with Io, Europa and Ganymede", "Jupiter avec Io, Europe et Ganymède", "NASA/JPL/DLR"]};
-const VID = {"inside": ["video/inside", "How scientists see inside Mars: marsquake waves travel through its layers", "Comment voir l'intérieur de Mars : les ondes des séismes martiens traversent ses couches", "NASA/JPL-Caltech/ETH Zurich/Van Driel", ["Quake waves change as they pass through different layers, so a seismometer can 'read' the inside of a planet.", "NASA's InSight lander put the first seismometer on Mars, in late 2018.", "Its marsquakes revealed Mars's crust, mantle and liquid iron core."], ["Les ondes des séismes changent en traversant les couches : un sismomètre peut ainsi « lire » l'intérieur d'une planète.", "L'atterrisseur InSight de la NASA a posé le premier sismomètre sur Mars, fin 2018.", "Ses séismes martiens ont révélé la croûte, le manteau et le noyau de fer liquide de Mars."]], "seasons": ["video/seasons", "Real satellite views: day and night across Earth over a whole year", "Vraies images satellite : le jour et la nuit sur la Terre pendant une année", "NASA Earth Observatory · Meteosat-9 (EUMETSAT)", ["Earth's axis tilts about 23.5°, and the tilt never changes direction.", "Watch the line between day and night: in June it leaves the North Pole in sunlight all day.", "At the equinoxes, day and night are about the same length everywhere."], ["L'axe de la Terre penche d'environ 23,5°, toujours dans la même direction.", "Regardez la ligne entre le jour et la nuit : en juin, le pôle Nord reste au soleil toute la journée.", "Aux équinoxes, le jour et la nuit durent à peu près pareil partout."]], "moon": ["video/moon", "A month of Moon phases, made from NASA's real maps of the Moon", "Un mois de phases de la Lune, fait avec les vraies cartes de la NASA", "NASA's Scientific Visualization Studio", ["The phases repeat about every 29.5 days.", "The Moon also seems to wobble a little each month. It's called libration.", "Thanks to that wobble, over time we see a bit more than half of its surface."], ["Les phases reviennent environ tous les 29,5 jours.", "La Lune semble aussi se balancer un peu chaque mois : c'est la libration.", "Grâce à ce balancement, on finit par voir un peu plus de la moitié de sa surface."]], "stars": ["video/stars", "The Crab supernova: a star explodes and leaves a glowing cloud", "La supernova du Crabe : une étoile explose et laisse un nuage brillant", "ESA/Hubble (M. Kornmesser & L. L. Christensen)", ["People saw this supernova in the year 1054. Chinese astronomers wrote it down.", "What's left, the Crab Nebula, is about 6,500 light-years away, in Taurus.", "At its heart spins a neutron star, the crushed core of the old star."], ["Cette supernova a été vue en 1054 : des astronomes chinois l'ont notée.", "Ce qui reste, la nébuleuse du Crabe, est à environ 6 500 années-lumière, dans le Taureau.", "En son centre tourne une étoile à neutrons, le cœur écrasé de l'ancienne étoile."]], "hole": ["video/hole", "Fly around a black hole: you only see it because it bends light", "Tournez autour d'un trou noir : on ne le voit que parce qu'il courbe la lumière", "NASA/JPL-Caltech/R. Hurt (IPAC)", ["The stars behind it look stretched and doubled: their light is bent around the black hole.", "The dark middle is its shadow, about twice the size of the event horizon.", "Nothing that crosses the event horizon comes back, not even light."], ["Les étoiles derrière semblent étirées et doublées : leur lumière est courbée autour du trou noir.", "Le centre sombre est son ombre, environ deux fois la taille de l'horizon des événements.", "Rien de ce qui franchit l'horizon ne revient, pas même la lumière."]], "volcano": ["video/volcano", "Io's volcanoes glowing in infrared, seen by NASA's Juno", "Les volcans d'Io brillent en infrarouge, vus par Juno (NASA)", "NASA/JPL/SwRI/ASI - JIRAM Team (A.M.)", ["Each bright spot is hot lava, seen by Juno's JIRAM infrared camera on 27 Dec 2024.", "Jupiter's pull squeezes Io on every orbit, and that heats its inside.", "Io is the most volcanic world we know, with hundreds of active volcanoes."], ["Chaque point brillant est de la lave chaude, vue par la caméra infrarouge JIRAM de Juno le 27 déc. 2024.", "L'attraction de Jupiter presse Io à chaque tour, ce qui chauffe son intérieur.", "Io est le monde le plus volcanique connu, avec des centaines de volcans actifs."]], "quake": ["video/quake", "Listen to InSight's biggest marsquake (magnitude 5, 4 May 2022)", "Écoutez le plus grand séisme martien d'InSight (magnitude 5, 4 mai 2022)", "NASA/JPL-Caltech/CNES", ["It is the biggest quake ever detected on another planet.", "The shaking is too low for our ears, so the recording is sped up.", "InSight recorded more than 1,300 marsquakes between 2018 and 2022."], ["C'est le plus fort séisme jamais détecté sur une autre planète.", "Le tremblement est trop grave pour nos oreilles : l'enregistrement est accéléré.", "InSight a enregistré plus de 1 300 séismes martiens entre 2018 et 2022."]], "moons": ["video/moons", "Fly away from Jupiter and see its moons' orbits", "Éloignez-vous de Jupiter et voyez les orbites de ses lunes", "NASA/Goddard Space Flight Center Scientific Visualization Studio", ["Galileo found Jupiter's four big moons in 1610.", "Farther out, a swarm of small moons; some orbit backwards.", "In this animation the tilt of the orbits is not exact: the big moons really circle Jupiter's equator."], ["Galilée a découvert les quatre grandes lunes de Jupiter en 1610.", "Plus loin, un essaim de petites lunes ; certaines tournent à l'envers.", "Dans cette animation, l'inclinaison des orbites n'est pas exacte : les grandes lunes tournent au-dessus de l'équateur de Jupiter."]]};
+const GO = {"volcano": ["Io", "Io, live in the 3D map", "Io sur la carte 3D"], "quake": ["Mars", "Mars, live in the 3D map", "Mars sur la carte 3D"], "moons": ["Saturn", "Saturn and its moons in the 3D map", "Saturne et ses lunes sur la carte 3D"], "inside": ["Jupiter", "Jupiter, live in the 3D map: tap Inside", "Jupiter sur la carte 3D : touchez Intérieur"], "seasons": ["Earth", "Earth, live in the 3D map", "La Terre, en direct sur la carte 3D"], "moon": ["Moon", "Tonight's Moon in the 3D map", "La Lune de ce soir sur la carte 3D"], "stars": ["Crab", "The Crab Nebula in the 3D map", "La nébuleuse du Crabe sur la carte 3D"], "hole": ["M87BH", "The M87* black hole in the 3D map", "Le trou noir M87* sur la carte 3D"], "eclipse": ["Eclipse2027", "The 2 Aug 2027 eclipse in the 3D map", "L'éclipse du 2 août 2027 sur la carte 3D"], "comet": ["Comet67P", "Comet 67P in the 3D map", "La comète 67P sur la carte 3D"], "rings": ["Saturn", "Saturn, live in the 3D map", "Saturne en direct sur la carte 3D"], "lightyear": ["Proxima", "Proxima Centauri in the 3D map", "Proxima du Centaure sur la carte 3D"], "exoplanet": ["HD189733b", "HD 189733 b in the 3D map", "HD 189733 b sur la carte 3D"], "orbit": ["ISS", "The ISS, live in the 3D map", "L'ISS en direct sur la carte 3D"]};
+const PHO = {"seasons": ["Earth from Apollo 17, 1972", "La Terre vue d'Apollo 17, 1972", "NASA"], "moon": ["The full Moon", "La pleine Lune", "Gregory H. Revera, CC BY-SA 3.0"], "stars": ["The Crab Nebula today, seen by Hubble", "La nébuleuse du Crabe aujourd'hui, vue par Hubble", "NASA, ESA, J. Hester, A. Loll"], "hole": ["M87*: the first photo of a black hole, 2019", "M87* : la première photo d'un trou noir, 2019", "Event Horizon Telescope, CC BY 4.0"], "inside": ["InSight's seismometer, placed on Mars on 19 Dec 2018", "Le sismomètre d'InSight, posé sur Mars le 19 déc. 2018", "NASA/JPL-Caltech"], "volcano": ["Io in true colour, seen by the Galileo spacecraft", "Io en vraies couleurs, vue par la sonde Galileo", "NASA/JPL/University of Arizona"], "quake": ["Buzz Aldrin beside Apollo 11's seismometer, 1969", "Buzz Aldrin à côté du sismomètre d'Apollo 11, 1969", "NASA"], "moons": ["Jupiter with Io, Europa and Ganymede", "Jupiter avec Io, Europe et Ganymède", "NASA/JPL/DLR"], "eclipse": ["The Sun's corona during the total eclipse of 21 Aug 2017", "La couronne du Soleil pendant l'éclipse totale du 21 août 2017", "NASA/Aubrey Gemignani"], "comet": ["Comet NEOWISE and its tail, 12 July 2020", "La comète NEOWISE et sa queue, 12 juillet 2020", "NASA/Bill Ingalls"], "rings": ["Saturn and its rings, seen by Cassini", "Saturne et ses anneaux, vus par Cassini", "NASA/JPL/Space Science Institute"], "lightyear": ["Hubble eXtreme Deep Field: galaxies whose light left them billions of years ago", "Le Hubble eXtreme Deep Field : des galaxies dont la lumière est partie il y a des milliards d'années", "NASA, ESA, G. Illingworth et al."], "exoplanet": ["Four planets photographed around the star HR 8799", "Quatre planètes photographiées autour de l'étoile HR 8799", "NASA/JPL-Caltech/Palomar Observatory"], "orbit": ["The International Space Station, seen from a Soyuz in 2018", "La Station spatiale internationale vue d'un Soyouz en 2018", "NASA/Roscosmos"]};
+const VID = {"inside": ["video/inside", "How scientists see inside Mars: marsquake waves travel through its layers", "Comment voir l'intérieur de Mars : les ondes des séismes martiens traversent ses couches", "NASA/JPL-Caltech/ETH Zurich/Van Driel", ["Quake waves change as they pass through different layers, so a seismometer can 'read' the inside of a planet.", "NASA's InSight lander put the first seismometer on Mars, in late 2018.", "Its marsquakes revealed Mars's crust, mantle and liquid iron core."], ["Les ondes des séismes changent en traversant les couches : un sismomètre peut ainsi « lire » l'intérieur d'une planète.", "L'atterrisseur InSight de la NASA a posé le premier sismomètre sur Mars, fin 2018.", "Ses séismes martiens ont révélé la croûte, le manteau et le noyau de fer liquide de Mars."]], "seasons": ["video/seasons", "Real satellite views: day and night across Earth over a whole year", "Vraies images satellite : le jour et la nuit sur la Terre pendant une année", "NASA Earth Observatory · Meteosat-9 (EUMETSAT)", ["Earth's axis tilts about 23.5°, and the tilt never changes direction.", "Watch the line between day and night: in June it leaves the North Pole in sunlight all day.", "At the equinoxes, day and night are about the same length everywhere."], ["L'axe de la Terre penche d'environ 23,5°, toujours dans la même direction.", "Regardez la ligne entre le jour et la nuit : en juin, le pôle Nord reste au soleil toute la journée.", "Aux équinoxes, le jour et la nuit durent à peu près pareil partout."]], "moon": ["video/moon", "A month of Moon phases, made from NASA's real maps of the Moon", "Un mois de phases de la Lune, fait avec les vraies cartes de la NASA", "NASA's Scientific Visualization Studio", ["The phases repeat about every 29.5 days.", "The Moon also seems to wobble a little each month. It's called libration.", "Thanks to that wobble, over time we see a bit more than half of its surface."], ["Les phases reviennent environ tous les 29,5 jours.", "La Lune semble aussi se balancer un peu chaque mois : c'est la libration.", "Grâce à ce balancement, on finit par voir un peu plus de la moitié de sa surface."]], "stars": ["video/stars", "The Crab supernova: a star explodes and leaves a glowing cloud", "La supernova du Crabe : une étoile explose et laisse un nuage brillant", "ESA/Hubble (M. Kornmesser & L. L. Christensen)", ["People saw this supernova in the year 1054. Chinese astronomers wrote it down.", "What's left, the Crab Nebula, is about 6,500 light-years away, in Taurus.", "At its heart spins a neutron star, the crushed core of the old star."], ["Cette supernova a été vue en 1054 : des astronomes chinois l'ont notée.", "Ce qui reste, la nébuleuse du Crabe, est à environ 6 500 années-lumière, dans le Taureau.", "En son centre tourne une étoile à neutrons, le cœur écrasé de l'ancienne étoile."]], "hole": ["video/hole", "Fly around a black hole: you only see it because it bends light", "Tournez autour d'un trou noir : on ne le voit que parce qu'il courbe la lumière", "NASA/JPL-Caltech/R. Hurt (IPAC)", ["The stars behind it look stretched and doubled: their light is bent around the black hole.", "The dark middle is its shadow, about twice the size of the event horizon.", "Nothing that crosses the event horizon comes back, not even light."], ["Les étoiles derrière semblent étirées et doublées : leur lumière est courbée autour du trou noir.", "Le centre sombre est son ombre, environ deux fois la taille de l'horizon des événements.", "Rien de ce qui franchit l'horizon ne revient, pas même la lumière."]], "volcano": ["video/volcano", "Io's volcanoes glowing in infrared, seen by NASA's Juno", "Les volcans d'Io brillent en infrarouge, vus par Juno (NASA)", "NASA/JPL/SwRI/ASI - JIRAM Team (A.M.)", ["Each bright spot is hot lava, seen by Juno's JIRAM infrared camera on 27 Dec 2024.", "Jupiter's pull squeezes Io on every orbit, and that heats its inside.", "Io is the most volcanic world we know, with hundreds of active volcanoes."], ["Chaque point brillant est de la lave chaude, vue par la caméra infrarouge JIRAM de Juno le 27 déc. 2024.", "L'attraction de Jupiter presse Io à chaque tour, ce qui chauffe son intérieur.", "Io est le monde le plus volcanique connu, avec des centaines de volcans actifs."]], "quake": ["video/quake", "Listen to InSight's biggest marsquake (magnitude 5, 4 May 2022)", "Écoutez le plus grand séisme martien d'InSight (magnitude 5, 4 mai 2022)", "NASA/JPL-Caltech/CNES", ["It is the biggest quake ever detected on another planet.", "The shaking is too low for our ears, so the recording is sped up.", "InSight recorded more than 1,300 marsquakes between 2018 and 2022."], ["C'est le plus fort séisme jamais détecté sur une autre planète.", "Le tremblement est trop grave pour nos oreilles : l'enregistrement est accéléré.", "InSight a enregistré plus de 1 300 séismes martiens entre 2018 et 2022."]], "moons": ["video/moons", "Fly away from Jupiter and see its moons' orbits", "Éloignez-vous de Jupiter et voyez les orbites de ses lunes", "NASA/Goddard Space Flight Center Scientific Visualization Studio", ["Galileo found Jupiter's four big moons in 1610.", "Farther out, a swarm of small moons; some orbit backwards.", "In this animation the tilt of the orbits is not exact: the big moons really circle Jupiter's equator."], ["Galilée a découvert les quatre grandes lunes de Jupiter en 1610.", "Plus loin, un essaim de petites lunes ; certaines tournent à l'envers.", "Dans cette animation, l'inclinaison des orbites n'est pas exacte : les grandes lunes tournent au-dessus de l'équateur de Jupiter."]], "eclipse": ["video/eclipse", "Fly around the Moon's shadow on 8 April 2024", "Autour de l'ombre de la Lune, le 8 avril 2024", "NASA's Scientific Visualization Studio (Ernie Wright)", ["The dark centre of the shadow, the umbra, is where the Sun is completely hidden.", "The paler outer shadow, the penumbra, gives a partial eclipse.", "On 8 April 2024 the umbra crossed North America in a little under two hours."], ["Le centre sombre de l'ombre, l'ombre pure, est l'endroit où le Soleil est entièrement caché.", "L'ombre plus pâle autour, la pénombre, donne une éclipse partielle.", "Le 8 avril 2024, l'ombre pure a traversé l'Amérique du Nord en un peu moins de deux heures."]], "comet": ["video/comet", "How a comet grows its coma and tail near the Sun", "Comment une comète se fait une chevelure et une queue près du Soleil", "NASA/JPL-Caltech", ["The Sun's heat turns the comet's ice into gas, making a glowing cloud called the coma.", "Dust carried with the gas is blown out into a tail pointing away from the Sun.", "The solid nucleus is usually just a few kilometres across."], ["La chaleur du Soleil change la glace de la comète en gaz : un nuage brillant appelé chevelure.", "La poussière emportée par le gaz forme une queue tournée à l'opposé du Soleil.", "Le noyau solide ne mesure en général que quelques kilomètres."]], "rings": ["video/rings", "Cassini looks at Saturn's rings from inside the gap", "Cassini regarde les anneaux de Saturne depuis l'intérieur de l'espace vide", "NASA/JPL-Caltech/Space Science Institute", ["In 2017, in its Grand Finale, Cassini dived 22 times through the gap between Saturn and its rings.", "The view swings from the sunlit side of the rings to the unlit side, where sunlight filters through.", "Cassini studied Saturn for 13 years, from 2004 to 2017."], ["En 2017, pour son Grand Final, Cassini a plongé 22 fois entre Saturne et ses anneaux.", "La vue passe du côté éclairé des anneaux au côté sombre, où la lumière filtre à travers.", "Cassini a étudié Saturne pendant 13 ans, de 2004 à 2017."]], "lightyear": ["video/lightyear", "Ride a ray of light from a distant star to Earth", "Voyagez sur un rayon de lumière, d'une étoile lointaine jusqu'à la Terre", "ESA/Hubble (M. Kornmesser & L. L. Christensen)", ["Light travels about 300,000 km every second.", "Proxima Centauri, the nearest star after the Sun, is about 4.2 light-years away.", "The Andromeda Galaxy's light left it about 2.5 million years ago."], ["La lumière parcourt environ 300 000 km par seconde.", "Proxima du Centaure, l'étoile la plus proche après le Soleil, est à environ 4,2 années-lumière.", "La lumière de la galaxie d'Andromède en est partie il y a environ 2,5 millions d'années."]], "exoplanet": ["video/exoplanet", "A planet passes in front of its star: HD 189733 b", "Une planète passe devant son étoile : HD 189733 b", "NASA, ESA, L. Calçada, Solar Dynamics Observatory", ["HD 189733 b is a hot gas giant about 64 light-years away.", "Hubble watched it pass in front of its star in 2010 and 2011.", "Each time it crosses, its star's light dips by about 2%."], ["HD 189733 b est une géante gazeuse brûlante, à environ 64 années-lumière.", "Hubble l'a observée passer devant son étoile en 2010 et 2011.", "À chaque passage, la lumière de son étoile baisse d'environ 2 %."]], "orbit": ["video/orbit", "The real view from the space station, about 400 km up", "La vraie vue depuis la station spatiale, à environ 400 km", "NASA (ISS crew Earth observations, 2016)", ["The station flies at about 28,000 km/h.", "It goes around Earth about every 90 minutes, so the crew sees about 16 sunrises a day.", "Astronauts float because they are falling around Earth together with the station."], ["La station file à environ 28 000 km/h.", "Elle fait le tour de la Terre en 90 minutes environ : l'équipage voit environ 16 levers de Soleil par jour.", "Les astronautes flottent parce qu'ils tombent autour de la Terre en même temps que la station."]]};
 function kits() { const K = KIT(), esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   document.querySelectorAll('.kit').forEach(el => { const k = K[el.dataset.k];
     const V = VID[el.dataset.k], PO = PHO[el.dataset.k];
-    el.innerHTML = (V ? `<div class="kv"><div class="vw"><video data-v src="${V[0]}-${fr ? 'fr' : 'en'}.mp4" poster="${V[0]}.jpg" controls muted playsinline preload="none"></video><button type="button" class="snd">🔊 ${T('Tap for sound', 'Activer le son')}</button></div><div><span class="tag">${el.dataset.k === 'stars' ? T('Watch · ESA/Hubble video', 'Regarder · vidéo ESA/Hubble') : T('Watch · NASA video', 'Regarder · vidéo NASA')}</span><h3>${esc(T(V[1], V[2]))}</h3><ul>${(fr ? V[5] : V[4]).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="cr">${T('Credit', 'Crédit')} : ${esc(V[3])}</p></div></div>` : '')
+    el.innerHTML = (V ? `<div class="kv"><div class="vw"><video data-v src="${V[0]}-${fr ? 'fr' : 'en'}.mp4" poster="${V[0]}.jpg" controls muted playsinline preload="none"></video><button type="button" class="snd">🔊 ${T('Tap for sound', 'Activer le son')}</button></div><div><span class="tag">${['stars', 'lightyear'].includes(el.dataset.k) ? T('Watch · ESA/Hubble video', 'Regarder · vidéo ESA/Hubble') : T('Watch · NASA video', 'Regarder · vidéo NASA')}</span><h3>${esc(T(V[1], V[2]))}</h3><ul>${(fr ? V[5] : V[4]).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="cr">${T('Credit', 'Crédit')} : ${esc(V[3])}</p></div></div>` : '')
       + (PO ? `<div class="kc" style="padding:0;overflow:hidden"><img src="video/${el.dataset.k}-photo.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:12px 14px"><span class="tag">${T('The real thing', 'En vrai')}</span><h3 style="font-size:16px;margin-top:4px">${esc(T(PHO[el.dataset.k][0], PHO[el.dataset.k][1]))}</h3><p class="lab">${esc(PHO[el.dataset.k][2])}</p></div></div>` : '')
       + `<div class="kc"><span class="tag">${T('Try it at home', 'À essayer chez soi')}</span><p style="margin:0">${esc(k.t)}</p><a class="mini" data-mini="${el.dataset.k}" href="${BASE}?go=${GO[el.dataset.k][0]}${fr ? '&lang=fr' : ''}"><img src="s/img/${GO[el.dataset.k][0]}.jpg" alt="" loading="lazy"><span class="lv"><i></i>LIVE</span><span class="ml"><b>${esc(T(GO[el.dataset.k][1], GO[el.dataset.k][2]))}</b><span>🚀 ${T('Fly there in Space Explorer', 'Y aller dans Space Explorer')}</span></span></a></div>`
       + `<div class="kc qz"><span class="tag">${T('Quick quiz', 'Petit quiz')}</span>${k.q.map(([q, o, a], i) => `<p style="margin:4px 0 0;font-weight:700">${esc(q)}</p>${o.map((t, j) => `<button type="button" data-q="${i}" data-ok="${j === a ? 1 : 0}">${esc(t)}</button>`).join('')}`).join('')}</div>`;
@@ -651,6 +766,250 @@ function updMini(id) { const a = document.querySelector(`.mini[data-mini="${id}"
   const b = a.querySelector('.ml b'); if (b) b.textContent = inside ? T(`${name}, cut open in the 3D map`, `${name} : l'intérieur sur la carte 3D`) : T(`${name}, live in the 3D map`, `${name} en direct sur la carte 3D`);
   const sp = a.querySelector('.ml span'); if (sp) sp.textContent = `🚀 ${T(`Fly to ${name}`, `Aller vers ${name}`)}`; }
 
+// ================= lessons 9–14 =================
+const fmtN = (v, d = 0) => v.toLocaleString(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: d, minimumFractionDigits: d });
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// area of overlap of two circles, as a share of circle 1
+function overlap(r1, r2, d) { if (d >= r1 + r2) return 0; if (d <= Math.abs(r2 - r1)) return r2 >= r1 ? 1 : (r2 * r2) / (r1 * r1);
+  const a = r1 * r1 * Math.acos((d * d + r1 * r1 - r2 * r2) / (2 * d * r1)), b = r2 * r2 * Math.acos((d * d + r2 * r2 - r1 * r1) / (2 * d * r2)), c = .5 * Math.sqrt((-d + r1 + r2) * (d + r1 - r2) * (d - r1 + r2) * (d + r1 + r2));
+  return (a + b - c) / (Math.PI * r1 * r1); }
+
+// ---------- 9 · eclipses ----------
+// NASA GSFC eclipse tables: total and annular (ring of fire) solar eclipses
+const ECL = [['2027-02-06T16:01Z', 'a', 'Chile, Argentina, West Africa', 'Chili, Argentine, Afrique de l\'Ouest'], ['2027-08-02T10:07Z', 't', 'Spain, North Africa, Egypt, Saudi Arabia', 'Espagne, Afrique du Nord, Égypte, Arabie saoudite'],
+  ['2028-01-26T15:09Z', 'a', 'Ecuador, Peru, Brazil, Portugal, Spain', 'Équateur, Pérou, Brésil, Portugal, Espagne'], ['2028-07-22T02:57Z', 't', 'Australia, New Zealand', 'Australie, Nouvelle-Zélande'],
+  ['2030-06-01T06:29Z', 'a', 'North Africa, Greece, Turkey, Russia, Japan', 'Afrique du Nord, Grèce, Turquie, Russie, Japon'], ['2030-11-25T06:51Z', 't', 'Southern Africa, Australia', 'Afrique australe, Australie']];
+const E = { p: .38, play: true, dir: 1 };
+const sE = stage('cv-e', .62, s => drawEclipse(s, performance.now()));
+function eclipseCov() { const d = Math.abs(E.p - .5) * 7; return overlap(1, 1.04, d); }
+function drawEclipse(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); x.fillStyle = '#05050f'; x.fillRect(0, 0, w, h);
+  const cov = eclipseCov(), tot = cov > .995; starfield(s, .5, t);
+  // left: the geometry, seen from above (not to scale)
+  const sy = h * .5, sx = w * .06, sr = h * .2, ex = w * .5, er = h * .055, mr = h * .2;
+  glow(x, sx, sy, sr * 2.2, 'rgba(255,214,120,.5)', 'rgba(255,214,120,0)'); glow(x, sx, sy, sr, '#fff6c8', '#ffb43c');
+  const a = Math.PI + (E.p - .5) * 2.2, mx = ex + Math.cos(a) * mr, my = sy + Math.sin(a) * mr;
+  x.strokeStyle = 'rgba(255,255,255,.18)'; x.setLineDash([3, 5]); x.beginPath(); x.arc(ex, sy, mr, 0, TAU); x.stroke(); x.setLineDash([]);
+  // the Moon's shadow
+  if (Math.abs(E.p - .5) < .09) { const k = 1 - Math.abs(E.p - .5) / .09; x.fillStyle = `rgba(0,0,0,${.55 * k})`; x.beginPath(); x.moveTo(mx, my - h * .02); x.lineTo(ex - er * .9, my + (sy - my) * .9 - er * .9); x.lineTo(ex - er * .9, my + (sy - my) * .9 + er * .9); x.lineTo(mx, my + h * .02); x.closePath(); x.fill(); }
+  // sunlight rays
+  x.strokeStyle = 'rgba(255,214,120,.12)'; x.lineWidth = 1; for (let i = -3; i <= 3; i++) { x.beginPath(); x.moveTo(sx + sr, sy + i * h * .05); x.lineTo(ex - er - 4, sy + i * h * .05 * .4); x.stroke(); }
+  const eg = x.createRadialGradient(ex - er * .4, sy - er * .4, er * .1, ex, sy, er); eg.addColorStop(0, '#9fd4ff'); eg.addColorStop(.6, '#2a6fd6'); eg.addColorStop(1, '#0b2a66'); x.fillStyle = eg; x.beginPath(); x.arc(ex, sy, er, 0, TAU); x.fill();
+  if (cov > .3) { x.fillStyle = `rgba(0,0,0,${cov * .8})`; x.beginPath(); x.arc(ex - er * .75, sy + (my - sy) * .2, er * .22, 0, TAU); x.fill(); }
+  x.fillStyle = '#d9d9d9'; x.beginPath(); x.arc(mx, my, h * .026, 0, TAU); x.fill(); x.fillStyle = '#555'; x.beginPath(); x.arc(mx + h * .006, my, h * .026, -Math.PI / 2, Math.PI / 2); x.fill();
+  x.fillStyle = '#cfd6f5'; x.font = `600 ${Math.max(11, h * .04)}px 'Space Grotesk',sans-serif`; x.textAlign = 'center';
+  x.fillText(T('Sun', 'Soleil'), sx + sr * .4, sy + sr + h * .09); x.fillText(T('Earth', 'Terre'), ex, sy + er + h * .07); x.fillText(T('Moon', 'Lune'), mx, my - h * .05);
+  x.fillStyle = 'rgba(207,214,245,.6)'; x.font = `500 ${Math.max(10, h * .032)}px 'Space Grotesk',sans-serif`; x.fillText(T('Seen from above · not to scale', 'Vu de dessus · pas à l\'échelle'), w * .3, h * .95);
+  // right: the sky as you see it
+  const cx = w * .8, cy = h * .46, R = Math.min(w * .17, h * .36), r = R * .38;
+  x.save(); x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.clip();
+  const sky = x.createLinearGradient(0, cy - R, 0, cy + R); const L = Math.pow(1 - cov, .6); sky.addColorStop(0, `rgb(${30 + 60 * L},${60 + 120 * L},${110 + 140 * L})`); sky.addColorStop(1, `rgb(${60 + 120 * L},${90 + 130 * L},${140 + 110 * L})`); x.fillStyle = sky; x.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  if (cov > .9) { x.globalAlpha = (cov - .9) * 10; for (let i = 0; i < 22; i++) { x.fillStyle = '#fff'; x.beginPath(); x.arc(cx - R + STARS[i][0] * 2 * R, cy - R + STARS[i][1] * 2 * R, 1, 0, TAU); x.fill(); } x.globalAlpha = 1; }
+  if (tot) { for (let i = 0; i < 3; i++) glow(x, cx, cy, r * (1.5 + i * .45), 'rgba(255,255,255,.28)', 'rgba(200,220,255,0)'); x.strokeStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 18; i++) { const an = i / 18 * TAU + t / 9000, l = r * (1.4 + .5 * Math.sin(i * 7.3)); x.beginPath(); x.moveTo(cx + Math.cos(an) * r, cy + Math.sin(an) * r); x.lineTo(cx + Math.cos(an) * l, cy + Math.sin(an) * l); x.stroke(); } }
+  else glow(x, cx, cy, r * 2.4, `rgba(255,240,190,${.6 * (1 - cov)})`, 'rgba(255,240,190,0)');
+  x.fillStyle = '#fff8dc'; x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fill();
+  x.fillStyle = tot ? '#000' : '#141428'; x.beginPath(); x.arc(cx - (E.p - .5) * 7 * r, cy, r * 1.04, 0, TAU); x.fill();
+  x.restore(); x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.stroke(); x.lineWidth = 1;
+  x.fillStyle = '#cfd6f5'; x.font = `600 ${Math.max(11, h * .04)}px 'Space Grotesk',sans-serif`; x.fillText(T('What you see', 'Ce que vous voyez'), cx, cy + R + h * .08); x.textAlign = 'left'; }
+function eclipseUI() { const cov = eclipseCov(), tot = cov > .995; $('e-cov').textContent = `${fmtN(Math.round(cov * 100))} %`.replace(' %', fr ? ' %' : '%'); $('e-bar').style.width = cov * 100 + '%';
+  $('e-txt').textContent = tot ? T('Totality! The sky goes dark, stars come out, and the Sun\'s glowing corona appears.', 'Totalité ! Le ciel s\'assombrit, les étoiles apparaissent et la couronne du Soleil se dévoile.')
+    : cov > .5 ? T('A deep partial eclipse: the light turns strange and cooler. Never look without eclipse glasses.', 'Éclipse partielle profonde : la lumière devient étrange et plus fraîche. Ne regardez jamais sans lunettes spéciales.')
+    : cov > 0 ? T('The Moon starts to take a bite out of the Sun.', 'La Lune commence à grignoter le Soleil.') : T('The Moon is not in line with the Sun yet. Move it across.', 'La Lune n\'est pas encore alignée avec le Soleil. Faites-la passer devant.');
+  const now = Date.now(), up = ECL.filter(e => Date.parse(e[0]) > now).slice(0, 3);
+  $('e-list').innerHTML = up.map((e, i) => { const d = new Date(e[0]), days = Math.ceil((Date.parse(e[0]) - now) / 864e5);
+    return `<li class="${i ? '' : 'on'}"><span>${d.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })} · ${e[1] === 't' ? T('total', 'totale') : T('ring of fire', 'annulaire')}<br><em>${fr ? e[3] : e[2]}</em></span><b>${T(`in ${fmtN(days)} days`, `dans ${fmtN(days)} jours`)}</b></li>`; }).join(''); }
+
+// ---------- 10 · comets ----------
+const CO = { p: .86, play: true, e: .82 };
+const sC = stage('cv-c', .6, s => drawComet(s, performance.now()));
+function cometPos(p) { let M = p * TAU, Ea = M; for (let i = 0; i < 8; i++) Ea = Ea - (Ea - CO.e * Math.sin(Ea) - M) / (1 - CO.e * Math.cos(Ea)); return Ea; }
+function cometAU(p) { return .6 * (1 - CO.e * Math.cos(cometPos(p))) / (1 - CO.e); }
+function drawComet(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); x.fillStyle = '#030a10'; x.fillRect(0, 0, w, h); starfield(s, .7, t);
+  const a = w * .4, b = a * Math.sqrt(1 - CO.e * CO.e), sx = w * .2, cx = sx + a * CO.e, cy = h * .5;
+  x.strokeStyle = 'rgba(143,227,255,.18)'; x.setLineDash([4, 6]); x.beginPath(); x.ellipse(cx, cy, a, b, 0, 0, TAU); x.stroke(); x.setLineDash([]);
+  // frost line, about 3 AU
+  const fr3 = 3 / .6 * a * (1 - CO.e); x.strokeStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.arc(sx, cy, fr3, 0, TAU); x.stroke();
+  glow(x, sx, cy, h * .2, 'rgba(255,214,120,.45)', 'rgba(255,214,120,0)'); glow(x, sx, cy, h * .06, '#fff6c8', '#ffb43c');
+  const Ea = cometPos(CO.p), px = cx - a * Math.cos(Ea), py = cy + b * Math.sin(Ea), au = cometAU(CO.p), act = clamp((3 - au) / 2.4, 0, 1);
+  const ux = (px - sx), uy = (py - cy), ul = Math.hypot(ux, uy) || 1, nx = ux / ul, ny = uy / ul;
+  if (act > 0) { const L = act * w * .32;
+    // dust tail: curved, yellow-white
+    const vx = -a * Math.sin(Ea) * -1, vy = b * Math.cos(Ea), vl = Math.hypot(vx, vy) || 1;
+    for (let k = 0; k < 14; k++) { const f = k / 14; x.strokeStyle = `rgba(255,236,190,${.08 * act * (1 - f * .5)})`; x.lineWidth = 10 + k * 2.5; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + nx * L * .5, py + ny * L * .5, px + nx * L * .9 - vx / vl * L * .35, py + ny * L * .9 - vy / vl * L * .35); x.stroke(); }
+    // ion tail: straight, blue, flickering
+    for (let k = 0; k < 10; k++) { const j = Math.sin(t / 300 + k) * 2; x.strokeStyle = `rgba(120,200,255,${.12 * act})`; x.lineWidth = 2 + k; x.beginPath(); x.moveTo(px, py); x.lineTo(px + nx * L * 1.25 + j, py + ny * L * 1.25 - j); x.stroke(); }
+    x.lineWidth = 1; glow(x, px, py, 10 + act * h * .07, `rgba(160,240,255,${.25 + act * .5})`, 'rgba(160,240,255,0)'); }
+  x.fillStyle = act > 0 ? '#e9fbff' : '#8a9aa8'; x.beginPath(); x.arc(px, py, 3.5, 0, TAU); x.fill();
+  x.font = `600 ${Math.max(11, h * .042)}px 'Space Grotesk',sans-serif`; x.textAlign = 'center'; x.fillStyle = '#cfd6f5'; x.fillText(T('Sun', 'Soleil'), sx, cy + h * .12);
+  x.fillStyle = 'rgba(207,214,245,.55)'; x.font = `500 ${Math.max(10, h * .034)}px 'Space Grotesk',sans-serif`; x.fillText(T('ice wakes up inside this circle (~3 AU)', 'la glace se réveille dans ce cercle (~3 UA)'), sx + fr3 * .55, cy - fr3 - 6 > 12 ? cy - fr3 - 6 : h * .08);
+  if (act > .3) { x.fillStyle = 'rgba(160,220,255,.9)'; x.textAlign = 'left'; x.fillText(T('gas (ion) tail', 'queue de gaz (ions)'), px + nx * act * w * .34 + 6, py + ny * act * w * .34 + 4); }
+  x.textAlign = 'left'; }
+function cometUI() { const au = cometAU(CO.p), act = clamp((3 - au) / 2.4, 0, 1);
+  $('c-d').textContent = `${fmtN(au, 1)} ${T('AU', 'UA')}`; $('c-r').value = Math.round(CO.p * 1000);
+  $('c-txt').textContent = act <= 0 ? T('Far from the Sun the comet is a frozen, dark lump of ice and dust a few kilometres across. No tail at all.', 'Loin du Soleil, la comète est un bloc gelé et sombre de glace et de poussière de quelques kilomètres. Aucune queue.')
+    : act < .5 ? T('Warming up: ice turns straight into gas and makes a fuzzy cloud, the coma. Tails start to grow.', 'Ça chauffe : la glace se change directement en gaz et forme un nuage flou, la chevelure. Les queues commencent à pousser.')
+    : T('Close to the Sun: two long tails, pushed away from the Sun by its light and its wind. They can stretch for millions of kilometres.', 'Près du Soleil : deux longues queues, poussées à l\'opposé du Soleil par sa lumière et son vent. Elles peuvent s\'étirer sur des millions de kilomètres.'); }
+
+// ---------- 11 · rings ----------
+const RG = { k: 0, tilt: .76, play: true, ph: 0 };
+const RINGS = [
+  { key: 'Saturn', n: ['Saturn', 'Saturne'], kind: ['Bright, icy and huge', 'Brillants, glacés, immenses'], col: ['#f3e3b5', '#c9a970'], rings: [[1.24, 1.53, .45, '#cbb98f'], [1.53, 1.95, .95, '#f1e4c2'], [2.03, 2.27, .8, '#e3d3ac'], [2.32, 2.34, .5, '#fff']], axis: 0,
+    f: [['Almost pure water ice, in pieces from dust grains to chunks as big as a house.', 'De la glace d\'eau presque pure, en morceaux allant du grain de poussière au bloc gros comme une maison.'], ['The main rings are about 280,000 km across, but often only about 10 m thick.', 'Les anneaux principaux font environ 280 000 km de large, mais souvent une dizaine de mètres d\'épaisseur seulement.'], ['Every 13 to 15 years we see them edge-on from Earth and they almost vanish. It last happened in 2025.', 'Tous les 13 à 15 ans, on les voit par la tranche depuis la Terre et ils disparaissent presque. C\'est arrivé en 2025.']] },
+  { key: 'Jupiter', n: ['Jupiter', 'Jupiter'], kind: ['Faint and dusty', 'Pâles et poussiéreux'], col: ['#e8c9a0', '#a7744c'], rings: [[1.4, 1.71, .12, '#b08a6a'], [1.72, 1.81, .35, '#c9a27e'], [1.81, 3.1, .07, '#8a6d55']], axis: 0,
+    f: [['Made of fine dust knocked off Jupiter\'s small inner moons by tiny meteorites.', 'Faits de fine poussière arrachée aux petites lunes intérieures de Jupiter par de minuscules météorites.'], ['Found by Voyager 1 in 1979. They are too faint to see with a backyard telescope.', 'Découverts par Voyager 1 en 1979. Trop pâles pour un télescope d\'amateur.']] },
+  { key: 'Uranus', n: ['Uranus', 'Uranus'], kind: ['Thin, dark and tipped over', 'Fins, sombres et basculés'], col: ['#c9f1f5', '#7fc4cf'], rings: [[1.64, 1.66, .5, '#9aa'], [1.74, 1.76, .5, '#9aa'], [1.84, 1.86, .5, '#9aa'], [1.98, 2.02, .85, '#cfd8d8']], axis: 1,
+    f: [['13 known rings, narrow and dark as coal dust.', '13 anneaux connus, étroits et sombres comme de la poussière de charbon.'], ['Found in 1977, when a star blinked on and off as it passed behind them.', 'Découverts en 1977, quand une étoile a clignoté en passant derrière eux.'], ['Uranus is tipped on its side, so its rings stand almost upright.', 'Uranus est couchée sur le côté : ses anneaux sont presque debout.']] },
+  { key: 'Neptune', n: ['Neptune', 'Neptune'], kind: ['Faint, with clumpy arcs', 'Pâles, avec des arcs grumeleux'], col: ['#7fb0ff', '#2f5fd0'], rings: [[1.69, 1.71, .3, '#889'], [2.14, 2.16, .3, '#889'], [2.53, 2.55, .55, '#aab']], axis: 0,
+    f: [['Five main rings, dark and dusty.', 'Cinq anneaux principaux, sombres et poussiéreux.'], ['The outer Adams ring has bright clumps called arcs. Voyager 2 photographed them in 1989.', 'L\'anneau Adams, le plus externe, a des amas brillants appelés arcs. Voyager 2 les a photographiés en 1989.']] }];
+const sR = stage('cv-r', .62, s => drawRings(s, performance.now()));
+function drawRings(s, t) { const { x, w, h } = s, P = RINGS[RG.k]; x.clearRect(0, 0, w, h); x.fillStyle = '#07060a'; x.fillRect(0, 0, w, h); starfield(s, .6, t);
+  const cx = w / 2, cy = h / 2, R = Math.min(w * .14, h * .2), tilt = (RG.tilt * 2 - 1) * .5 + (RG.play ? Math.sin(RG.ph) * .04 : 0), sinT = Math.sin(tilt);
+  const ring = (front) => { for (const [a, b, al, c] of P.rings) for (let rr = a; rr <= b + .001; rr += Math.max(.01, (b - a) / 12)) {
+      x.strokeStyle = c; x.globalAlpha = al * (P.k === 0 ? 1 : 1) * (front ? 1 : .9); x.lineWidth = Math.max(1, R * (b - a) / 12);
+      x.beginPath(); if (P.axis) x.ellipse(cx, cy, R * rr * Math.abs(sinT) + .6, R * rr, 0, front ? -Math.PI / 2 : Math.PI / 2, front ? Math.PI / 2 : Math.PI * 1.5);
+      else x.ellipse(cx, cy, R * rr, R * rr * Math.abs(sinT) + .6, 0, front ? 0 : Math.PI, front ? Math.PI : TAU); x.stroke(); } x.globalAlpha = 1; x.lineWidth = 1; };
+  ring(false);
+  const g = x.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R); g.addColorStop(0, P.col[0]); g.addColorStop(1, P.col[1]); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.fill();
+  if (!P.axis) { x.save(); x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.clip(); x.globalAlpha = .12; for (let i = -4; i <= 4; i++) { x.fillStyle = i % 2 ? '#000' : '#fff'; x.fillRect(cx - R, cy + i * R * .2, 2 * R, R * .1); } x.restore(); x.globalAlpha = 1; }
+  // ring shadow on the planet
+  ring(true);
+  x.fillStyle = 'rgba(207,214,245,.6)'; x.font = `500 ${Math.max(10, h * .034)}px 'Space Grotesk',sans-serif`; x.textAlign = 'center';
+  if (Math.abs(sinT) < .03) x.fillText(T('Edge-on: the rings almost vanish!', 'Par la tranche : les anneaux disparaissent presque !'), cx, h * .92);
+  if (RG.k) x.fillText(T('Brightness boosted so you can see them', 'Luminosité forcée pour qu\'on les voie'), cx, h * .08); x.textAlign = 'left'; }
+function ringsUI() { const P = RINGS[RG.k], i = fr ? 1 : 0;
+  $('r-chips').innerHTML = RINGS.map((p, j) => `<button type="button" data-j="${j}" class="${j === RG.k ? 'on' : ''}"><img src="s/img/${p.key}.jpg" alt="">${p.n[i]}</button>`).join('');
+  $('r-name').textContent = P.n[i]; $('r-kind').textContent = P.kind[i]; $('r-fl').innerHTML = P.f.map(v => `<li>${v[i]}</li>`).join('');
+  const a = document.querySelector('.mini[data-mini="rings"]'); if (a) { a.href = `${BASE}?go=${P.key}${fr ? '&lang=fr' : ''}`; const im = a.querySelector('img'); if (im) im.src = `s/img/${P.key}.jpg`; const b = a.querySelector('.ml b'); if (b) b.textContent = T(`${P.n[0]}, live in the 3D map`, `${P.n[1]} en direct sur la carte 3D`); const sp = a.querySelector('.ml span'); if (sp) sp.textContent = `🚀 ${T(`Fly to ${P.n[0]}`, `Aller vers ${P.n[1]}`)}`; } }
+
+// ---------- 12 · light-years ----------
+const C_KM = 299792.458, YR = 31557600;
+const LYP = [[1.28, 'Moon', ['the Moon', 'la Lune'], ['just over a second ago', 'il y a un peu plus d\'une seconde']], [499, 'Sun', ['the Sun', 'le Soleil'], ['8 minutes ago', 'il y a 8 minutes']], [14800, 'Neptune', ['Neptune', 'Neptune'], ['about 4 hours ago', 'il y a environ 4 heures']],
+  [4.24 * YR, 'Proxima', ['Proxima Centauri, the nearest star', 'Proxima du Centaure, l\'étoile la plus proche'], ['about 4 years ago', 'il y a environ 4 ans']], [550 * YR, 'Betelgeuse', ['Betelgeuse', 'Bételgeuse'], ['around the 1400s, the Middle Ages', 'vers les années 1400, au Moyen Âge']],
+  [26000 * YR, 'SgrA', ['the centre of our galaxy', 'le centre de notre galaxie'], ['26,000 years ago, in the Ice Age', 'il y a 26 000 ans, pendant l\'ère glaciaire']], [2.5e6 * YR, 'Andromeda', ['the Andromeda Galaxy', 'la galaxie d\'Andromède'], ['2.5 million years ago, before modern humans', 'il y a 2,5 millions d\'années, avant les humains modernes']]];
+const LYS = [['Moon', 'Lune'], ['Sun', 'Soleil'], ['Neptune', 'Neptune'], ['Proxima', 'Proxima'], ['Betelgeuse', 'Bételgeuse'], ['Galaxy centre', 'Centre galactique'], ['Andromeda', 'Andromède']];
+const LY = { v: 0, play: true }, LYIMG = {};
+for (const p of LYP) { const im = new Image(); im.src = `s/img/${p[1]}.jpg`; LYIMG[p[1]] = im; }
+const lyT = () => Math.pow(10, LY.v * 14.2) - 1 + 1e-9;
+const sLY = stage('cv-ly', .6, s => drawLY(s, performance.now()));
+function fmtTime(sec) { if (sec < 60) return `${fmtN(sec, sec < 10 ? 1 : 0)} ${T('seconds', 'secondes')}`; if (sec < 3600) return `${fmtN(sec / 60, 0)} min`; if (sec < 86400 * 2) return `${fmtN(sec / 3600, 1)} ${T('hours', 'heures')}`;
+  if (sec < YR) return `${fmtN(sec / 86400, 0)} ${T('days', 'jours')}`; const y = sec / YR; return y < 1e6 ? `${fmtN(y, y < 10 ? 1 : 0)} ${T(y < 2 ? 'year' : 'years', y < 2 ? 'an' : 'ans')}` : `${fmtN(y / 1e6, 1)} ${T('million years', 'millions d\'années')}`; }
+function drawLY(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); x.fillStyle = '#06041a'; x.fillRect(0, 0, w, h); starfield(s, .7, t);
+  const L = w * .08, Rr = w * .94, y = h * .55, X = sec => L + (Rr - L) * Math.log10(sec + 1) / 14.2, cur = lyT();
+  x.strokeStyle = 'rgba(185,166,255,.25)'; x.lineWidth = 2; x.beginPath(); x.moveTo(L, y); x.lineTo(Rr, y); x.stroke();
+  x.strokeStyle = '#fff59a'; x.lineWidth = 3; x.beginPath(); x.moveTo(L, y); x.lineTo(X(cur), y); x.stroke(); x.lineWidth = 1;
+  const eg = x.createRadialGradient(L - 3, y - 3, 1, L, y, h * .05); eg.addColorStop(0, '#9fd4ff'); eg.addColorStop(1, '#1d4fa8'); x.fillStyle = eg; x.beginPath(); x.arc(L, y, h * .05, 0, TAU); x.fill();
+  x.font = `600 ${Math.max(10, h * .036)}px 'Space Grotesk',sans-serif`; x.textAlign = 'center'; x.fillStyle = '#cfd6f5'; x.fillText(T('Earth', 'Terre'), L, y + h * .11);
+  LYP.forEach(([sec, key, n], i) => { const px = X(sec), up = i % 2 === 0, r = h * .055, py = up ? y - h * .2 : y + h * .2, hit = cur >= sec;
+    x.strokeStyle = hit ? 'rgba(255,245,154,.6)' : 'rgba(255,255,255,.15)'; x.beginPath(); x.moveTo(px, y); x.lineTo(px, py); x.stroke();
+    x.save(); x.beginPath(); x.arc(px, py, r, 0, TAU); x.clip(); const im = LYIMG[key]; if (im.complete && im.naturalWidth) x.drawImage(im, px - r * 1.3, py - r * 1.3, r * 2.6, r * 2.6); else { x.fillStyle = '#333'; x.fill(); } x.restore();
+    x.strokeStyle = hit ? '#fff59a' : 'rgba(255,255,255,.3)'; x.lineWidth = hit ? 2.5 : 1; x.beginPath(); x.arc(px, py, r, 0, TAU); x.stroke(); x.lineWidth = 1;
+    x.fillStyle = hit ? '#fff59a' : '#cfd6f5'; x.fillText(LYS[i][fr ? 1 : 0], px, up ? py - r - 6 : py + r + h * .045); });
+  glow(x, X(cur), y, h * .05, 'rgba(255,250,200,1)', 'rgba(255,250,200,0)');
+  x.fillStyle = 'rgba(207,214,245,.55)'; x.font = `500 ${Math.max(10, h * .032)}px 'Space Grotesk',sans-serif`; x.fillText(T('Each step on this ruler is 10 times farther than the last', 'Chaque pas de cette règle est 10 fois plus loin que le précédent'), w / 2, h * .96); x.textAlign = 'left'; }
+function lyUI() { const cur = lyT(); $('ly-t').textContent = fmtTime(cur); $('ly-r').value = Math.round(LY.v * 1000);
+  const km = cur * C_KM, yy = cur / YR; $('ly-d').textContent = yy < .1 ? (km < 1e6 ? `${fmtN(km, 0)} km` : km < 1e9 ? `${fmtN(km / 1e6, km < 1e7 ? 1 : 0)} ${T('million km', 'millions de km')}` : `${fmtN(km / 1e9, 1)} ${T('billion km', 'milliards de km')}`)
+    : yy < 1e6 ? `${fmtN(yy, yy < 10 ? 1 : 0)} ${T('light-years', 'années-lumière')}` : `${fmtN(yy / 1e6, 1)} ${T('million light-years', 'millions d\'années-lumière')}`;
+  let k = -1; LYP.forEach((p, i) => { if (cur >= p[0]) k = i; }); $('ly-n').textContent = k < 0 ? '—' : LYP[k][2][fr ? 1 : 0].split(',')[0];
+  $('ly-txt').textContent = k < 0 ? T('Light is fast but not instant. Press play and follow a flash of light leaving Earth.', 'La lumière est rapide mais pas instantanée. Lancez et suivez un éclair de lumière qui quitte la Terre.')
+    : T(`So the light you see from ${LYP[k][2][0]} left it ${LYP[k][3][0]}.`, `Donc la lumière que vous voyez de ${LYP[k][2][1]} en est partie ${LYP[k][3][1]}.`); }
+
+// ---------- 13 · exoplanets ----------
+const XP = [['Jupiter', ['A Jupiter-size planet', 'Une planète comme Jupiter'], .1005], ['Neptune', ['A Neptune-size planet', 'Une planète comme Neptune'], .0354], ['Earth', ['An Earth-size planet', 'Une planète comme la Terre'], .00917]];
+const XS = { k: 0, ph: .3, hist: [] };
+const sX = stage('cv-x', .66, s => drawX(s, performance.now()));
+function xFlux(ph, rr) { const pos = Math.cos(ph * TAU), front = Math.sin(ph * TAU) > 0; if (!front) return 1; return 1 - overlap(1, rr, Math.abs(pos * 1.9)); }
+function drawX(s, t) { const { x, w, h } = s, P = XP[XS.k]; x.clearRect(0, 0, w, h); x.fillStyle = '#0a0602'; x.fillRect(0, 0, w, h); starfield(s, .5, t);
+  const sy = h * .3, sr = h * .2, cx = w / 2, vr = Math.max(P[2] * sr, 2.5), pos = Math.cos(XS.ph * TAU), front = Math.sin(XS.ph * TAU) > 0;
+  const pxp = cx + pos * sr * 1.9, pyp = sy + (front ? 1 : -1) * sr * .12 * Math.sin(XS.ph * TAU);
+  const draw = () => { x.fillStyle = '#120a04'; x.beginPath(); x.arc(pxp, pyp, vr, 0, TAU); x.fill(); x.strokeStyle = 'rgba(255,200,140,.4)'; x.stroke(); };
+  if (!front) draw();
+  glow(x, cx, sy, sr * 1.8, 'rgba(255,190,110,.35)', 'rgba(255,190,110,0)'); const g = x.createRadialGradient(cx, sy, sr * .1, cx, sy, sr); g.addColorStop(0, '#fff3cf'); g.addColorStop(.75, '#ffc46e'); g.addColorStop(1, '#e07a2a'); x.fillStyle = g; x.beginPath(); x.arc(cx, sy, sr, 0, TAU); x.fill();
+  if (front) draw();
+  // the light curve, as a telescope records it
+  const gx = w * .08, gw = w * .84, gy = h * .62, gh = h * .3, dep = P[2] * P[2], lo = 1 - dep * 1.6;
+  x.fillStyle = 'rgba(255,255,255,.04)'; x.fillRect(gx, gy, gw, gh); x.strokeStyle = 'rgba(255,255,255,.12)'; x.strokeRect(gx, gy, gw, gh);
+  x.strokeStyle = '#ffb86b'; x.lineWidth = 2; x.beginPath(); XS.hist.forEach((f, i) => { const X = gx + gw * i / 300, Y = gy + gh * .12 + (1 - (f - lo) / (1 - lo)) * gh * .76; i ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.stroke(); x.lineWidth = 1;
+  x.fillStyle = 'rgba(207,214,245,.65)'; x.font = `500 ${Math.max(10, h * .032)}px 'Space Grotesk',sans-serif`; x.fillText(T('Brightness of the star (zoomed in) →  time', 'Éclat de l\'étoile (zoomé) →  temps'), gx + 6, gy - 6); }
+function xUI() { const P = XP[XS.k], i = fr ? 1 : 0, dep = P[2] * P[2] * 100;
+  $('x-chips').innerHTML = XP.map((p, j) => `<button type="button" data-j="${j}" class="${j === XS.k ? 'on' : ''}"><img src="s/img/${p[0]}.jpg" alt="">${p[1][i]}</button>`).join('');
+  $('x-dep').textContent = `${fmtN(dep, dep < .1 ? 3 : dep < 1 ? 2 : 1)}${fr ? ' %' : '%'}`;
+  $('x-txt').textContent = XS.k === 0 ? T('A giant planet blocks about 1% of a Sun-like star\'s light. Easy to spot for a space telescope.', 'Une planète géante cache environ 1 % de la lumière d\'une étoile comme le Soleil. Facile à repérer pour un télescope spatial.')
+    : XS.k === 1 ? T('Smaller planet, smaller dip. The telescope must measure the star very steadily.', 'Planète plus petite, baisse plus petite. Le télescope doit mesurer l\'étoile très régulièrement.')
+    : T('An Earth-size planet dims a Sun-like star by less than 1 part in 10,000. Telescopes like Kepler and TESS were built to catch dips this tiny.', 'Une planète comme la Terre fait baisser l\'éclat d\'une étoile comme le Soleil de moins de 1 sur 10 000. Des télescopes comme Kepler et TESS ont été construits pour ces baisses minuscules.'); XS.hist = []; }
+
+// ---------- 14 · orbits (Newton's cannon) ----------
+const MU = 398600.4418, RE = 6371, H0 = 400;
+const OB = { v: 7.67, path: [], res: '', T: 0, tt: 0 };
+const OIMG = new Image(); OIMG.src = 'video/w-Earth.jpg'; let OSC = 1.09;
+const sO = stage('cv-o', .78, s => drawOrbit(s, performance.now()));
+function simOrbit() { let x = 0, y = RE + H0, vx = OB.v, vy = 0, t = 0; const P = [[x, y]], dt = 4; OB.res = 'orbit'; let ang = 0, last = Math.atan2(x, y);
+  for (let i = 0; i < 40000; i++) { const r = Math.hypot(x, y), a = -MU / (r * r * r); vx += a * x * dt; vy += a * y * dt; x += vx * dt; y += vy * dt; t += dt;
+    const an = Math.atan2(x, y); let d = an - last; if (d < -Math.PI) d += TAU; if (d > Math.PI) d -= TAU; ang += d; last = an;
+    if (i % 6 === 0) P.push([x, y]); if (r < RE) { OB.res = 'fall'; P.push([x, y]); break; } if (r > RE * 9) { OB.res = 'escape'; break; } if (Math.abs(ang) > TAU) break; }
+  OB.path = P; const en = OB.v * OB.v / 2 - MU / (RE + H0); OB.T = en < 0 ? TAU * Math.sqrt(Math.pow(-MU / (2 * en), 3) / MU) : 0; OB.tt = 0; }
+function drawOrbit(s, t) { const { x, w, h } = s; x.clearRect(0, 0, w, h); x.fillStyle = '#020814'; x.fillRect(0, 0, w, h); starfield(s, .7, t);
+  const cx = w / 2, cy = h / 2, k = Math.min(w, h) * .3 / RE, R = RE * k;
+  glow(x, cx, cy, R * 1.12, 'rgba(120,190,255,.35)', 'rgba(120,190,255,0)');
+  const g = x.createRadialGradient(cx - R * .3, cy - R * .3, R * .1, cx, cy, R); g.addColorStop(0, '#7ec8ff'); g.addColorStop(.55, '#2a6fd6'); g.addColorStop(1, '#0a2457'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.fill();
+  if (OIMG.complete && OIMG.naturalWidth) { x.save(); x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.clip(); x.drawImage(OIMG, cx - R * OSC, cy - R * OSC, 2 * R * OSC, 2 * R * OSC); x.restore(); }
+  const P = OB.path, n = P.length, show = Math.max(2, Math.floor(OB.tt * n)); x.strokeStyle = OB.res === 'fall' ? '#ff9a7a' : OB.res === 'escape' ? '#ffd66b' : '#7fd1ff'; x.lineWidth = 2; x.setLineDash([]);
+  x.beginPath(); for (let i = 0; i < show && i < n; i++) { const X = cx + P[i][0] * k, Y = cy - P[i][1] * k; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); x.lineWidth = 1;
+  // the station / cannon ball
+  const q = P[Math.min(show, n) - 1], qx = cx + q[0] * k, qy = cy - q[1] * k; glow(x, qx, qy, 12, 'rgba(255,255,255,.9)', 'rgba(255,255,255,0)'); x.fillStyle = '#fff'; x.fillRect(qx - 6, qy - 1.5, 12, 3); x.fillRect(qx - 1.5, qy - 4, 3, 8);
+  // the launch point
+  x.fillStyle = '#ffd66b'; x.beginPath(); x.arc(cx, cy - (RE + H0) * k, 3, 0, TAU); x.fill();
+  x.fillStyle = 'rgba(207,214,245,.7)'; x.font = `500 ${Math.max(10, h * .03)}px 'Space Grotesk',sans-serif`; x.textAlign = 'center'; x.fillText(T('launched sideways from 400 km up', 'lancé sur le côté depuis 400 km d\'altitude'), cx, cy - (RE + H0) * k - 12); x.textAlign = 'left'; }
+function orbitUI() { $('o-v').textContent = `${fmtN(OB.v, 2)} km/s`; $('o-kmh').textContent = `= ${fmtN(Math.round(OB.v * 3600 / 100) * 100)} km/h`; $('o-r').value = Math.round(OB.v * 100);
+  $('o-txt').textContent = OB.res === 'fall' ? T('Too slow: it falls, and the ground arrives before Earth can curve away. It crashes back down.', 'Trop lent : il tombe, et le sol arrive avant que la Terre ne s\'arrondisse. Il retombe.')
+    : OB.res === 'escape' ? T('Faster than about 10.9 km/s up here: it escapes Earth for good and heads off into space.', 'Plus de 10,9 km/s environ à cette altitude : il échappe à la Terre pour toujours et part dans l\'espace.')
+    : Math.abs(OB.v - 7.67) < .06 ? T(`Just right: it falls all the time but the Earth curves away just as fast. One lap every ${fmtN(OB.T / 60, 0)} minutes, like the ISS.`, `Parfait : il tombe sans arrêt, mais la Terre s'arrondit aussi vite. Un tour toutes les ${fmtN(OB.T / 60, 0)} minutes, comme l'ISS.`)
+    : T(`An orbit, but stretched into an oval. One lap takes ${fmtN(OB.T / 60, 0)} minutes.`, `Une orbite, mais étirée en ovale. Un tour prend ${fmtN(OB.T / 60, 0)} minutes.`);
+  ['o-b1', 'o-b2', 'o-b3'].forEach((id, i) => $(id).classList.toggle('on', Math.abs(OB.v - [6, 7.67, 11.2][i]) < .05)); }
+
+function texts2() { const set = (id, e, f) => { const n = $(id); if (n) n.textContent = T(e, f); };
+  set('e-h', 'A tiny Moon can hide the giant Sun', 'Une petite Lune peut cacher l\'immense Soleil');
+  set('e-p', 'The Sun is about 400 times wider than the Moon, but also about 400 times farther away. So from Earth they look the same size. When the Moon passes exactly in front, day turns to night for a few minutes. Most months it misses, because its orbit is tilted.', 'Le Soleil est environ 400 fois plus large que la Lune, mais aussi environ 400 fois plus loin. Vus de la Terre, ils ont donc la même taille. Quand la Lune passe pile devant, le jour devient la nuit quelques minutes. La plupart des mois, elle passe à côté, car son orbite est inclinée.');
+  set('e-l0', 'Sun covered', 'Soleil caché'); set('e-l1', 'Next total or ring-of-fire eclipses (live countdown)', 'Prochaines éclipses totales ou annulaires (compte à rebours)');
+  set('c-h', 'A comet is a dirty snowball that grows tails near the Sun', 'Une comète est une boule de neige sale qui se fait des queues près du Soleil');
+  set('c-p', 'Comets spend most of their time far out and frozen. As one swoops in towards the Sun, its ice turns to gas and dust streams away, making a glowing coma and two tails that always point away from the Sun.', 'Les comètes passent l\'essentiel de leur temps loin du Soleil, gelées. Quand l\'une plonge vers le Soleil, sa glace se change en gaz et la poussière s\'envole : une chevelure brillante et deux queues toujours tournées à l\'opposé du Soleil.');
+  set('c-l0', 'Distance from the Sun', 'Distance au Soleil');
+  $('c-fl').innerHTML = [T('The blue gas tail is pushed straight back by the solar wind.', 'La queue de gaz bleue est poussée tout droit par le vent solaire.'), T('The pale dust tail curves along the comet\'s path.', 'La queue de poussière pâle se courbe le long du trajet.'), T('1 AU is the distance from Earth to the Sun: about 150 million km.', '1 UA, c\'est la distance Terre–Soleil : environ 150 millions de km.')].map(v => `<li>${v}</li>`).join('');
+  set('r-h', 'Rings are billions of icy pieces, not solid hoops', 'Les anneaux sont des milliards de morceaux, pas des cerceaux solides');
+  set('r-p', 'Each piece in a ring orbits its planet like a tiny moon. Saturn\'s are bright and icy. Jupiter, Uranus and Neptune have rings too, just much fainter and darker. Tilt your view to see how thin they are.', 'Chaque morceau d\'un anneau tourne autour de sa planète comme une petite lune. Ceux de Saturne sont brillants et glacés. Jupiter, Uranus et Neptune en ont aussi, mais bien plus pâles et sombres. Inclinez la vue pour voir leur finesse.');
+  set('r-t1', 'from below', 'par-dessous'); set('r-t2', 'from above', 'par-dessus');
+  set('ly-h', 'A light-year is a distance: how far light goes in a year', 'Une année-lumière est une distance : le chemin de la lumière en un an');
+  set('ly-p', 'Light travels about 300,000 km every second: seven times around Earth. In a year it covers almost 10 trillion km. So when you look at a star, you see light that left it long ago. You are looking back in time.', 'La lumière parcourt environ 300 000 km par seconde : sept fois le tour de la Terre. En un an, presque 10 000 milliards de km. Quand vous regardez une étoile, vous voyez une lumière partie il y a longtemps. Vous regardez dans le passé.');
+  set('ly-l0', 'Light has travelled for', 'La lumière voyage depuis'); set('ly-l1', 'Distance', 'Distance'); set('ly-l2', 'Just reached', 'Vient d\'atteindre');
+  set('x-h', 'We find planets around other stars by watching the stars dim', 'On trouve des planètes autour d\'autres étoiles en les voyant pâlir');
+  set('x-p', 'Stars are so bright, and so far away, that we can almost never photograph their planets. But when a planet passes in front of its star, the starlight dips a tiny bit, again and again, every orbit. That repeating dip gives the planet away.', 'Les étoiles sont si brillantes, et si lointaines, qu\'on ne peut presque jamais photographier leurs planètes. Mais quand une planète passe devant son étoile, la lumière baisse un tout petit peu, encore et encore, à chaque tour. Cette baisse qui revient trahit la planète.');
+  set('x-l0', 'Starlight blocked', 'Lumière cachée'); set('x-l1', 'Exoplanets confirmed (NASA, 2025)', 'Exoplanètes confirmées (NASA, 2025)'); set('x-n', 'More than 6,000', 'Plus de 6 000'); set('x-l2', 'First planets, then first around a Sun-like star', 'Premières planètes, puis la première autour d\'une étoile comme le Soleil');
+  set('x-note', 'The very first exoplanets, found in 1992, circle a pulsar: the dead core of an exploded star. In 1995, 51 Pegasi b was the first found around a star like the Sun.', 'Les toutes premières exoplanètes, trouvées en 1992, tournent autour d\'un pulsar : le cœur mort d\'une étoile qui a explosé. En 1995, 51 Pegasi b a été la première trouvée autour d\'une étoile comme le Soleil.');
+  set('o-h', 'The space station is falling, all the time', 'La station spatiale tombe, tout le temps');
+  set('o-p', 'Fire a cannon sideways from high above Earth. Slow, and the ball falls back. Faster, and it lands farther away. Fast enough, and the ground curves away as fast as the ball falls: it keeps falling around Earth forever. That\'s an orbit.', 'Tirez au canon sur le côté, très haut au-dessus de la Terre. Lentement, le boulet retombe. Plus vite, il tombe plus loin. Assez vite, et le sol s\'arrondit aussi vite que le boulet tombe : il tombe autour de la Terre pour toujours. C\'est une orbite.');
+  set('o-l0', 'Launch speed', 'Vitesse de lancement'); set('o-t1', '0 km/s', '0 km/s'); set('o-t2', '12 km/s', '12 km/s'); set('o-b1', 'Too slow', 'Trop lent'); set('o-b2', 'ISS speed', 'Vitesse de l\'ISS'); set('o-b3', 'Escape!', 'Échapper !');
+  document.querySelectorAll('.srcl').forEach(n => n.textContent = T('Sources:', 'Sources :')); }
+
+function lessons2UI() { texts2(); eclipseUI(); cometUI(); ringsUI(); lyUI(); xUI(); orbitUI(); }
+function lessons2Wire() {
+  playBtn('e-go', E); playBtn('c-go', CO); playBtn('r-go', RG); playBtn('ly-go', LY);
+  $('e-r').oninput = e => { E.p = +e.target.value / 1000; E.play = false; $('e-go').textContent = '▶'; eclipseUI(); };
+  $('c-r').oninput = e => { CO.p = +e.target.value / 1000; CO.play = false; $('c-go').textContent = '▶'; cometUI(); };
+  $('r-r').oninput = e => { RG.tilt = +e.target.value / 1000; RG.play = false; $('r-go').textContent = '▶'; };
+  $('r-chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; RG.k = +b.dataset.j; ringsUI(); };
+  $('ly-r').oninput = e => { LY.v = +e.target.value / 1000; LY.play = false; $('ly-go').textContent = '▶'; lyUI(); };
+  $('x-chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; XS.k = +b.dataset.j; xUI(); };
+  $('o-r').oninput = e => { OB.v = +e.target.value / 100; simOrbit(); orbitUI(); };
+  ['o-b1', 'o-b2', 'o-b3'].forEach((id, i) => $(id).onclick = () => { OB.v = [6, 7.67, 11.2][i]; simOrbit(); orbitUI(); });
+  simOrbit(); }
+let slow2 = 0;
+function lessons2Loop(t, dt) {
+  if (sE.vis) { if (E.play && !RM) { E.p += E.dir * dt * .00006; if (E.p > .62 || E.p < .38) { E.dir *= -1; E.p = clamp(E.p, .38, .62); } $('e-r').value = Math.round(E.p * 1000); if ((slow2 += dt) > 150) { eclipseUI(); slow2 = 0; } } drawEclipse(sE, t); }
+  if (sC.vis) { if (CO.play && !RM) { CO.p = (CO.p + dt * .00005) % 1; if ((slow2 += dt) > 150) { cometUI(); slow2 = 0; } } drawComet(sC, t); }
+  if (sR.vis) { if (RG.play && !RM) { RG.ph += dt * .0005; RG.tilt = .5 + Math.sin(RG.ph) * .36; $('r-r').value = Math.round(RG.tilt * 1000); } drawRings(sR, t); }
+  if (sLY.vis) { if (LY.play && !RM) { LY.v += dt * .00004; if (LY.v > 1) LY.v = 0; if ((slow2 += dt) > 120) { lyUI(); slow2 = 0; } } drawLY(sLY, t); }
+  if (sX.vis) { const P = XP[XS.k]; XS.ph = (XS.ph + dt * .00012) % 1; XS.hist.push(xFlux(XS.ph, P[2])); if (XS.hist.length > 300) XS.hist.shift(); drawX(sX, t); }
+  if (sO.vis) { OB.tt = Math.min(1, OB.tt + dt * (OB.res === 'orbit' ? .00025 : .0005)); if (OB.tt >= 1 && OB.res === 'orbit') OB.tt = 1; drawOrbit(sO, t); }
+}
+
 // ---------- wiring ----------
 const playBtn = (id, o) => { const b = $(id), f = () => { b.textContent = o.play ? '❚❚' : '▶'; }; b.onclick = () => { o.play = !o.play; f(); }; f(); };
 playBtn('s-go', S); playBtn('m-go', M);
@@ -663,10 +1022,10 @@ $('m-r').oninput = e => { M.day = +e.target.value / 10; M.play = false; M.live =
 $('t-r').oninput = e => { TR.p = +e.target.value; TR.play = false; $('t-go').textContent = '▶'; starUI(); };
 $('t-a').onclick = () => { TR.kind = 0; starUI(); }; $('t-b').onclick = () => { TR.kind = 1; starUI(); };
 $('h-r').oninput = setRay;
-$('lang').onclick = () => { fr = !fr; try { localStorage.setItem('ss_lang', fr ? 'fr' : 'en'); } catch {} PH = mkPH(); LIFE = mkLife(); texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay(); insideUI(); ['volcano', 'quake', 'moons'].forEach(wlUI); };
-texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay(); insideUI(); ['volcano', 'quake', 'moons'].forEach(wlUI);
+$('lang').onclick = () => { fr = !fr; try { localStorage.setItem('ss_lang', fr ? 'fr' : 'en'); } catch {} PH = mkPH(); LIFE = mkLife(); texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay(); insideUI(); ['volcano', 'quake', 'moons'].forEach(wlUI); lessons2UI(); };
+texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay(); insideUI(); ['volcano', 'quake', 'moons'].forEach(wlUI); lessons2Wire(); lessons2UI();
 
-{ const tb = $('topbar'), secs = ['seasons', 'moon', 'stars', 'hole', 'inside', 'volcano', 'quake', 'moons'];
+{ const tb = $('topbar'), secs = ['seasons', 'moon', 'stars', 'hole', 'inside', 'volcano', 'quake', 'moons', 'eclipse', 'comet', 'rings', 'lightyear', 'exoplanet', 'orbit'];
   const onS = () => { tb.classList.toggle('stuck', scrollY > 40); let curS = ''; for (const id of secs) { const e = $(id); if (e && e.getBoundingClientRect().top < innerHeight * .4) curS = id; }
     document.querySelectorAll('#lnav a').forEach(a => a.classList.toggle('on', a.dataset.s === curS)); };
   addEventListener('scroll', onS, { passive: true }); onS();
@@ -684,6 +1043,7 @@ function loop(t) { const dt = Math.min(100, t - last); last = t;
   if (sT.vis) { if (TR.play) { const before = Math.round(TR.p / 1000 * 5); TR.p = (TR.p + dt * .05) % 1001; if (Math.round(TR.p / 1000 * 5) !== before || TR.p < 2) starUI(); } drawStar(sT, t); }
   if (sH.vis) drawHole(sH, t);
   if (sI.vis) drawInside(sI, t);
+  lessons2Loop(t, dt);
   requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 }

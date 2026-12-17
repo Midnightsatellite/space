@@ -11,7 +11,7 @@ function build() {
   const $ = id => document.getElementById(id);
   const fr = () => SS.lang === 'fr';
   const T = {
-    explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], quests: ['Quests', 'Quêtes'], learn: ['Learn', 'Apprendre'], lessons: ['How space works · 8 lessons', 'Comment marche l\'espace · 8 leçons'], settings: ['Settings', 'Réglages'],
+    explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], quests: ['Quests', 'Quêtes'], learn: ['Learn', 'Apprendre'], lessons: ['How space works · 14 lessons', 'Comment marche l\'espace · 14 leçons'], settings: ['Settings', 'Réglages'],
     live: ['Live now', 'En direct'], games: ['More games', 'Autres jeux'], discover: ['Discover', 'Découvrir'], create: ['Create and share', 'Créer et partager'],
     back: ['‹ Back', '‹ Retour'], show: ['Show on screen', 'Afficher'], time: ['Time', 'Temps'], about: ['About', 'À propos'],
     solar: ['Solar System', 'Système solaire'], flight: ['Spaceflight', 'Vols spatiaux'], deep: ['Stars & beyond', 'Étoiles et au-delà'],
@@ -53,8 +53,8 @@ function build() {
     #sheet .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     #sheet .tile, #sheet .grid > button { background: rgba(60,75,160,.28); border: 1px solid rgba(140,160,255,.22); color: #eef; border-radius: 12px;
       padding: 14px 10px; font: 600 14px system-ui; text-align: left; min-height: 52px; margin: 0; width: 100%; }
-    #sheet .grid.lessons { grid-template-columns: repeat(4, 1fr); }
-    @media (max-width: 520px) { #sheet .grid.lessons { grid-template-columns: repeat(2, 1fr); } }
+    #sheet .grid.lessons { grid-template-columns: repeat(5, 1fr); }
+    @media (max-width: 520px) { #sheet .grid.lessons { grid-template-columns: repeat(3, 1fr); } #sheet a.lsn span { font-size: 12px; } }
     #sheet a.lsn { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid rgba(140,160,255,.22); background: #05060f; color: #fff; text-decoration: none; }
     #sheet a.lsn img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
     #sheet a.lsn:hover img { transform: scale(1.06); }
@@ -138,7 +138,7 @@ function build() {
     const qLab = () => { const me = SS.quests?.me?.(); q.innerHTML = `<span class="e">🗺️</span><span>${t('quests')}<small>${me ? `${String(me.avatar)} ${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')} · ` : ''}${fr() ? 'Une nouvelle chasse au trésor chaque lundi' : 'A new treasure hunt every Monday'}</small></span><span class="go">›</span>`; }; qLab(); SS.questTileLabel = qLab;
     panes.play.append(h, g); SS.arcade?.label?.(); } }
   // 🧪 Learn: one photo tile per lesson, each opening that lesson
-  { const L = [['seasons', 'Seasons', 'Saisons', 'seasons'], ['moon', 'Moon phases', 'Phases de la Lune', 'moon'], ['stars', 'Life of a star', 'Vie d\'une étoile', 'stars'], ['hole', 'Black holes', 'Trous noirs', 'hole'], ['inside', 'Inside planets', 'Intérieur des planètes', 'inside'], ['volcano', 'Volcanoes', 'Volcans', 'volcano'], ['quake', 'Quakes', 'Séismes', 'quake'], ['moons', 'Moons', 'Les lunes', 'moons']];
+  { const L = [['seasons', 'Seasons', 'Saisons', 'seasons'], ['moon', 'Moon phases', 'Phases de la Lune', 'moon'], ['stars', 'Life of a star', 'Vie d\'une étoile', 'stars'], ['hole', 'Black holes', 'Trous noirs', 'hole'], ['inside', 'Inside planets', 'Intérieur des planètes', 'inside'], ['volcano', 'Volcanoes', 'Volcans', 'volcano'], ['quake', 'Quakes', 'Séismes', 'quake'], ['moons', 'Moons', 'Les lunes', 'moons'], ['eclipse', 'Eclipses', 'Éclipses'], ['comet', 'Comets', 'Comètes'], ['rings', 'Rings', 'Anneaux'], ['lightyear', 'Light-years', 'Années-lumière'], ['exoplanet', 'Exoplanets', 'Exoplanètes'], ['orbit', 'Orbits', 'Orbites']];
     const h = document.createElement('h3'); h.dataset.k = 'lessons'; const g = document.createElement('div'); g.className = 'grid lessons';
     const draw = () => { g.innerHTML = ''; L.forEach(([k, en, frn], i) => { const a = document.createElement('a'); a.className = 'lsn'; a.href = 'explain.html' + (fr() ? '?lang=fr' : '') + '#' + k;
       a.innerHTML = `<img src="video/${k}-photo.jpg" alt="" loading="lazy"><b>${i + 1}</b><span>${fr() ? frn : en}</span>`; g.append(a); }); };
