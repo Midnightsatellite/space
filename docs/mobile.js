@@ -68,6 +68,7 @@ function build() {
     #sheet .grid.lessons { grid-template-columns: repeat(5, 1fr); }
     @media (max-width: 520px) { #sheet .grid.lessons { grid-template-columns: repeat(3, 1fr); } #sheet a.lsn span { font-size: 12px; } }
     #sheet a.lsn { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid rgba(140,160,255,.22); background: #05060f; color: #fff; text-decoration: none; }
+    #sheet .gzRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; } #sheet .gzRow h3 { flex: 1; } #sheet .gzRow .coinChip { flex: none; font-size: 15px; padding: 6px 12px; }
     #sheet a.lsn img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
     #sheet a.lsn:hover img { transform: scale(1.06); }
     #sheet a.lsn::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
@@ -167,7 +168,9 @@ function build() {
   { const b = $('arcadeBtn'); if (b) { const h = document.createElement('h3'); h.id = 'gzHead'; const g = document.createElement('div'); g.className = 'grid'; for (const e of [$('gmBtn'), b]) if (e) { g.append(e); e.addEventListener('click', () => setTimeout(close, 50)); }
     const q = document.createElement('button'); q.type = 'button'; q.id = 'questTile'; q.className = 'gzEntry'; q.style.background = 'linear-gradient(120deg,rgba(95,211,176,.35),rgba(58,123,213,.35))'; q.style.borderColor = '#5fd3b0'; q.onclick = () => { close(); SS.quests?.open?.(); }; g.append(q);
     const qLab = () => { const me = SS.quests?.me?.(); q.innerHTML = `<span class="e">🗺️</span><span>${t('quests')}<small>${me ? `${String(me.avatar)} ${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')} · ` : ''}${fr() ? 'Une nouvelle chasse au trésor chaque lundi' : 'A new treasure hunt every Monday'}</small></span><span class="go">›</span>`; }; qLab(); SS.questTileLabel = qLab;
-    panes.play.append(h, g); SS.arcade?.label?.(); } }
+    const row = document.createElement('div'); row.className = 'gzRow'; row.append(h);
+    if (SS.coins?.chip) { const c = SS.coins.chip(); c.onclick = () => { close(); setTimeout(() => SS.coins.open(), 60); }; row.append(c); }
+    panes.play.append(row, g); SS.arcade?.label?.(); } }
   // 🧪 Learn: one photo tile per lesson, each opening that lesson
   { const L = [['seasons', 'Seasons', 'Saisons', 'seasons'], ['moon', 'Moon phases', 'Phases de la Lune', 'moon'], ['stars', 'Life of a star', 'Vie d\'une étoile', 'stars'], ['hole', 'Black holes', 'Trous noirs', 'hole'], ['inside', 'Inside planets', 'Intérieur des planètes', 'inside'], ['volcano', 'Volcanoes', 'Volcans', 'volcano'], ['quake', 'Quakes', 'Séismes', 'quake'], ['moons', 'Moons', 'Les lunes', 'moons'], ['eclipse', 'Eclipses', 'Éclipses'], ['comet', 'Comets', 'Comètes'], ['rings', 'Rings', 'Anneaux'], ['lightyear', 'Light-years', 'Années-lumière'], ['exoplanet', 'Exoplanets', 'Exoplanètes'], ['orbit', 'Orbits', 'Orbites']];
     const h = document.createElement('h3'); h.dataset.k = 'lessons'; const g = document.createElement('div'); g.className = 'grid lessons';
