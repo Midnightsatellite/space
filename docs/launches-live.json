@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T11:55:21Z",
+ "updated": "2026-12-17T21:30:14Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
   {
@@ -66,9 +66,9 @@
    "n": "SatNet LEO Group TBD?",
    "r": "Long March 8A",
    "p": "China Aerospace Science and Technology Corporation",
-   "t": "2026-12-20T23:00:00Z",
+   "t": "2026-12-21T00:40:00Z",
    "prec": "HR",
-   "st": "TBC",
+   "st": "Go",
    "type": "Communications",
    "orbit": "LEO",
    "pad": "Commercial LC-1",
@@ -87,6 +87,18 @@
    "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
   },
   {
+   "n": "Unknown Payload",
+   "r": "Kuaizhou 11",
+   "p": "ExPace",
+   "t": "2026-12-21T18:35:00Z",
+   "prec": "HR",
+   "st": "Go",
+   "type": "Unknown",
+   "orbit": "N/A",
+   "pad": "Launch Area 95A",
+   "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
+  },
+  {
    "n": "IRIDE 1",
    "r": "Vega-C",
    "p": "Avio S.p.A",
@@ -99,52 +111,40 @@
    "loc": "Guiana Space Centre, French Guiana"
   },
   {
-   "n": "Globalstar 2-R Mission 2 (x 9)",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-31T00:00:00Z",
-   "prec": "M",
-   "st": "TBD",
+   "n": "Unknown Payload",
+   "r": "Long March 2C",
+   "p": "China Aerospace Science and Technology Corporation",
+   "t": "2026-12-24T14:25:00Z",
+   "prec": "HR",
+   "st": "Go",
+   "type": "Unknown",
+   "orbit": "N/A",
+   "pad": "Launch Complex 3 (LC-3/LA-1)",
+   "loc": "Xichang Satellite Launch Center, People's Republic of China"
+  },
+  {
+   "n": "Unknown Payload",
+   "r": "Long March 4B",
+   "p": "China Aerospace Science and Technology Corporation",
+   "t": "2026-12-26T10:00:00Z",
+   "prec": "HR",
+   "st": "TBC",
+   "type": "Unknown",
+   "orbit": "N/A",
+   "pad": "Launch Area 94 (SLS-2 / 603)",
+   "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
+  },
+  {
+   "n": "SatNet LEO Group TBD?",
+   "r": "Long March 12",
+   "p": "China Aerospace Science and Technology Corporation",
+   "t": "2026-12-28T20:00:00Z",
+   "prec": "HR",
+   "st": "TBC",
    "type": "Communications",
    "orbit": "LEO",
-   "pad": "Space Launch Complex 40",
-   "loc": "Cape Canaveral SFS, FL, USA"
-  },
-  {
-   "n": "BlackSky Gen-3 7",
-   "r": "Electron",
-   "p": "Rocket Lab",
-   "t": "2026-12-31T00:00:00Z",
-   "prec": "Q4",
-   "st": "TBD",
-   "type": "Earth Science",
-   "orbit": "LEO",
-   "pad": "Unknown Pad",
-   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-  },
-  {
-   "n": "SDA Tranche 1 Tracking Layer A",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-31T00:00:00Z",
-   "prec": "Q4",
-   "st": "TBD",
-   "type": "Government/Top Secret",
-   "orbit": "PO",
-   "pad": "Space Launch Complex 4E",
-   "loc": "Vandenberg SFB, CA, USA"
-  },
-  {
-   "n": "SDA Tranche 1 Tracking Layer C",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-31T00:00:00Z",
-   "prec": "Q4",
-   "st": "TBD",
-   "type": "Government/Top Secret",
-   "orbit": "PO",
-   "pad": "Space Launch Complex 4E",
-   "loc": "Vandenberg SFB, CA, USA"
+   "pad": "Commercial LC-2",
+   "loc": "Wenchang Space Launch Site, People's Republic of China"
   }
  ]
 }
