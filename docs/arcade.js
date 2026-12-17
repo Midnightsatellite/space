@@ -816,40 +816,41 @@ GAMES.push((() => {
   // one rod as a 3D picture: hexagon nuts seen from slightly above, on a threaded bolt and a round base
   const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; const f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))); return `rgb(${f(r)},${f(g)},${f(b)})`; };
   function rodSVG(r, i, g, dropK, done) {
-    const h = 30, e = 9, xl = 8, xa = 30, xb = 70, xr = 92, top = 34, Y0 = top + cap * h + 2 * e + 26, VH = Y0 + 24, boltTop = Y0 - cap * h - e - 3;
-    const id = 'th' + i, gl = 'gl' + i;
+    const h = 30, e = 11, xl = 7, xa = 29, xb = 71, xr = 93, bv = 5, top = 36, Y0 = top + cap * h + 2 * e + 24, VH = Y0 + 26, boltTop = Y0 - cap * h - 2 * e - 18;
+    const id = 'th' + i, gl = 'gl' + i, SYM = "font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif";
     let out = `<svg viewBox="0 0 100 ${VH}" aria-hidden="true"><defs>
-      <pattern id="${id}" width="18" height="6" patternUnits="userSpaceOnUse"><rect width="18" height="6" fill="${done ? '#f3cf62' : '#dfe4ec'}"/><path d="M0 5 L18 1.5" stroke="${done ? '#a97c17' : '#7f8899'}" stroke-width="1.8"/></pattern>
-      <linearGradient id="bh${i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
-      <linearGradient id="bs${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${done ? '#fff6d0' : '#ffffff'}"/><stop offset=".6" stop-color="${done ? '#f2c94c' : '#d3d8e1'}"/><stop offset="1" stop-color="${done ? '#b88a1c' : '#9aa1ae'}"/></linearGradient>
-      <linearGradient id="bk${i}" x1="0" x2="1"><stop offset="0" stop-color="${done ? '#9c7414' : '#7d8492'}"/><stop offset=".45" stop-color="${done ? '#f0d27a' : '#e6e9ef'}"/><stop offset="1" stop-color="${done ? '#8a6510' : '#6f7684'}"/></linearGradient>
-      <linearGradient id="${gl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".16" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
-      <radialGradient id="dm${i}" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${done ? '#f2c94c' : '#cdd2dc'}"/><stop offset="1" stop-color="${done ? '#8a6510' : '#7b8291'}"/></radialGradient></defs>`;
-    // the round base plate, with its thickness
-    out += `<ellipse cx="50" cy="${Y0 + 9}" rx="49" ry="14" fill="rgba(0,0,0,.4)"/><ellipse cx="50" cy="${Y0 + 4}" rx="48" ry="13.5" fill="url(#bk${i})"/><ellipse cx="50" cy="${Y0 - 1}" rx="48" ry="13" fill="url(#bs${i})"/>`;
-    // the threaded bolt and its rounded tip
-    out += `<rect x="40" y="${boltTop}" width="20" height="${Y0 - boltTop}" fill="url(#${id})"/><rect x="40" y="${boltTop}" width="20" height="${Y0 - boltTop}" fill="url(#bh${i})"/><ellipse cx="50" cy="${boltTop}" rx="10" ry="5" fill="url(#dm${i})"/>`;
-    const nut = (c, k) => { const yb = Y0 - k * h, yt = yb - h, col = RINGS[c][0];
-      const L = `${xl},${yt - e} ${xa},${yt} ${xa},${yb} ${xl},${yb - e}`, C = `${xa},${yt} ${xb},${yt} ${xb},${yb} ${xa},${yb}`, R = `${xb},${yt} ${xr},${yt - e} ${xr},${yb - e} ${xb},${yb}`;
-      return `<polygon points="${L}" fill="${shade(col, -.16)}"/><polygon points="${C}" fill="${col}"/><polygon points="${R}" fill="${shade(col, -.3)}"/>
-        <polygon points="${L}" fill="url(#${gl})"/><polygon points="${C}" fill="url(#${gl})"/><polygon points="${R}" fill="url(#${gl})"/>
-        <polygon points="${xa + 3},${yt + 3} ${xa + 9},${yt + 3} ${xa + 9},${yb - 3} ${xa + 3},${yb - 3}" fill="rgba(255,255,255,.16)"/>
-        <polyline points="${xl},${yb - e} ${xa},${yb} ${xb},${yb} ${xr},${yb - e}" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="1.3"/>
-        <line x1="${xa}" y1="${yt}" x2="${xa}" y2="${yb}" stroke="rgba(255,255,255,.22)" stroke-width="1"/><line x1="${xb}" y1="${yt}" x2="${xb}" y2="${yb}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
-        <text x="50" y="${yb - h / 2 + 8.5}" text-anchor="middle" font-size="23" font-weight="900" fill="rgba(255,255,255,.35)" style="font-family:'Segoe UI Symbol','Apple Symbols',sans-serif">${RINGS[c][1]}</text>
-        <text x="50" y="${yb - h / 2 + 7.5}" text-anchor="middle" font-size="23" font-weight="900" fill="${shade(col, -.45)}" style="font-family:'Segoe UI Symbol','Apple Symbols',sans-serif">${RINGS[c][1]}</text>`; };
-    // the top face of the highest nut: a hexagon seen from above, with the bolt coming through its hole
-    const lid = (c, k) => { const yt = Y0 - (k + 1) * h, col = RINGS[c][0];
-      return `<polygon points="${xl},${yt - e} ${xa},${yt} ${xb},${yt} ${xr},${yt - e} ${xb},${yt - 2 * e} ${xa},${yt - 2 * e}" fill="${shade(col, .2)}"/>
-        <polygon points="${xl + 7},${yt - e} ${xa + 4},${yt - 3} ${xb - 4},${yt - 3} ${xr - 7},${yt - e} ${xb - 4},${yt - 2 * e + 3} ${xa + 4},${yt - 2 * e + 3}" fill="${shade(col, .05)}"/>
-        <polyline points="${xl},${yt - e} ${xa},${yt - 2 * e} ${xb},${yt - 2 * e} ${xr},${yt - e}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/>
-        <ellipse cx="50" cy="${yt - e}" rx="14" ry="6.6" fill="${shade(col, -.5)}"/><ellipse cx="50" cy="${yt - e + .8}" rx="10" ry="4.8" fill="url(#${id})"/><ellipse cx="50" cy="${yt - e + .8}" rx="10" ry="4.8" fill="url(#bh${i})"/>`; };
+      <pattern id="${id}" width="30" height="7" patternUnits="userSpaceOnUse"><rect width="30" height="7" fill="${done ? '#f3cf62' : '#e9edf3'}"/><path d="M0 6 L30 1.5" stroke="${done ? '#a97c17' : '#8a93a4'}" stroke-width="2.6"/><path d="M0 4.4 L30 -.1" stroke="#fff" stroke-opacity=".7" stroke-width="1"/></pattern>
+      <linearGradient id="bh${i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="bs${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${done ? '#fff6d0' : '#ffffff'}"/><stop offset=".55" stop-color="${done ? '#f2c94c' : '#dfe3ea'}"/><stop offset="1" stop-color="${done ? '#b88a1c' : '#aeb4bf'}"/></linearGradient>
+      <linearGradient id="bk${i}" x1="0" x2="1"><stop offset="0" stop-color="${done ? '#9c7414' : '#8d94a1'}"/><stop offset=".45" stop-color="${done ? '#f0d27a' : '#eef0f4'}"/><stop offset="1" stop-color="${done ? '#8a6510' : '#7b8290'}"/></linearGradient>
+      <linearGradient id="${gl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+      <radialGradient id="dm${i}" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="${done ? '#f2c94c' : '#d5dae2'}"/><stop offset="1" stop-color="${done ? '#8a6510' : '#808796'}"/></radialGradient></defs>`;
+    // the thick round base plate
+    out += `<ellipse cx="50" cy="${Y0 + 10}" rx="50" ry="15" fill="rgba(0,0,0,.35)"/><path d="M1 ${Y0} v6 a49 14 0 0 0 98 0 v-6 z" fill="url(#bk${i})"/><ellipse cx="50" cy="${Y0}" rx="49" ry="14" fill="url(#bs${i})"/><ellipse cx="50" cy="${Y0}" rx="49" ry="14" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1"/>`;
+    // the chunky threaded bolt and its rounded tip
+    out += `<rect x="37" y="${boltTop}" width="26" height="${Y0 - boltTop}" rx="3" fill="url(#${id})"/><rect x="37" y="${boltTop}" width="26" height="${Y0 - boltTop}" rx="3" fill="url(#bh${i})"/><ellipse cx="50" cy="${boltTop}" rx="13" ry="6.5" fill="url(#dm${i})"/>`;
+    // a hexagon nut seen from slightly above: three faces, rounded bevels top and bottom, the symbol embossed on the front
+    const nut = (c, k) => { const yb = Y0 - k * h - 1, yt = yb - h + 2, col = RINGS[c][0], dk = shade(col, -.45);
+      const face = (x1, x2, y1o, y2o, fill) => `<polygon points="${x1},${yt + y1o} ${x2},${yt + y2o} ${x2},${yb + y2o} ${x1},${yb + y1o}" fill="${fill}"/>`;
+      const band = (y, o, fill) => `<polygon points="${xl},${y - e} ${xa},${y} ${xb},${y} ${xr},${y - e} ${xr},${y - e + o} ${xb},${y + o} ${xa},${y + o} ${xl},${y - e + o}" fill="${fill}"/>`;
+      return `<g stroke-linejoin="round">` + face(xl, xa, -e, 0, shade(col, -.1)) + face(xa, xb, 0, 0, col) + face(xb, xr, 0, -e, shade(col, -.28))
+        + `<polygon points="${xl},${yt - e} ${xa},${yt} ${xa},${yb} ${xl},${yb - e}" fill="url(#${gl})"/><polygon points="${xa},${yt} ${xb},${yt} ${xb},${yb} ${xa},${yb}" fill="url(#${gl})"/><polygon points="${xb},${yt} ${xr},${yt - e} ${xr},${yb - e} ${xb},${yb}" fill="url(#${gl})"/>`
+        + band(yt, bv, shade(col, .3)) + band(yb - bv, bv, shade(col, -.32))
+        + `<polygon points="${xl},${yt - e} ${xa},${yt} ${xb},${yt} ${xr},${yt - e} ${xr},${yb - e} ${xb},${yb} ${xa},${yb} ${xl},${yb - e}" fill="none" stroke="${shade(col, -.5)}" stroke-opacity=".45" stroke-width="1.2"/>
+        <line x1="${xa}" y1="${yt + 1}" x2="${xa}" y2="${yb - 1}" stroke="rgba(255,255,255,.3)" stroke-width="1.2"/><line x1="${xb}" y1="${yt + 1}" x2="${xb}" y2="${yb - 1}" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+        <text x="50" y="${yb - h / 2 + 10.5}" text-anchor="middle" font-size="27" font-weight="900" fill="rgba(255,255,255,.28)" style="${SYM}">${RINGS[c][1]}</text>
+        <text x="50" y="${yb - h / 2 + 9.5}" text-anchor="middle" font-size="27" font-weight="900" fill="${dk}" style="${SYM}">${RINGS[c][1]}</text></g>`; };
+    // the top face of the highest nut: a hexagon seen from above with a lip, and the bolt coming through its hole
+    const lid = (c, k) => { const yt = Y0 - (k + 1) * h + 1, col = RINGS[c][0];
+      return `<polygon points="${xl},${yt - e} ${xa},${yt} ${xb},${yt} ${xr},${yt - e} ${xb},${yt - 2 * e} ${xa},${yt - 2 * e}" fill="${shade(col, .28)}" stroke="${shade(col, .5)}" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="${xl + 8},${yt - e} ${xa + 5},${yt - 3.5} ${xb - 5},${yt - 3.5} ${xr - 8},${yt - e} ${xb - 5},${yt - 2 * e + 3.5} ${xa + 5},${yt - 2 * e + 3.5}" fill="${shade(col, .08)}"/>
+        <ellipse cx="50" cy="${yt - e}" rx="17" ry="7.6" fill="${shade(col, -.55)}"/><ellipse cx="50" cy="${yt - e + 1}" rx="14" ry="6.2" fill="url(#${id})"/><ellipse cx="50" cy="${yt - e + 1}" rx="14" ry="6.2" fill="url(#bh${i})"/>`; };
     const n = r.length, lifted = n - g;
     let base = '', up = '';
     r.forEach((c, k) => { const part = nut(c, k) + (k === n - 1 ? lid(c, k) : ''); const piece = k >= dropK ? `<g class="fall">${part}</g>` : part; if (g && k >= lifted) up += piece; else base += piece; });
     if (g && lifted > 0) base += lid(r[lifted - 1], lifted - 1);
-    const tip = n === cap && !g ? `<ellipse cx="50" cy="${boltTop + 1}" rx="9" ry="4.6" fill="url(#dm${i})"/>` : '';
-    if (done) out += `<text x="50" y="${boltTop - 2 * e - 4}" text-anchor="middle" font-size="16">⭐</text>`;
+    const tip = n === cap && !g ? `<ellipse cx="50" cy="${Y0 - cap * h - e + 1}" rx="13" ry="6.2" fill="url(#dm${i})"/>` : '';
+    if (done) out += `<text x="50" y="${Y0 - cap * h - 2 * e - 10}" text-anchor="middle" font-size="16">⭐</text>`;
     return out + base + tip + (up ? `<g class="lift">${up}</g>` : '') + '</svg>';
   }
   function move(i, j) {
@@ -891,7 +892,7 @@ GAMES.push((() => {
 @keyframes srtDrop{0%{transform:translateY(-50px) scale(1.04)}100%{transform:none}}
 .srtRod.shake{animation:gzShake .35s}
 .srtRod .cap{position:relative;z-index:2;width:62%;height:calc(var(--rh) * .7);margin-bottom:-4px;border-radius:50% 50% 24% 24%;background:radial-gradient(ellipse at 45% 30%,#fff,#e9edf4 40%,#9aa1ae)}
-.srtWrap{background:radial-gradient(ellipse 70% 45% at 50% 55%,rgba(150,90,255,.28),rgba(0,0,0,0) 70%),radial-gradient(ellipse 90% 30% at 50% 100%,rgba(60,120,255,.18),rgba(0,0,0,0))}
+#gzPlay:has(.srtWrap){background:#2a1a45}.srtWrap{background:#2a1a45}
 .srtRod svg{display:block;width:100%;height:auto;max-height:calc((100dvh - 290px - env(safe-area-inset-bottom)) / var(--rows,1));overflow:visible}
 .srtWrap{min-height:0}.srtRods{min-height:0;overflow:hidden}
 .srtRod svg .lift{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
