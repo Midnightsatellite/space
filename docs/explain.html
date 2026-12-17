@@ -107,7 +107,7 @@ select{font:600 16px 'Space Grotesk',sans-serif;min-height:44px;border-radius:12
 
 <style>
 .mini{position:relative;flex:1;min-height:190px;margin-top:12px;border-radius:16px;overflow:hidden;display:block;text-decoration:none;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
-.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .3s}
 .mini:hover img{transform:scale(1.08)}
 .mini::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(3,5,18,.9))}
 .mini .lv{position:absolute;top:10px;right:10px;z-index:1;display:flex;align-items:center;gap:6px;background:#e8604c;font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
@@ -539,7 +539,7 @@ function kits() { const K = KIT(), esc = v => String(v).replace(/[&<>"]/g, c => 
     const V = VID[el.dataset.k], PO = PHO[el.dataset.k];
     el.innerHTML = (V ? `<div class="kv"><div class="vw"><video data-v src="${V[0]}-${fr ? 'fr' : 'en'}.mp4" poster="${V[0]}.jpg" controls muted playsinline preload="none"></video><button type="button" class="snd">🔊 ${T('Tap for sound', 'Activer le son')}</button></div><div><span class="tag">${el.dataset.k === 'stars' ? T('Watch · ESA/Hubble video', 'Regarder · vidéo ESA/Hubble') : T('Watch · NASA video', 'Regarder · vidéo NASA')}</span><h3>${esc(T(V[1], V[2]))}</h3><ul>${(fr ? V[5] : V[4]).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="cr">${T('Credit', 'Crédit')} : ${esc(V[3])}</p></div></div>` : '')
       + (PO ? `<div class="kc" style="padding:0;overflow:hidden"><img src="video/${el.dataset.k}-photo.jpg" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block"><div style="padding:12px 14px"><span class="tag">${T('The real thing', 'En vrai')}</span><h3 style="font-size:16px;margin-top:4px">${esc(T(PHO[el.dataset.k][0], PHO[el.dataset.k][1]))}</h3><p class="lab">${esc(PHO[el.dataset.k][2])}</p></div></div>` : '')
-      + `<div class="kc"><span class="tag">${T('Try it at home', 'À essayer chez soi')}</span><p style="margin:0">${esc(k.t)}</p><a class="mini" href="${BASE}?go=${GO[el.dataset.k][0]}${fr ? '&lang=fr' : ''}"><img src="s/img/${GO[el.dataset.k][0]}.jpg" alt="" loading="lazy"><span class="lv"><i></i>LIVE</span><span class="ml"><b>${esc(T(GO[el.dataset.k][1], GO[el.dataset.k][2]))}</b><span>🚀 ${T('Fly there in Space Explorer', 'Y aller dans Space Explorer')}</span></span></a></div>`
+      + `<div class="kc"><span class="tag">${T('Try it at home', 'À essayer chez soi')}</span><p style="margin:0">${esc(k.t)}</p><a class="mini" data-mini="${el.dataset.k}" href="${BASE}?go=${GO[el.dataset.k][0]}${fr ? '&lang=fr' : ''}"><img src="s/img/${GO[el.dataset.k][0]}.jpg" alt="" loading="lazy"><span class="lv"><i></i>LIVE</span><span class="ml"><b>${esc(T(GO[el.dataset.k][1], GO[el.dataset.k][2]))}</b><span>🚀 ${T('Fly there in Space Explorer', 'Y aller dans Space Explorer')}</span></span></a></div>`
       + `<div class="kc qz"><span class="tag">${T('Quick quiz', 'Petit quiz')}</span>${k.q.map(([q, o, a], i) => `<p style="margin:4px 0 0;font-weight:700">${esc(q)}</p>${o.map((t, j) => `<button type="button" data-q="${i}" data-ok="${j === a ? 1 : 0}">${esc(t)}</button>`).join('')}`).join('')}</div>`;
     el.querySelectorAll('.vw .snd').forEach(b => b.onclick = () => { const v = b.previousElementSibling; v.muted = false; v.currentTime = 0; v.play().catch(() => { }); b.parentElement.classList.add('on'); });
     el.querySelectorAll('video[data-v]').forEach(v => { v.addEventListener('volumechange', () => { if (!v.muted) v.parentElement.classList.add('on'); }); try { new IntersectionObserver(e => { if (e[0].isIntersecting && !RM) { v.play().catch(() => { }); } else v.pause(); }, { threshold: .5 }).observe(v); } catch { } });
@@ -583,7 +583,7 @@ function insideUI() { const P = IN[IS.k], L = P.L, cur = iLayer(), km = Math.rou
   $('i-depth').textContent = IS.d < .002 ? T('At the surface', 'À la surface') : IS.d > .998 ? T(`At the centre · ${P.km.toLocaleString('en-GB')} km down`, `Au centre · à ${P.km.toLocaleString('fr-FR')} km de profondeur`) : T(`${km.toLocaleString('en-GB')} km down`, `${km.toLocaleString('fr-FR')} km de profondeur`);
   $('i-name').textContent = L[cur][fr ? 3 : 2]; $('i-note').textContent = L[cur][fr ? 5 : 4];
   $('i-lay').innerHTML = L.map((l, i) => [l, i]).reverse().map(([l, i]) => `<div data-i="${i}" class="${i === cur ? 'on' : ''}"><i style="background:${l[1]}"></i><span>${l[fr ? 3 : 2]}</span><em>${Math.round(((l[0] - (i ? L[i - 1][0] : 0)) * P.km)).toLocaleString(fr ? 'fr-FR' : 'en-GB')} km</em></div>`).join('');
-  $('i-r').value = Math.round(IS.d * 1000); }
+  $('i-r').value = Math.round(IS.d * 1000); updMini('inside'); }
 $('i-chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; IS.k = b.dataset.k; IS.d = 0; IS.t0 = performance.now(); insideUI(); };
 $('i-r').oninput = e => { IS.d = +e.target.value / 1000; insideUI(); };
 $('i-lay').onclick = e => { const d = e.target.closest('[data-i]'); if (!d) return; const L = IN[IS.k].L, i = +d.dataset.i; IS.d = 1 - ((i ? L[i - 1][0] : 0) + L[i][0]) / 2; insideUI(); };
@@ -636,7 +636,20 @@ function wlUI(id) { const L = WL[id], k = WS[id], w = L.w[k], i = fr ? 1 : 0, es
   const hostOf = id === 'moons' ? ({ Moon: 'Earth', Ganymede: 'Jupiter', Titan: 'Saturn', Europa: 'Jupiter', Triton: 'Neptune', Phobos: 'Mars' })[w[0]] : w[0];
   $(id + '-bars').innerHTML = `<h3>${esc(L.bars.t[i])}</h3>` + rows.map(r => `<div class="br ${r[3] === hostOf ? 'hl' : ''}"><span>${esc(r[i])}</span><span class="t"><i style="width:${max ? r[2] / max * 100 : 0}%"></i></span><b>${String(r[2]).replace('.', fr ? ',' : '.')}</b></div>`).join('') + note;
   $(id + '-src').innerHTML = `<span>${T('Sources:', 'Sources :')}</span>` + L.src.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
+  updMini(id);
   $(id + '-tiles').onclick = e => { const b = e.target.closest('button'); if (!b) return; WS[id] = +b.dataset.j; wlUI(id); }; }
+
+
+// the map window follows the world picked in the lesson
+function updMini(id) { const a = document.querySelector(`.mini[data-mini="${id}"]`); if (!a) return;
+  let key, name, inside = false;
+  if (id === 'inside') { key = IS.k; name = INAME[key][fr ? 1 : 0]; inside = true; }
+  else if (WL[id]) { const w = WL[id].w[WS[id]]; key = w[0]; name = w[fr ? 2 : 1]; }
+  else return;
+  a.href = `${BASE}?go=${key}${inside ? '&inside=1' : ''}${fr ? '&lang=fr' : ''}`;
+  const im = a.querySelector('img'); if (im && !im.src.endsWith(`/${key}.jpg`)) { im.style.opacity = 0; im.onload = () => im.style.opacity = 1; im.src = `s/img/${key}.jpg`; }
+  const b = a.querySelector('.ml b'); if (b) b.textContent = inside ? T(`${name}, cut open in the 3D map`, `${name} : l'intérieur sur la carte 3D`) : T(`${name}, live in the 3D map`, `${name} en direct sur la carte 3D`);
+  const sp = a.querySelector('.ml span'); if (sp) sp.textContent = `🚀 ${T(`Fly to ${name}`, `Aller vers ${name}`)}`; }
 
 // ---------- wiring ----------
 const playBtn = (id, o) => { const b = $(id), f = () => { b.textContent = o.play ? '❚❚' : '▶'; }; b.onclick = () => { o.play = !o.play; f(); }; f(); };
