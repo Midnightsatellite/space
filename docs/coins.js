@@ -17,9 +17,9 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch { retu
 // stripe: paste each Stripe Payment Link here (e.g. 'https://buy.stripe.com/abc123'). When set, the pack is paid in one tap
 // with Apple Pay / Google Pay / card and the coins arrive by themselves. Empty = the Ko-fi Shop link (url) is used instead.
 const PACKS = [
-  { coins: 10, price: '£0.99', url: 'https://ko-fi.com/s/e42d9d46ab', stripe: '' },
-  { coins: 50, price: '£3.99', url: 'https://ko-fi.com/s/b8ea56e93f', stripe: '', tag: ['Popular', 'Populaire'] },
-  { coins: 150, price: '£8.99', url: 'https://ko-fi.com/s/5b99b4cfc7', stripe: '', tag: ['Best value', 'Meilleure offre'] },
+  { coins: 10, price: '£0.99', url: 'https://ko-fi.com/s/e42d9d46ab', stripe: 'https://buy.stripe.com/6oU6oGcEXe3v8ejefpfEk00' },
+  { coins: 50, price: '£3.99', url: 'https://ko-fi.com/s/b8ea56e93f', stripe: 'https://buy.stripe.com/4gM4gy7kD0cF8ejfjtfEk01', tag: ['Popular', 'Populaire'] },
+  { coins: 150, price: '£8.99', url: 'https://ko-fi.com/s/5b99b4cfc7', stripe: 'https://buy.stripe.com/aFadR8fR94sV2TZgnxfEk02', tag: ['Best value', 'Meilleure offre'] },
 ];
 const SUPABASE_URL = 'https://ymsrxdfpnuoarbyoxdxk.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_dCV9BVGvho_oNd5TqeNRag_PZ7M94Wz';   // publishable key: safe to be public
