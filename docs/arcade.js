@@ -813,30 +813,44 @@ GAMES.push((() => {
       return false; }
     return dfs(start.map(r => [...r])) ? path[0] : null;
   }
-  // one rod as a 3D picture: hexagon nuts in perspective on a threaded bolt
+  // one rod as a 3D picture: hexagon nuts seen from slightly above, on a threaded bolt and a round base
   const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; const f = v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))); return `rgb(${f(r)},${f(g)},${f(b)})`; };
   function rodSVG(r, i, g, dropK, done) {
-    const h = 24, d = 11, top = 34, VH = top + cap * h + d * 2 + 26, Y0 = VH - 18, boltTop = Y0 - cap * h - d - 26;
-    const id = 'th' + i;
-    let out = `<svg viewBox="0 0 100 ${VH}" aria-hidden="true"><defs><pattern id="${id}" width="16" height="5" patternUnits="userSpaceOnUse"><rect width="16" height="5" fill="${done ? '#f6d36b' : '#e8ecf3'}"/><path d="M0 4 L16 1" stroke="${done ? '#b98a1e' : '#8a93a6'}" stroke-width="1.6"/></pattern>
-      <linearGradient id="bs${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${done ? '#fff3c4' : '#ffffff'}"/><stop offset=".55" stop-color="${done ? '#f0c23a' : '#c9ced8'}"/><stop offset="1" stop-color="${done ? '#9c7414' : '#7b8291'}"/></linearGradient>
-      <linearGradient id="bh${i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient></defs>`;
-    out += `<ellipse cx="50" cy="${Y0 + 6}" rx="49" ry="13" fill="rgba(0,0,0,.35)"/><ellipse cx="50" cy="${Y0}" rx="48" ry="12.5" fill="url(#bs${i})"/>`;
-    out += `<rect x="42" y="${boltTop}" width="16" height="${Y0 - boltTop}" fill="url(#${id})"/><rect x="42" y="${boltTop}" width="16" height="${Y0 - boltTop}" fill="url(#bh${i})"/><ellipse cx="50" cy="${boltTop}" rx="8.5" ry="4" fill="${done ? '#ffe9a0' : '#f4f6fa'}"/>`;
+    const h = 30, e = 9, xl = 8, xa = 30, xb = 70, xr = 92, top = 34, Y0 = top + cap * h + 2 * e + 26, VH = Y0 + 24, boltTop = Y0 - cap * h - e - 3;
+    const id = 'th' + i, gl = 'gl' + i;
+    let out = `<svg viewBox="0 0 100 ${VH}" aria-hidden="true"><defs>
+      <pattern id="${id}" width="18" height="6" patternUnits="userSpaceOnUse"><rect width="18" height="6" fill="${done ? '#f3cf62' : '#dfe4ec'}"/><path d="M0 5 L18 1.5" stroke="${done ? '#a97c17' : '#7f8899'}" stroke-width="1.8"/></pattern>
+      <linearGradient id="bh${i}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+      <linearGradient id="bs${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${done ? '#fff6d0' : '#ffffff'}"/><stop offset=".6" stop-color="${done ? '#f2c94c' : '#d3d8e1'}"/><stop offset="1" stop-color="${done ? '#b88a1c' : '#9aa1ae'}"/></linearGradient>
+      <linearGradient id="bk${i}" x1="0" x2="1"><stop offset="0" stop-color="${done ? '#9c7414' : '#7d8492'}"/><stop offset=".45" stop-color="${done ? '#f0d27a' : '#e6e9ef'}"/><stop offset="1" stop-color="${done ? '#8a6510' : '#6f7684'}"/></linearGradient>
+      <linearGradient id="${gl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".16" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+      <radialGradient id="dm${i}" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${done ? '#f2c94c' : '#cdd2dc'}"/><stop offset="1" stop-color="${done ? '#8a6510' : '#7b8291'}"/></radialGradient></defs>`;
+    // the round base plate, with its thickness
+    out += `<ellipse cx="50" cy="${Y0 + 9}" rx="49" ry="14" fill="rgba(0,0,0,.4)"/><ellipse cx="50" cy="${Y0 + 4}" rx="48" ry="13.5" fill="url(#bk${i})"/><ellipse cx="50" cy="${Y0 - 1}" rx="48" ry="13" fill="url(#bs${i})"/>`;
+    // the threaded bolt and its rounded tip
+    out += `<rect x="40" y="${boltTop}" width="20" height="${Y0 - boltTop}" fill="url(#${id})"/><rect x="40" y="${boltTop}" width="20" height="${Y0 - boltTop}" fill="url(#bh${i})"/><ellipse cx="50" cy="${boltTop}" rx="10" ry="5" fill="url(#dm${i})"/>`;
     const nut = (c, k) => { const yb = Y0 - k * h, yt = yb - h, col = RINGS[c][0];
-      return `<polygon points="0,${yt - d} 25,${yt} 25,${yb} 0,${yb - d}" fill="${shade(col, -.38)}"/><polygon points="75,${yt} 100,${yt - d} 100,${yb - d} 75,${yb}" fill="${shade(col, -.22)}"/>
-        <polygon points="25,${yt} 75,${yt} 75,${yb} 25,${yb}" fill="${col}"/><polygon points="25,${yt} 75,${yt} 75,${yt + 4} 25,${yt + 4}" fill="rgba(255,255,255,.28)"/>
-        <polyline points="0,${yb - d} 25,${yb} 75,${yb} 100,${yb - d}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/>
-        <text x="50" y="${yb - h / 2 + 7}" text-anchor="middle" font-size="19" font-weight="900" fill="rgba(0,0,0,.42)" style="font-family:'Segoe UI Symbol','Apple Symbols',sans-serif">${RINGS[c][1]}</text>`; };
+      const L = `${xl},${yt - e} ${xa},${yt} ${xa},${yb} ${xl},${yb - e}`, C = `${xa},${yt} ${xb},${yt} ${xb},${yb} ${xa},${yb}`, R = `${xb},${yt} ${xr},${yt - e} ${xr},${yb - e} ${xb},${yb}`;
+      return `<polygon points="${L}" fill="${shade(col, -.16)}"/><polygon points="${C}" fill="${col}"/><polygon points="${R}" fill="${shade(col, -.3)}"/>
+        <polygon points="${L}" fill="url(#${gl})"/><polygon points="${C}" fill="url(#${gl})"/><polygon points="${R}" fill="url(#${gl})"/>
+        <polygon points="${xa + 3},${yt + 3} ${xa + 9},${yt + 3} ${xa + 9},${yb - 3} ${xa + 3},${yb - 3}" fill="rgba(255,255,255,.16)"/>
+        <polyline points="${xl},${yb - e} ${xa},${yb} ${xb},${yb} ${xr},${yb - e}" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="1.3"/>
+        <line x1="${xa}" y1="${yt}" x2="${xa}" y2="${yb}" stroke="rgba(255,255,255,.22)" stroke-width="1"/><line x1="${xb}" y1="${yt}" x2="${xb}" y2="${yb}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+        <text x="50" y="${yb - h / 2 + 8.5}" text-anchor="middle" font-size="23" font-weight="900" fill="rgba(255,255,255,.35)" style="font-family:'Segoe UI Symbol','Apple Symbols',sans-serif">${RINGS[c][1]}</text>
+        <text x="50" y="${yb - h / 2 + 7.5}" text-anchor="middle" font-size="23" font-weight="900" fill="${shade(col, -.45)}" style="font-family:'Segoe UI Symbol','Apple Symbols',sans-serif">${RINGS[c][1]}</text>`; };
+    // the top face of the highest nut: a hexagon seen from above, with the bolt coming through its hole
     const lid = (c, k) => { const yt = Y0 - (k + 1) * h, col = RINGS[c][0];
-      return `<polygon points="0,${yt - d} 25,${yt - 2 * d} 75,${yt - 2 * d} 100,${yt - d} 75,${yt} 25,${yt}" fill="${shade(col, .25)}"/><polyline points="0,${yt - d} 25,${yt - 2 * d} 75,${yt - 2 * d} 100,${yt - d}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>
-        <ellipse cx="50" cy="${yt - d}" rx="13" ry="6" fill="#3b3f4c"/><ellipse cx="50" cy="${yt - d - 1}" rx="9" ry="3.6" fill="${done ? '#f6d36b' : '#cfd5e0'}"/>`; };
+      return `<polygon points="${xl},${yt - e} ${xa},${yt} ${xb},${yt} ${xr},${yt - e} ${xb},${yt - 2 * e} ${xa},${yt - 2 * e}" fill="${shade(col, .2)}"/>
+        <polygon points="${xl + 7},${yt - e} ${xa + 4},${yt - 3} ${xb - 4},${yt - 3} ${xr - 7},${yt - e} ${xb - 4},${yt - 2 * e + 3} ${xa + 4},${yt - 2 * e + 3}" fill="${shade(col, .05)}"/>
+        <polyline points="${xl},${yt - e} ${xa},${yt - 2 * e} ${xb},${yt - 2 * e} ${xr},${yt - e}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/>
+        <ellipse cx="50" cy="${yt - e}" rx="14" ry="6.6" fill="${shade(col, -.5)}"/><ellipse cx="50" cy="${yt - e + .8}" rx="10" ry="4.8" fill="url(#${id})"/><ellipse cx="50" cy="${yt - e + .8}" rx="10" ry="4.8" fill="url(#bh${i})"/>`; };
     const n = r.length, lifted = n - g;
     let base = '', up = '';
     r.forEach((c, k) => { const part = nut(c, k) + (k === n - 1 ? lid(c, k) : ''); const piece = k >= dropK ? `<g class="fall">${part}</g>` : part; if (g && k >= lifted) up += piece; else base += piece; });
     if (g && lifted > 0) base += lid(r[lifted - 1], lifted - 1);
-    if (done) out += `<text x="50" y="${boltTop - 8}" text-anchor="middle" font-size="16">⭐</text>`;
-    return out + base + (up ? `<g class="lift">${up}</g>` : '') + '</svg>';
+    const tip = n === cap && !g ? `<ellipse cx="50" cy="${boltTop + 1}" rx="9" ry="4.6" fill="url(#dm${i})"/>` : '';
+    if (done) out += `<text x="50" y="${boltTop - 2 * e - 4}" text-anchor="middle" font-size="16">⭐</text>`;
+    return out + base + tip + (up ? `<g class="lift">${up}</g>` : '') + '</svg>';
   }
   function move(i, j) {
     const a = rods[i], b = rods[j]; if (!a.length || i === j || b.length >= cap) return false; const col = a[a.length - 1]; if (b.length && b[b.length - 1] !== col) return false;
@@ -852,7 +866,7 @@ GAMES.push((() => {
 .srtWrap{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding-top:4px}
 .srtHead{position:relative;text-align:center;margin:0 0 4px;width:100%;max-width:520px}.srtHead small{display:inline-block;background:rgba(0,0,0,.4);border-radius:999px;padding:4px 16px;font-weight:900;letter-spacing:.06em;font-size:13px}.srtHead small.h{background:#ff8a3d}.srtHead small.x{background:#e0503a}.srtHead b{display:block;font:900 32px 'Space Grotesk',sans-serif;margin-top:2px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .srtHead .rs{position:absolute;right:8px;top:4px;width:50px;height:50px;border-radius:50%;border:0;background:#fff;color:#c77dab;font:900 26px/50px sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.srtRods{display:grid;grid-template-columns:repeat(var(--per),1fr);justify-items:center;align-items:end;align-content:space-evenly;gap:18px 6px;width:100%;max-width:520px;flex:1;padding:0 6px}
+.srtRods{display:grid;grid-template-columns:repeat(var(--per),1fr);justify-items:center;align-items:end;align-content:space-evenly;gap:6px 4px;width:100%;max-width:560px;flex:1;padding:0 4px}
 .srtRod{position:relative;width:100%;max-width:96px;display:flex;flex-direction:column-reverse;align-items:center;padding:0 0 16px;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
 .srtRod .bolt{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:26%;min-width:16px;height:calc(var(--cap) * var(--rh) + 26px);border-radius:10px 10px 2px 2px;
  background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.55) 38%,rgba(255,255,255,.1) 60%,rgba(0,0,0,.45)),repeating-linear-gradient(170deg,#8d95a6 0 3px,#e9edf4 3px 7px)}
@@ -878,12 +892,12 @@ GAMES.push((() => {
 .srtRod.shake{animation:gzShake .35s}
 .srtRod .cap{position:relative;z-index:2;width:62%;height:calc(var(--rh) * .7);margin-bottom:-4px;border-radius:50% 50% 24% 24%;background:radial-gradient(ellipse at 45% 30%,#fff,#e9edf4 40%,#9aa1ae)}
 .srtWrap{background:radial-gradient(ellipse 70% 45% at 50% 55%,rgba(150,90,255,.28),rgba(0,0,0,0) 70%),radial-gradient(ellipse 90% 30% at 50% 100%,rgba(60,120,255,.18),rgba(0,0,0,0))}
-.srtRod svg{display:block;width:100%;height:auto;max-height:calc((100dvh - 340px - env(safe-area-inset-bottom)) / var(--rows,1));overflow:visible}
+.srtRod svg{display:block;width:100%;height:auto;max-height:calc((100dvh - 290px - env(safe-area-inset-bottom)) / var(--rows,1));overflow:visible}
 .srtWrap{min-height:0}.srtRods{min-height:0;overflow:hidden}
 .srtRod svg .lift{transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
 .srtRod.sel svg .lift{transform:translateY(-22px);filter:drop-shadow(0 0 6px rgba(255,210,90,.9))}
 .srtRod svg .fall{animation:srtDrop .4s cubic-bezier(.3,1.5,.5,1)}
-.srtRod{max-width:84px;padding:0}
+.srtRod{max-width:110px;padding:0}
 .srtSpark{position:absolute;z-index:3;pointer-events:none;font-size:18px;animation:srtSpark .8s ease-out forwards}
 @keyframes srtSpark{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
 .srtFall{position:fixed;top:-40px;z-index:4500;font-size:28px;pointer-events:none;animation:srtFall 1.8s linear forwards}
