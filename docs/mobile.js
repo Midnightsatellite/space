@@ -11,7 +11,7 @@ function build() {
   const $ = id => document.getElementById(id);
   const fr = () => SS.lang === 'fr';
   const T = {
-    explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], quests: ['Quests', 'Quêtes'], learn: ['Learn', 'Apprendre'], lessons: ['How space works · 14 lessons', 'Comment marche l\'espace · 14 leçons'], settings: ['Settings', 'Réglages'],
+    explore: ['Explore', 'Explorer'], watch: ['Watch', 'Regarder'], play: ['Play', 'Jouer'], quests: ['Quests', 'Quêtes'], learn: ['Learn', 'Apprendre'], channel: ['📺 New on Midnight Satellite', '📺 Nouveau sur Midnight Satellite'], lessons: ['How space works · 14 lessons', 'Comment marche l\'espace · 14 leçons'], settings: ['Settings', 'Réglages'],
     live: ['Live now', 'En direct'], games: ['More games', 'Autres jeux'], discover: ['Discover', 'Découvrir'], create: ['Create and share', 'Créer et partager'],
     back: ['‹ Back', '‹ Retour'], show: ['Show on screen', 'Afficher'], time: ['Time', 'Temps'], about: ['About', 'À propos'],
     solar: ['Solar System', 'Système solaire'], flight: ['Spaceflight', 'Vols spatiaux'], deep: ['Stars & beyond', 'Étoiles et au-delà'],
@@ -53,6 +53,18 @@ function build() {
     #sheet .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     #sheet .tile, #sheet .grid > button { background: rgba(60,75,160,.28); border: 1px solid rgba(140,160,255,.22); color: #eef; border-radius: 12px;
       padding: 14px 10px; font: 600 14px system-ui; text-align: left; min-height: 52px; margin: 0; width: 100%; }
+    #sheet .news .shorts { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-bottom: 10px; }
+    #sheet .news .sh { position: relative; flex: 0 0 132px; scroll-snap-align: start; color: #fff; text-decoration: none; }
+    #sheet .news .sh img { width: 132px; height: 176px; object-fit: cover; border-radius: 12px; display: block; background: #111; border: 1px solid rgba(140,160,255,.22); }
+    #sheet .news .sh em { position: absolute; top: 6px; left: 6px; background: #e0122f; color: #fff; font: 800 10px/1 system-ui; padding: 4px 6px; border-radius: 6px; font-style: normal; }
+    #sheet .news .sh span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 600 12px/1.3 system-ui; margin-top: 6px; }
+    #sheet .news .sh small { display: block; opacity: .6; font-size: 11px; margin-top: 2px; }
+    #sheet .news .wn { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(120deg, rgba(255,210,122,.18), rgba(140,120,255,.18)); border: 1px solid rgba(255,210,122,.4); color: #fff; text-decoration: none; font-size: 14px; margin-bottom: 10px; }
+    #sheet .news .wn span { flex: 1; } #sheet .news .wn i { font-style: normal; opacity: .7; font-size: 20px; }
+    #sheet .news .follow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    #sheet .news .follow a { flex: 1; min-width: 140px; text-align: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(140,160,255,.22); color: #fff; font: 700 14px system-ui; text-decoration: none; }
+    #sheet .news .follow a.yt { background: #e0122f; border-color: #ff5a6e; }
+    #tabbar button { position: relative; } #tabbar .ndot { position: absolute; top: 6px; right: calc(50% - 22px); width: 10px; height: 10px; border-radius: 50%; background: #e0122f; box-shadow: 0 0 0 2px #0b0d1c; }
     #sheet .grid.lessons { grid-template-columns: repeat(5, 1fr); }
     @media (max-width: 520px) { #sheet .grid.lessons { grid-template-columns: repeat(3, 1fr); } #sheet a.lsn span { font-size: 12px; } }
     #sheet a.lsn { position: relative; display: block; aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid rgba(140,160,255,.22); background: #05060f; color: #fff; text-decoration: none; }
@@ -130,6 +142,25 @@ function build() {
   const tiles = (pane, ids, title) => { const h = document.createElement('h3'); h.dataset.k = title; const g = document.createElement('div'); g.className = 'grid';
     for (const id of ids) { const b = $(id); if (b) { g.append(b); b.addEventListener('click', () => setTimeout(close, 50)); } }
     pane.append(h, g); };
+  // 📺 New on Midnight Satellite: latest Shorts (EN or FR channel), what's new in the app, follow links
+  { const WN = [['2026-12-17', '🧪', '6 new lessons: eclipses, comets, rings, light-years, exoplanets, orbits', '6 nouvelles leçons : éclipses, comètes, anneaux, années-lumière, exoplanètes, orbites', 'explain.html#eclipse']];
+    const h = document.createElement('h3'); h.dataset.k = 'channel'; const box = document.createElement('div'); box.className = 'news';
+    const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    let items = { en: null, fr: null };
+    const ago = d => { const n = Math.max(0, Math.floor((Date.now() - Date.parse(d)) / 864e5)); return fr() ? (n === 0 ? 'aujourd\'hui' : n === 1 ? 'hier' : `il y a ${n} jours`) : (n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`); };
+    const draw = () => { const F = fr(), L = F ? 'fr' : 'en', list = (items[L] || []).filter(i => /^[\w-]{6,20}$/.test(i.id)).slice(0, 8);
+      const yt = F ? 'https://www.youtube.com/@MidnightSatelliteFR' : 'https://www.youtube.com/@MidnightSatellite', site = F ? 'https://midnightsatellite.space/explorateur/' : 'https://midnightsatellite.space/explorer/';
+      const wn = WN.filter(w => Date.now() - Date.parse(w[0]) < 30 * 864e5).map(w => `<a class="wn" href="${w[4]}${F ? (w[4].includes('#') ? '' : '') : ''}" data-goatcounter-click="app-whatsnew">${w[1]} <span>${F ? 'Nouveau dans l\'appli' : 'New in the app'} · <b>${esc(F ? w[3] : w[2])}</b></span><i>›</i></a>`).join('');
+      box.innerHTML = (list.length ? `<div class="shorts">${list.map(i => { const fresh = Date.now() - Date.parse(i.published) < 7 * 864e5;
+          return `<a class="sh" href="https://youtube.com/shorts/${i.id}" target="_blank" rel="noopener" data-goatcounter-click="app-short-card"><img src="https://i.ytimg.com/vi/${i.id}/hqdefault.jpg" alt="" loading="lazy">${fresh ? `<em>${F ? 'NOUVEAU' : 'NEW'}</em>` : ''}<span>${esc(i.title)}</span><small>${ago(i.published)}</small></a>`; }).join('')}</div>` : '')
+        + wn.replace(/href="explain\.html/g, `href="explain.html${F ? '?lang=fr' : ''}`)
+        + `<div class="follow"><a class="yt" href="${yt}?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="app-subscribe">▶ ${F ? 'S\'abonner sur YouTube' : 'Subscribe on YouTube'}</a><a href="${site}" target="_blank" rel="noopener" data-goatcounter-click="app-website">🌐 ${F ? 'Notre site' : 'Our website'}</a></div>`;
+      const top = (items.en || [])[0], topF = (items.fr || [])[0]; let seen = ''; try { seen = localStorage.getItem('ms_watch_seen') || ''; } catch (e) { }
+      const newest = [top, topF].filter(Boolean).map(i => i.published).sort().pop() || ''; SS.watchDot = newest > seen && Date.now() - Date.parse(newest) < 14 * 864e5; SS.watchNewest = newest; };
+    SS.newsDraw = () => { draw(); SS.redrawTabs?.(); };
+    const t10 = Math.floor(Date.now() / 600000);
+    Promise.all(['shorts', 'shorts-fr'].map(f => fetch(`/explorer/${f}.json?t=${t10}`).then(r => r.ok ? r.json() : null).catch(() => null))).then(([a, b]) => { items = { en: a?.items || [], fr: b?.items || [] }; SS.newsDraw(); });
+    draw(); panes.watch.append(h, box); }
   tiles(panes.watch, ['tourBtn', 'docBtn', 'doc2Btn', 'cineBtn'], 'watch');
   tiles(panes.watch, ['todayBtn', 'launchBtn', 'boardBtn', 'stationsBtn', 'wxBtn', 'newsBtn'], 'live');
   // ⭐ Game Zone Galaxy: its own section at the top of Play, so the games are easy to find
@@ -187,9 +218,9 @@ function build() {
   let cur = null;
   const TABS = [['explore', '🔭'], ['watch', '🎬'], ['play', '🎮'], ['learn', '🧪'], ['settings', '⚙️']];
   function drawBar() { bar.innerHTML = ''; for (const [k, ic] of TABS) { const b = document.createElement('button'); b.type = 'button'; b.className = cur === k ? 'on' : '';
-      const me = k === 'quests' ? SS.quests?.me?.() : null; b.innerHTML = me ? `<span>${me.avatar}</span><em>${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}</em>` : `<span>${ic}</span>${t(k)}`; if (me) b.title = t(k); b.onclick = () => k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); bar.append(b); } }
+      const me = k === 'quests' ? SS.quests?.me?.() : null; b.innerHTML = me ? `<span>${me.avatar}</span><em>${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}</em>` : `<span>${ic}</span>${t(k)}`; if (k === 'watch' && SS.watchDot) b.insertAdjacentHTML('beforeend', '<i class="ndot" aria-label="new"></i>'); if (me) b.title = t(k); b.onclick = () => { if (k === 'watch' && SS.watchDot) { try { localStorage.setItem('ms_watch_seen', SS.watchNewest); } catch (e) { } SS.watchDot = false; } k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); }; bar.append(b); } }
   SS.redrawTabs = () => drawBar();
-  function relabel() { for (const h of sheet.querySelectorAll('h3[data-k]')) h.textContent = t(h.dataset.k); SS.questTileLabel?.(); SS.lessonTiles?.(); drawBar(); if (cur === 'explore') showSections(); }
+  function relabel() { for (const h of sheet.querySelectorAll('h3[data-k]')) h.textContent = t(h.dataset.k); SS.questTileLabel?.(); SS.lessonTiles?.(); SS.newsDraw?.(); drawBar(); if (cur === 'explore') showSections(); }
   function open(k) { cur = k; for (const [n, p] of Object.entries(panes)) p.hidden = n !== k; if (k === 'explore') { showSections(); if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('search')?.focus(), 260); } sheet.classList.add('open'); sheet.scrollTop = 0; drawBar(); }
   function close() { cur = null; sheet.classList.remove('open'); drawBar(); }
   // closing by touching the 3D view
