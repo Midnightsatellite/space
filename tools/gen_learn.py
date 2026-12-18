@@ -16,12 +16,12 @@ UI = {
  'en': dict(home='Space Explorer', crumb='How space works', short='The short answer', lesson='The lesson', play='▶ Play the interactive lesson',
             fly='🚀 Fly there in 3D', watch='Watch', facts='Good to know', tryit='Try it at home', quiz='Quick quiz', right='✅ Right!', wrong='Not quite: try the other one',
             real='The real thing', credit='Credit', more='More questions about space', all='All 14 lessons', free='Free · no ads · no account · works on phones',
-            app='Explore the whole Solar System in 3D, live', open='Open Space Explorer', terms='Terms & refunds', privacy='Privacy', parents='For parents & teachers',
+            app='Explore the whole Solar System in 3D, live', open='Open Space Explorer', terms='Terms & refunds', privacy='Privacy', parents='For families',
             sky="Tonight's sky", lang_other='Français', prev='Previous', next='Next', ytsub='New space Shorts every week on YouTube', ytbtn='▶ Subscribe', short_tag='Watch the Short', short_go='▶ Watch on YouTube'),
  'fr': dict(home='Space Explorer', crumb="Comment marche l'espace", short='La réponse courte', lesson='La leçon', play='▶ Lancer la leçon interactive',
             fly='🚀 Y aller en 3D', watch='Regarder', facts='Bon à savoir', tryit='À essayer chez soi', quiz='Petit quiz', right='✅ Bravo !', wrong="Pas tout à fait : essaie l'autre",
             real='En vrai', credit='Crédit', more="D'autres questions sur l'espace", all='Les 14 leçons', free='Gratuit · sans pub · sans compte · marche sur téléphone',
-            app='Explorez tout le Système solaire en 3D, en direct', open='Ouvrir Space Explorer', terms='Conditions et remboursements', privacy='Confidentialité', parents='Parents et enseignants',
+            app='Explorez tout le Système solaire en 3D, en direct', open='Ouvrir Space Explorer', terms='Conditions et remboursements', privacy='Confidentialité', parents='Pour les familles',
             sky='Le ciel de ce soir', lang_other='English', prev='Précédent', next='Suivant', ytsub="De nouveaux Shorts sur l'espace chaque semaine sur YouTube", ytbtn="▶ S'abonner", short_tag='Voir le Short', short_go='▶ Voir sur YouTube'),
 }
 
