@@ -22,6 +22,7 @@ const { L, D: FACTS } = D, { W, KIND, NAMES_FR } = IW;
 // extra sections (Short, photos, timeline, 'You on…', next worlds) and the Planet Passport facts, voices and quiz
 const EXTRA = JSON.parse(fs.readFileSync(new URL('./world_extras.json', import.meta.url), 'utf8'));
 // comets, asteroids, meteor showers, stations… (scripts/object_pages.json): their own pages, same sections as the worlds
+const CONST = JSON.parse(fs.readFileSync(new URL('../docs/data/constellations.json', import.meta.url), 'utf8'));
 const OBJ = JSON.parse(fs.readFileSync(new URL('./object_pages.json', import.meta.url), 'utf8'));
 for (const k in OBJ) EXTRA[k] = OBJ[k];
 const pp = fs.readFileSync(DOCS + 'passport.js', 'utf8');
@@ -291,6 +292,14 @@ const OCSS = `.ph{width:min(330px,82vw);aspect-ratio:1;border-radius:24px;overfl
 @keyframes dk{to{transform:scaleY(.28) rotate(360deg)}}
 .bhx .ring2{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px;border-radius:50%;box-shadow:0 0 30px 10px var(--c),inset 0 0 18px 6px var(--c);animation:pl 3s ease-in-out infinite}
 .bhx .hole{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;background:#000}
+.zod{width:min(360px,90vw);height:auto}.zod .zl line{stroke:#ffc861;stroke-width:2;opacity:.75;stroke-dasharray:600;stroke-dashoffset:600;animation:dr 3s ease forwards}
+.zod .zs circle{fill:#fff;filter:drop-shadow(0 0 4px #bcd2ff);animation:tw 3s ease-in-out infinite}@keyframes dr{to{stroke-dashoffset:0}}
+.ecl .sunE{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:#fff6d8;box-shadow:0 0 30px 12px #ffe9a8,0 0 120px 50px rgba(255,240,200,.45);animation:cor 10s ease-in-out infinite}
+.ecl .moonE{position:absolute;left:50%;top:50%;width:152px;height:152px;margin:-76px;border-radius:50%;background:#05070f;animation:mv 10s ease-in-out infinite}
+@keyframes mv{0%{transform:translateX(-190px)}45%,55%{transform:none}100%{transform:translateX(190px)}}
+@keyframes cor{0%,30%,70%,100%{box-shadow:0 0 30px 12px #ffe9a8,0 0 60px 20px rgba(255,240,200,.3)}45%,55%{box-shadow:0 0 18px 6px #fff,0 0 140px 60px rgba(220,230,255,.6)}}
+.ecl .lunaE{position:absolute;left:50%;top:50%;width:180px;height:180px;margin:-90px;border-radius:50%;background:var(--tx) center/cover;animation:blood 10s ease-in-out infinite}
+@keyframes blood{0%,100%{filter:none;box-shadow:0 0 40px rgba(255,255,255,.3)}40%,60%{filter:sepia(1) saturate(4) hue-rotate(-25deg) brightness(.55);box-shadow:0 0 50px rgba(200,60,30,.5)}}
 .tv.nc{font-size:15px}.grid .tile{padding-right:34px}`;
 
 function oHero(k, F) {
@@ -330,6 +339,19 @@ function oHero(k, F) {
     return `<div class="hero"><div class="sys"><span class="halo" style="background:radial-gradient(circle,rgba(255,90,40,.3),transparent 70%)"></span><span class="orbstar" style="--c:${h.star};--z:110px;z-index:2"></span>${m}</div></div>`; }
   if (h.t === 'pulsar') return `<div class="hero"><div class="met stb" style="--c:#bcd6ff"><span class="beam"></span><span class="orbstar" style="--z:44px"></span></div></div>`;
   if (h.t === 'bh') return `<div class="hero"><div class="met stb bhx" style="--c:${h.c}">${h.quiet ? '' : '<span class="disk"></span>'}<span class="ring2"></span><span class="hole"></span>${h.quiet ? '<span class="mo" style="--r:150px;--t:8s;--o:0s"><span class="rot"><i style="background:radial-gradient(circle at 35% 35%,#fff7d0,#ffb347);box-shadow:0 0 18px #ffd27a"></i></span></span>' : ''}</div></div>`;
+  if (h.t === 'zodiac') { const seg = CONST.lines[h.id] || []; const P = []; for (let j = 0; j < seg.length; j += 2) P.push([seg[j], seg[j + 1]]);
+    const ra0 = (() => { let x = 0, y = 0; P.forEach(p => { x += Math.cos(p[0] * Math.PI / 180); y += Math.sin(p[0] * Math.PI / 180); }); return Math.atan2(y, x) * 180 / Math.PI; })();
+    const de0 = P.reduce((t, p) => t + p[1], 0) / (P.length || 1), rad = Math.PI / 180;
+    const pr = ([ra, de]) => { const a = (ra - ra0) * rad, d = de * rad, d0 = de0 * rad, c = Math.sin(d0) * Math.sin(d) + Math.cos(d0) * Math.cos(d) * Math.cos(a);
+      return [-Math.cos(d) * Math.sin(a) / c, (Math.cos(d0) * Math.sin(d) - Math.sin(d0) * Math.cos(d) * Math.cos(a)) / c]; };
+    const Q = P.map(pr), xs = Q.map(q => q[0]), ys = Q.map(q => q[1]), mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
+    const sc = 300 / Math.max(mxx - mnx, mxy - mny, 1e-6), ox = 180 - (mnx + mxx) / 2 * sc, oy = 180 + (mny + mxy) / 2 * sc, X = q => (ox + q[0] * sc).toFixed(1), Y = q => (oy - q[1] * sc).toFixed(1);
+    let ln = '', dots = new Map(); for (let j = 0; j < Q.length; j += 2) { ln += `<line x1="${X(Q[j])}" y1="${Y(Q[j])}" x2="${X(Q[j + 1])}" y2="${Y(Q[j + 1])}"/>`; [Q[j], Q[j + 1]].forEach(q => dots.set(X(q) + ',' + Y(q), q)); }
+    let st = ''; let n2 = 0; for (const [kk] of dots) { const [x, y] = kk.split(','); st += `<circle cx="${x}" cy="${y}" r="${(2.6 + r() * 2.4).toFixed(1)}" style="animation-delay:${(r() * 3).toFixed(1)}s"/>`; n2++; }
+    let bg = ''; for (let j = 0; j < 60; j++) bg += `<circle cx="${(r() * 360).toFixed(0)}" cy="${(r() * 360).toFixed(0)}" r="${(.5 + r()).toFixed(1)}" fill="#cfd8ff" opacity="${(.2 + r() * .5).toFixed(2)}"/>`;
+    return `<div class="hero"><svg class="zod" viewBox="0 0 360 360" role="img" aria-label="${esc(o.name[i])}"><rect width="360" height="360" rx="24" fill="#070b1c"/>${bg}<text x="180" y="205" text-anchor="middle" font-size="150" fill="#ffd27a" opacity=".12" style="font-family:'Segoe UI Symbol','DejaVu Sans',serif">${h.glyph}\uFE0E</text><g class="zl">${ln}</g><g class="zs">${st}</g></svg></div>`; }
+  if (h.t === 'eclipse') return h.kind === 'solar' ? `<div class="hero"><div class="met stb ecl"><span class="sunE"></span><span class="moonE"></span></div></div>`
+    : `<div class="hero"><div class="met stb ecl"><span class="lunaE" style="--tx:url(${up}tex/mini/moon.jpg)"></span></div></div>`;
   if (h.t === 'tex') return `<div class="hero"><div class="sys"><span class="halo"></span><span class="hplanet" style="--tx:url(${up}tex/mini/${h.tex}.jpg)"></span></div></div>`;
   if (h.t === 'scope') { let st = ''; for (let n = 0; n < 46; n++) st += `<s style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></s>`;
     return `<div class="hero"><div class="met scope" style="--c:#9fd0ff">${st}<span>🔭</span></div></div>`; }

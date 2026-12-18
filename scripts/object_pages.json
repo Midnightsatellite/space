@@ -555,7 +555,7 @@
     "src": "PIA17485",
     "en": "The heart of Halley's Comet, photographed by Europe's Giotto probe in 1986",
     "fr": "Le cœur de la comète de Halley, photographié par la sonde européenne Giotto en 1986",
-    "credit": "ESA/Giotto Project",
+    "credit": "NASA/ESA/Giotto Project",
     "file": "halleys-comet-1.jpg"
    },
    {
@@ -652,6 +652,10 @@
    "MET_EtaAquariids",
    "MET_Orionids",
    "Oort"
+  ],
+  "alias": [
+   "EV_halley86",
+   "EV_halley61"
   ]
  },
  "Comet67P": {
@@ -729,21 +733,21 @@
     "src": "PIA21068",
     "en": "The comet seen by Rosetta: two lumps joined by a neck",
     "fr": "La comète vue par Rosetta : deux blocs reliés par un cou",
-    "credit": "ESA/Rosetta/MPS for OSIRIS Team",
+    "credit": "ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA",
     "file": "comet-67p-1.jpg"
    },
    {
     "src": "PIA18876",
     "en": "Philae's first picture from the surface of a comet, November 2014",
     "fr": "La première photo de Philae depuis la surface d'une comète, novembre 2014",
-    "credit": "ESA/Rosetta/Philae/CIVA",
+    "credit": "Copyright: Copyright: ESA/Rosetta/Philae/CIVA",
     "file": "comet-67p-2.jpg"
    },
    {
     "src": "PIA18826",
     "en": "A Rosetta \"selfie\": the comet behind one of its solar panels",
     "fr": "Un « selfie » de Rosetta : la comète derrière l'un de ses panneaux solaires",
-    "credit": "ESA/Rosetta/Philae/CIVA",
+    "credit": "Copyright: ESA/Rosetta/Philae/CIVA",
     "file": "comet-67p-3.jpg"
    }
   ],
@@ -1071,7 +1075,7 @@
     "src": "NHQ202310110002",
     "en": "The Psyche spacecraft on its Falcon Heavy rocket, October 2023",
     "fr": "La sonde Psyche sur sa fusée Falcon Heavy, octobre 2023",
-    "credit": "NASA",
+    "credit": "NASA/Aubrey Gemignani",
     "file": "psyche-2.jpg"
    }
   ],
@@ -1404,7 +1408,7 @@
     "src": "jsc2024e023024",
     "en": "The sample container opened at NASA, with Bennu dust inside",
     "fr": "Le conteneur de l'échantillon ouvert à la NASA, avec la poussière de Bennu dedans",
-    "credit": "NASA",
+    "credit": "NASA/Erika Blumenfeld & Joseph Aebers",
     "file": "bennu-3.jpg"
    }
   ],
@@ -1726,7 +1730,7 @@
     "src": "PIA22190",
     "en": "New Horizons meeting Arrokoth (artist's impression)",
     "fr": "New Horizons rencontre Arrokoth (vue d'artiste)",
-    "credit": "NASA/JHUAPL/SwRI",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Steve Gribben",
     "file": "kuiper-belt-1.jpg"
    },
    {
@@ -2051,7 +2055,7 @@
     "src": "PIA22357",
     "en": "ʻOumuamua racing away from the Sun (artist's concept)",
     "fr": "ʻOumuamua s'éloigne à toute vitesse du Soleil (vue d'artiste)",
-    "credit": "ESA/Hubble, NASA, ESO, M. Kornmesser",
+    "credit": "NASA/ESA/STScI",
     "file": "oumuamua-1.jpg"
    }
   ],
@@ -2533,7 +2537,7 @@
     "src": "NHQ202508030001",
     "en": "A meteor crosses the night sky, August 2025",
     "fr": "Une étoile filante traverse le ciel nocturne, août 2025",
-    "credit": "NASA",
+    "credit": "NASA/Bill Ingalls",
     "file": "quadrantids-1.jpg"
    }
   ],
@@ -2865,7 +2869,7 @@
     "src": "PIA17485",
     "en": "The parent: the heart of Halley's Comet, photographed by Giotto in 1986",
     "fr": "Le parent : le cœur de la comète de Halley, photographié par Giotto en 1986",
-    "credit": "ESA/Giotto Project",
+    "credit": "NASA/ESA/Giotto Project",
     "file": "halleys-comet-1.jpg"
    },
    {
@@ -3395,7 +3399,7 @@
     "src": "PIA17485",
     "en": "The parent: the heart of Halley's Comet, photographed by Giotto in 1986",
     "fr": "Le parent : le cœur de la comète de Halley, photographié par Giotto en 1986",
-    "credit": "ESA/Giotto Project",
+    "credit": "NASA/ESA/Giotto Project",
     "file": "halleys-comet-1.jpg"
    },
    {
@@ -3908,7 +3912,7 @@
     "src": "NHQ202508030001",
     "en": "A meteor crosses the night sky, August 2025",
     "fr": "Une étoile filante traverse le ciel nocturne, août 2025",
-    "credit": "NASA",
+    "credit": "NASA/Bill Ingalls",
     "file": "quadrantids-1.jpg"
    }
   ],
@@ -4070,21 +4074,21 @@
     "src": "iss066e080382",
     "en": "The ISS photographed from a SpaceX Crew Dragon as it flew around the station, November 2021",
     "fr": "L'ISS photographiée depuis un Crew Dragon de SpaceX qui faisait le tour de la station, novembre 2021",
-    "credit": "NASA",
+    "credit": "NASA/Thomas Pesquet",
     "file": "iss-1.jpg"
    },
    {
     "src": "iss066e080432",
     "en": "The station from another angle during the same fly-around",
     "fr": "La station sous un autre angle pendant le même tour",
-    "credit": "NASA",
+    "credit": "NASA/Thomas Pesquet",
     "file": "iss-2.jpg"
    },
    {
     "src": "iss066e079893",
     "en": "Its huge solar wings make the power for the whole station",
     "fr": "Ses immenses ailes solaires produisent l'électricité de toute la station",
-    "credit": "NASA",
+    "credit": "NASA/Thomas Pesquet",
     "file": "iss-3.jpg"
    }
   ],
@@ -4551,7 +4555,7 @@
     "src": "KSC-20170818-PH_KAA01_0069",
     "en": "Launch of TDRS-M, a NASA relay satellite that passes messages from the ISS to the ground, 2017",
     "fr": "Lancement de TDRS-M, un satellite relais de la NASA qui transmet les messages de l'ISS vers le sol, 2017",
-    "credit": "NASA",
+    "credit": "NASA/Kenneth Allen",
     "file": "comms-satellites-3.jpg"
    }
   ],
@@ -4719,14 +4723,14 @@
     "src": "PIA18170",
     "en": "SOHO, which has watched the Sun from L1 since 1996",
     "fr": "SOHO, qui observe le Soleil depuis L1 depuis 1996",
-    "credit": "ESA/NASA",
+    "credit": "ESA/NASA/SOHO",
     "file": "lagrange-points-3.jpg"
    },
    {
     "src": "PIA14404",
     "en": "The path of 2010 TK7, Earth's first known Trojan asteroid (green), ahead of Earth",
     "fr": "La trajectoire de 2010 TK7, le premier astéroïde troyen connu de la Terre (en vert), devant la Terre",
-    "credit": "NASA/JPL-Caltech/UCLA",
+    "credit": "NASA/JPL-Caltech/UCLA; animation: Paul Wiegert (University of Western Ontario)",
     "file": "lagrange-points-4.jpg"
    }
   ],
@@ -5175,7 +5179,7 @@
     "src": "PIA14622",
     "en": "The giant crater Odysseus up close",
     "fr": "Le cratère géant Ulysse de près",
-    "credit": "NASA/JPL/Space Science Institute",
+    "credit": "NASA/JPL-Caltech/Space Science Institute",
     "file": "tethys-2.jpg"
    }
   ],
@@ -5313,14 +5317,14 @@
     "src": "PIA12778",
     "en": "Dione in front of hazy Titan, seen by Cassini",
     "fr": "Dioné devant Titan et sa brume, vue par Cassini",
-    "credit": "NASA/JPL/Space Science Institute",
+    "credit": "NASA/JPL-Caltech/Space Science Institute",
     "file": "dione-1.jpg"
    },
    {
     "src": "PIA19653",
     "en": "Dione's cratered surface in one of Cassini's last close-ups, 2015",
     "fr": "La surface cratérisée de Dioné dans l'un des derniers gros plans de Cassini, 2015",
-    "credit": "NASA/JPL/Space Science Institute",
+    "credit": "NASA/JPL-Caltech/Space Science Institute",
     "file": "dione-2.jpg"
    }
   ],
@@ -5455,7 +5459,7 @@
     "src": "PIA17155",
     "en": "Rhea in sunlight, seen by Cassini",
     "fr": "Rhéa au soleil, vue par Cassini",
-    "credit": "NASA/JPL/Space Science Institute",
+    "credit": "NASA/JPL-Caltech/Space Science Institute",
     "file": "rhea-1.jpg"
    },
    {
@@ -6762,14 +6766,14 @@
     "src": "PIA19952",
     "en": "Pluto, photographed by New Horizons in July 2015",
     "fr": "Pluton, photographiée par New Horizons en juillet 2015",
-    "credit": "NASA/JHUAPL/SwRI",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
     "file": "new-horizons-1.jpg"
    },
    {
     "src": "PIA21589",
     "en": "New Horizons' path through the Solar System, from 2006 to the Kuiper Belt",
     "fr": "Le trajet de New Horizons dans le Système solaire, de 2006 à la ceinture de Kuiper",
-    "credit": "NASA/JHUAPL/SwRI",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
     "file": "new-horizons-2.jpg"
    }
   ],
@@ -6922,7 +6926,7 @@
     "src": "KSC-20180419-PH_KLS01_0054",
     "en": "Parker Solar Probe being tested before launch, 2018",
     "fr": "La sonde Parker testée avant son lancement, 2018",
-    "credit": "NASA",
+    "credit": "NASA/Kim Shiflett",
     "file": "parker-solar-probe-1.jpg"
    }
   ],
@@ -7098,7 +7102,7 @@
     "src": "PIA25014",
     "en": "Jupiter with Io and Europa, seen by Juno",
     "fr": "Jupiter avec Io et Europe, vue par Juno",
-    "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+    "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS Image processing by Andrea Luck © CC BY",
     "file": "juno-2.jpg"
    }
   ],
@@ -7937,7 +7941,7 @@
     "src": "KSC-20260824-PH-SER02_0001",
     "en": "Roman packed inside its rocket nose, August 2026",
     "fr": "Roman installé dans la coiffe de sa fusée, août 2026",
-    "credit": "NASA",
+    "credit": "NASA/Sydney Rohde (Rocz)",
     "file": "roman-1.jpg"
    }
   ],
@@ -8109,7 +8113,7 @@
     "src": "KSC-20180416-PH_KLS01_0040",
     "en": "The Falcon 9 rocket carrying TESS rolls out to the launch pad, April 2018",
     "fr": "La fusée Falcon 9 qui emporte TESS sort vers le pas de tir, avril 2018",
-    "credit": "NASA",
+    "credit": "NASA/Kim Shiflett",
     "file": "tess-1.jpg"
    }
   ],
@@ -8453,7 +8457,7 @@
     "src": "PIA11796",
     "en": "The Pinwheel Galaxy in infrared, seen by Spitzer",
     "fr": "La galaxie du Moulinet en infrarouge, vue par Spitzer",
-    "credit": "NASA/JPL-Caltech",
+    "credit": "NASA/JPL-Caltech/STScI",
     "file": "spitzer-2.jpg"
    }
   ],
@@ -8673,7 +8677,7 @@
     "src": "PIA11748",
     "en": "Cassiopeia A, the remains of an exploded star, in X-rays from Chandra",
     "fr": "Cassiopée A, les restes d'une étoile explosée, en rayons X par Chandra",
-    "credit": "NASA/CXC/MIT/T. Delaney et al.",
+    "credit": "NASA/CXC/JPL-Caltech/MIT",
     "file": "chandra-1.jpg"
    }
   ],
@@ -9788,7 +9792,7 @@
     "src": "KSC-20260111-PH-SPX01_0012",
     "en": "The Falcon 9 rideshare launch that carried Pandora and SPARCS, 11 January 2026",
     "fr": "Le lancement groupé en Falcon 9 qui a emporté Pandora et SPARCS, le 11 janvier 2026",
-    "credit": "NASA",
+    "credit": "NASA/SpaceX",
     "file": "pandora-1.jpg"
    }
   ],
@@ -9973,7 +9977,7 @@
     "src": "KSC-20260111-PH-SPX01_0012",
     "en": "The Falcon 9 rideshare launch that carried SPARCS, 11 January 2026",
     "fr": "Le lancement groupé en Falcon 9 qui a emporté SPARCS, le 11 janvier 2026",
-    "credit": "NASA",
+    "credit": "NASA/SpaceX",
     "file": "pandora-1.jpg"
    }
   ],
@@ -10151,7 +10155,7 @@
     "src": "KSC-20210927-PH-KLS01_0035",
     "en": "The Atlas V rocket that carried Landsat 9 and CUTE, September 2021",
     "fr": "La fusée Atlas V qui a emporté Landsat 9 et CUTE, septembre 2021",
-    "credit": "NASA",
+    "credit": "NASA/Kim Shiflett",
     "file": "cute-1.jpg"
    }
   ],
@@ -10300,7 +10304,7 @@
     "src": "11 03 24 artemis 3 on surface",
     "en": "SpaceX's Starship lander on the Moon (artist's concept)",
     "fr": "L'atterrisseur Starship de SpaceX sur la Lune (vue d'artiste)",
-    "credit": "SpaceX",
+    "credit": "NASA/Photo courtesy SpaceX",
     "file": "artemis-2.jpg"
    }
   ],
@@ -10458,7 +10462,7 @@
     "src": "KSC-04012026-Artemis II_Launch-1",
     "en": "Artemis II lifts off from pad 39B, 1 April 2026",
     "fr": "Artemis II décolle du pas de tir 39B, le 1er avril 2026",
-    "credit": "NASA",
+    "credit": "NASA/Brandon Hancock",
     "file": "artemis-2-1.jpg"
    },
    {
@@ -10610,7 +10614,7 @@
     "src": "11 03 24 artemis 3 on surface",
     "en": "Astronauts and a Starship lander at the lunar south pole (artist's concept)",
     "fr": "Des astronautes et un atterrisseur Starship au pôle Sud lunaire (vue d'artiste)",
-    "credit": "SpaceX",
+    "credit": "NASA/Photo courtesy SpaceX",
     "file": "artemis-2.jpg"
    }
   ],
@@ -12648,7 +12652,7 @@
     "src": "KSC-20250114-PH-KLS01_0033",
     "en": "The Falcon 9 that launched Blue Ghost, January 2025",
     "fr": "La Falcon 9 qui a lancé Blue Ghost, janvier 2025",
-    "credit": "NASA",
+    "credit": "NASA/Kim Shiflett",
     "file": "blue-ghost-1-1.jpg"
    }
   ],
@@ -12770,7 +12774,7 @@
     "src": "KSC-20230720-PH-FMX01_0006",
     "en": "The giant Vehicle Assembly Building and the mobile launcher for Artemis",
     "fr": "Le gigantesque bâtiment d'assemblage et la tour de lancement mobile d'Artemis",
-    "credit": "NASA",
+    "credit": "NASA/Frank Michaux",
     "file": "kennedy-space-center-1.jpg"
    },
    {
@@ -12922,7 +12926,7 @@
     "src": "iss072e220043",
     "en": "A Starship launch from Starbase, photographed from the International Space Station",
     "fr": "Un lancement de Starship depuis Starbase, photographié depuis la Station spatiale internationale",
-    "credit": "NASA",
+    "credit": "NASA/Don Pettit",
     "file": "starbase-1.jpg"
    }
   ],
@@ -13610,7 +13614,7 @@
     "src": "201104050028HQ",
     "en": "A Soyuz rocket lifts off from Baikonur with a crew for the space station, April 2011",
     "fr": "Une fusée Soyouz décolle de Baïkonour avec un équipage pour la station spatiale, avril 2011",
-    "credit": "NASA/Bill Ingalls",
+    "credit": "NASA/Victor Zelentsov",
     "file": "baikonur-1.jpg"
    }
   ],
@@ -15603,7 +15607,7 @@
     "src": "PIA15425",
     "en": "The ring of dust and comets around Fomalhaut, seen in infrared by the Herschel space telescope",
     "fr": "L'anneau de poussière et de comètes autour de Fomalhaut, vu en infrarouge par le télescope spatial Herschel",
-    "credit": "ESA/Herschel/PACS/Bram Acke, KU Leuven",
+    "credit": "ESA",
     "file": "fomalhaut-1.jpg"
    }
   ],
@@ -18053,7 +18057,7 @@
     "src": "PIA09376",
     "en": "The first temperature map of a planet around another star, made by Spitzer in 2007",
     "fr": "La première carte des températures d'une planète autour d'une autre étoile, faite par Spitzer en 2007",
-    "credit": "NASA/JPL-Caltech/H. Knutson (Harvard-Smithsonian CfA)",
+    "credit": "NASA/JPL-Caltech/Harvard-Smithsonian CfA",
     "file": "hd-189733-b-2.jpg"
    }
   ],
@@ -18618,14 +18622,14 @@
     "src": "PIA19825",
     "en": "Kepler-452b (right) compared with Earth (left), as an artist imagines it",
     "fr": "Kepler-452b (à droite) comparée à la Terre (à gauche), telle qu'un artiste l'imagine",
-    "credit": "NASA/JPL-Caltech/T. Pyle",
+    "credit": "NASA/Ames/JPL-Caltech",
     "file": "kepler-452b-1.jpg"
    },
    {
     "src": "PIA19826",
     "en": "The Kepler-452 system compared with our Solar System",
     "fr": "Le système Kepler-452 comparé à notre Système solaire",
-    "credit": "NASA/JPL-Caltech/R. Hurt",
+    "credit": "NASA/Ames/JPL-Caltech",
     "file": "kepler-452b-2.jpg"
    }
   ],
@@ -18897,14 +18901,14 @@
     "src": "PIA11391",
     "en": "A computer model of HD 80606 b heating up as it swoops past its star",
     "fr": "Un modèle informatique de HD 80606 b qui chauffe en frôlant son étoile",
-    "credit": "NASA/JPL-Caltech/J. Langton (UC Santa Cruz)",
+    "credit": "NASA/JPL-Caltech/UCSC",
     "file": "hd-80606-b-1.jpg"
    },
    {
     "src": "PIA20067",
     "en": "Its very stretched orbit, and the heat Spitzer measured",
     "fr": "Son orbite très allongée, et la chaleur mesurée par Spitzer",
-    "credit": "NASA/JPL-Caltech/J. de Wit (MIT)",
+    "credit": "NASA/JPL-Caltech/MIT",
     "file": "hd-80606-b-2.jpg"
    }
   ],
@@ -20511,7 +20515,7 @@
     "src": "PIA16114",
     "en": "A quasar: gas swirling into a giant black hole shines brighter than a whole galaxy (artist's concept)",
     "fr": "Un quasar : le gaz qui tourbillonne vers un trou noir géant brille plus qu'une galaxie entière (vue d'artiste)",
-    "credit": "NASA/JPL-Caltech",
+    "credit": "NASA/ESA",
     "file": "ton-618-1.jpg"
    }
   ],
@@ -20833,6 +20837,4665 @@
    "CygX1",
    "GaiaBH1",
    "Swift"
+  ]
+ },
+ "Pleiades": {
+  "slug": "pleiades",
+  "go": "Pleiades",
+  "lane": "neb",
+  "name": [
+   "Pleiades",
+   "Pléiades"
+  ],
+  "kind": [
+   "Star cluster",
+   "Amas d'étoiles"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "pleiades-1.jpg"
+  },
+  "intro": [
+   "A young cluster of hot blue stars wrapped in dust that reflects their light.",
+   "Un jeune amas d'étoiles bleues très chaudes, enveloppé de poussières qui reflètent leur lumière."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Taurus",
+    "Le Taureau"
+   ],
+   [
+    "⭐",
+    "Stars",
+    "Étoiles",
+    "About 1,000; 6 or 7 easy to see",
+    "Environ 1 000 ; 6 ou 7 faciles à voir"
+   ],
+   [
+    "⏳",
+    "Age",
+    "Âge",
+    "About 100 million years",
+    "Environ 100 millions d'années"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autres noms",
+    "Seven Sisters, Subaru, M45",
+    "Les Sept Sœurs, Subaru, M45"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "444 light-years",
+    "444 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In Japan they are called Subaru, and the car maker's logo shows them.",
+    "Au Japon, on les appelle Subaru, et le logo de la marque automobile les représente."
+   ],
+   [
+    "The blue haze around them is a cloud of dust they happen to be passing through.",
+    "Le voile bleu qui les entoure est un nuage de poussière qu'elles traversent par hasard."
+   ],
+   [
+    "People all over the world have stories about them: in Greek myths they are seven sisters.",
+    "Partout dans le monde on raconte des histoires sur elles : dans la mythologie grecque, ce sont sept sœurs."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA09262",
+    "en": "The Pleiades and the dust around them in infrared, seen by Spitzer",
+    "fr": "Les Pléiades et la poussière qui les entoure en infrarouge, vues par Spitzer",
+    "credit": "NASA/JPL-Caltech",
+    "file": "pleiades-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1600 BC|1600 av. J.-C.",
+    "The Nebra sky disc, found in Germany, may show them.",
+    "Le disque céleste de Nebra, trouvé en Allemagne, les montrerait."
+   ],
+   [
+    "1610",
+    "Galileo counts 36 stars through his telescope.",
+    "Galilée compte 36 étoiles avec sa lunette."
+   ],
+   [
+    "1769",
+    "Charles Messier adds them to his list as M45.",
+    "Charles Messier les ajoute à sa liste sous le nom M45."
+   ]
+  ],
+  "quiz": [
+   [
+    "What are the Pleiades also called?",
+    "Comment appelle-t-on aussi les Pléiades ?",
+    [
+     "The Seven Sisters",
+     "The Big Dipper",
+     "The Milky Way"
+    ],
+    [
+     "Les Sept Sœurs",
+     "La Grande Ourse",
+     "La Voie lactée"
+    ]
+   ],
+   [
+    "Which car brand is named after them?",
+    "Quelle marque de voitures porte leur nom ?",
+    [
+     "Subaru",
+     "Ferrari",
+     "Renault"
+    ],
+    [
+     "Subaru",
+     "Ferrari",
+     "Renault"
+    ]
+   ],
+   [
+    "Which constellation are they in?",
+    "Dans quelle constellation sont-elles ?",
+    [
+     "Taurus",
+     "Orion",
+     "Leo"
+    ],
+    [
+     "Le Taureau",
+     "Orion",
+     "Le Lion"
+    ]
+   ]
+  ],
+  "next": [
+   "Aldebaran",
+   "Z_Tau",
+   "Orion"
+  ]
+ },
+ "Orion": {
+  "slug": "orion-nebula",
+  "go": "Orion",
+  "lane": "neb",
+  "name": [
+   "Orion Nebula",
+   "Nébuleuse d'Orion"
+  ],
+  "kind": [
+   "Star-forming nebula",
+   "Nébuleuse de formation d'étoiles"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "orion-nebula-1.jpg"
+  },
+  "intro": [
+   "A huge cloud of gas and dust where new stars are being born, in Orion's sword.",
+   "Un immense nuage de gaz et de poussière où naissent de nouvelles étoiles, dans l'épée d'Orion."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 1,350 light-years",
+    "environ 1 350 années-lumière"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "about 24 light-years across",
+    "environ 24 années-lumière"
+   ],
+   [
+    "✨",
+    "See it",
+    "Pour la voir",
+    "with the naked eye, as a fuzzy \"star\" below the belt",
+    "à l'œil nu, comme une « étoile » floue sous la ceinture"
+   ],
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Orion",
+    "Orion"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 24 light-years across",
+    "Environ 24 années-lumière de large"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M42",
+    "M42"
+   ]
+  ],
+  "facts": [
+   [
+    "The nearest big stellar nursery, visible to the naked eye as the fuzzy \"star\" in Orion's sword.",
+    "La plus proche des grandes pouponnières d'étoiles, visible à l'œil nu comme une « étoile » floue dans l'épée d'Orion."
+   ],
+   [
+    "At its heart, four bright young stars, the Trapezium, light the whole cloud.",
+    "En son cœur, quatre jeunes étoiles brillantes, le Trapèze, éclairent tout le nuage."
+   ],
+   [
+    "Hubble found dozens of baby solar systems there: discs of dust that may form planets.",
+    "Hubble y a trouvé des dizaines de systèmes solaires en formation : des disques de poussière qui pourraient former des planètes."
+   ],
+   [
+    "At its centre, four bright young stars called the Trapezium light up the whole cloud.",
+    "En son centre, quatre jeunes étoiles brillantes appelées le Trapèze éclairent tout le nuage."
+   ],
+   [
+    "Hubble found more than 150 baby solar systems there: young stars wrapped in discs of dust.",
+    "Hubble y a trouvé plus de 150 bébés systèmes solaires : de jeunes étoiles entourées de disques de poussière."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic0601a",
+    "en": "Hubble's sharpest view of the Orion Nebula",
+    "fr": "La vue la plus nette de la nébuleuse d'Orion par Hubble",
+    "credit": "NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team",
+    "file": "orion-nebula-1.jpg"
+   },
+   {
+    "src": "PIA01322",
+    "en": "The heart of the Orion Nebula",
+    "fr": "Le cœur de la nébuleuse d'Orion",
+    "credit": "NASA/JPL-Caltech/STScI",
+    "file": "orion-nebula-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Nicolas-Claude Fabri de Peiresc sees it through a telescope.",
+    "Nicolas-Claude Fabri de Peiresc l'observe avec une lunette."
+   ],
+   [
+    "1880",
+    "Henry Draper takes the first photograph of a nebula: this one.",
+    "Henry Draper prend la première photo d'une nébuleuse : celle-ci."
+   ],
+   [
+    "1993",
+    "Hubble discovers discs where planets may be forming.",
+    "Hubble découvre des disques où des planètes seraient en train de se former."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where is the Orion Nebula?",
+    "Où est la nébuleuse d'Orion ?",
+    [
+     "In Orion's sword",
+     "In Orion's belt",
+     "On the Moon"
+    ],
+    [
+     "Dans l'épée d'Orion",
+     "Dans la ceinture d'Orion",
+     "Sur la Lune"
+    ]
+   ],
+   [
+    "What is being born there?",
+    "Qu'est-ce qui y naît ?",
+    [
+     "Stars",
+     "Comets only",
+     "Galaxies"
+    ],
+    [
+     "Des étoiles",
+     "Seulement des comètes",
+     "Des galaxies"
+    ]
+   ],
+   [
+    "Can you see it without a telescope?",
+    "Peut-on la voir sans télescope ?",
+    [
+     "Yes, as a fuzzy star",
+     "No, never",
+     "Only in daytime"
+    ],
+    [
+     "Oui, comme une étoile floue",
+     "Non, jamais",
+     "Seulement en plein jour"
+    ]
+   ]
+  ],
+  "next": [
+   "Horsehead",
+   "Betelgeuse",
+   "Rigel",
+   "Eagle"
+  ]
+ },
+ "Eagle": {
+  "slug": "eagle-nebula",
+  "go": "Eagle",
+  "lane": "neb",
+  "name": [
+   "Eagle Nebula",
+   "Nébuleuse de l'Aigle"
+  ],
+  "kind": [
+   "Star-forming nebula",
+   "Nébuleuse de formation d'étoiles"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "eagle-nebula-1.jpg"
+  },
+  "intro": [
+   "Home of the famous \"Pillars of Creation\", towering columns of gas where new stars are forming.",
+   "Elle abrite les célèbres « Piliers de la Création », d'immenses colonnes de gaz où naissent de nouvelles étoiles."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Serpens",
+    "Le Serpent"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "The pillars are about 4 to 5 light-years tall",
+    "Les piliers mesurent environ 4 à 5 années-lumière"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M16",
+    "M16"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 7,000 light-years",
+    "environ 7 000 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "The pillars are slowly being eaten away by light from hot young stars nearby.",
+    "Les piliers sont lentement grignotés par la lumière de jeunes étoiles chaudes voisines."
+   ],
+   [
+    "Each pillar is so tall that our whole Solar System would be a tiny speck next to it.",
+    "Chaque pilier est si haut que tout notre Système solaire serait un petit point à côté."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "weic2216a",
+    "en": "The Pillars of Creation seen by the James Webb Space Telescope, 2022",
+    "fr": "Les Piliers de la création vus par le télescope spatial James Webb, 2022",
+    "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
+    "file": "eagle-nebula-1.jpg"
+   },
+   {
+    "src": "GSFC_20171208_Archive_e000842",
+    "en": "The Pillars of Creation seen by Hubble",
+    "fr": "Les Piliers de la création vus par Hubble",
+    "credit": "NASA, ESA/Hubble and the Hubble Heritage Team",
+    "file": "hubble-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1745",
+    "Jean-Philippe Loys de Chéseaux discovers its star cluster.",
+    "Jean-Philippe Loys de Chéseaux découvre son amas d'étoiles."
+   ],
+   [
+    "1764",
+    "Charles Messier adds it to his list as M16.",
+    "Charles Messier l'ajoute à sa liste sous le nom M16."
+   ],
+   [
+    "1995",
+    "Hubble photographs the Pillars of Creation.",
+    "Hubble photographie les Piliers de la création."
+   ],
+   [
+    "2022",
+    "Webb takes a new picture in infrared.",
+    "Webb prend une nouvelle image en infrarouge."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is the famous part of the Eagle Nebula called?",
+    "Comment s'appelle la partie célèbre de la nébuleuse de l'Aigle ?",
+    [
+     "The Pillars of Creation",
+     "The Golden Gate",
+     "The Big Eye"
+    ],
+    [
+     "Les Piliers de la création",
+     "La Porte d'or",
+     "Le Grand Œil"
+    ]
+   ],
+   [
+    "What is being born inside the pillars?",
+    "Qu'est-ce qui naît dans les piliers ?",
+    [
+     "New stars",
+     "Fish",
+     "Black holes only"
+    ],
+    [
+     "De nouvelles étoiles",
+     "Des poissons",
+     "Seulement des trous noirs"
+    ]
+   ],
+   [
+    "Which two telescopes made it famous?",
+    "Quels télescopes l'ont rendue célèbre ?",
+    [
+     "Hubble and Webb",
+     "Kepler and TESS",
+     "Voyager and Juno"
+    ],
+    [
+     "Hubble et Webb",
+     "Kepler et TESS",
+     "Voyager et Juno"
+    ]
+   ]
+  ],
+  "next": [
+   "Hubble",
+   "JWST",
+   "Carina",
+   "Orion"
+  ]
+ },
+ "Carina": {
+  "slug": "carina-nebula",
+  "go": "Carina",
+  "lane": "neb",
+  "name": [
+   "Carina Nebula",
+   "Nébuleuse de la Carène"
+  ],
+  "kind": [
+   "Star-forming nebula",
+   "Nébuleuse de formation d'étoiles"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "carina-nebula-1.jpg"
+  },
+  "intro": [
+   "One of the largest nebulae in our galaxy, home to the giant unstable star Eta Carinae.",
+   "L'une des plus grandes nébuleuses de notre galaxie, qui abrite l'étoile géante et instable Êta Carinae."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Carina, the Keel",
+    "La Carène"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "Hundreds of light-years across",
+    "Des centaines d'années-lumière de large"
+   ],
+   [
+    "⭐",
+    "Famous star",
+    "Étoile célèbre",
+    "Eta Carinae",
+    "Êta de la Carène"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 8,500 light-years",
+    "environ 8 500 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is about four times bigger than the Orion Nebula, but too far south to see from Europe.",
+    "Elle est environ quatre fois plus grande que la nébuleuse d'Orion, mais trop au sud pour être vue d'Europe."
+   ],
+   [
+    "Eta Carinae is a giant unstable star that could explode as a supernova.",
+    "Êta de la Carène est une étoile géante instable qui pourrait exploser en supernova."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e002076",
+    "en": "A landscape of gas and dust in the Carina Nebula, seen by Hubble",
+    "fr": "Un paysage de gaz et de poussière dans la nébuleuse de la Carène, vu par Hubble",
+    "credit": "NASA, ESA, N. Smith (University of California, Berkeley) and The Hubble Heritage Team (STScI/AURA)",
+    "file": "carina-nebula-1.jpg"
+   },
+   {
+    "src": "heic1007a",
+    "en": "\"Mystic Mountain\", a pillar three light-years tall in the Carina Nebula",
+    "fr": "La « Montagne mystique », un pilier de trois années-lumière dans la nébuleuse de la Carène",
+    "credit": "NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI)",
+    "file": "carina-nebula-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1752",
+    "Nicolas-Louis de Lacaille discovers it from South Africa.",
+    "Nicolas-Louis de Lacaille la découvre depuis l'Afrique du Sud."
+   ],
+   [
+    "1843",
+    "Eta Carinae's \"Great Eruption\" makes it the second-brightest star in the sky for a while.",
+    "La « grande éruption » d'Êta de la Carène en fait un temps la deuxième étoile la plus brillante du ciel."
+   ],
+   [
+    "2022",
+    "Webb's \"Cosmic Cliffs\", one of its first pictures, show the edge of a bubble in the Carina complex.",
+    "Les « falaises cosmiques » de Webb, l'une de ses premières images, montrent le bord d'une bulle dans le complexe de la Carène."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which famous unstable star lives in the Carina Nebula?",
+    "Quelle célèbre étoile instable vit dans la nébuleuse de la Carène ?",
+    [
+     "Eta Carinae",
+     "Sirius",
+     "The Sun"
+    ],
+    [
+     "Êta de la Carène",
+     "Sirius",
+     "Le Soleil"
+    ]
+   ],
+   [
+    "Can you see it from Europe?",
+    "Peut-on la voir depuis l'Europe ?",
+    [
+     "No, it is too far south",
+     "Yes, every night",
+     "Only at noon"
+    ],
+    [
+     "Non, elle est trop au sud",
+     "Oui, chaque nuit",
+     "Seulement à midi"
+    ]
+   ],
+   [
+    "Compared with the Orion Nebula it is…",
+    "Comparée à la nébuleuse d'Orion, elle est…",
+    [
+     "Much bigger",
+     "Much smaller",
+     "The same"
+    ],
+    [
+     "Bien plus grande",
+     "Bien plus petite",
+     "Pareille"
+    ]
+   ]
+  ],
+  "next": [
+   "JWST",
+   "Eagle",
+   "Canopus",
+   "Lagoon"
+  ]
+ },
+ "Lagoon": {
+  "slug": "lagoon-nebula",
+  "go": "Lagoon",
+  "lane": "neb",
+  "name": [
+   "Lagoon Nebula",
+   "Nébuleuse de la Lagune"
+  ],
+  "kind": [
+   "Star-forming nebula",
+   "Nébuleuse de formation d'étoiles"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "lagoon-nebula-1.jpg"
+  },
+  "intro": [
+   "A huge glowing cloud where thousands of new stars are forming. You can see it with binoculars from a dark site.",
+   "Un immense nuage lumineux où se forment des milliers de nouvelles étoiles. Visible aux jumelles depuis un site sombre."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Sagittarius",
+    "Le Sagittaire"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 110 light-years across",
+    "Environ 110 années-lumière de large"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M8",
+    "M8"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 4,100 light-years",
+    "environ 4 100 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It looks about three times as wide as the full Moon in our sky.",
+    "Elle paraît environ trois fois plus large que la pleine Lune dans notre ciel."
+   ],
+   [
+    "Its name comes from a dark band of dust that looks like a lagoon of water.",
+    "Son nom vient d'une bande sombre de poussière qui ressemble à un lagon."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e001955",
+    "en": "The heart of the Lagoon Nebula, seen by Hubble",
+    "fr": "Le cœur de la nébuleuse de la Lagune, vu par Hubble",
+    "credit": "NASA, ESA and STScI",
+    "file": "lagoon-nebula-1.jpg"
+   },
+   {
+    "src": "PIA13453",
+    "en": "The Lagoon Nebula in infrared, seen by WISE",
+    "fr": "La nébuleuse de la Lagune en infrarouge, vue par WISE",
+    "credit": "NASA/JPL-Caltech/UCLA",
+    "file": "lagoon-nebula-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1654",
+    "Giovanni Battista Hodierna lists it, one of the first nebulae ever recorded.",
+    "Giovanni Battista Hodierna la note, l'une des premières nébuleuses jamais répertoriées."
+   ],
+   [
+    "1764",
+    "Messier adds it as M8.",
+    "Messier l'ajoute sous le nom M8."
+   ],
+   [
+    "2018",
+    "Hubble photographs it for its 28th birthday.",
+    "Hubble la photographie pour son 28e anniversaire."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where is the Lagoon Nebula?",
+    "Où est la nébuleuse de la Lagune ?",
+    [
+     "In Sagittarius",
+     "In Leo",
+     "In Pisces"
+    ],
+    [
+     "Dans le Sagittaire",
+     "Dans le Lion",
+     "Dans les Poissons"
+    ]
+   ],
+   [
+    "What gives it its name?",
+    "Qu'est-ce qui lui donne son nom ?",
+    [
+     "A dark band like a lagoon",
+     "A lake on Earth",
+     "Its blue water"
+    ],
+    [
+     "Une bande sombre comme un lagon",
+     "Un lac sur Terre",
+     "Son eau bleue"
+    ]
+   ],
+   [
+    "What can you use to see it from a dark place?",
+    "Avec quoi peut-on la voir depuis un endroit sombre ?",
+    [
+     "Binoculars",
+     "A microscope",
+     "Sunglasses"
+    ],
+    [
+     "Des jumelles",
+     "Un microscope",
+     "Des lunettes de soleil"
+    ]
+   ]
+  ],
+  "next": [
+   "Z_Sgr",
+   "Eagle",
+   "Orion"
+  ]
+ },
+ "Horsehead": {
+  "slug": "horsehead-nebula",
+  "go": "Horsehead",
+  "lane": "neb",
+  "name": [
+   "Horsehead Nebula",
+   "Tête de Cheval"
+  ],
+  "kind": [
+   "Dark nebula",
+   "Nébuleuse obscure"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "horsehead-nebula-1.jpg"
+  },
+  "intro": [
+   "A cold, dark cloud of dust shaped like a horse's head, standing out against glowing red gas behind it.",
+   "Un nuage de poussière froid et sombre en forme de tête de cheval, qui se découpe sur du gaz rouge lumineux."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Orion, near the belt star Alnitak",
+    "Orion, près de l'étoile Alnitak de la ceinture"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 3.5 light-years tall",
+    "Environ 3,5 années-lumière de haut"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "Barnard 33",
+    "Barnard 33"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 1,375 light-years",
+    "environ 1 375 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is a dark cloud of dust and gas in front of glowing red hydrogen, so we see its shape like a shadow puppet.",
+    "C'est un nuage sombre de poussière et de gaz devant de l'hydrogène rouge lumineux : on voit sa forme comme une ombre chinoise."
+   ],
+   [
+    "New stars are forming inside it.",
+    "De nouvelles étoiles se forment à l'intérieur."
+   ],
+   [
+    "In a few million years it will have worn away.",
+    "Dans quelques millions d'années, elle se sera effacée."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e001518",
+    "en": "The Horsehead Nebula in infrared, seen by Hubble, 2013",
+    "fr": "La nébuleuse de la Tête de Cheval en infrarouge, vue par Hubble, 2013",
+    "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)",
+    "file": "horsehead-nebula-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1888",
+    "Williamina Fleming spots it on a photographic plate at Harvard.",
+    "Williamina Fleming la repère sur une plaque photographique à Harvard."
+   ],
+   [
+    "2013",
+    "Hubble photographs it in infrared for its 23rd birthday.",
+    "Hubble la photographie en infrarouge pour son 23e anniversaire."
+   ],
+   [
+    "2024",
+    "The James Webb telescope takes a sharp close-up of its mane.",
+    "Le télescope James Webb fait un gros plan net de sa crinière."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does the Horsehead Nebula look like?",
+    "À quoi ressemble la nébuleuse de la Tête de Cheval ?",
+    [
+     "A horse's head",
+     "A cat",
+     "A rocket"
+    ],
+    [
+     "Une tête de cheval",
+     "Un chat",
+     "Une fusée"
+    ]
+   ],
+   [
+    "Who first spotted it?",
+    "Qui l'a repérée en premier ?",
+    [
+     "Williamina Fleming",
+     "Galileo",
+     "Neil Armstrong"
+    ],
+    [
+     "Williamina Fleming",
+     "Galilée",
+     "Neil Armstrong"
+    ]
+   ],
+   [
+    "Why is it dark?",
+    "Pourquoi est-elle sombre ?",
+    [
+     "It is thick dust blocking light behind it",
+     "It is a hole",
+     "It is a black hole"
+    ],
+    [
+     "C'est de la poussière épaisse qui cache la lumière derrière",
+     "C'est un trou",
+     "C'est un trou noir"
+    ]
+   ]
+  ],
+  "next": [
+   "Orion",
+   "Betelgeuse",
+   "JWST"
+  ]
+ },
+ "Crab": {
+  "slug": "crab-nebula",
+  "go": "Crab",
+  "lane": "neb",
+  "name": [
+   "Crab Nebula",
+   "Nébuleuse du Crabe"
+  ],
+  "kind": [
+   "Supernova remnant",
+   "Rémanent de supernova"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "crab-nebula-1.jpg"
+  },
+  "intro": [
+   "Wreckage of a star that exploded in 1054, seen by astronomers in China. A pulsar spins 30 times a second at its heart.",
+   "Les débris d'une étoile qui a explosé en 1054, observée par des astronomes chinois. Un pulsar tourne 30 fois par seconde en son cœur."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Taurus",
+    "Le Taureau"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 11 light-years across",
+    "Environ 11 années-lumière de large"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M1",
+    "M1"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 6,500 light-years",
+    "environ 6 500 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 1054 the exploding star was bright enough to see in daylight for 23 days.",
+    "En 1054, l'étoile qui explosait était assez brillante pour être vue en plein jour pendant 23 jours."
+   ],
+   [
+    "It is still expanding at about 1,500 km per second.",
+    "Elle s'étend encore à environ 1 500 km par seconde."
+   ],
+   [
+    "It was the first object in Charles Messier's famous list, which he made so he would not confuse fuzzy things with comets.",
+    "C'était le premier objet de la célèbre liste de Charles Messier, qu'il a faite pour ne pas confondre les objets flous avec des comètes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA03606",
+    "en": "The Crab Nebula, Hubble's most detailed picture of it",
+    "fr": "La nébuleuse du Crabe, l'image la plus détaillée de Hubble",
+    "credit": "NASA/ESA/JPL/Arizona State Univ.",
+    "file": "crab-nebula-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1054",
+    "Astronomers in China record a \"guest star\".",
+    "Des astronomes chinois notent une « étoile invitée »."
+   ],
+   [
+    "1758",
+    "Charles Messier sees it while hunting for a comet and makes it M1.",
+    "Charles Messier la voit en cherchant une comète et la note M1."
+   ],
+   [
+    "1844",
+    "Lord Rosse draws it and calls it the Crab.",
+    "Lord Rosse la dessine et l'appelle le Crabe."
+   ],
+   [
+    "1968",
+    "Its spinning pulsar is discovered.",
+    "Son pulsar tournant est découvert."
+   ]
+  ],
+  "quiz": [
+   [
+    "When did the Crab Nebula's star explode, as seen from Earth?",
+    "Quand l'étoile de la nébuleuse du Crabe a-t-elle explosé, vue depuis la Terre ?",
+    [
+     "In 1054",
+     "In 1969",
+     "Last year"
+    ],
+    [
+     "En 1054",
+     "En 1969",
+     "L'an dernier"
+    ]
+   ],
+   [
+    "What spins at its heart?",
+    "Qu'est-ce qui tourne en son cœur ?",
+    [
+     "A pulsar",
+     "A planet",
+     "A comet"
+    ],
+    [
+     "Un pulsar",
+     "Une planète",
+     "Une comète"
+    ]
+   ],
+   [
+    "What number is it in Messier's list?",
+    "Quel numéro a-t-elle dans la liste de Messier ?",
+    [
+     "1",
+     "100",
+     "42"
+    ],
+    [
+     "1",
+     "100",
+     "42"
+    ]
+   ]
+  ],
+  "next": [
+   "Lich",
+   "Chandra",
+   "Z_Tau"
+  ]
+ },
+ "Ring": {
+  "slug": "ring-nebula",
+  "go": "Ring",
+  "lane": "neb",
+  "name": [
+   "Ring Nebula",
+   "Nébuleuse de l'Anneau"
+  ],
+  "kind": [
+   "Planetary nebula",
+   "Nébuleuse planétaire"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "ring-nebula-1.jpg"
+  },
+  "intro": [
+   "A glowing smoke ring of gas thrown off by a dying star.",
+   "Un anneau de fumée lumineux, fait du gaz rejeté par une étoile mourante."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Lyra, near Vega",
+    "La Lyre, près de Véga"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1 light-year across",
+    "Environ 1 année-lumière de large"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M57",
+    "M57"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 2,300 light-years",
+    "environ 2 300 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is called a \"planetary nebula\" because, in old telescopes, such clouds looked round like planets. They have nothing to do with planets.",
+    "On dit « nébuleuse planétaire » car, dans les vieux télescopes, ces nuages paraissaient ronds comme des planètes. Ils n'ont rien à voir avec les planètes."
+   ],
+   [
+    "The tiny white dot in the middle is what is left of the star: a white dwarf.",
+    "Le petit point blanc au milieu est ce qui reste de l'étoile : une naine blanche."
+   ],
+   [
+    "Our Sun will make a cloud like this in about 5 billion years.",
+    "Notre Soleil fera un nuage comme celui-ci dans environ 5 milliards d'années."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic1310a",
+    "en": "The Ring Nebula, seen by Hubble",
+    "fr": "La nébuleuse de l'Anneau, vue par Hubble",
+    "credit": "NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration",
+    "file": "ring-nebula-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1779",
+    "Antoine Darquier de Pellepoix discovers it.",
+    "Antoine Darquier de Pellepoix la découvre."
+   ],
+   [
+    "2013",
+    "Hubble shows that the ring is really shaped like a doughnut around a rugby ball.",
+    "Hubble montre que l'anneau a en fait la forme d'un beignet autour d'un ballon de rugby."
+   ],
+   [
+    "2023",
+    "The James Webb telescope photographs it in detail.",
+    "Le télescope James Webb la photographie en détail."
+   ]
+  ],
+  "quiz": [
+   [
+    "What made the Ring Nebula?",
+    "Qu'est-ce qui a créé la nébuleuse de l'Anneau ?",
+    [
+     "A dying star puffing off gas",
+     "A planet",
+     "A spaceship"
+    ],
+    [
+     "Une étoile mourante qui expulse du gaz",
+     "Une planète",
+     "Un vaisseau"
+    ]
+   ],
+   [
+    "What is the dot in the middle?",
+    "Qu'est-ce que le point au milieu ?",
+    [
+     "A white dwarf",
+     "A moon",
+     "A black hole"
+    ],
+    [
+     "Une naine blanche",
+     "Une lune",
+     "Un trou noir"
+    ]
+   ],
+   [
+    "Which bright star is it near?",
+    "Près de quelle étoile brillante est-elle ?",
+    [
+     "Vega",
+     "Sirius",
+     "Betelgeuse"
+    ],
+    [
+     "Véga",
+     "Sirius",
+     "Bételgeuse"
+    ]
+   ]
+  ],
+  "next": [
+   "Helix",
+   "CatsEye",
+   "Vega"
+  ]
+ },
+ "Helix": {
+  "slug": "helix-nebula",
+  "go": "Helix",
+  "lane": "neb",
+  "name": [
+   "Helix Nebula",
+   "Nébuleuse de l'Hélice"
+  ],
+  "kind": [
+   "Planetary nebula",
+   "Nébuleuse planétaire"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "helix-nebula-1.jpg"
+  },
+  "intro": [
+   "Gas puffed off by a dying Sun-like star. Nicknamed the \"Eye of God\".",
+   "Le gaz expulsé par une étoile mourante semblable au Soleil. On la surnomme « l'Œil de Dieu »."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Aquarius",
+    "Le Verseau"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 2.5 light-years across",
+    "Environ 2,5 années-lumière de large"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "NGC 7293",
+    "NGC 7293"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 650 light-years",
+    "environ 650 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is one of the closest planetary nebulae to Earth.",
+    "C'est l'une des nébuleuses planétaires les plus proches de la Terre."
+   ],
+   [
+    "Its edge is full of \"comet knots\", blobs of gas each bigger than our Solar System.",
+    "Son bord est plein de « nœuds cométaires », des bulles de gaz chacune plus grande que notre Système solaire."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA15658",
+    "en": "The Helix Nebula",
+    "fr": "La nébuleuse de l'Hélice",
+    "credit": "NASA/JPL-Caltech",
+    "file": "helix-nebula-1.jpg"
+   },
+   {
+    "src": "PIA09178",
+    "en": "The Helix Nebula in infrared, seen by Spitzer",
+    "fr": "La nébuleuse de l'Hélice en infrarouge, vue par Spitzer",
+    "credit": "NASA/JPL-Caltech/Univ.of Ariz.",
+    "file": "helix-nebula-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1824",
+    "Karl Ludwig Harding discovers it, or a little before.",
+    "Karl Ludwig Harding la découvre, ou un peu avant."
+   ],
+   [
+    "2007",
+    "Spitzer finds dust from comets around its central star.",
+    "Spitzer trouve de la poussière de comètes autour de son étoile centrale."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is the Helix Nebula nicknamed?",
+    "Quel est le surnom de la nébuleuse de l'Hélice ?",
+    [
+     "The Eye of God",
+     "The Cat",
+     "The Crab"
+    ],
+    [
+     "L'Œil de Dieu",
+     "Le Chat",
+     "Le Crabe"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "Aquarius",
+     "Leo",
+     "Gemini"
+    ],
+    [
+     "Le Verseau",
+     "Le Lion",
+     "Les Gémeaux"
+    ]
+   ],
+   [
+    "Each \"comet knot\" is bigger than…",
+    "Chaque « nœud cométaire » est plus grand que…",
+    [
+     "Our Solar System",
+     "A house",
+     "The Moon"
+    ],
+    [
+     "Notre Système solaire",
+     "Une maison",
+     "La Lune"
+    ]
+   ]
+  ],
+  "next": [
+   "Ring",
+   "CatsEye",
+   "Z_Aqr"
+  ]
+ },
+ "CatsEye": {
+  "slug": "cats-eye-nebula",
+  "go": "CatsEye",
+  "lane": "neb",
+  "name": [
+   "Cat's Eye Nebula",
+   "Œil de chat"
+  ],
+  "kind": [
+   "Planetary nebula",
+   "Nébuleuse planétaire"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "cats-eye-nebula-1.jpg"
+  },
+  "intro": [
+   "A dying star has puffed off at least 11 shells of gas, about one every 1,500 years, like the rings of an onion.",
+   "Une étoile mourante a expulsé au moins 11 coquilles de gaz, environ une tous les 1 500 ans, comme les couches d'un oignon."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Draco, the Dragon",
+    "Le Dragon"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "NGC 6543",
+    "NGC 6543"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 3,300 light-years",
+    "environ 3 300 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 1864 William Huggins split its light into colours and proved that nebulae like this are glowing gas, not crowds of stars.",
+    "En 1864, William Huggins a décomposé sa lumière en couleurs et a prouvé que ces nébuleuses sont du gaz lumineux, pas des foules d'étoiles."
+   ],
+   [
+    "It is one of the most complicated planetary nebulae known, with knots, jets and shells.",
+    "C'est l'une des nébuleuses planétaires les plus compliquées connues, avec des nœuds, des jets et des coquilles."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic0414a",
+    "en": "The Cat's Eye Nebula, seen by Hubble",
+    "fr": "La nébuleuse de l'Œil de chat, vue par Hubble",
+    "credit": "NASA, ESA, HEIC and the Hubble Heritage Team (STScI/AURA)",
+    "file": "cats-eye-nebula-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1786",
+    "William Herschel discovers it.",
+    "William Herschel la découvre."
+   ],
+   [
+    "1864",
+    "William Huggins studies its light: it is gas.",
+    "William Huggins étudie sa lumière : c'est du gaz."
+   ],
+   [
+    "2004",
+    "Hubble reveals its onion-like rings.",
+    "Hubble révèle ses anneaux en pelure d'oignon."
+   ]
+  ],
+  "quiz": [
+   [
+    "What do the Cat's Eye's rings look like?",
+    "À quoi ressemblent les anneaux de l'Œil de chat ?",
+    [
+     "The layers of an onion",
+     "Squares",
+     "Stripes on a zebra"
+    ],
+    [
+     "Les couches d'un oignon",
+     "Des carrés",
+     "Les rayures d'un zèbre"
+    ]
+   ],
+   [
+    "What did William Huggins discover with it?",
+    "Qu'a découvert William Huggins grâce à elle ?",
+    [
+     "Nebulae like this are gas",
+     "Cats live in space",
+     "Stars are square"
+    ],
+    [
+     "Ces nébuleuses sont du gaz",
+     "Des chats vivent dans l'espace",
+     "Les étoiles sont carrées"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "The Dragon",
+     "The Ram",
+     "The Fish"
+    ],
+    [
+     "Le Dragon",
+     "Le Bélier",
+     "Le Poisson"
+    ]
+   ]
+  ],
+  "next": [
+   "Ring",
+   "Helix",
+   "GreenDwarf"
+  ]
+ },
+ "MilkyWay": {
+  "slug": "milky-way",
+  "go": "MilkyWay",
+  "lane": "gal",
+  "name": [
+   "Milky Way",
+   "Voie lactée"
+  ],
+  "kind": [
+   "Our galaxy",
+   "Notre galaxie"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "milky-way-1.jpg"
+  },
+  "intro": [
+   "Our Sun is one of 100–400 billion stars, about 26,700 light-years from the centre, in a small spur between two big spiral arms. It takes about 230 million years to go once around the galaxy: the last time we were here, the first dinosaurs were appearing.",
+   "Notre Soleil est l'une des 100 à 400 milliards d'étoiles, à environ 26 700 années-lumière du centre, dans un petit éperon entre deux grands bras spiraux. Il met environ 230 millions d'années à faire le tour de la galaxie : la dernière fois que nous étions ici, les premiers dinosaures apparaissaient."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Stars",
+    "Étoiles",
+    "100 to 400 billion",
+    "100 à 400 milliards"
+   ],
+   [
+    "🔄",
+    "One trip around",
+    "Un tour complet",
+    "About 230 million years for the Sun",
+    "Environ 230 millions d'années pour le Soleil"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 100,000 light-years across",
+    "environ 100 000 années-lumière de diamètre"
+   ]
+  ],
+  "facts": [
+   [
+    "When you see the Milky Way on a dark night, you are looking along the flat disc of our own galaxy from inside.",
+    "Quand on voit la Voie lactée par une nuit noire, on regarde le long du disque plat de notre propre galaxie, depuis l'intérieur."
+   ],
+   [
+    "At its centre is the black hole Sagittarius A*.",
+    "En son centre se trouve le trou noir Sagittarius A*."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA10748",
+    "en": "What our galaxy might look like from outside, with its bar and spiral arms (artist's concept)",
+    "fr": "À quoi ressemblerait notre galaxie vue de l'extérieur, avec sa barre et ses bras spiraux (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "milky-way-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Galileo sees that the Milky Way is made of countless stars.",
+    "Galilée voit que la Voie lactée est faite d'innombrables étoiles."
+   ],
+   [
+    "1785",
+    "William and Caroline Herschel try to map its shape by counting stars.",
+    "William et Caroline Herschel essaient de cartographier sa forme en comptant les étoiles."
+   ],
+   [
+    "1920",
+    "The \"Great Debate\": is the Milky Way the whole universe? It is not.",
+    "Le « Grand Débat » : la Voie lactée est-elle tout l'Univers ? Non."
+   ],
+   [
+    "2022",
+    "The first picture of its central black hole is released.",
+    "La première image de son trou noir central est publiée."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is the Milky Way?",
+    "Qu'est-ce que la Voie lactée ?",
+    [
+     "Our galaxy",
+     "A chocolate bar only",
+     "A comet"
+    ],
+    [
+     "Notre galaxie",
+     "Seulement une barre chocolatée",
+     "Une comète"
+    ]
+   ],
+   [
+    "What is at its centre?",
+    "Qu'y a-t-il en son centre ?",
+    [
+     "A giant black hole",
+     "The Sun",
+     "Earth"
+    ],
+    [
+     "Un trou noir géant",
+     "Le Soleil",
+     "La Terre"
+    ]
+   ],
+   [
+    "How long does the Sun take to go once around it?",
+    "Combien de temps le Soleil met-il à en faire le tour ?",
+    [
+     "About 230 million years",
+     "One year",
+     "A day"
+    ],
+    [
+     "Environ 230 millions d'années",
+     "Un an",
+     "Un jour"
+    ]
+   ]
+  ],
+  "next": [
+   "SgrA",
+   "Andromeda",
+   "LMC",
+   "Sun"
+  ]
+ },
+ "Andromeda": {
+  "slug": "andromeda",
+  "go": "Andromeda",
+  "lane": "gal",
+  "name": [
+   "Andromeda",
+   "Andromède"
+  ],
+  "kind": [
+   "Galaxy · spiral",
+   "Galaxie · spirale"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "andromeda-1.jpg"
+  },
+  "intro": [
+   "Our nearest big neighbour galaxy, and the most distant thing you can see with your own eyes.",
+   "Notre grande galaxie voisine la plus proche, et l'objet le plus lointain visible à l'œil nu."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 2.5 million light-years",
+    "environ 2,5 millions d'années-lumière"
+   ],
+   [
+    "⭐",
+    "Stars",
+    "Étoiles",
+    "about a trillion",
+    "environ mille milliards"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "about 220,000 light-years across",
+    "environ 220 000 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "The nearest large galaxy, with around a trillion stars. It is heading toward the Milky Way.",
+    "La grande galaxie la plus proche, avec environ mille milliards d'étoiles. Elle se dirige vers la Voie lactée."
+   ],
+   [
+    "In 1923 Edwin Hubble showed it is a separate galaxy, far outside the Milky Way.",
+    "En 1923, Edwin Hubble a montré que c'est une galaxie à part, loin de la Voie lactée."
+   ],
+   [
+    "It is heading our way at about 110 km/s; a 2025 study gives about a 50% chance of a merger within 10 billion years.",
+    "Elle fonce vers nous à environ 110 km/s ; une étude de 2025 donne environ une chance sur deux de fusion d'ici 10 milliards d'années."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA04921",
+    "en": "The Andromeda Galaxy",
+    "fr": "La galaxie d'Andromède",
+    "credit": "NASA/JPL/California Institute of Technology",
+    "file": "andromeda-1.jpg"
+   },
+   {
+    "src": "GSFC_20171208_Archive_e000833",
+    "en": "Part of Hubble's giant photo of Andromeda, showing millions of its stars",
+    "fr": "Une partie de l'immense photo d'Andromède par Hubble, avec des millions de ses étoiles",
+    "credit": "NASA, ESA, J. Dalcanton, B.F. Williams, L.C. Johnson (University of Washington), the PHAT team and R. Gendler",
+    "file": "andromeda-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "964",
+    "The Persian astronomer al-Sufi describes it as a \"little cloud\".",
+    "L'astronome persan al-Soufi la décrit comme un « petit nuage »."
+   ],
+   [
+    "1923",
+    "Edwin Hubble finds a special star in it and shows it is a separate galaxy, far beyond the Milky Way.",
+    "Edwin Hubble y trouve une étoile particulière et montre que c'est une galaxie à part, bien au-delà de la Voie lactée."
+   ],
+   [
+    "2015",
+    "Hubble releases its biggest picture ever: part of Andromeda.",
+    "Hubble publie sa plus grande image : une partie d'Andromède."
+   ]
+  ],
+  "quiz": [
+   [
+    "What will Andromeda and the Milky Way probably do one day?",
+    "Que feront sans doute un jour Andromède et la Voie lactée ?",
+    [
+     "Merge together",
+     "Explode",
+     "Turn into a star"
+    ],
+    [
+     "Fusionner",
+     "Exploser",
+     "Devenir une étoile"
+    ]
+   ],
+   [
+    "Who proved it is a separate galaxy?",
+    "Qui a prouvé que c'est une galaxie à part ?",
+    [
+     "Edwin Hubble",
+     "Galileo",
+     "Isaac Newton"
+    ],
+    [
+     "Edwin Hubble",
+     "Galilée",
+     "Isaac Newton"
+    ]
+   ],
+   [
+    "Can you see it without a telescope?",
+    "Peut-on la voir sans télescope ?",
+    [
+     "Yes, as a faint smudge",
+     "No, never",
+     "Only from the Moon"
+    ],
+    [
+     "Oui, comme une tache pâle",
+     "Non, jamais",
+     "Seulement depuis la Lune"
+    ]
+   ]
+  ],
+  "next": [
+   "MilkyWay",
+   "Triangulum",
+   "M87"
+  ]
+ },
+ "Triangulum": {
+  "slug": "triangulum",
+  "go": "Triangulum",
+  "lane": "gal",
+  "name": [
+   "Triangulum",
+   "Triangle"
+  ],
+  "kind": [
+   "Galaxy · spiral",
+   "Galaxie · spirale"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "triangulum-1.jpg"
+  },
+  "intro": [
+   "The third-largest galaxy in our Local Group, full of star-forming regions.",
+   "La troisième plus grande galaxie de notre Groupe local, pleine de régions de formation d'étoiles."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Triangulum",
+    "Le Triangle"
+   ],
+   [
+    "⭐",
+    "Stars",
+    "Étoiles",
+    "About 40 billion",
+    "Environ 40 milliards"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M33",
+    "M33"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 2.7 million light-years",
+    "environ 2,7 million années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "On a very dark night, sharp-eyed people can just see it without a telescope: one of the farthest things visible to the eye.",
+    "Par une nuit très noire, les personnes qui ont de bons yeux peuvent tout juste la voir sans télescope : l'un des objets les plus lointains visibles à l'œil."
+   ],
+   [
+    "It may be orbiting the Andromeda Galaxy.",
+    "Elle tournerait peut-être autour de la galaxie d'Andromède."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA03033",
+    "en": "The Triangulum Galaxy",
+    "fr": "La galaxie du Triangle",
+    "credit": "NASA/JPL-Caltech",
+    "file": "triangulum-1.jpg"
+   },
+   {
+    "src": "PIA11970",
+    "en": "The Triangulum Galaxy in ultraviolet and infrared, showing how far it really stretches",
+    "fr": "La galaxie du Triangle en ultraviolet et infrarouge, qui montre jusqu'où elle s'étend vraiment",
+    "credit": "NASA/JPL-Caltech",
+    "file": "triangulum-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1764",
+    "Charles Messier adds it to his list as M33.",
+    "Charles Messier l'ajoute à sa liste sous le nom M33."
+   ],
+   [
+    "1926",
+    "Edwin Hubble shows it is a galaxy of its own.",
+    "Edwin Hubble montre que c'est une galaxie à part entière."
+   ]
+  ],
+  "quiz": [
+   [
+    "What shape is the Triangulum Galaxy?",
+    "Quelle forme a la galaxie du Triangle ?",
+    [
+     "Spiral",
+     "Square",
+     "Triangle"
+    ],
+    [
+     "Spirale",
+     "Carrée",
+     "Triangulaire"
+    ]
+   ],
+   [
+    "Which big galaxy may it orbit?",
+    "Autour de quelle grande galaxie tournerait-elle ?",
+    [
+     "Andromeda",
+     "The Sombrero",
+     "Cartwheel"
+    ],
+    [
+     "Andromède",
+     "Le Sombrero",
+     "La Roue de chariot"
+    ]
+   ],
+   [
+    "What is its Messier number?",
+    "Quel est son numéro de Messier ?",
+    [
+     "33",
+     "1",
+     "87"
+    ],
+    [
+     "33",
+     "1",
+     "87"
+    ]
+   ]
+  ],
+  "next": [
+   "Andromeda",
+   "MilkyWay",
+   "Whirlpool"
+  ]
+ },
+ "LMC": {
+  "slug": "large-magellanic-cloud",
+  "go": "LMC",
+  "lane": "gal",
+  "name": [
+   "Large Magellanic Cloud",
+   "Grand Nuage de Magellan"
+  ],
+  "kind": [
+   "Galaxy · satellite of the Milky Way",
+   "Galaxie · satellite de la Voie lactée"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "large-magellanic-cloud-1.jpg"
+  },
+  "intro": [
+   "A small galaxy orbiting ours, easy to see from the Southern Hemisphere.",
+   "Une petite galaxie en orbite autour de la nôtre, facile à voir depuis l'hémisphère Sud."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Dorado and Mensa",
+    "La Dorade et la Table"
+   ],
+   [
+    "🌟",
+    "Famous for",
+    "Célèbre pour",
+    "Supernova 1987A and the Tarantula Nebula",
+    "La supernova 1987A et la nébuleuse de la Tarentule"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 160,000 light-years",
+    "environ 160 000 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 1987 a star exploded in it: the closest supernova seen for almost 400 years.",
+    "En 1987, une étoile y a explosé : la supernova la plus proche observée depuis près de 400 ans."
+   ],
+   [
+    "It is named after the explorer Ferdinand Magellan, whose crew described it in 1519–22, but people in the south had always known it.",
+    "Il porte le nom de l'explorateur Fernand de Magellan, dont l'équipage l'a décrit en 1519-1522, mais les peuples de l'hémisphère Sud l'avaient toujours connu."
+   ],
+   [
+    "In about 2.5 billion years it may crash into the Milky Way.",
+    "Dans environ 2,5 milliards d'années, il pourrait percuter la Voie lactée."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "iss071e418742",
+    "en": "The Large and Small Magellanic Clouds above Earth, photographed from the International Space Station",
+    "fr": "Les Grand et Petit Nuages de Magellan au-dessus de la Terre, photographiés depuis la Station spatiale internationale",
+    "credit": "NASA",
+    "file": "large-magellanic-cloud-1.jpg"
+   },
+   {
+    "src": "GSFC_20171208_Archive_e001642",
+    "en": "A star cluster in the Large Magellanic Cloud, seen by Hubble",
+    "fr": "Un amas d'étoiles dans le Grand Nuage de Magellan, vu par Hubble",
+    "credit": "ESA/Hubble & NASA",
+    "file": "large-magellanic-cloud-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "964",
+    "Al-Sufi mentions a white cloud seen from southern Arabia.",
+    "Al-Soufi mentionne un nuage blanc vu depuis le sud de l'Arabie."
+   ],
+   [
+    "1519–22",
+    "Magellan's expedition describes the two clouds.",
+    "L'expédition de Magellan décrit les deux nuages."
+   ],
+   [
+    "1987",
+    "Supernova 1987A explodes.",
+    "La supernova 1987A explose."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is the Large Magellanic Cloud?",
+    "Qu'est-ce que le Grand Nuage de Magellan ?",
+    [
+     "A small galaxy orbiting ours",
+     "A rain cloud",
+     "A comet"
+    ],
+    [
+     "Une petite galaxie qui tourne autour de la nôtre",
+     "Un nuage de pluie",
+     "Une comète"
+    ]
+   ],
+   [
+    "Where can you see it from?",
+    "D'où peut-on le voir ?",
+    [
+     "The Southern Hemisphere",
+     "Only the North Pole",
+     "Nowhere"
+    ],
+    [
+     "L'hémisphère Sud",
+     "Seulement le pôle Nord",
+     "Nulle part"
+    ]
+   ],
+   [
+    "What exploded in it in 1987?",
+    "Qu'est-ce qui y a explosé en 1987 ?",
+    [
+     "A star",
+     "A rocket",
+     "A planet"
+    ],
+    [
+     "Une étoile",
+     "Une fusée",
+     "Une planète"
+    ]
+   ]
+  ],
+  "next": [
+   "SMC",
+   "MilkyWay",
+   "Andromeda"
+  ]
+ },
+ "SMC": {
+  "slug": "small-magellanic-cloud",
+  "go": "SMC",
+  "lane": "gal",
+  "name": [
+   "Small Magellanic Cloud",
+   "Petit Nuage de Magellan"
+  ],
+  "kind": [
+   "Galaxy · satellite of the Milky Way",
+   "Galaxie · satellite de la Voie lactée"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "small-magellanic-cloud-1.jpg"
+  },
+  "intro": [
+   "The Large Cloud's little sibling, slowly being pulled apart by the Milky Way.",
+   "La petite sœur du Grand Nuage, lentement déchirée par la Voie lactée."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Tucana",
+    "Le Toucan"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 200,000 light-years",
+    "environ 200 000 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 1912 Henrietta Swan Leavitt studied pulsing stars in it and found a way to measure distances across the universe.",
+    "En 1912, Henrietta Swan Leavitt y a étudié des étoiles qui pulsent et a trouvé un moyen de mesurer les distances dans l'Univers."
+   ],
+   [
+    "Gas is being pulled out of it by the Large Magellanic Cloud and the Milky Way.",
+    "Du gaz en est arraché par le Grand Nuage de Magellan et la Voie lactée."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA16884",
+    "en": "Young stars in the \"wing\" of the Small Magellanic Cloud",
+    "fr": "De jeunes étoiles dans « l'aile » du Petit Nuage de Magellan",
+    "credit": "NASA/CXC/JPL-Caltech/STScI",
+    "file": "small-magellanic-cloud-1.jpg"
+   },
+   {
+    "src": "iss071e418742",
+    "en": "Both Magellanic Clouds seen from the International Space Station",
+    "fr": "Les deux Nuages de Magellan vus depuis la Station spatiale internationale",
+    "credit": "NASA",
+    "file": "large-magellanic-cloud-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1519–22",
+    "Magellan's crew describes it.",
+    "L'équipage de Magellan le décrit."
+   ],
+   [
+    "1912",
+    "Henrietta Leavitt's discovery about pulsing stars.",
+    "La découverte d'Henrietta Leavitt sur les étoiles qui pulsent."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who used the Small Magellanic Cloud to learn how to measure distances?",
+    "Qui s'est servi du Petit Nuage de Magellan pour apprendre à mesurer les distances ?",
+    [
+     "Henrietta Swan Leavitt",
+     "Neil Armstrong",
+     "Edmond Halley"
+    ],
+    [
+     "Henrietta Swan Leavitt",
+     "Neil Armstrong",
+     "Edmond Halley"
+    ]
+   ],
+   [
+    "What is happening to it?",
+    "Que lui arrive-t-il ?",
+    [
+     "It is being pulled apart",
+     "It is growing fast",
+     "Nothing"
+    ],
+    [
+     "Il est en train d'être déchiré",
+     "Il grandit vite",
+     "Rien"
+    ]
+   ],
+   [
+    "Can you see it from the UK?",
+    "Peut-on le voir depuis le Royaume-Uni ?",
+    [
+     "No, it is in the southern sky",
+     "Yes, every night",
+     "Only at noon"
+    ],
+    [
+     "Non, il est dans le ciel austral",
+     "Oui, chaque nuit",
+     "Seulement à midi"
+    ]
+   ]
+  ],
+  "next": [
+   "LMC",
+   "MilkyWay",
+   "Andromeda"
+  ]
+ },
+ "Whirlpool": {
+  "slug": "whirlpool-galaxy",
+  "go": "Whirlpool",
+  "lane": "gal",
+  "name": [
+   "Whirlpool",
+   "Tourbillon"
+  ],
+  "kind": [
+   "Galaxy · spiral",
+   "Galaxie · spirale"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "whirlpool-galaxy-1.jpg"
+  },
+  "intro": [
+   "A classic face-on spiral, tugged by the small companion galaxy at the end of one arm.",
+   "Une spirale classique vue de face, attirée par la petite galaxie compagne au bout d'un de ses bras."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Canes Venatici, the Hunting Dogs",
+    "Les Chiens de chasse"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M51",
+    "M51"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 23 million light-years",
+    "environ 23 million années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 1845 Lord Rosse drew its arms: the first time anyone saw that some nebulae are spirals.",
+    "En 1845, Lord Rosse a dessiné ses bras : la première fois que l'on voyait que certaines nébuleuses sont des spirales."
+   ],
+   [
+    "Its small companion galaxy, NGC 5195, is tugging on one of its arms.",
+    "Sa petite galaxie compagne, NGC 5195, tire sur l'un de ses bras."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic0506a",
+    "en": "The Whirlpool Galaxy and its small companion, seen by Hubble",
+    "fr": "La galaxie du Tourbillon et sa petite compagne, vues par Hubble",
+    "credit": "NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA)",
+    "file": "whirlpool-galaxy-1.jpg"
+   },
+   {
+    "src": "PIA10200",
+    "en": "The Whirlpool Galaxy in infrared and visible light",
+    "fr": "La galaxie du Tourbillon en infrarouge et en lumière visible",
+    "credit": "X-ray: NASA/CXC; UV: NASA/JPL-Caltech; Optical: NASA/ESA/STScI/AURA; IR: NASA/JPL-Caltech/ Univ. of Ariz.",
+    "file": "whirlpool-galaxy-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1773",
+    "Charles Messier discovers it.",
+    "Charles Messier la découvre."
+   ],
+   [
+    "1845",
+    "Lord Rosse sees its spiral shape with his giant telescope in Ireland.",
+    "Lord Rosse voit sa forme en spirale avec son télescope géant en Irlande."
+   ],
+   [
+    "2005",
+    "Hubble takes one of its sharpest galaxy pictures.",
+    "Hubble en prend l'une de ses images de galaxie les plus nettes."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is pulling on the Whirlpool's arm?",
+    "Qu'est-ce qui tire sur le bras du Tourbillon ?",
+    [
+     "A small companion galaxy",
+     "A comet",
+     "A planet"
+    ],
+    [
+     "Une petite galaxie compagne",
+     "Une comète",
+     "Une planète"
+    ]
+   ],
+   [
+    "Who first drew its spiral?",
+    "Qui a dessiné sa spirale en premier ?",
+    [
+     "Lord Rosse",
+     "Galileo",
+     "Edwin Hubble"
+    ],
+    [
+     "Lord Rosse",
+     "Galilée",
+     "Edwin Hubble"
+    ]
+   ],
+   [
+    "What is its Messier number?",
+    "Quel est son numéro de Messier ?",
+    [
+     "51",
+     "1",
+     "87"
+    ],
+    [
+     "51",
+     "1",
+     "87"
+    ]
+   ]
+  ],
+  "next": [
+   "Pinwheel",
+   "Andromeda",
+   "Sombrero"
+  ]
+ },
+ "Pinwheel": {
+  "slug": "pinwheel-galaxy",
+  "go": "Pinwheel",
+  "lane": "gal",
+  "name": [
+   "Pinwheel",
+   "Moulinet"
+  ],
+  "kind": [
+   "Galaxy · spiral",
+   "Galaxie · spirale"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "pinwheel-galaxy-1.jpg"
+  },
+  "intro": [
+   "Nearly twice as wide as the Milky Way: about 170,000 light-years across, with a trillion stars.",
+   "Presque deux fois plus large que la Voie lactée : environ 170 000 années-lumière, avec mille milliards d'étoiles."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Ursa Major, the Great Bear",
+    "La Grande Ourse"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M101",
+    "M101"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 21 million light-years",
+    "environ 21 million années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 2011 and 2023 stars exploded in it as supernovae bright enough to see with a small telescope.",
+    "En 2011 et en 2023, des étoiles y ont explosé en supernovae assez brillantes pour être vues avec un petit télescope."
+   ],
+   [
+    "It is lopsided, probably because of tugs from smaller galaxies nearby.",
+    "Elle est un peu de travers, sans doute à cause de petites galaxies voisines qui la tirent."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic0602a",
+    "en": "The Pinwheel Galaxy, seen by Hubble",
+    "fr": "La galaxie du Moulinet, vue par Hubble",
+    "credit": "NASA and ESA",
+    "file": "pinwheel-galaxy-1.jpg"
+   },
+   {
+    "src": "PIA15630",
+    "en": "The Pinwheel Galaxy in many kinds of light",
+    "fr": "La galaxie du Moulinet dans plusieurs sortes de lumière",
+    "credit": "NASA/JPL-Caltech/ESA/STScI/CXC",
+    "file": "pinwheel-galaxy-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1781",
+    "Pierre Méchain discovers it.",
+    "Pierre Méchain la découvre."
+   ],
+   [
+    "2011",
+    "Supernova SN 2011fe is spotted.",
+    "La supernova SN 2011fe est repérée."
+   ],
+   [
+    "2023",
+    "Another supernova, SN 2023ixf, appears.",
+    "Une autre supernova, SN 2023ixf, apparaît."
+   ]
+  ],
+  "quiz": [
+   [
+    "How big is the Pinwheel compared with the Milky Way?",
+    "Quelle est la taille du Moulinet par rapport à la Voie lactée ?",
+    [
+     "Almost twice as wide",
+     "Much smaller",
+     "Exactly the same"
+    ],
+    [
+     "Presque deux fois plus large",
+     "Bien plus petite",
+     "Exactement pareille"
+    ]
+   ],
+   [
+    "What appeared in it in 2011 and 2023?",
+    "Qu'y est-il apparu en 2011 et en 2023 ?",
+    [
+     "Supernovae",
+     "New planets",
+     "Spaceships"
+    ],
+    [
+     "Des supernovae",
+     "De nouvelles planètes",
+     "Des vaisseaux"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "The Great Bear",
+     "The Swan",
+     "The Lion"
+    ],
+    [
+     "La Grande Ourse",
+     "Le Cygne",
+     "Le Lion"
+    ]
+   ]
+  ],
+  "next": [
+   "Whirlpool",
+   "Andromeda",
+   "Spitzer"
+  ]
+ },
+ "Sombrero": {
+  "slug": "sombrero-galaxy",
+  "go": "Sombrero",
+  "lane": "gal",
+  "name": [
+   "Sombrero",
+   "Sombrero"
+  ],
+  "kind": [
+   "Galaxy · spiral",
+   "Galaxie · spirale"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "sombrero-galaxy-1.jpg"
+  },
+  "intro": [
+   "A bright bulging core crossed by a dark lane of dust, like a hat seen edge-on.",
+   "Un bulbe brillant traversé par une bande sombre de poussière, comme un chapeau vu de profil."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Virgo",
+    "La Vierge"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "M104",
+    "M104"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 31 million light-years",
+    "environ 31 million années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "We see it almost exactly edge-on, which is why it looks like a hat with a wide brim.",
+    "On la voit presque exactement par la tranche, c'est pourquoi elle ressemble à un chapeau à large bord."
+   ],
+   [
+    "Its centre hides a black hole about a billion times the Sun's mass.",
+    "Son centre cache un trou noir d'environ un milliard de fois la masse du Soleil."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "0700064",
+    "en": "The Sombrero Galaxy, seen by Hubble",
+    "fr": "La galaxie du Sombrero, vue par Hubble",
+    "credit": "NASA and the Hubble Heritage Team (STScI/AURA)",
+    "file": "sombrero-galaxy-1.jpg"
+   },
+   {
+    "src": "PIA15426",
+    "en": "The Sombrero in infrared from Spitzer, showing its glowing ring of dust",
+    "fr": "Le Sombrero en infrarouge par Spitzer, avec son anneau de poussière lumineux",
+    "credit": "NASA/JPL-Caltech",
+    "file": "sombrero-galaxy-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1781",
+    "Pierre Méchain discovers it.",
+    "Pierre Méchain la découvre."
+   ],
+   [
+    "2003",
+    "Hubble makes its famous picture.",
+    "Hubble réalise sa célèbre image."
+   ],
+   [
+    "2024",
+    "Webb photographs its ring of dust in infrared.",
+    "Webb photographie son anneau de poussière en infrarouge."
+   ]
+  ],
+  "quiz": [
+   [
+    "Why is it called the Sombrero?",
+    "Pourquoi l'appelle-t-on le Sombrero ?",
+    [
+     "It looks like a hat",
+     "It is from Mexico",
+     "It is hot"
+    ],
+    [
+     "Elle ressemble à un chapeau",
+     "Elle vient du Mexique",
+     "Elle est chaude"
+    ]
+   ],
+   [
+    "How do we see it?",
+    "Comment la voit-on ?",
+    [
+     "Almost edge-on",
+     "From above",
+     "From inside"
+    ],
+    [
+     "Presque par la tranche",
+     "D'en haut",
+     "De l'intérieur"
+    ]
+   ],
+   [
+    "What hides at its centre?",
+    "Que cache son centre ?",
+    [
+     "A giant black hole",
+     "A planet",
+     "Nothing"
+    ],
+    [
+     "Un trou noir géant",
+     "Une planète",
+     "Rien"
+    ]
+   ]
+  ],
+  "next": [
+   "M87",
+   "Whirlpool",
+   "Z_Vir"
+  ]
+ },
+ "Cartwheel": {
+  "slug": "cartwheel-galaxy",
+  "go": "Cartwheel",
+  "lane": "gal",
+  "name": [
+   "Cartwheel",
+   "Roue de chariot"
+  ],
+  "kind": [
+   "Galaxy · ring",
+   "Galaxie · en anneau"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "cartwheel-galaxy-1.jpg"
+  },
+  "intro": [
+   "About 400 million years ago a smaller galaxy punched straight through it, sending a ring of new stars rippling outward like a stone dropped in a pond.",
+   "Il y a environ 400 millions d'années, une galaxie plus petite l'a traversée de part en part, faisant naître un anneau d'étoiles qui s'étend comme un ricochet dans l'eau."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Sculptor",
+    "Le Sculpteur"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 500 million light-years",
+    "environ 500 millions d'années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its outer ring is full of newly born stars, set off by the shock of the crash.",
+    "Son anneau extérieur est plein d'étoiles nouvellement nées, déclenchées par le choc de la collision."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA03296",
+    "en": "The Cartwheel Galaxy and its ring of new stars, seen in several kinds of light",
+    "fr": "La galaxie de la Roue de chariot et son anneau de nouvelles étoiles, vus dans plusieurs sortes de lumière",
+    "credit": "NASA/JPL-Caltech",
+    "file": "cartwheel-galaxy-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1941",
+    "Fritz Zwicky discovers it.",
+    "Fritz Zwicky la découvre."
+   ],
+   [
+    "2022",
+    "The James Webb telescope photographs it in infrared.",
+    "Le télescope James Webb la photographie en infrarouge."
+   ]
+  ],
+  "quiz": [
+   [
+    "What made the Cartwheel's ring?",
+    "Qu'est-ce qui a formé l'anneau de la Roue de chariot ?",
+    [
+     "A smaller galaxy crashing through it",
+     "A giant wheel",
+     "Rain"
+    ],
+    [
+     "Une galaxie plus petite qui l'a traversée",
+     "Une roue géante",
+     "La pluie"
+    ]
+   ],
+   [
+    "What is born in its ring?",
+    "Qu'est-ce qui naît dans son anneau ?",
+    [
+     "New stars",
+     "Fish",
+     "Moons"
+    ],
+    [
+     "De nouvelles étoiles",
+     "Des poissons",
+     "Des lunes"
+    ]
+   ],
+   [
+    "About how far is it?",
+    "À quelle distance est-elle environ ?",
+    [
+     "500 million light-years",
+     "5 light-years",
+     "5 km"
+    ],
+    [
+     "500 millions d'années-lumière",
+     "5 années-lumière",
+     "5 km"
+    ]
+   ]
+  ],
+  "next": [
+   "Whirlpool",
+   "Andromeda",
+   "JWST"
+  ]
+ },
+ "M87": {
+  "slug": "messier-87",
+  "go": "M87",
+  "lane": "gal",
+  "name": [
+   "Messier 87",
+   "Messier 87"
+  ],
+  "kind": [
+   "Galaxy · giant elliptical",
+   "Galaxie · elliptique géante"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "messier-87-1.jpg"
+  },
+  "intro": [
+   "A giant ball-shaped galaxy with thousands of star clusters, and home to the black hole M87*.",
+   "Une galaxie géante en forme de boule, avec des milliers d'amas d'étoiles, qui abrite le trou noir M87*."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Virgo",
+    "La Vierge"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 53 million light-years",
+    "environ 53 million années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It sits near the middle of the Virgo Cluster, a huge crowd of more than a thousand galaxies.",
+    "Elle se trouve près du centre de l'amas de la Vierge, une immense foule de plus de mille galaxies."
+   ],
+   [
+    "Its black hole fires a jet of particles moving at nearly the speed of light.",
+    "Son trou noir lance un jet de particules qui vont presque à la vitesse de la lumière."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA23122",
+    "en": "Messier 87 and its jet, seen in infrared by Spitzer",
+    "fr": "Messier 87 et son jet, vus en infrarouge par Spitzer",
+    "credit": "NASA/JPL-Caltech/IPAC/Event Horizon Telescope Collaboration",
+    "file": "messier-87-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1781",
+    "Charles Messier adds it to his list.",
+    "Charles Messier l'ajoute à sa liste."
+   ],
+   [
+    "1918",
+    "Heber Curtis spots its jet.",
+    "Heber Curtis repère son jet."
+   ],
+   [
+    "2019",
+    "The first picture of its black hole is shown.",
+    "La première image de son trou noir est dévoilée."
+   ]
+  ],
+  "quiz": [
+   [
+    "What shape is Messier 87?",
+    "Quelle forme a Messier 87 ?",
+    [
+     "A giant ball",
+     "A spiral",
+     "A ring"
+    ],
+    [
+     "Une boule géante",
+     "Une spirale",
+     "Un anneau"
+    ]
+   ],
+   [
+    "What did the Event Horizon Telescope photograph there?",
+    "Qu'a photographié l'Event Horizon Telescope là-bas ?",
+    [
+     "Its black hole",
+     "A planet",
+     "An astronaut"
+    ],
+    [
+     "Son trou noir",
+     "Une planète",
+     "Un astronaute"
+    ]
+   ],
+   [
+    "Which cluster of galaxies is it in?",
+    "Dans quel amas de galaxies est-elle ?",
+    [
+     "The Virgo Cluster",
+     "The Pleiades",
+     "The Local Bubble"
+    ],
+    [
+     "L'amas de la Vierge",
+     "Les Pléiades",
+     "La Bulle locale"
+    ]
+   ]
+  ],
+  "next": [
+   "M87BH",
+   "Sombrero",
+   "CenA"
+  ]
+ },
+ "CenA": {
+  "slug": "centaurus-a",
+  "go": "CenA",
+  "lane": "gal",
+  "name": [
+   "Centaurus A",
+   "Centaurus A"
+  ],
+  "kind": [
+   "Galaxy · giant elliptical",
+   "Galaxie · elliptique géante"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "centaurus-a-1.jpg"
+  },
+  "intro": [
+   "Crossed by a dark lane of dust left by a spiral galaxy it swallowed. Its black hole fires jets about a million light-years long.",
+   "Traversée par une bande de poussière laissée par une galaxie spirale qu'elle a avalée. Son trou noir projette des jets longs d'environ un million d'années-lumière."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Centaurus",
+    "Le Centaure"
+   ],
+   [
+    "🏷️",
+    "Also called",
+    "Autre nom",
+    "NGC 5128",
+    "NGC 5128"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 12 million light-years",
+    "environ 12 millions d'années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is one of the brightest radio sources in the whole sky.",
+    "C'est l'une des sources radio les plus brillantes de tout le ciel."
+   ],
+   [
+    "It is the nearest galaxy to us with a very active black hole at its centre.",
+    "C'est la galaxie la plus proche de nous qui a un trou noir très actif en son centre."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e001893",
+    "en": "Star birth in the dusty heart of Centaurus A, seen by Hubble",
+    "fr": "Des naissances d'étoiles dans le cœur poussiéreux de Centaurus A, vues par Hubble",
+    "credit": "NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration",
+    "file": "centaurus-a-1.jpg"
+   },
+   {
+    "src": "PIA04624",
+    "en": "Centaurus A",
+    "fr": "Centaurus A",
+    "credit": "NASA/JPL/Caltech",
+    "file": "centaurus-a-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1826",
+    "James Dunlop discovers it from Australia.",
+    "James Dunlop la découvre depuis l'Australie."
+   ],
+   [
+    "1949",
+    "It is found to be a strong radio source.",
+    "On découvre que c'est une puissante source radio."
+   ]
+  ],
+  "quiz": [
+   [
+    "What crosses the middle of Centaurus A?",
+    "Qu'est-ce qui traverse le milieu de Centaurus A ?",
+    [
+     "A dark lane of dust",
+     "A river",
+     "A comet tail"
+    ],
+    [
+     "Une bande sombre de poussière",
+     "Une rivière",
+     "Une queue de comète"
+    ]
+   ],
+   [
+    "Where does that dust come from?",
+    "D'où vient cette poussière ?",
+    [
+     "A galaxy it swallowed",
+     "Earth",
+     "Mars"
+    ],
+    [
+     "D'une galaxie qu'elle a avalée",
+     "De la Terre",
+     "De Mars"
+    ]
+   ],
+   [
+    "How long are its jets?",
+    "Quelle longueur font ses jets ?",
+    [
+     "About a million light-years",
+     "1 km",
+     "100 m"
+    ],
+    [
+     "Environ un million d'années-lumière",
+     "1 km",
+     "100 m"
+    ]
+   ]
+  ],
+  "next": [
+   "M87",
+   "Fermi",
+   "TON618"
+  ]
+ },
+ "Z_Ari": {
+  "slug": "aries",
+  "go": "Z_Ari",
+  "lane": "zodiac",
+  "name": [
+   "Aries",
+   "Bélier"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Ari",
+   "glyph": "♈"
+  },
+  "intro": [
+   "The Ram. The Sun is really in front of it from Apr 18 – May 13. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Le Bélier. En réalité, le Soleil passe devant elle du 18 avr. au 13 mai. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Hamal",
+    "Hamal"
+   ]
+  ],
+  "facts": [
+   [
+    "In Greek myths it is the ram with the golden fleece that Jason and the Argonauts sailed to find.",
+    "Dans la mythologie grecque, c'est le bélier à la toison d'or que Jason et les Argonautes partent chercher."
+   ],
+   [
+    "Two thousand years ago the spring equinox point was in Aries; it has since drifted into Pisces.",
+    "Il y a deux mille ans, le point de l'équinoxe de printemps était dans le Bélier ; il a depuis glissé dans les Poissons."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What animal is Aries?",
+    "Quel animal est le Bélier ?",
+    [
+     "A ram",
+     "A lion",
+     "A fish"
+    ],
+    [
+     "Un bélier",
+     "Un lion",
+     "Un poisson"
+    ]
+   ],
+   [
+    "What is its brightest star?",
+    "Quelle est son étoile la plus brillante ?",
+    [
+     "Hamal",
+     "Sirius",
+     "Vega"
+    ],
+    [
+     "Hamal",
+     "Sirius",
+     "Véga"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Z_Tau",
+   "Z_Psc",
+   "Pleiades"
+  ]
+ },
+ "Z_Tau": {
+  "slug": "taurus",
+  "go": "Z_Tau",
+  "lane": "zodiac",
+  "name": [
+   "Taurus",
+   "Taureau"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Tau",
+   "glyph": "♉"
+  },
+  "intro": [
+   "The Bull, with red Aldebaran as its eye and the Pleiades on its shoulder. The Sun is really in front of it from May 13 – Jun 21. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Le Taureau, avec la rouge Aldébaran pour œil et les Pléiades sur l'épaule. En réalité, le Soleil passe devant elle du 13 mai au 21 juin. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Aldebaran",
+    "Aldébaran"
+   ],
+   [
+    "🌟",
+    "Famous for",
+    "Célèbre pour",
+    "The Pleiades, the Hyades and the Crab Nebula",
+    "Les Pléiades, les Hyades et la nébuleuse du Crabe"
+   ]
+  ],
+  "facts": [
+   [
+    "The V-shaped Hyades cluster forms the Bull's face.",
+    "L'amas des Hyades, en forme de V, dessine la tête du Taureau."
+   ],
+   [
+    "The Crab Nebula, the remains of a star that exploded in 1054, is at the tip of one horn.",
+    "La nébuleuse du Crabe, restes d'une étoile qui a explosé en 1054, est au bout d'une corne."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What animal is Taurus?",
+    "Quel animal est le Taureau ?",
+    [
+     "A bull",
+     "A goat",
+     "A crab"
+    ],
+    [
+     "Un taureau",
+     "Une chèvre",
+     "Un crabe"
+    ]
+   ],
+   [
+    "Which famous star cluster sits on its shoulder?",
+    "Quel célèbre amas d'étoiles se trouve sur son épaule ?",
+    [
+     "The Pleiades",
+     "The Big Dipper",
+     "Orion's Belt"
+    ],
+    [
+     "Les Pléiades",
+     "La Grande Ourse",
+     "La ceinture d'Orion"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Aldebaran",
+   "Pleiades",
+   "Crab",
+   "Z_Gem"
+  ]
+ },
+ "Z_Gem": {
+  "slug": "gemini",
+  "go": "Z_Gem",
+  "lane": "zodiac",
+  "name": [
+   "Gemini",
+   "Gémeaux"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Gem",
+   "glyph": "♊"
+  },
+  "intro": [
+   "The Twins, marked by the bright stars Castor and Pollux. The Sun is really in front of it from Jun 21 – Jul 20. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Les Gémeaux, repérés par les brillantes Castor et Pollux. En réalité, le Soleil passe devant elle du 21 juin au 20 juil.. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Pollux",
+    "Pollux"
+   ],
+   [
+    "🌠",
+    "Meteor shower",
+    "Pluie d'étoiles filantes",
+    "The Geminids, every December",
+    "Les Géminides, chaque décembre"
+   ]
+  ],
+  "facts": [
+   [
+    "Uranus was discovered in Gemini by William Herschel in 1781.",
+    "Uranus a été découverte dans les Gémeaux par William Herschel en 1781."
+   ],
+   [
+    "Pluto was also discovered in Gemini, by Clyde Tombaugh in 1930.",
+    "Pluton a aussi été découverte dans les Gémeaux, par Clyde Tombaugh en 1930."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1781",
+    "William Herschel finds Uranus in Gemini.",
+    "William Herschel trouve Uranus dans les Gémeaux."
+   ],
+   [
+    "1930",
+    "Clyde Tombaugh finds Pluto in Gemini.",
+    "Clyde Tombaugh trouve Pluton dans les Gémeaux."
+   ],
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who are the Gemini?",
+    "Qui sont les Gémeaux ?",
+    [
+     "Twins",
+     "Two dogs",
+     "Two fish"
+    ],
+    [
+     "Des jumeaux",
+     "Deux chiens",
+     "Deux poissons"
+    ]
+   ],
+   [
+    "Which meteor shower comes from Gemini?",
+    "Quelle pluie d'étoiles filantes vient des Gémeaux ?",
+    [
+     "The Geminids",
+     "The Perseids",
+     "The Lyrids"
+    ],
+    [
+     "Les Géminides",
+     "Les Perséides",
+     "Les Lyrides"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Pollux",
+   "MET_Geminids",
+   "Uranus",
+   "Pluto"
+  ]
+ },
+ "Z_Cnc": {
+  "slug": "cancer",
+  "go": "Z_Cnc",
+  "lane": "zodiac",
+  "name": [
+   "Cancer",
+   "Cancer"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Cnc",
+   "glyph": "♋"
+  },
+  "intro": [
+   "The Crab: faint, but home to the Beehive star cluster. The Sun is really in front of it from Jul 20 – Aug 10. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Le Cancer (le Crabe) : discret, mais il abrite l'amas de la Ruche. En réalité, le Soleil passe devant elle du 20 juil. au 10 août. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Tarf (Beta Cancri)",
+    "Tarf (Bêta du Cancer)"
+   ],
+   [
+    "🐝",
+    "Star cluster",
+    "Amas d'étoiles",
+    "The Beehive (M44)",
+    "La Ruche (M44)"
+   ]
+  ],
+  "facts": [
+   [
+    "It is the faintest of the zodiac constellations.",
+    "C'est la plus faible des constellations du zodiaque."
+   ],
+   [
+    "The Tropic of Cancer got its name because, long ago, the Sun was in Cancer at the June solstice.",
+    "Le tropique du Cancer doit son nom au fait qu'autrefois, le Soleil était dans le Cancer au solstice de juin."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What animal is Cancer?",
+    "Quel animal est le Cancer ?",
+    [
+     "A crab",
+     "A scorpion",
+     "A goat"
+    ],
+    [
+     "Un crabe",
+     "Un scorpion",
+     "Une chèvre"
+    ]
+   ],
+   [
+    "What is the star cluster in Cancer called?",
+    "Comment s'appelle l'amas d'étoiles du Cancer ?",
+    [
+     "The Beehive",
+     "The Pleiades",
+     "The Jewel Box"
+    ],
+    [
+     "La Ruche",
+     "Les Pléiades",
+     "La Boîte à bijoux"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Z_Gem",
+   "Z_Leo",
+   "Cnc55e"
+  ]
+ },
+ "Z_Leo": {
+  "slug": "leo",
+  "go": "Z_Leo",
+  "lane": "zodiac",
+  "name": [
+   "Leo",
+   "Lion"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Leo",
+   "glyph": "♌"
+  },
+  "intro": [
+   "The Lion, with bright Regulus at its heart. The Sun is really in front of it from Aug 10 – Sep 16. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Le Lion, avec la brillante Régulus en son cœur. En réalité, le Soleil passe devant elle du 10 août au 16 sept.. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Regulus",
+    "Régulus"
+   ],
+   [
+    "🌠",
+    "Meteor shower",
+    "Pluie d'étoiles filantes",
+    "The Leonids, every November",
+    "Les Léonides, chaque novembre"
+   ]
+  ],
+  "facts": [
+   [
+    "A curve of stars shaped like a backwards question mark, called the Sickle, makes the lion's head and mane.",
+    "Une courbe d'étoiles en forme de point d'interrogation à l'envers, la Faucille, dessine la tête et la crinière du lion."
+   ],
+   [
+    "Its tail star Denebola means \"the lion's tail\".",
+    "Son étoile Dénébola veut dire « la queue du lion »."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What animal is Leo?",
+    "Quel animal est le Lion ?",
+    [
+     "A lion",
+     "A bear",
+     "A horse"
+    ],
+    [
+     "Un lion",
+     "Un ours",
+     "Un cheval"
+    ]
+   ],
+   [
+    "What is the bright star at its heart?",
+    "Quelle est l'étoile brillante en son cœur ?",
+    [
+     "Regulus",
+     "Rigel",
+     "Polaris"
+    ],
+    [
+     "Régulus",
+     "Rigel",
+     "L'étoile Polaire"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Regulus",
+   "MET_Leonids",
+   "Z_Vir"
+  ]
+ },
+ "Z_Vir": {
+  "slug": "virgo",
+  "go": "Z_Vir",
+  "lane": "zodiac",
+  "name": [
+   "Virgo",
+   "Vierge"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Vir",
+   "glyph": "♍"
+  },
+  "intro": [
+   "The Maiden, the largest zodiac constellation. Its brightest star is Spica. The Sun is really in front of it from Sep 16 – Oct 30. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "La Vierge, la plus grande constellation du zodiaque. Son étoile la plus brillante est l'Épi. En réalité, le Soleil passe devant elle du 16 sept. au 30 oct.. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Spica",
+    "L'Épi"
+   ],
+   [
+    "🌌",
+    "Galaxies",
+    "Galaxies",
+    "The Virgo Cluster, with M87 and the Sombrero nearby",
+    "L'amas de la Vierge, avec M87 et le Sombrero tout près"
+   ]
+  ],
+  "facts": [
+   [
+    "It is the second-biggest of all 88 constellations.",
+    "C'est la deuxième plus grande des 88 constellations."
+   ],
+   [
+    "Point a telescope at it and you can find dozens of galaxies.",
+    "Pointez-y un télescope et vous trouverez des dizaines de galaxies."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which is the biggest zodiac constellation?",
+    "Quelle est la plus grande constellation du zodiaque ?",
+    [
+     "Virgo",
+     "Cancer",
+     "Aries"
+    ],
+    [
+     "La Vierge",
+     "Le Cancer",
+     "Le Bélier"
+    ]
+   ],
+   [
+    "What is its brightest star?",
+    "Quelle est son étoile la plus brillante ?",
+    [
+     "Spica",
+     "Antares",
+     "Deneb"
+    ],
+    [
+     "L'Épi",
+     "Antarès",
+     "Deneb"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Spica",
+   "M87",
+   "Sombrero",
+   "Z_Lib"
+  ]
+ },
+ "Z_Lib": {
+  "slug": "libra",
+  "go": "Z_Lib",
+  "lane": "zodiac",
+  "name": [
+   "Libra",
+   "Balance"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Lib",
+   "glyph": "♎"
+  },
+  "intro": [
+   "The Scales, the only zodiac sign that is an object rather than a creature. The Sun is really in front of it from Oct 30 – Nov 23. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "La Balance, le seul signe du zodiaque qui soit un objet plutôt qu'un être vivant. En réalité, le Soleil passe devant elle du 30 oct. au 23 nov.. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Zubeneschamali",
+    "Zubeneschamali"
+   ]
+  ],
+  "facts": [
+   [
+    "Long ago its stars were the claws of the Scorpion; their names still mean \"northern claw\" and \"southern claw\" in Arabic.",
+    "Autrefois, ses étoiles étaient les pinces du Scorpion ; leurs noms veulent encore dire « pince nord » et « pince sud » en arabe."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Libra?",
+    "Qu'est-ce que la Balance ?",
+    [
+     "A pair of scales",
+     "A lion",
+     "A crab"
+    ],
+    [
+     "Une balance",
+     "Un lion",
+     "Un crabe"
+    ]
+   ],
+   [
+    "What were its stars long ago?",
+    "Qu'étaient ses étoiles autrefois ?",
+    [
+     "The Scorpion's claws",
+     "The Bull's horns",
+     "A fish's tail"
+    ],
+    [
+     "Les pinces du Scorpion",
+     "Les cornes du Taureau",
+     "La queue d'un poisson"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Z_Vir",
+   "Z_Sco"
+  ]
+ },
+ "Z_Sco": {
+  "slug": "scorpius",
+  "go": "Z_Sco",
+  "lane": "zodiac",
+  "name": [
+   "Scorpio",
+   "Scorpion"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Sco",
+   "glyph": "♏"
+  },
+  "intro": [
+   "The Scorpion, with the red supergiant Antares as its heart. The Sun is really in front of it from Nov 23 – Nov 29. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Le Scorpion, avec la supergéante rouge Antarès pour cœur. En réalité, le Soleil passe devant elle du 23 nov. au 29 nov.. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Antares",
+    "Antarès"
+   ]
+  ],
+  "facts": [
+   [
+    "In Greek myths, a scorpion killed Orion the hunter, so they were put on opposite sides of the sky: one sets as the other rises.",
+    "Dans la mythologie grecque, un scorpion a tué le chasseur Orion : on les a placés de chaque côté du ciel, l'un se couche quand l'autre se lève."
+   ],
+   [
+    "The Sun spends only about a week in front of Scorpius each year.",
+    "Le Soleil ne passe qu'environ une semaine devant le Scorpion chaque année."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is the red star at the Scorpion's heart?",
+    "Quelle est l'étoile rouge au cœur du Scorpion ?",
+    [
+     "Antares",
+     "Vega",
+     "Sirius"
+    ],
+    [
+     "Antarès",
+     "Véga",
+     "Sirius"
+    ]
+   ],
+   [
+    "Which hunter is on the opposite side of the sky?",
+    "Quel chasseur est de l'autre côté du ciel ?",
+    [
+     "Orion",
+     "Perseus",
+     "Hercules"
+    ],
+    [
+     "Orion",
+     "Persée",
+     "Hercule"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Antares",
+   "Z_Oph",
+   "Z_Sgr"
+  ]
+ },
+ "Z_Oph": {
+  "slug": "ophiuchus",
+  "go": "Z_Oph",
+  "lane": "zodiac",
+  "name": [
+   "Ophiuchus",
+   "Serpentaire"
+  ],
+  "kind": [
+   "Constellation on the zodiac",
+   "Constellation sur le zodiaque"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Oph",
+   "glyph": "⛎"
+  },
+  "intro": [
+   "The Serpent Bearer. The Sun passes through it every year, but astrology's 12 signs leave it out.",
+   "Le Porteur de serpent. Le Soleil la traverse chaque année, mais les 12 signes de l'astrologie l'oublient."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Rasalhague",
+    "Rasalhague"
+   ],
+   [
+    "⭐",
+    "Famous star",
+    "Étoile célèbre",
+    "Barnard's Star",
+    "L'étoile de Barnard"
+   ]
+  ],
+  "facts": [
+   [
+    "It shows a healer holding a snake, often linked to the Greek doctor Asclepius.",
+    "Elle représente un guérisseur tenant un serpent, souvent associé au médecin grec Asclépios."
+   ],
+   [
+    "In 1604 Kepler's Supernova appeared here: the last star seen exploding in our own galaxy with the naked eye.",
+    "En 1604, la supernova de Kepler est apparue ici : la dernière étoile de notre galaxie vue exploser à l'œil nu."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1604",
+    "Kepler's Supernova appears.",
+    "La supernova de Kepler apparaît."
+   ],
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Ophiuchus holding?",
+    "Que tient Ophiuchus ?",
+    [
+     "A snake",
+     "A bow",
+     "A jar"
+    ],
+    [
+     "Un serpent",
+     "Un arc",
+     "Une jarre"
+    ]
+   ],
+   [
+    "Is Ophiuchus one of astrology's 12 signs?",
+    "Ophiuchus fait-il partie des 12 signes de l'astrologie ?",
+    [
+     "No, but the Sun passes through it",
+     "Yes, the first",
+     "It is not in the sky"
+    ],
+    [
+     "Non, mais le Soleil le traverse",
+     "Oui, le premier",
+     "Il n'est pas dans le ciel"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Barnard",
+   "Z_Sco",
+   "Z_Sgr",
+   "GaiaBH1"
+  ]
+ },
+ "Z_Sgr": {
+  "slug": "sagittarius",
+  "go": "Z_Sgr",
+  "lane": "zodiac",
+  "name": [
+   "Sagittarius",
+   "Sagittaire"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Sgr",
+   "glyph": "♐"
+  },
+  "intro": [
+   "The Archer. It points toward the centre of our galaxy and Sagittarius A*. The Sun is really in front of it from Dec 17 – Jan 20. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Le Sagittaire (l'Archer). Il pointe vers le centre de notre galaxie et Sagittarius A*. En réalité, le Soleil passe devant elle du 17 déc. au 20 janv.. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Kaus Australis",
+    "Kaus Australis"
+   ],
+   [
+    "🫖",
+    "Shape to spot",
+    "Forme à repérer",
+    "The Teapot",
+    "La Théière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its brightest stars make a shape called the Teapot; the Milky Way rises from its spout like steam.",
+    "Ses étoiles les plus brillantes dessinent une Théière ; la Voie lactée s'en échappe comme de la vapeur."
+   ],
+   [
+    "The centre of our galaxy and its black hole lie in this direction.",
+    "Le centre de notre galaxie et son trou noir se trouvent dans cette direction."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Sagittarius?",
+    "Qu'est-ce que le Sagittaire ?",
+    [
+     "An archer",
+     "A bull",
+     "Twins"
+    ],
+    [
+     "Un archer",
+     "Un taureau",
+     "Des jumeaux"
+    ]
+   ],
+   [
+    "What lies in its direction?",
+    "Qu'y a-t-il dans sa direction ?",
+    [
+     "The centre of our galaxy",
+     "The Moon",
+     "The North Pole"
+    ],
+    [
+     "Le centre de notre galaxie",
+     "La Lune",
+     "Le pôle Nord"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "SgrA",
+   "Lagoon",
+   "MilkyWay",
+   "Z_Cap"
+  ]
+ },
+ "Z_Cap": {
+  "slug": "capricornus",
+  "go": "Z_Cap",
+  "lane": "zodiac",
+  "name": [
+   "Capricorn",
+   "Capricorne"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Cap",
+   "glyph": "♑"
+  },
+  "intro": [
+   "The Sea-Goat, half goat and half fish. The Sun is really in front of it from Jan 20 – Feb 16. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Le Capricorne, mi-chèvre, mi-poisson. En réalité, le Soleil passe devant elle du 20 janv. au 16 févr.. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Deneb Algedi",
+    "Deneb Algedi"
+   ]
+  ],
+  "facts": [
+   [
+    "It is a sea-goat, half goat and half fish, one of the oldest constellations known.",
+    "C'est une chèvre-poisson, moitié chèvre moitié poisson, l'une des plus anciennes constellations connues."
+   ],
+   [
+    "The Tropic of Capricorn is named after it, for the same reason as the Tropic of Cancer.",
+    "Le tropique du Capricorne porte son nom, pour la même raison que le tropique du Cancer."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Capricornus?",
+    "Qu'est-ce que le Capricorne ?",
+    [
+     "A sea-goat",
+     "A crab",
+     "A dragon"
+    ],
+    [
+     "Une chèvre-poisson",
+     "Un crabe",
+     "Un dragon"
+    ]
+   ],
+   [
+    "Which line on the globe is named after it?",
+    "Quelle ligne du globe porte son nom ?",
+    [
+     "The Tropic of Capricorn",
+     "The equator",
+     "The Greenwich meridian"
+    ],
+    [
+     "Le tropique du Capricorne",
+     "L'équateur",
+     "Le méridien de Greenwich"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Z_Sgr",
+   "Z_Aqr"
+  ]
+ },
+ "Z_Aqr": {
+  "slug": "aquarius",
+  "go": "Z_Aqr",
+  "lane": "zodiac",
+  "name": [
+   "Aquarius",
+   "Verseau"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Aqr",
+   "glyph": "♒"
+  },
+  "intro": [
+   "The Water-Bearer, pouring water from a jar. The Sun is really in front of it from Feb 16 – Mar 11. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Le Verseau, qui verse l'eau d'une jarre. En réalité, le Soleil passe devant elle du 16 févr. au 11 mars. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Sadalsuud",
+    "Sadalsuud"
+   ],
+   [
+    "🌠",
+    "Meteor shower",
+    "Pluie d'étoiles filantes",
+    "The Eta Aquariids, every May",
+    "Les Êta Aquarides, chaque mai"
+   ]
+  ],
+  "facts": [
+   [
+    "The Helix Nebula and the seven planets of TRAPPIST-1 are in Aquarius.",
+    "La nébuleuse de l'Hélice et les sept planètes de TRAPPIST-1 sont dans le Verseau."
+   ],
+   [
+    "Neptune was discovered in Aquarius in 1846.",
+    "Neptune a été découverte dans le Verseau en 1846."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1846",
+    "Johann Galle finds Neptune in Aquarius.",
+    "Johann Galle trouve Neptune dans le Verseau."
+   ],
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Aquarius carrying?",
+    "Que porte le Verseau ?",
+    [
+     "A jar of water",
+     "A sword",
+     "A torch"
+    ],
+    [
+     "Une jarre d'eau",
+     "Une épée",
+     "Une torche"
+    ]
+   ],
+   [
+    "Which planet was discovered in Aquarius?",
+    "Quelle planète a été découverte dans le Verseau ?",
+    [
+     "Neptune",
+     "Mars",
+     "Venus"
+    ],
+    [
+     "Neptune",
+     "Mars",
+     "Vénus"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Helix",
+   "TRAPPIST1",
+   "MET_EtaAquariids",
+   "Neptune"
+  ]
+ },
+ "Z_Psc": {
+  "slug": "pisces",
+  "go": "Z_Psc",
+  "lane": "zodiac",
+  "name": [
+   "Pisces",
+   "Poissons"
+  ],
+  "kind": [
+   "Zodiac constellation · star sign",
+   "Constellation du zodiaque · signe"
+  ],
+  "hero": {
+   "t": "zodiac",
+   "id": "Psc",
+   "glyph": "♓"
+  },
+  "intro": [
+   "The Fishes, two fish tied together by a cord. The Sun is really in front of it from Mar 11 – Apr 18. The dates have drifted over about 2,000 years because Earth's axis slowly wobbles.",
+   "Les Poissons, deux poissons liés par un cordon. En réalité, le Soleil passe devant elle du 11 mars au 18 avr.. Les dates ont glissé en environ 2 000 ans, car l'axe de la Terre oscille lentement."
+  ],
+  "tiles": [
+   [
+    "⭐",
+    "Brightest star",
+    "Étoile la plus brillante",
+    "Alpherg (Eta Piscium)",
+    "Alpherg (Êta des Poissons)"
+   ],
+   [
+    "🌱",
+    "Spring equinox point",
+    "Point de l'équinoxe de printemps",
+    "Now in Pisces",
+    "Aujourd'hui dans les Poissons"
+   ]
+  ],
+  "facts": [
+   [
+    "A ring of stars called the Circlet marks one of the fish.",
+    "Un anneau d'étoiles appelé le Cercle marque l'un des poissons."
+   ],
+   [
+    "The point where the Sun crosses the equator in March is now in Pisces.",
+    "Le point où le Soleil traverse l'équateur en mars se trouve aujourd'hui dans les Poissons."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 2,500 years ago|Il y a environ 2 500 ans",
+    "Babylonian astronomers divide the Sun's yearly path into 12 equal signs.",
+    "Les astronomes babyloniens divisent le chemin annuel du Soleil en 12 signes égaux."
+   ],
+   [
+    "About 150|Vers 150",
+    "Ptolemy lists the 48 classical constellations.",
+    "Ptolémée dresse la liste des 48 constellations classiques."
+   ],
+   [
+    "1930",
+    "Astronomers fix the official borders of the 88 constellations; the Sun's path crosses 13 of them.",
+    "Les astronomes fixent les frontières officielles des 88 constellations ; le chemin du Soleil en traverse 13."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does Pisces show?",
+    "Que représentent les Poissons ?",
+    [
+     "Two fish tied together",
+     "A whale",
+     "A boat"
+    ],
+    [
+     "Deux poissons attachés",
+     "Une baleine",
+     "Un bateau"
+    ]
+   ],
+   [
+    "Which yearly point is now in Pisces?",
+    "Quel point de l'année se trouve maintenant dans les Poissons ?",
+    [
+     "The spring equinox",
+     "New Year's Day",
+     "Christmas"
+    ],
+    [
+     "L'équinoxe de printemps",
+     "Le jour de l'An",
+     "Noël"
+    ]
+   ],
+   [
+    "Is the zodiac astronomy or astrology?",
+    "Le zodiaque, c'est de l'astronomie ou de l'astrologie ?",
+    [
+     "The constellations are real star patterns, but star signs are not science",
+     "Both are science",
+     "Neither is real"
+    ],
+    [
+     "Les constellations sont de vrais groupes d'étoiles, mais les signes ne sont pas de la science",
+     "Les deux sont de la science",
+     "Aucun n'existe"
+    ]
+   ]
+  ],
+  "next": [
+   "Z_Ari",
+   "Z_Aqr"
+  ]
+ },
+ "EV_solar": {
+  "slug": "solar-eclipse-2027",
+  "go": "EV_solar",
+  "lane": "events",
+  "name": [
+   "Total solar eclipse, 2 August 2027",
+   "Éclipse totale de Soleil du 2 août 2027"
+  ],
+  "kind": [
+   "Event · 2 August 2027",
+   "Événement · 2 août 2027"
+  ],
+  "hero": {
+   "t": "eclipse",
+   "kind": "solar"
+  },
+  "intro": [
+   "The Moon passes exactly between the Sun and Earth. The dark spot on Earth is the Moon's shadow: inside it, day turns to night for a few minutes.",
+   "La Lune passe exactement entre le Soleil et la Terre. La tache sombre sur la Terre est l'ombre de la Lune : dedans, le jour devient nuit pendant quelques minutes."
+  ],
+  "tiles": [
+   [
+    "⏱️",
+    "Longest totality",
+    "Totalité la plus longue",
+    "6 min 23 s, near Luxor, Egypt",
+    "6 min 23 s, près de Louxor, en Égypte"
+   ],
+   [
+    "🗺️",
+    "Path",
+    "Trajet",
+    "Southern Spain, North Africa, the Middle East",
+    "Sud de l'Espagne, Afrique du Nord, Moyen-Orient"
+   ]
+  ],
+  "facts": [
+   [
+    "It will be the longest total eclipse seen from land between 1991 and 2114.",
+    "Ce sera la plus longue éclipse totale visible depuis la terre ferme entre 1991 et 2114."
+   ],
+   [
+    "Never look at the Sun without special eclipse glasses, except during the short moment of totality.",
+    "Ne regardez jamais le Soleil sans lunettes spéciales d'éclipse, sauf pendant le court moment de la totalité."
+   ],
+   [
+    "During totality the sky gets dark, stars and planets appear, and birds can go quiet.",
+    "Pendant la totalité, le ciel s'assombrit, des étoiles et des planètes apparaissent, et les oiseaux peuvent se taire."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "AFRC2017-0233-005",
+    "en": "Totality: the Sun's glowing outer air, the corona, around the dark Moon, 21 August 2017",
+    "fr": "La totalité : l'atmosphère extérieure lumineuse du Soleil, la couronne, autour de la Lune noire, le 21 août 2017",
+    "credit": "NASA/Carla Thomas",
+    "file": "solar-eclipse-2027-1.jpg"
+   },
+   {
+    "src": "AFRC2017-0233-009",
+    "en": "The \"diamond ring\" just before totality ends, August 2017",
+    "fr": "L'« anneau de diamant » juste avant la fin de la totalité, août 2017",
+    "credit": "NASA/Carla Thomas",
+    "file": "solar-eclipse-2027-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1919",
+    "An eclipse lets Arthur Eddington test Einstein's idea that gravity bends light.",
+    "Une éclipse permet à Arthur Eddington de tester l'idée d'Einstein selon laquelle la gravité courbe la lumière."
+   ],
+   [
+    "1999",
+    "On 11 August a total eclipse crosses Europe, including Cornwall and northern France.",
+    "Le 11 août, une éclipse totale traverse l'Europe, dont la Cornouailles et le nord de la France."
+   ],
+   [
+    "2026",
+    "On 12 August totality crosses Greenland, Iceland and Spain.",
+    "Le 12 août, la totalité traverse le Groenland, l'Islande et l'Espagne."
+   ],
+   [
+    "2027",
+    "On 2 August: the eclipse of the century.",
+    "Le 2 août : l'éclipse du siècle."
+   ]
+  ],
+  "quiz": [
+   [
+    "What blocks the Sun in a solar eclipse?",
+    "Qu'est-ce qui cache le Soleil pendant une éclipse solaire ?",
+    [
+     "The Moon",
+     "Earth",
+     "A cloud of dust"
+    ],
+    [
+     "La Lune",
+     "La Terre",
+     "Un nuage de poussière"
+    ]
+   ],
+   [
+    "Where will totality last longest on 2 August 2027?",
+    "Où la totalité durera-t-elle le plus longtemps le 2 août 2027 ?",
+    [
+     "Near Luxor, Egypt",
+     "In London",
+     "In Tokyo"
+    ],
+    [
+     "Près de Louxor, en Égypte",
+     "À Londres",
+     "À Tokyo"
+    ]
+   ],
+   [
+    "How should you look at the partial eclipse?",
+    "Comment regarder l'éclipse partielle ?",
+    [
+     "With special eclipse glasses",
+     "With normal sunglasses",
+     "Through a telescope with no filter"
+    ],
+    [
+     "Avec des lunettes spéciales d'éclipse",
+     "Avec des lunettes de soleil normales",
+     "Avec un télescope sans filtre"
+    ]
+   ]
+  ],
+  "next": [
+   "EV_lunar",
+   "Sun",
+   "Moon",
+   "SOHO"
+  ]
+ },
+ "EV_lunar": {
+  "slug": "lunar-eclipse-2026",
+  "go": "EV_lunar",
+  "lane": "events",
+  "name": [
+   "Total lunar eclipse, 3 March 2026",
+   "Éclipse totale de Lune du 3 mars 2026"
+  ],
+  "kind": [
+   "Event · 3 March 2026",
+   "Événement · 3 mars 2026"
+  ],
+  "hero": {
+   "t": "eclipse",
+   "kind": "lunar"
+  },
+  "intro": [
+   "Earth passes between the Sun and the Moon. The only sunlight reaching the Moon is bent through Earth's atmosphere, turning it red: a \"blood moon\".",
+   "La Terre passe entre le Soleil et la Lune. La seule lumière qui atteint la Lune traverse l'atmosphère terrestre et la colore en rouge : une « lune de sang »."
+  ],
+  "tiles": [
+   [
+    "⏱️",
+    "Totality",
+    "Totalité",
+    "About 58 minutes",
+    "Environ 58 minutes"
+   ],
+   [
+    "📅",
+    "Next total lunar eclipse",
+    "Prochaine éclipse totale de Lune",
+    "31 December 2028",
+    "31 décembre 2028"
+   ]
+  ],
+  "facts": [
+   [
+    "A lunar eclipse is safe to watch with your eyes, binoculars or a telescope.",
+    "Une éclipse de Lune s'observe sans danger, à l'œil nu, aux jumelles ou au télescope."
+   ],
+   [
+    "The red light on the Moon is all the sunrises and sunsets on Earth at that moment, bent through our air.",
+    "La lumière rouge sur la Lune, ce sont tous les levers et couchers de Soleil de la Terre à ce moment-là, courbés par notre atmosphère."
+   ],
+   [
+    "Lunar eclipses only happen at full Moon.",
+    "Les éclipses de Lune n'arrivent qu'à la pleine Lune."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202211080005",
+    "en": "A \"blood moon\" during the total lunar eclipse of 8 November 2022",
+    "fr": "Une « lune de sang » pendant l'éclipse totale de Lune du 8 novembre 2022",
+    "credit": "NASA/Joel Kowsky",
+    "file": "lunar-eclipse-2026-1.jpg"
+   },
+   {
+    "src": "NHQ202211080007",
+    "en": "The Moon turning red in Earth's shadow, November 2022",
+    "fr": "La Lune qui rougit dans l'ombre de la Terre, novembre 2022",
+    "credit": "NASA/Joel Kowsky",
+    "file": "lunar-eclipse-2026-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "About 350 BC|Vers 350 av. J.-C.",
+    "Aristotle notices Earth's shadow on the Moon is always round: Earth must be a ball.",
+    "Aristote remarque que l'ombre de la Terre sur la Lune est toujours ronde : la Terre doit être une boule."
+   ],
+   [
+    "2022",
+    "A total lunar eclipse on 8 November.",
+    "Une éclipse totale de Lune le 8 novembre."
+   ],
+   [
+    "2026",
+    "Total lunar eclipse on 3 March.",
+    "Éclipse totale de Lune le 3 mars."
+   ],
+   [
+    "2028",
+    "The next total lunar eclipse, on 31 December.",
+    "La prochaine éclipse totale de Lune, le 31 décembre."
+   ]
+  ],
+  "quiz": [
+   [
+    "Why does the Moon turn red?",
+    "Pourquoi la Lune devient-elle rouge ?",
+    [
+     "Sunlight bent through Earth's air",
+     "It is on fire",
+     "It is rusting"
+    ],
+    [
+     "La lumière du Soleil courbée par l'air de la Terre",
+     "Elle est en feu",
+     "Elle rouille"
+    ]
+   ],
+   [
+    "Is it safe to look at a lunar eclipse?",
+    "Peut-on regarder une éclipse de Lune sans danger ?",
+    [
+     "Yes",
+     "No, never",
+     "Only with sunglasses"
+    ],
+    [
+     "Oui",
+     "Non, jamais",
+     "Seulement avec des lunettes de soleil"
+    ]
+   ],
+   [
+    "What passes between the Sun and Moon?",
+    "Qu'est-ce qui passe entre le Soleil et la Lune ?",
+    [
+     "Earth",
+     "Mars",
+     "A comet"
+    ],
+    [
+     "La Terre",
+     "Mars",
+     "Une comète"
+    ]
+   ]
+  ],
+  "next": [
+   "EV_solar",
+   "Moon",
+   "Earth"
   ]
  }
 }
