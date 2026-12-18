@@ -19,6 +19,10 @@ const D = vm.runInNewContext(between(pi, 'const L = {', 'const card') + '; ({ L,
 const it = fs.readFileSync(DOCS + 'interior.js', 'utf8');
 const IW = vm.runInNewContext(between(it, 'const C = {', 'const nm =') + '; ({ W, KIND, NAMES_FR, NAMES_EN })');
 const { L, D: FACTS } = D, { W, KIND, NAMES_FR } = IW;
+// extra sections (Short, photos, timeline, 'You on…', next worlds) and the Planet Passport facts, voices and quiz
+const EXTRA = JSON.parse(fs.readFileSync(new URL('./world_extras.json', import.meta.url), 'utf8'));
+const pp = fs.readFileSync(DOCS + 'passport.js', 'utf8');
+const PASS = Object.fromEntries(vm.runInNewContext(pp.slice(pp.indexOf('const PLANETS = ['), pp.indexOf('\n];', pp.indexOf('const PLANETS = [')) + 3) + '; PLANETS').map(p => [p.key, p]));
 
 const ORDER = ['Sun', 'Mercury', 'Venus', 'Earth', 'Moon', 'Mars', 'Ceres', 'Jupiter', 'Io', 'Europa', 'Ganymede', 'Callisto', 'Saturn', 'Mimas', 'Enceladus', 'Titan',
   'Uranus', 'Miranda', 'Neptune', 'Triton', 'Pluto'];
@@ -60,8 +64,56 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:26px 0 8px}h2{margin:3
 .layers li{display:flex;gap:10px;margin:9px 0}.sw{flex:0 0 26px;height:26px;border-radius:50%;color:#000;font-weight:800;font-size:13px;text-align:center;line-height:26px}
 .badge{display:inline-block;padding:2px 10px;border-radius:10px;color:#000;font-size:13px;font-weight:700}
 .nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.nav a{padding:5px 11px;border:1px solid rgba(255,210,122,.4);border-radius:999px;text-decoration:none;font-size:14px}
-footer{margin-top:44px;font-size:13px;opacity:.7}`;
+footer{margin-top:44px;font-size:13px;opacity:.7}
+.yt{position:relative;width:min(100%,340px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;margin:6px 0}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:8px}.facts li{display:flex;gap:12px;align-items:center;background:rgba(140,160,255,.08);border-radius:12px;padding:10px 12px}
+.facts .big{flex:0 0 auto;min-width:64px;text-align:center;font-weight:800;color:#ffd27a;font-size:18px}.play{flex:0 0 auto;margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:#ffd27a;color:#241a00;font-size:17px;cursor:pointer}
+.play.on{background:#7cf}.photos{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,300px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.photos figure{margin:0;scroll-snap-align:start}.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000;display:block}.photos figcaption{font-size:13.5px;line-height:1.35;margin-top:6px}.photos small{display:block;opacity:.6;font-size:11.5px;margin-top:2px}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid rgba(255,210,122,.45)}.tl li{position:relative;margin:0 0 14px}.tl li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:#ffd27a}
+.tl b{color:#ffd27a;margin-right:8px}.you{background:rgba(140,160,255,.08);border-radius:14px;padding:14px 16px;display:grid;gap:10px}.you label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.you input{width:90px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,210,122,.5);background:#0d1330;color:#fff;font-size:16px}.you output{font-weight:800;color:#ffd27a}
+.quiz{display:grid;gap:14px}.q{background:rgba(140,160,255,.08);border-radius:14px;padding:12px 14px}.q p{margin:0 0 8px;font-weight:700}.q button{margin:4px 6px 0 0;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,210,122,.5);background:transparent;color:#fff;font-size:15px;cursor:pointer}
+.q button.ok{background:#3fae6a;border-color:#3fae6a}.q button.no{background:#c0392b;border-color:#c0392b}.score{font-weight:800;color:#ffd27a;font-size:18px}
+.next{display:grid;grid-auto-flow:column;grid-auto-columns:120px;gap:10px;overflow-x:auto;padding-bottom:6px}.next a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e8ecff;background:rgba(140,160,255,.08);border-radius:14px;padding:12px 8px;font-weight:700;font-size:14px}
+.next i{width:58px;height:58px;border-radius:50%;background:var(--tx) 0 0/auto 100%;box-shadow:inset -10px -6px 16px rgba(0,0,0,.85)}`;
 const GC = '<script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+
+// ---------- extra sections: Short, listen, photos, timeline, "You on…", quiz, next worlds ----------
+const MINI = { Sun: 'sun', Mercury: 'mercury', Venus: 'venus', Earth: 'earth-day', Moon: 'moon', Mars: 'mars', Jupiter: 'jupiter', Io: 'io', Europa: 'europa',
+  Ganymede: 'ganymede', Callisto: 'callisto', Saturn: 'saturn', Mimas: 'mimas', Enceladus: 'enceladus', Uranus: 'uranus', Miranda: 'miranda', Neptune: 'neptune', Pluto: 'pluto' };
+function extras(k, F, N, i) {
+  const x = EXTRA[k] || {}, p = EXTRA[k] ? PASS[k] : null, up = F ? '../../' : '../'; let h = '';
+  if (x.short) h += `<h2>▶️ ${F ? 'La vidéo' : 'Watch'}</h2><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${F ? x.short.fr : x.short.en}" title="${esc(N)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  if (p) h += `<h2>🎧 ${F ? 'Écoutez : 4 choses à savoir' : 'Listen: 4 things to know'}</h2><ul class="facts">${p.facts.map((f, n) => `<li><span class="big">${esc(f[0].split('|')[F && f[0].includes('|') ? 1 : 0])}</span><span>${esc(f[1 + i])}</span><button class="play" type="button" data-src="${up}voice/${F ? 'fr' : 'en'}/pp_${k}_${n + 1}.m4a?v=1" aria-label="${F ? 'Écouter' : 'Listen'}">▶</button></li>`).join('')}</ul>`;
+  if (x.photos) h += `<h2>📸 ${F ? 'Les vraies photos' : 'Real photos'}</h2><div class="photos">${x.photos.map(ph => `<figure><img loading="lazy" src="${F ? '../' : ''}img/${ph.file}" alt="${esc(ph[F ? 'fr' : 'en'])}"><figcaption>${esc(ph[F ? 'fr' : 'en'])}<small>${esc(ph.credit)}</small></figcaption></figure>`).join('')}</div>`;
+  if (x.timeline) h += `<h2>🕰️ ${F ? 'Son histoire' : 'Its story'}</h2><ol class="tl">${x.timeline.map(t => `<li><b>${esc(t[0])}</b>${esc(t[1 + i])}</li>`).join('')}</ol>`;
+  if (x.you) h += `<h2>⚖️ ${F ? `Et vous, sur ${le(k, F)} ?` : `You on ${N}`}</h2><div class="you" data-g="${x.you.gravity}" data-y="${x.you.year}">
+<label>${F ? 'Votre poids sur Terre' : 'Your weight on Earth'} <input type="number" min="1" max="300" value="30" data-w> kg → <output data-ow></output></label>
+<label>${F ? 'Votre âge' : 'Your age'} <input type="number" min="1" max="120" value="10" data-a> ${F ? 'ans' : 'years'} → <output data-oa></output></label>
+<div class="sub">${F ? `Sur ${le(k, F)}, la gravité est ${String(x.youGravityText || x.you.gravity).replace('.', ',')} fois celle de la Terre, et une année y dure ${String(x.you.year).replace('.', ',')} années terrestres.` : `On ${N}, gravity is ${x.you.gravity} times Earth's, and one year lasts ${x.you.year} Earth years.`}</div></div>`;
+  if (p) h += `<h2>❓ ${F ? 'Le quiz' : 'Quiz'}</h2><div class="quiz" data-quiz>${p.quiz.map((q, n) => `<div class="q"><p>${n + 1}. ${esc(q[i])}</p>${q[2 + i].map((a, j) => `<button type="button" data-r="${j === 0 ? 1 : 0}">${esc(a)}</button>`).join('')}</div>`).join('')}
+<div class="score" data-score></div><a class="go" href="${up}?${F ? 'lang=fr&' : ''}open=passport&planet=${k}&ref=planet-page-quiz">🛂 ${F ? 'Gagnez le tampon dans le Passeport des planètes' : 'Win the stamp in the Planet Passport'} →</a></div>`;
+  if (x.next) h += `<h2>🧭 ${F ? 'À explorer ensuite' : 'Explore next'}</h2><div class="next">${x.next.map(n => `<a href="${slug(n)}.html"><i style="--tx:url(${up}tex/mini/${MINI[n] || slug(n)}.jpg)"></i>${esc(name(n, F))}</a>`).join('')}</div>`;
+  if (!h) return '';
+  return h;
+}
+const EXTRA_JS = `<script>
+(() => { let cur;
+  document.querySelectorAll('.play').forEach(b => b.onclick = () => { const same = cur && cur.b === b; if (cur) { cur.a.pause(); cur.b.classList.remove('on'); cur.b.textContent = '▶'; cur = null; } if (same) return;
+    const a = new Audio(b.dataset.src); a.play().catch(() => {}); b.classList.add('on'); b.textContent = '■'; cur = { a, b }; a.onended = () => { b.classList.remove('on'); b.textContent = '▶'; cur = null; }; });
+  document.querySelectorAll('.q').forEach(q => { const bs = [...q.querySelectorAll('button')]; bs.sort(() => Math.random() - .5).forEach(b => q.appendChild(b));
+    bs.forEach(b => b.onclick = () => { if (q.dataset.done) return; q.dataset.done = 1; b.classList.add(b.dataset.r === '1' ? 'ok' : 'no'); bs.find(c => c.dataset.r === '1').classList.add('ok');
+      const all = document.querySelectorAll('.q'), done = document.querySelectorAll('.q[data-done]'), good = document.querySelectorAll('.q button.ok:not(:only-child)');
+      if (done.length === all.length) { const n = [...all].filter(z => z.querySelector('button[data-r="1"]') === z.querySelector('button.ok') && !z.querySelector('.no')).length;
+        document.querySelector('[data-score]').textContent = (document.documentElement.lang === 'fr' ? 'Score : ' : 'Score: ') + n + ' / ' + all.length + ' ' + '⭐'.repeat(n); } }); });
+  const you = document.querySelector('.you'); if (you) { const g = +you.dataset.g, y = +you.dataset.y, fr = document.documentElement.lang === 'fr';
+    const upd = () => { const w = +you.querySelector('[data-w]').value || 0, a = +you.querySelector('[data-a]').value || 0;
+      you.querySelector('[data-ow]').textContent = (fr ? 'vous « pèseriez » ' : 'you would "weigh" ') + Math.round(w * g) + ' kg';
+      const ya = a / y, v = ya < 1 ? ya.toFixed(1) : String(Math.floor(ya)); you.querySelector('[data-oa]').textContent = fr ? 'vous auriez ' + v.replace('.', ',') + (ya >= 2 ? ' ans' : ' an') : 'you would be ' + v + (ya >= 2 || ya < 1 ? ' years' : ' year') + ' old'; };
+    you.querySelectorAll('input').forEach(n => n.oninput = upd); upd(); }
+})();
+</script>`;
 
 function page(k, F) {
   const i = F ? 1 : 0, w = W[k], d = FACTS[k], N = name(k, F), kind = KINDNAME[k]?.[i] || (F ? 'planète' : 'planet');
@@ -93,6 +145,7 @@ function page(k, F) {
     const size = d.tiles.find(t => t[0] === 'size'); if (size) faq.push([F ? `Quelle est la taille ${du(k, F)} ?` : `How big is ${N}?`, F ? size[2] : size[1]]);
     d.facts.slice(0, 2).forEach(f => faq.push([F ? `Un fait étonnant sur ${le(k, F)} ?` : `What is a surprising fact about ${N}?`, f[i]]));
   }
+  body += extras(k, F, N, i);
   body += `<a class="go" href="${app}">🔭 ${F ? `Voir ${le(k, F)} en 3D` : `See ${N} in 3D`} →</a>
 <h2>${F ? 'Autres mondes' : 'More worlds'}</h2><div class="nav">${ORDER.filter(x => x !== k).map(x => `<a href="${slug(x)}.html">${esc(name(x, F))}</a>`).join('')}</div>`;
   const ld = { '@context': 'https://schema.org', '@graph': [
@@ -100,6 +153,7 @@ function page(k, F) {
     ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.slice(0, 4).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])] };
   const img = fs.existsSync(DOCS + `s/img/${k}.jpg`) ? `${SITE}s/img/${k}.jpg` : `${SITE}og.jpg`;
   if (F) body = body.replace(/ ([?:!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+  if (body.includes('class="facts"') || body.includes('class="you"')) body += EXTRA_JS;
   return `<!DOCTYPE html>
 <html lang="${F ? 'fr' : 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

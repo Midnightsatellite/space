@@ -4,7 +4,7 @@ name: Planet pages and sitemap
 on:
   push:
     branches: [main]
-    paths: ['docs/planetinfo.js', 'docs/interior.js', 'scripts/make_planet_pages.mjs', 'scripts/make_worlds_index.py', 'scripts/worlds_*.html']
+    paths: ['docs/planetinfo.js', 'docs/interior.js', 'scripts/make_planet_pages.mjs', 'scripts/make_worlds_index.py', 'scripts/worlds_*.html', 'scripts/world_extras.json', 'docs/passport.js']
   workflow_dispatch:
 permissions:
   contents: write

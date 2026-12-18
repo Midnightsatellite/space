@@ -1,0 +1,25 @@
+{
+ "_about": "Extra sections for the world pages (docs/planets/*.html), read by make_planet_pages.mjs. Add a world here to give its page a Short, photos, a timeline, the 'You on…' calculator and the next-worlds lane. The listen-and-quiz section comes by itself from passport.js for the 8 planets.",
+ "Jupiter": {
+  "short": { "en": "LjBH836srOA", "fr": "gc4CceTf3Ms" },
+  "photos": [
+   { "file": "jupiter-1.jpg", "en": "The Great Red Spot and the stormy south, seen by Juno in 2019", "fr": "La Grande Tache rouge et le sud orageux, vus par Juno en 2019", "credit": "NASA/JPL-Caltech/SwRI/MSSS, image Kevin M. Gill (CC BY)" },
+   { "file": "jupiter-2.jpg", "en": "The Great Red Spot close up, a storm wider than Earth (Juno, 2017)", "fr": "La Grande Tache rouge de près, une tempête plus large que la Terre (Juno, 2017)", "credit": "NASA/JPL-Caltech/SwRI/MSSS, image Björn Jónsson" },
+   { "file": "jupiter-3.jpg", "en": "Jupiter's south pole, covered in giant swirling storms (Juno, 2017)", "fr": "Le pôle Sud de Jupiter, couvert de tempêtes géantes (Juno, 2017)", "credit": "NASA/JPL-Caltech/SwRI/MSSS, image Roman Tkachenko" },
+   { "file": "jupiter-4.jpg", "en": "Cassini's portrait of Jupiter, taken on its way to Saturn in 2000", "fr": "Le portrait de Jupiter par Cassini, pris en route vers Saturne en 2000", "credit": "NASA/JPL/Space Science Institute" },
+   { "file": "jupiter-5.jpg", "en": "A crescent Jupiter with the Great Red Spot (Juno)", "fr": "Un croissant de Jupiter avec la Grande Tache rouge (Juno)", "credit": "NASA/JPL-Caltech/SwRI/MSSS, image Roman Tkachenko" }
+  ],
+  "timeline": [
+   ["1610", "Galileo points a telescope at Jupiter and finds its four biggest moons.", "Galilée pointe une lunette vers Jupiter et découvre ses quatre plus grandes lunes."],
+   ["1973", "Pioneer 10 is the first spacecraft to fly past Jupiter.", "Pioneer 10 est le premier engin à survoler Jupiter."],
+   ["1979", "Voyager 1 and 2 fly past: they find faint rings, and volcanoes on the moon Io.", "Voyager 1 et 2 passent : elles découvrent de fins anneaux, et des volcans sur la lune Io."],
+   ["1994", "Pieces of comet Shoemaker–Levy 9 crash into Jupiter, leaving dark scars bigger than Earth.", "Des morceaux de la comète Shoemaker-Levy 9 s'écrasent sur Jupiter et laissent des taches sombres plus grandes que la Terre."],
+   ["1995", "Galileo arrives: it drops a probe into the clouds, then orbits Jupiter until 2003.", "Galileo arrive : elle largue une sonde dans les nuages, puis tourne autour de Jupiter jusqu'en 2003."],
+   ["2000", "Cassini flies past on its way to Saturn and takes Jupiter's most detailed portrait.", "Cassini passe en route vers Saturne et prend le portrait le plus détaillé de Jupiter."],
+   ["2016", "Juno goes into orbit and flies low over the poles, measuring what is inside.", "Juno se met en orbite et passe au ras des pôles pour mesurer ce qu'il y a à l'intérieur."],
+   ["2030–31", "NASA's Europa Clipper and ESA's JUICE arrive to study the icy moons.", "Europa Clipper (NASA) et JUICE (ESA) arrivent pour étudier les lunes glacées."]
+  ],
+  "you": { "gravity": 2.53, "year": 11.86 },
+  "next": ["Io", "Europa", "Ganymede", "Callisto", "Saturn"]
+ }
+}
