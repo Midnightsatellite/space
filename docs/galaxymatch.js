@@ -252,8 +252,12 @@ function finish(win) {
   }
   persist(); SS.arcade?.score?.('match', score);
   const nextOk = !isDaily && level < MAXL;
-  const bs = say(T('Level complete!', 'Niveau réussi !'), `<div class="big">${'★'.repeat(star)}${'☆'.repeat(3 - star)}</div><p>⭐ ${score} ${T('points', 'points')}${moves ? ` · ${T('bonus for moves left', 'bonus des coups restants')}` : ''}</p>${extra}`, nextOk ? [[T('Next level ▶', 'Niveau suivant ▶')], [T('Map', 'Carte'), 'ghost']] : [[T('Map', 'Carte')]]);
+  const bs = say(T('Level complete!', 'Niveau réussi !'), `<div class="big">${'★'.repeat(star)}${'☆'.repeat(3 - star)}</div><p>⭐ ${score} ${T('points', 'points')}${moves ? ` · ${T('bonus for moves left', 'bonus des coups restants')}` : ''}</p>${extra}`, nextOk ? [[T('Next level ▶', 'Niveau suivant ▶')], [T('Map', 'Carte'), 'ghost'], [T('📣 Challenge a friend', '📣 Défier un ami'), 'ghost']] : [[T('Map', 'Carte')], [T('📣 Challenge a friend', '📣 Défier un ami'), 'ghost']]);
   if (nextOk) { bs[0].onclick = () => startLevel(level + 1); bs[1].onclick = () => { unsay(); renderMap(); }; } else bs[0].onclick = () => { unsay(); renderMap(); };
+  const share = bs[bs.length - 1], gal = GALAXIES[galOf(level)];
+  share.onclick = () => SS.shareCard?.({ emoji: '🌌', title: isDaily ? T('Star of the day', 'Étoile du jour') : `${T('Galaxy Match', 'Galaxie Match')} · ${T('Level', 'Niveau')} ${level}`, big: '★'.repeat(star) + '☆'.repeat(3 - star),
+    line: `${score} ${T('points in the', 'points dans la galaxie')} ${T(gal[0], gal[1])}. ${T('Can you do better?', 'Tu peux faire mieux ?')}`,
+    url: `${location.origin}${location.pathname}?open=match&ref=share-match${fr() ? '&lang=fr' : ''}`, text: T(`🌌 I got ${'★'.repeat(star)} on level ${level} of Galaxy Match (${score} points). Can you do better?`, `🌌 J'ai eu ${'★'.repeat(star)} au niveau ${level} de Galaxie Match (${score} points). Tu peux faire mieux ?`), ev: 'match' });
 }
 
 // ---------- input ----------

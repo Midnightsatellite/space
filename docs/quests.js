@@ -644,12 +644,15 @@ tr.addEventListener('click', () => {
   const freeDone = !pro() && w === openWeeks() && [...Array(FREE_TRIES).keys()].every(k => found(w).has(k));
   toast.innerHTML = `✨ ${T('You found it!', 'Trouvé !')} <b>${esc(placeName(key))}</b> · ${n}/${size(w)}` +
     (freeDone ? `<br>${T(`You found all the free treasures! Get Explorer Pro to find the other ${size(w) - FREE_TRIES} and win the badge.`, `Tu as trouvé tous les trésors gratuits ! Prends Explorer Pro pour trouver les ${size(w) - FREE_TRIES} autres et gagner le badge.`)}<br><button type="button" data-a="kofi">☕ Explorer Pro</button>` : '') +
-    `<br><button type="button" data-a="next">🗺️ ${T('Next clue', 'Indice suivant')}</button>`;
+    `<br><button type="button" data-a="next">🗺️ ${T('Next clue', 'Indice suivant')}</button> <button type="button" data-a="share" data-w="${w}">📣 ${T('Share', 'Partager')}</button>`;
   chime(); playClip('p_found', 400); toast.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { toast.style.display = 'none'; }, freeDone ? 12000 : 5000);
 });
 toast.addEventListener('click', e => {
   const a = e.target.dataset?.a; if (!a) return;
   toast.style.display = 'none';
+  if (a === 'share') { const w = +e.target.dataset.w, q = quest(w), n = found(w).size, sz = size(w), grid = [...Array(sz).keys()].map(k => found(w).has(k) ? '🟨' : '⬛').join('');
+    SS.shareCard?.({ emoji: q.icon, title: `${T('Space Quest', 'Quête spatiale')} · ${T('Week', 'Semaine')} ${w}`, big: `${n}/${sz}`, grid, line: T('treasures found on the real space map. Can you find them?', 'trésors trouvés sur la vraie carte de l\'espace. Tu les trouves ?'),
+      url: `${location.origin}${location.pathname}?open=quests&ref=share-quest${fr() ? '&lang=fr' : ''}`, text: `🗺️ ${T('Space Quest', 'Quête spatiale')} · ${T('Week', 'Semaine')} ${w} · ${n}/${sz}\n${grid}\n${T('Can you find them?', 'Tu les trouves ?')}`, ev: 'quest' }); return; }
   if (a === 'kofi') window.open(KOFI, '_blank', 'noopener'); else { S.tab = 'quest'; open(); }
 });
 // ---------- Little celebrations: a burst of stars, short sounds (made in the browser, no files) ----------

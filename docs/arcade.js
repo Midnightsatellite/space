@@ -143,6 +143,8 @@ async function challenge(g, score) {
   const u = new URL(location.origin + location.pathname);
   u.searchParams.set('open', 'game'); u.searchParams.set('g', g.id); u.searchParams.set('beat', score); if (by) u.searchParams.set('by', by); if (fr()) u.searchParams.set('lang', 'fr');
   const text = T(`🚀 I scored ${score} in ${g.en} on Space Explorer. Can you beat me?`, `🚀 J'ai fait ${score} à ${g.fr} sur Space Explorer. Tu peux me battre ?`);
+  u.searchParams.set('ref', 'share-game');
+  if (SS.shareCard) return SS.shareCard({ emoji: g.e, title: T(g.en, g.fr), big: String(score), line: T('Can you beat my score?', 'Tu peux battre mon score ?'), url: u.href, text, ev: 'game-' + g.id });
   try { if (navigator.share) { await navigator.share({ title: 'Space Explorer', text, url: u.href }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + ' ' + u.href); toast(T('Link copied! Send it to a friend 📣', 'Lien copié ! Envoie-le à un ami 📣')); }
   catch { prompt(T('Copy this link:', 'Copie ce lien :'), u.href); }
