@@ -30,6 +30,9 @@ const KINDNAME = { Sun: ['star', 'étoile'], Moon: ['moon', 'lune'], Io: ['moon 
   Ganymede: ['moon of Jupiter', 'lune de Jupiter'], Callisto: ['moon of Jupiter', 'lune de Jupiter'], Mimas: ['moon of Saturn', 'lune de Saturne'],
   Enceladus: ['moon of Saturn', 'lune de Saturne'], Titan: ['moon of Saturn', 'lune de Saturne'], Miranda: ['moon of Uranus', 'lune d\'Uranus'],
   Triton: ['moon of Neptune', 'lune de Neptune'], Pluto: ['dwarf planet', 'planète naine'], Ceres: ['dwarf planet', 'planète naine'] };
+const MINI = { Sun: 'sun', Mercury: 'mercury', Venus: 'venus', Earth: 'earth-day', Moon: 'moon', Mars: 'mars', Jupiter: 'jupiter', Io: 'io', Europa: 'europa',
+  Ganymede: 'ganymede', Callisto: 'callisto', Saturn: 'saturn', Mimas: 'mimas', Enceladus: 'enceladus', Uranus: 'uranus', Miranda: 'miranda', Neptune: 'neptune', Pluto: 'pluto' };
+const ICON = { size: '📏', day: '⏱️', year: '🗓️', moons: '🌙', temp: '🌡️', grav: '⚖️', light: '☀️', age: '⏳', dist: '🛣️' };
 const name = (k, F) => F ? (NAMES_FR[k] || k) : k;
 const slug = k => k.toLowerCase();
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -40,17 +43,16 @@ const du = (k, F) => ({ Soleil: 'du Soleil', Terre: 'de la Terre', Lune: 'de la 
 const le = (k, F) => ({ Soleil: 'le Soleil', Terre: 'la Terre', Lune: 'la Lune' }[name(k, F)] || name(k, F));
 
 // a quarter-cut picture of the layers, drawn as SVG (same colours as the 3D view)
-function cutaway(w) {
+function cutaway(w, k) {
   const R = 150, cx = 170, cy = 170; let s = '';
   const edges = []; let prev = 0; for (const l of w.L) { const e = Math.max(l[0], prev + 0.03); edges.push(Math.min(1, e)); prev = e; } edges[edges.length - 1] = 1;
-  const outer = w.L[w.L.length - 1][1];
-  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${outer}" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${outer}" stroke-width="2"/>`;
   for (let i = w.L.length - 1; i >= 0; i--) { const r = edges[i] * R;
-    s += `<path d="M${cx},${cy} L${cx + r},${cy} A${r},${r} 0 0,0 ${cx},${cy - r} Z" fill="${w.L[i][1]}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`; }
+    s += `<path class="lay" data-i="${i}" style="--d:${(0.35 + (w.L.length - 1 - i) * 0.35).toFixed(2)}s" d="M${cx},${cy} L${cx + r},${cy} A${r},${r} 0 0,0 ${cx},${cy - r} Z" fill="${w.L[i][1]}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>`; }
   w.L.forEach((l, i) => { const r = ((i ? edges[i - 1] : 0) + edges[i]) / 2 * R, a = (0.15 + 0.7 * (w.L.length > 1 ? i / (w.L.length - 1) : .5)) * Math.PI / 2;
     const x = cx + Math.cos(a) * r, y = cy - Math.sin(a) * r;
-    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="#0b1024" stroke="#fff" stroke-width="1.5"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text>`; });
-  return `<svg viewBox="0 0 340 340" width="300" height="300" role="img" aria-hidden="true">${s}</svg>`;
+    s += `<g class="num" style="--d:${(0.6 + w.L.length * 0.35 + i * 0.15).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="#0b1024" stroke="#fff" stroke-width="1.5"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text></g>`; });
+  const tex = MINI[k] ? `--tx:url(../${'{UP}'}tex/mini/${MINI[k]}.jpg)` : `--tx:radial-gradient(circle at 35% 35%,#fff6,${w.L[w.L.length - 1][1]} 45%,#000a)`;
+  return `<div class="cut"><span class="ball" style="${tex}"></span><svg viewBox="0 0 340 340" role="img" aria-hidden="true">${s}</svg></div>`;
 }
 
 const CSS = `body{margin:0;background:#070b1c;color:#e8ecff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -60,7 +62,31 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:26px 0 8px}h2{margin:3
 .lead{font-size:18px;color:#cfd6f5}.go{display:inline-block;margin:18px 0 6px;padding:14px 22px;border-radius:999px;background:#ffd27a;color:#241a00;font-weight:800;text-decoration:none;font-size:18px}
 .go:hover{background:#ffe3a6}.sub{opacity:.75;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 .tile{background:rgba(140,160,255,.08);border-radius:10px;padding:8px 11px}.tile b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.65;font-weight:600}
-.inside{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.layers{flex:1;min-width:260px;margin:0;padding:0;list-style:none}
+.inside{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.hero{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;margin:6px 0 4px;min-height:300px}
+.sys{position:relative;width:300px;height:300px;display:grid;place-items:center}
+.big{--s:190px;position:relative;z-index:2;width:190px;height:190px;border-radius:50%;background:var(--tx) 0 0/auto 100% repeat-x;
+ box-shadow:inset -40px -22px 60px rgba(0,0,0,.9),inset 10px 8px 26px rgba(255,255,255,.18),0 0 60px rgba(255,200,140,.18)}
+.sunb{box-shadow:inset -14px -8px 40px rgba(160,50,0,.5),0 0 70px rgba(255,170,60,.85),0 0 160px rgba(255,140,40,.4)}
+.halo{position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,122,.16),transparent 70%)}
+.mo{position:absolute;left:50%;top:50%;width:0;height:0;transform:scaleY(.3) rotate(0);z-index:3;animation:zz var(--t) linear infinite;animation-delay:var(--o)}
+.mo::before{content:"";position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:3px dashed rgba(255,255,255,.14)}
+.rot{position:absolute;left:0;top:0;animation:rt var(--t) linear infinite;animation-delay:var(--o)}
+.mo i{position:absolute;left:var(--r);top:0;width:18px;height:18px;margin:-9px;border-radius:50%;background:#ccc center/cover;box-shadow:inset -4px -3px 6px rgba(0,0,0,.8);animation:ct var(--t) linear infinite;animation-delay:var(--o)}
+.hring{position:absolute;z-index:3;left:50%;top:50%;width:300px;height:80px;margin:-40px 0 0 -150px;border-radius:50%;border:12px solid transparent;border-bottom-color:rgba(236,215,170,.9);transform:rotate(-16deg)}
+.scale{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;opacity:.85}.scale .e{--s:var(--e);width:var(--e);height:var(--e);border-radius:50%;background:var(--et) 0 0/auto 100%;box-shadow:inset -3px -2px 5px rgba(0,0,0,.8),0 0 8px rgba(120,170,255,.5)}
+.cut{position:relative;width:300px;height:300px;flex:none}.cut svg{position:absolute;inset:0;width:100%;height:100%}
+.ball{--s:264.6px;position:absolute;inset:5.9%;border-radius:50%;background:var(--tx) 0 0/auto 100% repeat-x;box-shadow:inset -30px -18px 46px rgba(0,0,0,.85),inset 8px 6px 20px rgba(255,255,255,.15)}
+.lay{transform-origin:170px 170px;transition:filter .2s}.lay.hi{filter:brightness(1.35) drop-shadow(0 0 6px #fff8)}.layers li{transition:background .2s;border-radius:10px;padding:2px 4px}.layers li.hi{background:rgba(255,255,255,.07)}
+.tile{position:relative}.ti{position:absolute;right:9px;top:7px;font-size:20px;opacity:.9}
+@media (prefers-reduced-motion:no-preference){
+ .big,.ball{animation:spin 40s linear infinite}
+ .cut.vis .lay{animation:grow .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}.cut:not(.vis) .lay,.cut:not(.vis) .num{opacity:0}
+ .cut.vis .num{animation:fade .4s both;animation-delay:var(--d)}.tile.vis{animation:up .5s both}
+ .scale .e{animation:spin 24s linear infinite}
+}
+@keyframes spin{to{background-position-x:calc(var(--s) * -2)}}@keyframes rt{to{transform:rotate(360deg)}}@keyframes ct{from{transform:rotate(0) scaleY(3.33)}to{transform:rotate(-360deg) scaleY(3.33)}}@keyframes zz{0%,49.9%{z-index:3}50%,100%{z-index:1}}@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.layers{flex:1;min-width:260px;margin:0;padding:0;list-style:none}
 .layers li{display:flex;gap:10px;margin:9px 0}.sw{flex:0 0 26px;height:26px;border-radius:50%;color:#000;font-weight:800;font-size:13px;text-align:center;line-height:26px}
 .badge{display:inline-block;padding:2px 10px;border-radius:10px;color:#000;font-size:13px;font-weight:700}
 .nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.nav a{padding:5px 11px;border:1px solid rgba(255,210,122,.4);border-radius:999px;text-decoration:none;font-size:14px}
@@ -79,9 +105,19 @@ footer{margin-top:44px;font-size:13px;opacity:.7}
 .next i{width:58px;height:58px;border-radius:50%;background:var(--tx) 0 0/auto 100%;box-shadow:inset -10px -6px 16px rgba(0,0,0,.85)}`;
 const GC = '<script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
 
+// ---------- hero: the world spinning, its moons going round, and Earth to scale ----------
+function hero(k, F, w) {
+  const up = F ? '../../' : '../', x = EXTRA[k] || {};
+  const tex = MINI[k] ? `url(${up}tex/mini/${MINI[k]}.jpg)` : (w ? `radial-gradient(circle at 35% 35%,#fff6,${w.L[w.L.length - 1][1]} 45%,#000a)` : 'radial-gradient(circle at 35% 35%,#fff,#999 50%,#333)');
+  const moons = (x.heroMoons || []).map((m, n) => `<span class="mo" style="--r:${112 + n * 24}px;--t:${(6 + n * 4.5).toFixed(1)}s;--o:${(-n * 2.3).toFixed(1)}s"><span class="rot"><i style="background-image:url(${up}tex/mini/${MINI[m] || slug(m)}.jpg)" title="${esc(name(m, F))}"></i></span></span>`).join('');
+  const ring = k === 'Saturn' ? '<span class="hring"></span>' : '';
+  let earth = '';
+  if (w && k !== 'Earth') { const e = Math.max(3, Math.min(150, 180 * 6371 / w.km));
+    earth = `<div class="scale"><span class="e" style="--e:${e.toFixed(1)}px;--et:url(${up}tex/mini/earth-day.jpg)"></span><small>${F ? 'La Terre, à la même échelle' : 'Earth, to the same scale'}</small></div>`; }
+  return `<div class="hero"><div class="sys"><span class="halo"></span><span class="big${k === 'Sun' ? ' sunb' : ''}" style="--tx:${tex}"></span>${ring}${moons}</div>${earth}</div>`;
+}
+
 // ---------- extra sections: Short, listen, photos, timeline, "You on…", quiz, next worlds ----------
-const MINI = { Sun: 'sun', Mercury: 'mercury', Venus: 'venus', Earth: 'earth-day', Moon: 'moon', Mars: 'mars', Jupiter: 'jupiter', Io: 'io', Europa: 'europa',
-  Ganymede: 'ganymede', Callisto: 'callisto', Saturn: 'saturn', Mimas: 'mimas', Enceladus: 'enceladus', Uranus: 'uranus', Miranda: 'miranda', Neptune: 'neptune', Pluto: 'pluto' };
 function extras(k, F, N, i) {
   const x = EXTRA[k] || {}, p = EXTRA[k] ? PASS[k] : null, up = F ? '../../' : '../'; let h = '';
   if (x.short) h += `<h2>▶️ ${F ? 'La vidéo' : 'Watch'}</h2><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${F ? x.short.fr : x.short.en}" title="${esc(N)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
@@ -115,6 +151,22 @@ const EXTRA_JS = `<script>
 })();
 </script>`;
 
+const ANIM_JS = `<script>
+(() => { const seen = (el, f) => { if (!('IntersectionObserver' in window)) return f(); const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); f(); } }), { threshold: .3 }); o.observe(el); };
+  const cut = document.querySelector('.cut'); if (cut) seen(cut, () => cut.classList.add('vis'));
+  document.querySelectorAll('.layers li').forEach(li => { const i = li.dataset.i, p = document.querySelector('.lay[data-i="' + i + '"]'); if (!p) return;
+    const on = v => { li.classList.toggle('hi', v); p.classList.toggle('hi', v); }; li.onmouseenter = () => on(true); li.onmouseleave = () => on(false);
+    p.onmouseenter = () => on(true); p.onmouseleave = () => on(false); });
+  const tiles = [...document.querySelectorAll('.tile')]; if (tiles.length) seen(tiles[0], () => tiles.forEach((t, n) => { t.style.animationDelay = n * .08 + 's'; t.classList.add('vis');
+    const v = t.querySelector('.tv'); if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const txt = v.textContent, m = txt.match(/\\d[\\d,. \\u202f\\u00a0]*\\d|\\d/); if (!m) return;
+    const raw = m[0], tsp = /\\d[ \\u202f\\u00a0]\\d{3}/.test(raw) ? '\\u202f' : (/,\\d{3}(?!\\d)/.test(raw) && !/\\./.test(raw) ? ',' : ''), dm = raw.match(/[.,](\\d{1,2})$/), dec = !tsp && dm ? dm[1].length : 0, dch = dec ? raw.slice(-dec - 1, -dec) : '';
+    const target = parseFloat(raw.replace(/[ \\u202f\\u00a0]/g, '').replace(tsp === ',' ? /,/g : /$^/, '').replace(',', '.')); if (!isFinite(target)) return; const t0 = performance.now(), D = 1100;
+    const fmt = x => { let s = dec ? x.toFixed(dec) : String(Math.round(x)); if (dch === ',') s = s.replace('.', ','); if (tsp) s = s.replace(/\\B(?=(\\d{3})+(?!\\d))/g, tsp); return s; };
+    const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); v.textContent = txt.replace(raw, fmt(target * e)); if (k < 1) requestAnimationFrame(step); else v.textContent = txt; };
+    requestAnimationFrame(step); }));
+})();
+</script>`;
+
 function page(k, F) {
   const i = F ? 1 : 0, w = W[k], d = FACTS[k], N = name(k, F), kind = KINDNAME[k]?.[i] || (F ? 'planète' : 'planet');
   const url = `${SITE}planets/${F ? 'fr/' : ''}${slug(k)}.html`, alt = `${SITE}planets/${F ? '' : 'fr/'}${slug(k)}.html`;
@@ -122,7 +174,7 @@ function page(k, F) {
   const title = F ? `${N} en 3D : ce qu'il y a à l'intérieur, chiffres et faits` : `${N} in 3D: what's inside, facts and numbers`;
   const intro = d ? d.intro[i] : (F ? `${N} est une ${kind}. Voici ce que les missions spatiales nous ont appris de son intérieur.` : `${N} is a ${kind}. Here is what space missions have taught us about its inside.`);
   const desc = (F ? `Explorez ${le(k, F)} en 3D, gratuitement : ses couches de l'intérieur, de la surface au cœur, et ses chiffres clés. ` : `Explore ${N} in 3D for free: its layers from the surface to the core, and its key numbers. `) + intro;
-  let body = `<p class="lead">${esc(intro)}</p>
+  let body = hero(k, F, w) + `<p class="lead">${esc(intro)}</p>
 <a class="go" href="${app}">🔭 ${F ? `Explorer ${le(k, F)} en 3D` : `Explore ${N} in 3D`} →</a>
 <div class="sub">${F ? 'Gratuit, sans inscription, sur téléphone ou ordinateur.' : 'Free, no sign-up, on phone or computer.'}</div>`;
   const faq = [];
@@ -130,16 +182,16 @@ function page(k, F) {
     const kd = KIND[w.kind];
     const rows = w.L.map((l, j) => { const inner = j ? w.L[j - 1][0] : 0, th = (l[0] - inner) * w.km;
       const size = j === 0 ? (F ? `rayon d'environ ${num(th, F)} km` : `about ${num(th, F)} km radius`) : (F ? `environ ${num(th, F)} km d'épaisseur` : `about ${num(th, F)} km thick`);
-      return `<li><span class="sw" style="background:${l[1]}">${j + 1}</span><span><b>${esc(l[2 + i])}</b> · <span class="sub">${size}</span>${l[4 + i] ? `<br>${esc(l[4 + i])}` : ''}</span></li>`; }).join('');
+      return `<li data-i="${j}"><span class="sw" style="background:${l[1]}">${j + 1}</span><span><b>${esc(l[2 + i])}</b> · <span class="sub">${size}</span>${l[4 + i] ? `<br>${esc(l[4 + i])}` : ''}</span></li>`; }).join('');
     body += `<h2>${F ? `Qu'y a-t-il à l'intérieur ${du(k, F)} ?` : `What's inside ${N}?`}</h2>
 <p><span class="badge" style="background:${kd[2]}">${esc(kd[i])}</span> <span class="sub">${F ? 'Source' : 'Source'}${F ? ' : ' : ': '}${esc(w.src[i])}</span></p>
-<div class="inside">${cutaway(w)}<ol class="layers">${rows}</ol></div>
+<div class="inside">${cutaway(w, k).replace('{UP}', F ? '../' : '')}<ol class="layers">${rows}</ol></div>
 <p class="sub">${F ? 'Dans Space Explorer, un quartier glisse hors du globe 3D pour montrer ces couches : touchez « 🔬 Voir l\'intérieur ».' : 'In Space Explorer, a wedge slides out of the 3D globe to show these layers: tap "🔬 See inside".'}</p>`;
     faq.push([F ? `Qu'y a-t-il à l'intérieur ${du(k, F)} ?` : `What is inside ${N}?`,
       (F ? `De l'extérieur vers le centre : ` : 'From the outside in: ') + w.L.slice().reverse().map(l => l[2 + i].toLowerCase()).join(', ') + '.']);
   }
   if (d) {
-    body += `<h2>${F ? 'Les chiffres clés' : 'Key numbers'}</h2><div class="grid">${d.tiles.map(([l, en, fr]) => `<div class="tile"><b>${esc(L[l][i])}</b>${esc(F ? fr : en)}</div>`).join('')}</div>
+    body += `<h2>${F ? 'Les chiffres clés' : 'Key numbers'}</h2><div class="grid">${d.tiles.map(([l, en, fr]) => `<div class="tile"><span class="ti">${ICON[l] || '✨'}</span><b>${esc(L[l][i])}</b><span class="tv">${esc(F ? fr : en)}</span></div>`).join('')}</div>
 <h2>${F ? 'À savoir' : 'Good to know'}</h2><ul>${d.facts.map(f => `<li>${esc(f[i])}</li>`).join('')}</ul>
 <p><b>🚀 ${F ? 'Ils y sont allés' : 'Visited by'}${F ? ' : ' : ': '}</b>${esc(d.went[i])}</p>`;
     const size = d.tiles.find(t => t[0] === 'size'); if (size) faq.push([F ? `Quelle est la taille ${du(k, F)} ?` : `How big is ${N}?`, F ? size[2] : size[1]]);
@@ -154,6 +206,7 @@ function page(k, F) {
   const img = fs.existsSync(DOCS + `s/img/${k}.jpg`) ? `${SITE}s/img/${k}.jpg` : `${SITE}og.jpg`;
   if (F) body = body.replace(/ ([?:!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   if (body.includes('class="facts"') || body.includes('class="you"')) body += EXTRA_JS;
+  body += ANIM_JS;
   return `<!DOCTYPE html>
 <html lang="${F ? 'fr' : 'en'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
