@@ -1,31 +1,7 @@
 {
- "updated": "2026-12-18T11:37:37Z",
+ "updated": "2026-12-18T21:18:59Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "Unknown Payload",
-   "r": "Long March 6A",
-   "p": "China Aerospace Science and Technology Corporation",
-   "t": "2026-12-18T17:10:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Unknown",
-   "orbit": "N/A",
-   "pad": "Launch Complex 9A",
-   "loc": "Taiyuan Satellite Launch Center, People's Republic of China"
-  },
-  {
-   "n": "Metop-SG B1",
-   "r": "Ariane 62",
-   "p": "Arianespace",
-   "t": "2026-12-19T00:37:05Z",
-   "prec": "SEC",
-   "st": "TBC",
-   "type": "Earth Science",
-   "orbit": "SSO",
-   "pad": "Ariane Launch Area 4",
-   "loc": "Guiana Space Centre, French Guiana"
-  },
   {
    "n": "Amazon Leo (LF-04)",
    "r": "Falcon 9",
@@ -145,6 +121,30 @@
    "orbit": "N/A",
    "pad": "Rizhao offshore launch location",
    "loc": "Haiyang Oriental Spaceport"
+  },
+  {
+   "n": "USSF-xxx (\"R-9\")",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2026-12-28T01:48:00Z",
+   "prec": "MIN",
+   "st": "TBC",
+   "type": "Government/Top Secret",
+   "orbit": "LEO",
+   "pad": "Space Launch Complex 4E",
+   "loc": "Vandenberg SFB, CA, USA"
+  },
+  {
+   "n": "SatNet LEO Group TBD?",
+   "r": "Long March 12",
+   "p": "China Aerospace Science and Technology Corporation",
+   "t": "2026-12-28T20:00:00Z",
+   "prec": "HR",
+   "st": "TBC",
+   "type": "Communications",
+   "orbit": "LEO",
+   "pad": "Commercial LC-2",
+   "loc": "Wenchang Space Launch Site, People's Republic of China"
   }
  ]
 }
