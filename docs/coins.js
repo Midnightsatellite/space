@@ -219,7 +219,10 @@ function chip() { const b = document.createElement('button'); b.type = 'button';
   document.head.append(s);
   document.addEventListener('contextmenu', e => { if (e.target.closest?.('#gz,#gzPlay,#gm,#battle')) e.preventDefault(); });
   document.addEventListener('selectstart', e => { if (e.target.closest?.('#gzPlay,#gm,#battle') && !e.target.closest('input')) e.preventDefault(); }); }
-SS.coins = { get, add, spend, open, close, chip };
+// ☕ A tip (any amount) on Stripe, also behind the grown-up check
+const TIP = 'https://buy.stripe.com/28EbJ05cvaRj0LR6MXfEk03';
+function tip() { box.classList.add('on'); grownUp(() => { const w = window.open(TIP, '_blank', 'noopener'); if (!w) location.href = TIP; close(); }); }
+SS.coins = { get, add, spend, open, close, chip, tip };
 
 // ---------- ⚡ Energy: free plays that refill ----------
 // MAX plays, 1 comes back every REFILL minutes. Each new game or level uses 1. Keep going / extra moves do not.

@@ -64,6 +64,7 @@ function build() {
     #sheet .news .follow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     #sheet .news .follow a { flex: 1; min-width: 140px; text-align: center; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(140,160,255,.22); color: #fff; font: 700 14px system-ui; text-decoration: none; }
     #sheet .news .follow a.yt { background: #e0122f; border-color: #ff5a6e; }
+    #sheet .news .follow a.tip { background: #ffd66b; border-color: #ffe9a8; color: #1a1030; }
     #tabbar button { position: relative; } #tabbar .ndot { position: absolute; top: 6px; right: calc(50% - 22px); width: 10px; height: 10px; border-radius: 50%; background: #e0122f; box-shadow: 0 0 0 2px #0b0d1c; }
     #sheet .grid.lessons { grid-template-columns: repeat(5, 1fr); }
     @media (max-width: 520px) { #sheet .grid.lessons { grid-template-columns: repeat(3, 1fr); } #sheet a.lsn span { font-size: 12px; } }
@@ -155,7 +156,8 @@ function build() {
       box.innerHTML = (list.length ? `<div class="shorts">${list.map(i => { const fresh = Date.now() - Date.parse(i.published) < 7 * 864e5;
           return `<a class="sh" href="https://youtube.com/shorts/${i.id}" target="_blank" rel="noopener" data-goatcounter-click="app-short-card"><img src="https://i.ytimg.com/vi/${i.id}/hqdefault.jpg" alt="" loading="lazy">${fresh ? `<em>${F ? 'NOUVEAU' : 'NEW'}</em>` : ''}<span>${esc(i.title)}</span><small>${ago(i.published)}</small></a>`; }).join('')}</div>` : '')
         + wn.replace(/href="explain\.html/g, `href="explain.html${F ? '?lang=fr' : ''}`)
-        + `<div class="follow"><a class="yt" href="${yt}?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="app-subscribe">▶ ${F ? 'S\'abonner sur YouTube' : 'Subscribe on YouTube'}</a><a href="${site}" target="_blank" rel="noopener" data-goatcounter-click="app-website">🌐 ${F ? 'Notre site' : 'Our website'}</a></div>`;
+        + `<div class="follow"><a class="yt" href="${yt}?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="app-subscribe">▶ ${F ? 'S\'abonner sur YouTube' : 'Subscribe on YouTube'}</a><a href="${site}" target="_blank" rel="noopener" data-goatcounter-click="app-website">🌐 ${F ? 'Notre site' : 'Our website'}</a><a href="#" class="tip" data-goatcounter-click="app-tip">☕ ${F ? 'Soutenir' : 'Support'}</a></div>`;
+      box.querySelector('.follow .tip').onclick = e => { e.preventDefault(); close(); setTimeout(() => SS.coins?.tip?.(), 60); };
       const top = (items.en || [])[0], topF = (items.fr || [])[0]; let seen = ''; try { seen = localStorage.getItem('ms_watch_seen') || ''; } catch (e) { }
       const newest = [top, topF].filter(Boolean).map(i => i.published).sort().pop() || ''; SS.watchDot = newest > seen && Date.now() - Date.parse(newest) < 14 * 864e5; SS.watchNewest = newest; };
     SS.newsDraw = () => { draw(); SS.redrawTabs?.(); };
