@@ -176,7 +176,7 @@ function layout() { const r = playEl.getBoundingClientRect(), d = Math.min(2, de
 
 function startLevel(l, daily) {
   if (!daily && SS.energy && !SS.energy.take(() => startLevel(l, daily))) return;
-  unsay(); isDaily = !!daily; level = l; R = rules(l, daily);
+  unsay(); isDaily = !!daily; level = l; R = rules(l, daily); window.track?.('game-match' + (daily ? '-daily' : ''));
   rng = daily ? seeded(+today().replace(/-/g, '')) : Math.random;
   moves = R.moves; score = 0; sel = null; state = 'fall'; combo = 0; bits = []; floats = []; rocketMode = false; flashT = 0;
   W0.classList.add('playing'); layout(); fill(); hud();

@@ -229,7 +229,7 @@ function openGame(g, opts = {}) {
 }
 function start(mode = 0) {
   if (SS.energy && !SS.energy.take(() => start(mode))) return;
-  pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false; cur.L = cur.pickL || lvOf(cur);
+  pMsg.classList.remove('on'); cur.mode = mode; cur.revived = false; cur.L = cur.pickL || lvOf(cur); window.track?.('game-' + cur.id);
   cur.reset?.(api, mode);
   pBody.querySelector('.gzHelp')?.remove();
   if (cur.helpers) { const h = document.createElement('div'); h.className = 'gzHelp'; cur.helpers().forEach(([lab, cost, fn]) => { const b = document.createElement('button'); b.type = 'button'; b.title = lab; b.setAttribute('aria-label', lab); b.textContent = `${[...lab][0] === '↩' ? '↩️' : lab.split(' ')[0]} 🪙${cost}`; b.onclick = () => { if (running && SS.coins?.spend(cost, lab)) fn(api); }; h.append(b); }); pBody.append(h); }

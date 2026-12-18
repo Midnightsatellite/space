@@ -312,7 +312,7 @@ function meHTML() {
 }
 
 const say = (msg, ok = false) => { S.msg = msg; S.msgOk = ok; render(); };
-function open() { if (store.get('ms_q_how') !== '1') { store.set('ms_q_how', '1'); setTimeout(() => howTo(0), 300); } store.set('ms_q_seen', '1'); trackOff = false; S.msg = ''; viewWeek = Math.min(viewWeek, lastWeek()); render(); wrap.classList.add('on'); if (SUPABASE_URL && !S.sb && (pro() || hasSession())) connect(); }
+function open() { window.track?.('quests-open', 1); if (store.get('ms_q_how') !== '1') { store.set('ms_q_how', '1'); setTimeout(() => howTo(0), 300); } store.set('ms_q_seen', '1'); trackOff = false; S.msg = ''; viewWeek = Math.min(viewWeek, lastWeek()); render(); wrap.classList.add('on'); if (SUPABASE_URL && !S.sb && (pro() || hasSession())) connect(); }
 function close() { wrap.classList.remove('on'); }
 
 wrap.addEventListener('click', async e => {
@@ -632,7 +632,7 @@ setInterval(updTrack, 700);
 tr.addEventListener('click', () => {
   if (!hunt) return;
   const { w, i, key } = hunt, q = quest(w);
-  found(w).add(i); saveCache(); pushWeek(w); SS.coins?.add(2, T('treasure found!', 'trésor trouvé !')); SS.pg?.add(20);
+  found(w).add(i); saveCache(); pushWeek(w); window.track?.('quest-treasure-found'); SS.coins?.add(2, T('treasure found!', 'trésor trouvé !')); SS.pg?.add(20);
   const tb = tr.getBoundingClientRect(); burst(tb.left + tb.width / 2, tb.top + tb.height / 2, q.icon);
   hunt = null; tr.style.display = hot.style.display = arrow.style.display = 'none';
   const n = found(w).size, all = total();

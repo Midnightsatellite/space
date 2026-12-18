@@ -248,7 +248,7 @@ box.addEventListener('click', e => {
   else if (a === 'retry') { S.view = 'learn'; S.i = 0; render(); say(S.p, 1); }
 });
 
-function open() { try { localStorage.setItem('ms_pp_seen', '1'); localStorage.removeItem('ms_pp_pill_off'); } catch { } document.getElementById("sheet")?.classList.remove("open"); S.view = 'home'; render(); box.classList.add('on'); document.body.classList.add('pp'); }
+function open() { window.track?.('passport-open', 1); try { localStorage.setItem('ms_pp_seen', '1'); localStorage.removeItem('ms_pp_pill_off'); } catch { } document.getElementById("sheet")?.classList.remove("open"); S.view = 'home'; render(); box.classList.add('on'); document.body.classList.add('pp'); }
 function close() { stopVoice(); box.classList.remove('on'); document.body.classList.remove('pp'); pillLabel?.(); }
 SS.passport = { open, close, PLANETS };
 

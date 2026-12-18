@@ -213,7 +213,7 @@ function frameBody() {
 }
 
 // ---------- Open / close ----------
-function open() {
+function open() { window.track?.('game-battle');
   $('sheet')?.classList.remove('open');
   box.classList.add('on'); document.body.classList.add('battle');
   texts(); size(); reset(); human = false; hint.style.opacity = 1;

@@ -86,7 +86,7 @@ box.addEventListener('click', e => { if (e.target === box) close(); });
 function close() { box.classList.remove('on'); }
 
 // ---------- Shop ----------
-function open(needed) {
+function open(needed) { window.track?.('coins-shop');
   const bal = get();
   inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button>
   <h3>🪙 ${T('Galaxy coins', 'Pièces galactiques')}</h3>
@@ -177,7 +177,7 @@ const PKEY = 'ms_coins_pending';
 const pending = () => { try { return JSON.parse(store.get(PKEY) || '[]').filter(x => x && x.ref && Date.now() - x.t < 14 * 864e5); } catch { return []; } };
 const savePending = a => store.set(PKEY, JSON.stringify(a));
 const ticket = () => { const b = new Uint8Array(18); crypto.getRandomValues(b); return 'ms' + Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); };
-function buyStripe(p) {
+function buyStripe(p) { window.track?.('coins-buy-' + p.coins);
   const ref = ticket(); savePending([...pending(), { ref, coins: p.coins, t: Date.now() }]);
   const url = `${p.stripe}${p.stripe.includes('?') ? '&' : '?'}client_reference_id=${ref}`;
   window.open(url, '_blank', 'noopener');
@@ -198,7 +198,7 @@ async function checkPending(loud) {
     for (const x of list) { const { data, error } = await c.rpc('claim_ref', { p_ref: x.ref }); if (!error && +data > 0) { got += +data; savePending(pending().filter(y => y.ref !== x.ref)); } }
   } catch (e) { console.warn(e); }
   busy = false;
-  if (got > 0) { add(got, T('thank you!', 'merci !')); inner.innerHTML = `<h3>🎉 +${got} 🪙</h3><p class="use">${T('Thank you for supporting Space Explorer!', 'Merci de soutenir Space Explorer !')}</p><div class="bal">🪙 ${get()}</div><button type="button" class="gzB">${T('Back to the games', 'Retour aux jeux')}</button>`; inner.querySelector('.gzB').onclick = close; box.classList.add('on'); }
+  if (got > 0) { window.track?.('coins-delivered'); add(got, T('thank you!', 'merci !')); inner.innerHTML = `<h3>🎉 +${got} 🪙</h3><p class="use">${T('Thank you for supporting Space Explorer!', 'Merci de soutenir Space Explorer !')}</p><div class="bal">🪙 ${get()}</div><button type="button" class="gzB">${T('Back to the games', 'Retour aux jeux')}</button>`; inner.querySelector('.gzB').onclick = close; box.classList.add('on'); }
   else if (loud) { const m = inner.querySelector('[data-m]'); if (m) m.textContent = T('Not through yet. If you have just paid, it can take a few seconds.', 'Pas encore arrivé. Si tu viens de payer, ça peut prendre quelques secondes.'); }
   return got;
 }
