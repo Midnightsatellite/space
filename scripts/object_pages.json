@@ -17405,5 +17405,3434 @@
    "Antares",
    "Sun"
   ]
+ },
+ "ProximaB": {
+  "slug": "proxima-b",
+  "go": "ProximaB",
+  "lane": "exo",
+  "name": [
+   "Proxima b",
+   "Proxima b"
+  ],
+  "kind": [
+   "Exoplanet",
+   "Exoplanète"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#ff6a3d",
+   "g": [
+    "#c48a6a",
+    "#7d4c33",
+    "#3a2116"
+   ]
+  },
+  "intro": [
+   "The closest known exoplanet: a rocky world a little heavier than Earth, in its star's habitable zone. Whether it can hold an atmosphere is unknown.",
+   "L'exoplanète connue la plus proche : un monde rocheux un peu plus lourd que la Terre, dans la zone habitable de son étoile. On ignore si elle peut garder une atmosphère."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "At least 1.07 Earths",
+    "Au moins 1,07 Terre"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "11.2 days",
+    "11,2 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2016, ESO \"Pale Red Dot\" team",
+    "2016, équipe « Pale Red Dot » de l'ESO"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "4.24 light-years away",
+    "à 4,24 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It probably always shows the same face to its star, so one side is always day and the other always night.",
+    "Elle montre sans doute toujours la même face à son étoile : un côté est toujours en plein jour, l'autre toujours dans la nuit."
+   ],
+   [
+    "Its star throws out strong flares that could blow away any air.",
+    "Son étoile lance de fortes éruptions qui pourraient arracher son atmosphère."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "eso1629a",
+    "en": "Proxima b as an artist imagines it, with its red star low in the sky",
+    "fr": "Proxima b telle qu'un artiste l'imagine, avec son étoile rouge bas dans le ciel",
+    "credit": "ESO/M. Kornmesser",
+    "file": "proxima-b-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1915",
+    "Its star, Proxima Centauri, is discovered.",
+    "Son étoile, Proxima du Centaure, est découverte."
+   ],
+   [
+    "2016",
+    "Astronomers announce Proxima b after watching the star wobble.",
+    "Des astronomes annoncent Proxima b après avoir vu l'étoile osciller."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is special about Proxima b?",
+    "Qu'a de spécial Proxima b ?",
+    [
+     "It is the closest known exoplanet",
+     "It is the biggest planet",
+     "It has rings of gold"
+    ],
+    [
+     "C'est l'exoplanète connue la plus proche",
+     "C'est la plus grande planète",
+     "Elle a des anneaux d'or"
+    ]
+   ],
+   [
+    "How long is a year there?",
+    "Combien dure une année là-bas ?",
+    [
+     "About 11 days",
+     "365 days",
+     "100 years"
+    ],
+    [
+     "Environ 11 jours",
+     "365 jours",
+     "100 ans"
+    ]
+   ],
+   [
+    "What might happen to its air?",
+    "Que pourrait-il arriver à son atmosphère ?",
+    [
+     "Flares could blow it away",
+     "It turns to gold",
+     "Nothing ever"
+    ],
+    [
+     "Les éruptions pourraient l'arracher",
+     "Elle se transforme en or",
+     "Rien du tout"
+    ]
+   ]
+  ],
+  "next": [
+   "Proxima",
+   "AlphaCen",
+   "T1e",
+   "TOI700d"
+  ]
+ },
+ "TRAPPIST1": {
+  "slug": "trappist-1",
+  "go": "TRAPPIST1",
+  "lane": "exo",
+  "name": [
+   "TRAPPIST-1",
+   "TRAPPIST-1"
+  ],
+  "kind": [
+   "Star · ultra-cool red dwarf",
+   "Étoile · naine rouge ultra-froide"
+  ],
+  "hero": {
+   "t": "system",
+   "star": "#ff5a2a",
+   "n": 7
+  },
+  "intro": [
+   "A small, cool star with seven Earth-sized rocky planets, the most found around a single star like this. Three are in its habitable zone.",
+   "Une petite étoile froide avec sept planètes rocheuses de la taille de la Terre, un record pour une étoile de ce type. Trois sont dans sa zone habitable."
+  ],
+  "tiles": [
+   [
+    "🪐",
+    "Planets",
+    "Planètes",
+    "7, all about the size of Earth",
+    "7, toutes à peu près de la taille de la Terre"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 9% of the Sun",
+    "Environ 9 % du Soleil"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "A little bigger than Jupiter",
+    "Un peu plus grande que Jupiter"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "40.7 light-years",
+    "40,7 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "All seven planets would fit inside the orbit of Mercury.",
+    "Les sept planètes tiendraient à l'intérieur de l'orbite de Mercure."
+   ],
+   [
+    "From one planet, the others would look bigger than the Moon in our sky.",
+    "Depuis une planète, les autres paraîtraient plus grandes que la Lune dans notre ciel."
+   ],
+   [
+    "It is named after the TRAPPIST telescope in Chile that found the first planets.",
+    "Elle porte le nom du télescope TRAPPIST au Chili, qui a trouvé les premières planètes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA21422",
+    "en": "The seven planets of TRAPPIST-1 lined up (artist's concept)",
+    "fr": "Les sept planètes de TRAPPIST-1 alignées (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "trappist-1-1.jpg"
+   },
+   {
+    "src": "PIA22097",
+    "en": "What the seven planets might look like, as of 2018 (artist's concept)",
+    "fr": "À quoi pourraient ressembler les sept planètes, en 2018 (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "trappist-1-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2016",
+    "Three planets are found by the TRAPPIST telescope.",
+    "Trois planètes sont trouvées par le télescope TRAPPIST."
+   ],
+   [
+    "2017",
+    "NASA's Spitzer telescope reveals there are seven.",
+    "Le télescope Spitzer de la NASA révèle qu'il y en a sept."
+   ],
+   [
+    "2023",
+    "The James Webb telescope finds that the two inner planets have little or no thick air.",
+    "Le télescope James Webb découvre que les deux planètes intérieures n'ont pas ou peu d'atmosphère épaisse."
+   ]
+  ],
+  "quiz": [
+   [
+    "How many planets does TRAPPIST-1 have?",
+    "Combien de planètes a TRAPPIST-1 ?",
+    [
+     "Seven",
+     "Two",
+     "Twenty"
+    ],
+    [
+     "Sept",
+     "Deux",
+     "Vingt"
+    ]
+   ],
+   [
+    "What kind of star is TRAPPIST-1?",
+    "Quel genre d'étoile est TRAPPIST-1 ?",
+    [
+     "A small, cool red dwarf",
+     "A blue giant",
+     "A black hole"
+    ],
+    [
+     "Une petite naine rouge froide",
+     "Une géante bleue",
+     "Un trou noir"
+    ]
+   ],
+   [
+    "Which telescope revealed all seven?",
+    "Quel télescope a révélé les sept ?",
+    [
+     "Spitzer",
+     "Hubble",
+     "Kepler"
+    ],
+    [
+     "Spitzer",
+     "Hubble",
+     "Kepler"
+    ]
+   ]
+  ],
+  "next": [
+   "T1e",
+   "ProximaB",
+   "Spitzer",
+   "JWST"
+  ]
+ },
+ "T1e": {
+  "slug": "trappist-1e",
+  "go": "T1e",
+  "lane": "exo",
+  "name": [
+   "TRAPPIST-1e",
+   "TRAPPIST-1e"
+  ],
+  "kind": [
+   "Exoplanet",
+   "Exoplanète"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#ff5a2a",
+   "g": [
+    "#7fa7c9",
+    "#3f6a8c",
+    "#1a3348"
+   ]
+  },
+  "intro": [
+   "Rocky, Earth-sized and in the habitable zone: one of the best candidates for liquid water outside our Solar System.",
+   "Rocheuse, de la taille de la Terre et dans la zone habitable : l'une des meilleures candidates à l'eau liquide hors du Système solaire."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 0.92 Earths",
+    "Environ 0,92 Terre"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 0.7 Earths",
+    "Environ 0,7 Terre"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "6.1 days",
+    "6,1 jours"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "40.7 light-years away",
+    "à 40,7 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is the fourth planet from its star, right in the zone where water could stay liquid.",
+    "C'est la quatrième planète de son étoile, en plein dans la zone où l'eau pourrait rester liquide."
+   ],
+   [
+    "The James Webb telescope has been watching it to look for air.",
+    "Le télescope James Webb l'observe pour chercher une atmosphère."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA21751",
+    "en": "The TRAPPIST-1 system, with its red star (artist's concept)",
+    "fr": "Le système TRAPPIST-1 et son étoile rouge (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "trappist-1e-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2017",
+    "Discovered with the other TRAPPIST-1 planets.",
+    "Découverte avec les autres planètes de TRAPPIST-1."
+   ],
+   [
+    "2024–25",
+    "Webb watches it pass in front of its star many times.",
+    "Webb la regarde passer devant son étoile de nombreuses fois."
+   ]
+  ],
+  "quiz": [
+   [
+    "Why is TRAPPIST-1e exciting?",
+    "Pourquoi TRAPPIST-1e est-elle passionnante ?",
+    [
+     "It could have liquid water",
+     "It is made of diamond",
+     "It is closer than the Moon"
+    ],
+    [
+     "Elle pourrait avoir de l'eau liquide",
+     "Elle est en diamant",
+     "Elle est plus proche que la Lune"
+    ]
+   ],
+   [
+    "How long is its year?",
+    "Combien dure son année ?",
+    [
+     "About 6 days",
+     "About 6 years",
+     "About 600 years"
+    ],
+    [
+     "Environ 6 jours",
+     "Environ 6 ans",
+     "Environ 600 ans"
+    ]
+   ],
+   [
+    "Its size is close to…",
+    "Sa taille est proche de celle…",
+    [
+     "Earth",
+     "Jupiter",
+     "The Sun"
+    ],
+    [
+     "De la Terre",
+     "De Jupiter",
+     "Du Soleil"
+    ]
+   ]
+  ],
+  "next": [
+   "TRAPPIST1",
+   "ProximaB",
+   "TOI700d"
+  ]
+ },
+ "Peg51b": {
+  "slug": "51-pegasi-b",
+  "go": "Peg51b",
+  "lane": "exo",
+  "name": [
+   "51 Pegasi b",
+   "51 Pegasi b"
+  ],
+  "kind": [
+   "Exoplanet · hot Jupiter",
+   "Exoplanète · Jupiter chaud"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#fff0c0",
+   "g": [
+    "#f0c27a",
+    "#b07a32",
+    "#5a3a12"
+   ]
+  },
+  "intro": [
+   "The first planet found around a Sun-like star (1995, Nobel Prize 2019). A gas giant that circles its star every 4.2 days.",
+   "La première planète découverte autour d'une étoile semblable au Soleil (1995, prix Nobel 2019). Une géante gazeuse qui fait le tour de son étoile en 4,2 jours."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About half of Jupiter",
+    "Environ la moitié de Jupiter"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "4.2 days",
+    "4,2 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1995, Michel Mayor and Didier Queloz",
+    "1995, Michel Mayor et Didier Queloz"
+   ],
+   [
+    "🏷️",
+    "Name",
+    "Nom",
+    "Dimidium",
+    "Dimidium"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "50.6 light-years away",
+    "à 50,6 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Nobody expected a giant planet so close to its star. It changed ideas about how planets form.",
+    "Personne ne s'attendait à une planète géante si près de son étoile. Elle a changé les idées sur la formation des planètes."
+   ],
+   [
+    "Its star is in Pegasus and can be seen without a telescope from a dark place.",
+    "Son étoile est dans Pégase et se voit sans télescope depuis un endroit sombre."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "eso1517a",
+    "en": "51 Pegasi b, the first planet found around a Sun-like star (artist's concept)",
+    "fr": "51 Pegasi b, la première planète trouvée autour d'une étoile comme le Soleil (vue d'artiste)",
+    "credit": "ESO/M. Kornmesser/Nick Risinger",
+    "file": "51-pegasi-b-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1995",
+    "Michel Mayor and Didier Queloz find it from the Haute-Provence Observatory in France.",
+    "Michel Mayor et Didier Queloz la trouvent depuis l'observatoire de Haute-Provence, en France."
+   ],
+   [
+    "2015",
+    "It is named Dimidium, Latin for \"half\", because it is about half as heavy as Jupiter.",
+    "Elle est baptisée Dimidium, « moitié » en latin, car elle pèse environ la moitié de Jupiter."
+   ],
+   [
+    "2019",
+    "Mayor and Queloz win the Nobel Prize in Physics.",
+    "Mayor et Queloz reçoivent le prix Nobel de physique."
+   ]
+  ],
+  "quiz": [
+   [
+    "What was 51 Pegasi b the first of?",
+    "De quoi 51 Pegasi b a-t-elle été la première ?",
+    [
+     "Planets found around a Sun-like star",
+     "Moons",
+     "Comets"
+    ],
+    [
+     "Planètes trouvées autour d'une étoile comme le Soleil",
+     "Lunes",
+     "Comètes"
+    ]
+   ],
+   [
+    "What prize did its discoverers win?",
+    "Quel prix ses découvreurs ont-ils reçu ?",
+    [
+     "The Nobel Prize",
+     "An Oscar",
+     "The World Cup"
+    ],
+    [
+     "Le prix Nobel",
+     "Un Oscar",
+     "La Coupe du monde"
+    ]
+   ],
+   [
+    "Where were they working?",
+    "Où travaillaient-ils ?",
+    [
+     "In France",
+     "On the Moon",
+     "In Antarctica"
+    ],
+    [
+     "En France",
+     "Sur la Lune",
+     "En Antarctique"
+    ]
+   ]
+  ],
+  "next": [
+   "HD189733b",
+   "Kepler7b",
+   "Kepler"
+  ]
+ },
+ "HD189733b": {
+  "slug": "hd-189733-b",
+  "go": "HD189733b",
+  "lane": "exo",
+  "name": [
+   "HD 189733 b",
+   "HD 189733 b"
+  ],
+  "kind": [
+   "Exoplanet · hot Jupiter",
+   "Exoplanète · Jupiter chaud"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#ffcf8a",
+   "g": [
+    "#4f8dff",
+    "#2349b8",
+    "#0d1d5c"
+   ]
+  },
+  "intro": [
+   "A deep-blue gas giant where it may rain molten glass, sideways, in winds of about 8,000 km/h.",
+   "Une géante gazeuse d'un bleu profond, où il pleuvrait peut-être du verre fondu, à l'horizontale, dans des vents d'environ 8 000 km/h."
+  ],
+  "tiles": [
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "2.2 days",
+    "2,2 jours"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "About 1,000 °C",
+    "Environ 1 000 °C"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2005",
+    "2005"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "64.5 light-years away",
+    "à 64,5 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its blue colour does not come from water but probably from glass-like particles in its air.",
+    "Sa couleur bleue ne vient pas de l'eau mais sans doute de particules semblables à du verre dans son atmosphère."
+   ],
+   [
+    "In 2024 the James Webb telescope found hydrogen sulphide in its air: it would smell of rotten eggs.",
+    "En 2024, le télescope James Webb a trouvé du sulfure d'hydrogène dans son air : il sentirait l'œuf pourri."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic1312a",
+    "en": "HD 189733 b, a deep-blue planet (artist's concept)",
+    "fr": "HD 189733 b, une planète d'un bleu profond (vue d'artiste)",
+    "credit": "NASA, ESA, M. Kornmesser",
+    "file": "hd-189733-b-1.jpg"
+   },
+   {
+    "src": "PIA09376",
+    "en": "The first temperature map of a planet around another star, made by Spitzer in 2007",
+    "fr": "La première carte des températures d'une planète autour d'une autre étoile, faite par Spitzer en 2007",
+    "credit": "NASA/JPL-Caltech/H. Knutson (Harvard-Smithsonian CfA)",
+    "file": "hd-189733-b-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2005",
+    "Discovered as it passes in front of its star.",
+    "Découverte en passant devant son étoile."
+   ],
+   [
+    "2007",
+    "Spitzer makes the first temperature map of an exoplanet: this one.",
+    "Spitzer fait la première carte des températures d'une exoplanète : celle-ci."
+   ],
+   [
+    "2013",
+    "Hubble measures its blue colour.",
+    "Hubble mesure sa couleur bleue."
+   ],
+   [
+    "2024",
+    "Webb detects hydrogen sulphide.",
+    "Webb détecte du sulfure d'hydrogène."
+   ]
+  ],
+  "quiz": [
+   [
+    "What colour is HD 189733 b?",
+    "De quelle couleur est HD 189733 b ?",
+    [
+     "Deep blue",
+     "Pink",
+     "Green"
+    ],
+    [
+     "Bleu profond",
+     "Rose",
+     "Vert"
+    ]
+   ],
+   [
+    "What may rain there?",
+    "Qu'est-ce qui pourrait y pleuvoir ?",
+    [
+     "Glass",
+     "Chocolate",
+     "Snow"
+    ],
+    [
+     "Du verre",
+     "Du chocolat",
+     "De la neige"
+    ]
+   ],
+   [
+    "What would its air smell like?",
+    "Quelle odeur aurait son air ?",
+    [
+     "Rotten eggs",
+     "Roses",
+     "Nothing"
+    ],
+    [
+     "Œuf pourri",
+     "Rose",
+     "Rien"
+    ]
+   ]
+  ],
+  "next": [
+   "Peg51b",
+   "Cnc55e",
+   "Kepler7b"
+  ]
+ },
+ "Cnc55e": {
+  "slug": "55-cancri-e",
+  "go": "Cnc55e",
+  "lane": "exo",
+  "name": [
+   "55 Cancri e",
+   "55 Cancri e"
+  ],
+  "kind": [
+   "Exoplanet · lava world",
+   "Exoplanète · monde de lave"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#ffd090",
+   "g": [
+    "#ff9a4a",
+    "#c2421b",
+    "#4a1206"
+   ]
+  },
+  "intro": [
+   "So close to its star that its surface is probably an ocean of lava. A year there lasts just 18 hours.",
+   "Si proche de son étoile que sa surface est probablement un océan de lave. Une année y dure seulement 18 heures."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 2 Earths",
+    "Environ 2 Terres"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 8 Earths",
+    "Environ 8 Terres"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "Up to about 2,400 °C on the day side",
+    "Jusqu'à environ 2 400 °C côté jour"
+   ],
+   [
+    "🏷️",
+    "Name",
+    "Nom",
+    "Janssen",
+    "Janssen"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "41 light-years away",
+    "à 41 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 2024 the James Webb telescope found signs of a real atmosphere around it, a first for a rocky planet beyond the Solar System.",
+    "En 2024, le télescope James Webb a trouvé des signes d'une vraie atmosphère autour d'elle, une première pour une planète rocheuse hors du Système solaire."
+   ],
+   [
+    "Its star, 55 Cancri, has at least five planets.",
+    "Son étoile, 55 Cancri, a au moins cinq planètes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA22069",
+    "en": "55 Cancri e with a thick atmosphere (artist's concept)",
+    "fr": "55 Cancri e avec une atmosphère épaisse (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "55-cancri-e-1.jpg"
+   },
+   {
+    "src": "PIA20068",
+    "en": "A lava world, as imagined by an artist",
+    "fr": "Un monde de lave, tel qu'imaginé par un artiste",
+    "credit": "NASA/JPL-Caltech",
+    "file": "55-cancri-e-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2004",
+    "Discovered.",
+    "Découverte."
+   ],
+   [
+    "2011",
+    "Astronomers see it pass in front of its star and measure its size.",
+    "Des astronomes la voient passer devant son étoile et mesurent sa taille."
+   ],
+   [
+    "2024",
+    "Webb finds signs of an atmosphere.",
+    "Webb trouve des signes d'une atmosphère."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is the surface of 55 Cancri e probably like?",
+    "À quoi ressemble sans doute la surface de 55 Cancri e ?",
+    [
+     "An ocean of lava",
+     "Ice",
+     "A forest"
+    ],
+    [
+     "Un océan de lave",
+     "De la glace",
+     "Une forêt"
+    ]
+   ],
+   [
+    "How long is its year?",
+    "Combien dure son année ?",
+    [
+     "Less than a day",
+     "A year",
+     "A century"
+    ],
+    [
+     "Moins d'un jour",
+     "Un an",
+     "Un siècle"
+    ]
+   ],
+   [
+    "What did Webb find around it?",
+    "Qu'a trouvé Webb autour d'elle ?",
+    [
+     "Signs of an atmosphere",
+     "A moon of gold",
+     "Nothing"
+    ],
+    [
+     "Des signes d'atmosphère",
+     "Une lune en or",
+     "Rien"
+    ]
+   ]
+  ],
+  "next": [
+   "HD189733b",
+   "Kepler70b",
+   "JWST"
+  ]
+ },
+ "TOI700d": {
+  "slug": "toi-700-d",
+  "go": "TOI700d",
+  "lane": "exo",
+  "name": [
+   "TOI-700 d",
+   "TOI-700 d"
+  ],
+  "kind": [
+   "Exoplanet",
+   "Exoplanète"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#ffa060",
+   "g": [
+    "#8fb3a0",
+    "#4e7562",
+    "#22362c"
+   ]
+  },
+  "intro": [
+   "An Earth-sized planet in its star's habitable zone, found by NASA's TESS satellite in 2020.",
+   "Une planète de la taille de la Terre dans la zone habitable de son étoile, découverte par le satellite TESS de la NASA en 2020."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1.1 Earths",
+    "Environ 1,1 Terre"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "37 days",
+    "37 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2020, by TESS",
+    "2020, par TESS"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "101 light-years away",
+    "à 101 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It was the first Earth-size planet in a habitable zone found by TESS.",
+    "C'est la première planète de la taille de la Terre dans une zone habitable trouvée par TESS."
+   ],
+   [
+    "In 2023 another Earth-size planet, TOI-700 e, was found in the same zone.",
+    "En 2023, une autre planète de la taille de la Terre, TOI-700 e, a été trouvée dans la même zone."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA23408",
+    "en": "TOI-700 d as an artist imagines it",
+    "fr": "TOI-700 d telle qu'un artiste l'imagine",
+    "credit": "NASA's Goddard Space Flight Center",
+    "file": "toi-700-d-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2020",
+    "NASA announces TOI-700 d.",
+    "La NASA annonce TOI-700 d."
+   ],
+   [
+    "2023",
+    "Its neighbour TOI-700 e is found.",
+    "Sa voisine TOI-700 e est trouvée."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which satellite found TOI-700 d?",
+    "Quel satellite a trouvé TOI-700 d ?",
+    [
+     "TESS",
+     "Hubble",
+     "Voyager"
+    ],
+    [
+     "TESS",
+     "Hubble",
+     "Voyager"
+    ]
+   ],
+   [
+    "How big is it?",
+    "Quelle est sa taille ?",
+    [
+     "About the size of Earth",
+     "As big as Jupiter",
+     "As small as the Moon"
+    ],
+    [
+     "À peu près celle de la Terre",
+     "Aussi grande que Jupiter",
+     "Aussi petite que la Lune"
+    ]
+   ],
+   [
+    "\"TOI\" stands for…",
+    "« TOI » veut dire…",
+    [
+     "TESS Object of Interest",
+     "Top Of Image",
+     "Tiny Orbiting Ice"
+    ],
+    [
+     "Objet d'intérêt de TESS",
+     "Haut de l'image",
+     "Petite glace en orbite"
+    ]
+   ]
+  ],
+  "next": [
+   "TESS",
+   "T1e",
+   "Kepler452b"
+  ]
+ },
+ "HD40307g": {
+  "slug": "hd-40307-g",
+  "go": "HD40307g",
+  "lane": "exo",
+  "name": [
+   "HD 40307 g",
+   "HD 40307 g"
+  ],
+  "kind": [
+   "Exoplanet · super-Earth",
+   "Exoplanète · super-Terre"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#ffc070",
+   "g": [
+    "#9ab0d8",
+    "#56709f",
+    "#25334f"
+   ]
+  },
+  "intro": [
+   "A super-Earth about 7 times Earth's mass, orbiting in its star's habitable zone, where liquid water could exist.",
+   "Une super-Terre d'environ 7 fois la masse de la Terre, dans la zone habitable de son étoile, là où l'eau liquide pourrait exister."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "At least 7 Earths",
+    "Au moins 7 Terres"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "About 198 days",
+    "Environ 198 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2012",
+    "2012"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "42 light-years away",
+    "à 42 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its star is an orange dwarf, a bit smaller and cooler than the Sun, with at least six planets.",
+    "Son étoile est une naine orange, un peu plus petite et plus froide que le Soleil, avec au moins six planètes."
+   ],
+   [
+    "Nobody knows yet if it is rocky like Earth or more like a small Neptune.",
+    "Personne ne sait encore si elle est rocheuse comme la Terre ou plutôt comme un petit Neptune."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2008",
+    "Three planets are found around HD 40307.",
+    "Trois planètes sont trouvées autour de HD 40307."
+   ],
+   [
+    "2012",
+    "Astronomers looking again at the data find three more, including g.",
+    "En réexaminant les données, des astronomes en trouvent trois autres, dont g."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is a \"super-Earth\"?",
+    "Qu'est-ce qu'une « super-Terre » ?",
+    [
+     "A planet heavier than Earth but lighter than Neptune",
+     "A superhero",
+     "A big moon"
+    ],
+    [
+     "Une planète plus lourde que la Terre mais plus légère que Neptune",
+     "Un super-héros",
+     "Une grosse lune"
+    ]
+   ],
+   [
+    "How many planets does its star have?",
+    "Combien de planètes a son étoile ?",
+    [
+     "At least six",
+     "One",
+     "Fifty"
+    ],
+    [
+     "Au moins six",
+     "Une",
+     "Cinquante"
+    ]
+   ],
+   [
+    "Could water be liquid there?",
+    "L'eau pourrait-elle y être liquide ?",
+    [
+     "Maybe, it is in the habitable zone",
+     "No, it is a star",
+     "Only frozen"
+    ],
+    [
+     "Peut-être, elle est dans la zone habitable",
+     "Non, c'est une étoile",
+     "Seulement gelée"
+    ]
+   ]
+  ],
+  "next": [
+   "Kepler452b",
+   "TOI700d",
+   "ProximaB"
+  ]
+ },
+ "Kepler452b": {
+  "slug": "kepler-452b",
+  "go": "Kepler452b",
+  "lane": "exo",
+  "name": [
+   "Kepler-452b",
+   "Kepler-452b"
+  ],
+  "kind": [
+   "Exoplanet · super-Earth",
+   "Exoplanète · super-Terre"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#fff0c0",
+   "g": [
+    "#a9c48a",
+    "#647f48",
+    "#2c3b1c"
+   ]
+  },
+  "intro": [
+   "Nicknamed \"Earth's cousin\": a bigger world circling a Sun-like star once every 385 days, in the zone where water could be liquid.",
+   "Surnommée la « cousine de la Terre » : un monde plus grand qui fait le tour d'une étoile semblable au Soleil en 385 jours, là où l'eau pourrait être liquide."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1.6 Earths",
+    "Environ 1,6 Terre"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "385 days",
+    "385 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2015, by Kepler",
+    "2015, par Kepler"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 1,800 light-years away",
+    "à environ 1 800 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its star is about 1.5 billion years older than the Sun.",
+    "Son étoile a environ 1,5 milliard d'années de plus que le Soleil."
+   ],
+   [
+    "Some scientists later questioned whether the signal is really a planet; more observations are needed.",
+    "Certains scientifiques se sont ensuite demandé si le signal était vraiment une planète ; il faut plus d'observations."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA19825",
+    "en": "Kepler-452b (right) compared with Earth (left), as an artist imagines it",
+    "fr": "Kepler-452b (à droite) comparée à la Terre (à gauche), telle qu'un artiste l'imagine",
+    "credit": "NASA/JPL-Caltech/T. Pyle",
+    "file": "kepler-452b-1.jpg"
+   },
+   {
+    "src": "PIA19826",
+    "en": "The Kepler-452 system compared with our Solar System",
+    "fr": "Le système Kepler-452 comparé à notre Système solaire",
+    "credit": "NASA/JPL-Caltech/R. Hurt",
+    "file": "kepler-452b-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2015",
+    "NASA announces \"Earth's bigger, older cousin\".",
+    "La NASA annonce « la cousine plus grande et plus âgée de la Terre »."
+   ],
+   [
+    "2018",
+    "A new study asks for more proof that it exists.",
+    "Une nouvelle étude demande plus de preuves de son existence."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Kepler-452b nicknamed?",
+    "Comment surnomme-t-on Kepler-452b ?",
+    [
+     "Earth's cousin",
+     "The Red Planet",
+     "The Death Star"
+    ],
+    [
+     "La cousine de la Terre",
+     "La planète rouge",
+     "L'Étoile de la Mort"
+    ]
+   ],
+   [
+    "How long is its year?",
+    "Combien dure son année ?",
+    [
+     "385 days",
+     "10 days",
+     "1,000 years"
+    ],
+    [
+     "385 jours",
+     "10 jours",
+     "1 000 ans"
+    ]
+   ],
+   [
+    "Which telescope found it?",
+    "Quel télescope l'a trouvée ?",
+    [
+     "Kepler",
+     "Chandra",
+     "Hubble"
+    ],
+    [
+     "Kepler",
+     "Chandra",
+     "Hubble"
+    ]
+   ]
+  ],
+  "next": [
+   "Kepler",
+   "HD40307g",
+   "Earth"
+  ]
+ },
+ "Kepler7b": {
+  "slug": "kepler-7b",
+  "go": "Kepler7b",
+  "lane": "exo",
+  "name": [
+   "Kepler-7b",
+   "Kepler-7b"
+  ],
+  "kind": [
+   "Exoplanet · puffy gas giant",
+   "Exoplanète · géante gazeuse gonflée"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#fff0c0",
+   "g": [
+    "#f6e2b8",
+    "#d1a96a",
+    "#7d5a2a"
+   ]
+  },
+  "intro": [
+   "One of the puffiest planets known: about 1.6 times as wide as Jupiter, yet with the density of Styrofoam. It was also the first exoplanet whose clouds were mapped.",
+   "L'une des planètes les plus gonflées connues : environ 1,6 fois plus large que Jupiter, mais avec la densité du polystyrène. Ce fut aussi la première exoplanète dont on a cartographié les nuages."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 0.4 Jupiters",
+    "Environ 0,4 Jupiter"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "4.9 days",
+    "4,9 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2010, by Kepler",
+    "2010, par Kepler"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 3,000 light-years away",
+    "à environ 3 000 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "If you could find a bath big enough, it would float.",
+    "Si l'on trouvait une baignoire assez grande, elle flotterait."
+   ],
+   [
+    "In 2013 Kepler and Spitzer showed that one side is cloudy and the other clear.",
+    "En 2013, Kepler et Spitzer ont montré qu'un côté est nuageux et l'autre dégagé."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA17445",
+    "en": "Kepler-7b, with clouds on one side, next to Jupiter for size (artist's concept)",
+    "fr": "Kepler-7b, avec des nuages d'un côté, à côté de Jupiter pour comparer (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech/MIT",
+    "file": "kepler-7b-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2010",
+    "One of the first planets found by Kepler.",
+    "L'une des premières planètes trouvées par Kepler."
+   ],
+   [
+    "2013",
+    "Its clouds are mapped.",
+    "Ses nuages sont cartographiés."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Kepler-7b as light as?",
+    "Kepler-7b est aussi légère que…",
+    [
+     "Packing foam",
+     "Lead",
+     "Rock"
+    ],
+    [
+     "Du polystyrène",
+     "Du plomb",
+     "De la roche"
+    ]
+   ],
+   [
+    "What was mapped on it first?",
+    "Qu'y a-t-on cartographié en premier ?",
+    [
+     "Clouds",
+     "Oceans",
+     "Cities"
+    ],
+    [
+     "Des nuages",
+     "Des océans",
+     "Des villes"
+    ]
+   ],
+   [
+    "Is it bigger or smaller than Jupiter?",
+    "Est-elle plus grande ou plus petite que Jupiter ?",
+    [
+     "Bigger",
+     "Smaller",
+     "The same"
+    ],
+    [
+     "Plus grande",
+     "Plus petite",
+     "Pareille"
+    ]
+   ]
+  ],
+  "next": [
+   "Kepler",
+   "Peg51b",
+   "Jupiter"
+  ]
+ },
+ "HD80606b": {
+  "slug": "hd-80606-b",
+  "go": "HD80606b",
+  "lane": "horror",
+  "name": [
+   "HD 80606 b",
+   "HD 80606 b"
+  ],
+  "kind": [
+   "Exoplanet · roasted planet",
+   "Exoplanète · planète rôtie"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#ffe0a0",
+   "g": [
+    "#ffb070",
+    "#d0541e",
+    "#4a1506"
+   ]
+  },
+  "intro": [
+   "Its orbit is so stretched that it swoops from far out to scorching close to its star. In just hours it heats by hundreds of degrees, unleashing supersonic winds and shockwave storms.",
+   "Son orbite est si étirée qu'elle plonge de très loin jusqu'à frôler son étoile. En quelques heures, elle se réchauffe de centaines de degrés, déchaînant des vents supersoniques et des tempêtes d'ondes de choc."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 4 Jupiters",
+    "Environ 4 Jupiter"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "111 days",
+    "111 jours"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "From about 500 °C to over 1,100 °C",
+    "D'environ 500 °C à plus de 1 100 °C"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "217 light-years away",
+    "à 217 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its orbit is shaped like a very long oval, the most stretched of any known planet when it was found.",
+    "Son orbite est un ovale très allongé, la plus étirée de toutes les planètes connues quand elle a été trouvée."
+   ],
+   [
+    "It features in NASA's \"Galaxy of Horrors\" series of spooky exoplanet posters.",
+    "Elle figure dans la série d'affiches « Galaxy of Horrors » de la NASA, sur des exoplanètes effrayantes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA11391",
+    "en": "A computer model of HD 80606 b heating up as it swoops past its star",
+    "fr": "Un modèle informatique de HD 80606 b qui chauffe en frôlant son étoile",
+    "credit": "NASA/JPL-Caltech/J. Langton (UC Santa Cruz)",
+    "file": "hd-80606-b-1.jpg"
+   },
+   {
+    "src": "PIA20067",
+    "en": "Its very stretched orbit, and the heat Spitzer measured",
+    "fr": "Son orbite très allongée, et la chaleur mesurée par Spitzer",
+    "credit": "NASA/JPL-Caltech/J. de Wit (MIT)",
+    "file": "hd-80606-b-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2001",
+    "Discovered.",
+    "Découverte."
+   ],
+   [
+    "2009",
+    "Spitzer watches it heat up by hundreds of degrees in a few hours.",
+    "Spitzer la voit chauffer de centaines de degrés en quelques heures."
+   ]
+  ],
+  "quiz": [
+   [
+    "Why does HD 80606 b heat up so fast?",
+    "Pourquoi HD 80606 b chauffe-t-elle si vite ?",
+    [
+     "It swoops very close to its star",
+     "It has volcanoes",
+     "It is on fire"
+    ],
+    [
+     "Elle frôle son étoile",
+     "Elle a des volcans",
+     "Elle est en feu"
+    ]
+   ],
+   [
+    "What shape is its orbit?",
+    "Quelle forme a son orbite ?",
+    [
+     "A very stretched oval",
+     "A perfect circle",
+     "A square"
+    ],
+    [
+     "Un ovale très allongé",
+     "Un cercle parfait",
+     "Un carré"
+    ]
+   ],
+   [
+    "What is its nickname?",
+    "Quel est son surnom ?",
+    [
+     "The roasted planet",
+     "The ice planet",
+     "The blue planet"
+    ],
+    [
+     "La planète rôtie",
+     "La planète de glace",
+     "La planète bleue"
+    ]
+   ]
+  ],
+  "next": [
+   "AUMicb",
+   "WASP12b",
+   "Kepler70b"
+  ]
+ },
+ "AUMicb": {
+  "slug": "au-mic-b",
+  "go": "AUMicb",
+  "lane": "horror",
+  "name": [
+   "AU Mic b",
+   "AU Mic b"
+  ],
+  "kind": [
+   "Exoplanet · Neptune-sized",
+   "Exoplanète · taille de Neptune"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#ff9a50",
+   "g": [
+    "#ffd07a",
+    "#c76a22",
+    "#4a220a"
+   ]
+  },
+  "intro": [
+   "A planet trapped inside a giant disk of dust around one of the youngest planetary systems ever seen, blasted by X-ray flares from its furious star.",
+   "Une planète prisonnière d'un immense disque de poussière autour de l'un des plus jeunes systèmes planétaires jamais observés, bombardée de rayons X par son étoile furieuse."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 4 Earths",
+    "Environ 4 Terres"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "8.5 days",
+    "8,5 jours"
+   ],
+   [
+    "⏳",
+    "Star's age",
+    "Âge de l'étoile",
+    "About 22 million years",
+    "Environ 22 millions d'années"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "31.7 light-years away",
+    "à 31,7 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its star is a baby compared with the Sun, which is 4.6 billion years old.",
+    "Son étoile est un bébé comparée au Soleil, qui a 4,6 milliards d'années."
+   ],
+   [
+    "A second planet, AU Mic c, was found in 2021.",
+    "Une deuxième planète, AU Mic c, a été trouvée en 2021."
+   ],
+   [
+    "It features in NASA's \"Galaxy of Horrors\" series of spooky exoplanet posters.",
+    "Elle figure dans la série d'affiches « Galaxy of Horrors » de la NASA, sur des exoplanètes effrayantes."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2003",
+    "A huge disc of dust is seen around the star.",
+    "Un immense disque de poussière est vu autour de l'étoile."
+   ],
+   [
+    "2020",
+    "TESS and Spitzer find the planet.",
+    "TESS et Spitzer trouvent la planète."
+   ]
+  ],
+  "quiz": [
+   [
+    "How old is AU Mic b's star?",
+    "Quel âge a l'étoile d'AU Mic b ?",
+    [
+     "About 22 million years",
+     "4.6 billion years",
+     "100 years"
+    ],
+    [
+     "Environ 22 millions d'années",
+     "4,6 milliards d'années",
+     "100 ans"
+    ]
+   ],
+   [
+    "What surrounds the star?",
+    "Qu'est-ce qui entoure l'étoile ?",
+    [
+     "A giant disc of dust",
+     "An ocean",
+     "A city"
+    ],
+    [
+     "Un immense disque de poussière",
+     "Un océan",
+     "Une ville"
+    ]
+   ],
+   [
+    "Which telescopes found the planet?",
+    "Quels télescopes ont trouvé la planète ?",
+    [
+     "TESS and Spitzer",
+     "Apollo 11",
+     "Juno"
+    ],
+    [
+     "TESS et Spitzer",
+     "Apollo 11",
+     "Juno"
+    ]
+   ]
+  ],
+  "next": [
+   "HD80606b",
+   "Fomalhaut",
+   "TESS"
+  ]
+ },
+ "Lich": {
+  "slug": "lich",
+  "go": "Lich",
+  "lane": "horror",
+  "name": [
+   "Lich",
+   "Lich"
+  ],
+  "kind": [
+   "Pulsar · dead star",
+   "Pulsar · étoile morte"
+  ],
+  "hero": {
+   "t": "pulsar"
+  },
+  "intro": [
+   "The spinning core of an exploded star, sweeping beams of radiation around 160 times a second. Its planets were the very first ever found beyond our Solar System, in 1992.",
+   "Le cœur en rotation d'une étoile qui a explosé, balayant l'espace de faisceaux de radiation environ 160 fois par seconde. Ses planètes furent les toutes premières découvertes hors du Système solaire, en 1992."
+  ],
+  "tiles": [
+   [
+    "⏱️",
+    "Spins",
+    "Rotation",
+    "About 161 times a second",
+    "Environ 161 fois par seconde"
+   ],
+   [
+    "🪐",
+    "Planets",
+    "Planètes",
+    "Draugr, Poltergeist, Phobetor",
+    "Draugr, Poltergeist, Phobetor"
+   ],
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Virgo",
+    "La Vierge"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 2,300 light-years",
+    "environ 2 300 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "A pulsar is a dead star, about 20 km wide but heavier than the Sun.",
+    "Un pulsar est une étoile morte, d'environ 20 km de large mais plus lourde que le Soleil."
+   ],
+   [
+    "Its planets were found by timing its pulses: tiny delays showed that something was pulling on it.",
+    "Ses planètes ont été trouvées en chronométrant ses impulsions : de minuscules retards montraient que quelque chose le tirait."
+   ],
+   [
+    "In 2015 a public vote named the pulsar Lich, an undead creature, and its planets after creatures from myths.",
+    "En 2015, un vote public a baptisé le pulsar Lich, une créature mort-vivante, et ses planètes d'après des créatures mythologiques."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA08042",
+    "en": "A planet around a pulsar, as an artist imagines it",
+    "fr": "Une planète autour d'un pulsar, telle qu'un artiste l'imagine",
+    "credit": "NASA/JPL-Caltech",
+    "file": "lich-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1990",
+    "Aleksander Wolszczan discovers the pulsar with the Arecibo radio telescope.",
+    "Aleksander Wolszczan découvre le pulsar avec le radiotélescope d'Arecibo."
+   ],
+   [
+    "1992",
+    "He and Dale Frail announce two planets: the first planets ever found beyond the Solar System.",
+    "Avec Dale Frail, il annonce deux planètes : les premières jamais trouvées hors du Système solaire."
+   ],
+   [
+    "1994",
+    "A third, tiny planet is found.",
+    "Une troisième, minuscule, est trouvée."
+   ],
+   [
+    "2015",
+    "The names Lich, Draugr, Poltergeist and Phobetor are chosen.",
+    "Les noms Lich, Draugr, Poltergeist et Phobetor sont choisis."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Lich?",
+    "Qu'est-ce que Lich ?",
+    [
+     "A pulsar, a dead star",
+     "A comet",
+     "A moon"
+    ],
+    [
+     "Un pulsar, une étoile morte",
+     "Une comète",
+     "Une lune"
+    ]
+   ],
+   [
+    "Why are its planets famous?",
+    "Pourquoi ses planètes sont-elles célèbres ?",
+    [
+     "They were the first found beyond the Solar System",
+     "They are made of gold",
+     "They have rings"
+    ],
+    [
+     "Ce sont les premières trouvées hors du Système solaire",
+     "Elles sont en or",
+     "Elles ont des anneaux"
+    ]
+   ],
+   [
+    "How fast does Lich spin?",
+    "À quelle vitesse tourne Lich ?",
+    [
+     "About 161 times a second",
+     "Once a year",
+     "It does not spin"
+    ],
+    [
+     "Environ 161 fois par seconde",
+     "Une fois par an",
+     "Il ne tourne pas"
+    ]
+   ]
+  ],
+  "next": [
+   "Poltergeist",
+   "Phobetor",
+   "Draugr",
+   "Crab"
+  ]
+ },
+ "Poltergeist": {
+  "slug": "poltergeist",
+  "go": "Poltergeist",
+  "lane": "horror",
+  "name": [
+   "Poltergeist",
+   "Poltergeist"
+  ],
+  "kind": [
+   "Exoplanet · pulsar planet",
+   "Exoplanète · planète de pulsar"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#c8d8ff",
+   "tex": "poltergeist"
+  },
+  "intro": [
+   "A \"zombie world\" circling a dead star. Found in 1992 by Polish astronomer Aleksander Wolszczan by timing the pulsar's beats, it shares with Phobetor the title of the first planets discovered beyond our Solar System. A super-Earth about 4 times Earth's mass, it circles Lich every 66.5 days.",
+   "Un « monde zombie » autour d'une étoile morte. Découverte en 1992 par l'astronome polonais Aleksander Wolszczan en mesurant les battements du pulsar, elle partage avec Phobetor le titre des premières planètes découvertes hors du Système solaire. Une super-Terre d'environ 4 fois la masse de la Terre, qui fait le tour de Lich en 66,5 jours."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 4.3 Earths",
+    "Environ 4,3 Terres"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "66.5 days",
+    "66,5 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1992, Aleksander Wolszczan",
+    "1992, Aleksander Wolszczan"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 2,300 light-years away",
+    "à environ 2 300 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is bathed in deadly radiation from the pulsar.",
+    "Elle baigne dans les radiations mortelles du pulsar."
+   ],
+   [
+    "It features in NASA's \"Galaxy of Horrors\" series of spooky exoplanet posters.",
+    "Elle figure dans la série d'affiches « Galaxy of Horrors » de la NASA, sur des exoplanètes effrayantes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA08042",
+    "en": "A pulsar planet, as an artist imagines it",
+    "fr": "Une planète de pulsar, telle qu'un artiste l'imagine",
+    "credit": "NASA/JPL-Caltech",
+    "file": "lich-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1992",
+    "Discovered with Phobetor.",
+    "Découverte avec Phobetor."
+   ],
+   [
+    "2015",
+    "Named Poltergeist, a noisy ghost.",
+    "Baptisée Poltergeist, un esprit frappeur."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does it go round?",
+    "Autour de quoi tourne-t-elle ?",
+    [
+     "A pulsar, a dead star",
+     "The Sun",
+     "Jupiter"
+    ],
+    [
+     "Un pulsar, une étoile morte",
+     "Le Soleil",
+     "Jupiter"
+    ]
+   ],
+   [
+    "What is a poltergeist?",
+    "Qu'est-ce qu'un poltergeist ?",
+    [
+     "A noisy ghost",
+     "A kind of cake",
+     "A spaceship"
+    ],
+    [
+     "Un esprit frappeur",
+     "Une sorte de gâteau",
+     "Un vaisseau"
+    ]
+   ],
+   [
+    "In which year was it found?",
+    "En quelle année a-t-elle été trouvée ?",
+    [
+     "1992",
+     "2022",
+     "1850"
+    ],
+    [
+     "1992",
+     "2022",
+     "1850"
+    ]
+   ]
+  ],
+  "next": [
+   "Lich",
+   "Phobetor",
+   "Draugr"
+  ]
+ },
+ "Phobetor": {
+  "slug": "phobetor",
+  "go": "Phobetor",
+  "lane": "horror",
+  "name": [
+   "Phobetor",
+   "Phobetor"
+  ],
+  "kind": [
+   "Exoplanet · pulsar planet",
+   "Exoplanète · planète de pulsar"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#c8d8ff",
+   "tex": "phobetor"
+  },
+  "intro": [
+   "The outermost planet of the pulsar Lich, a super-Earth 1.5 times Earth's size and 3.9 times its mass, frozen at about −104 °C. It takes 98.2 days to circle Lich. Discovered on 22 January 1992 by Aleksander Wolszczan, it was named in 2015 after Phobetor, a son of Sleep in Ovid's Metamorphoses who appears in dreams as a beast.",
+   "La planète la plus éloignée du pulsar Lich : une super-Terre 1,5 fois plus grande que la Terre et 3,9 fois plus massive, gelée à environ −104 °C. Elle fait le tour de Lich en 98,2 jours. Découverte le 22 janvier 1992 par Aleksander Wolszczan, elle a été nommée en 2015 d'après Phobétor, un fils du Sommeil dans les Métamorphoses d'Ovide, qui apparaît dans les rêves sous la forme d'une bête."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 3.9 Earths",
+    "Environ 3,9 Terres"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "98.2 days",
+    "98,2 jours"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "About −104 °C",
+    "Environ −104 °C"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 2,300 light-years away",
+    "à environ 2 300 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is named after Phobetor, a Greek god of nightmares.",
+    "Elle porte le nom de Phobétor, un dieu grec des cauchemars."
+   ],
+   [
+    "It features in NASA's \"Galaxy of Horrors\" series of spooky exoplanet posters.",
+    "Elle figure dans la série d'affiches « Galaxy of Horrors » de la NASA, sur des exoplanètes effrayantes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA08042",
+    "en": "A pulsar planet, as an artist imagines it",
+    "fr": "Une planète de pulsar, telle qu'un artiste l'imagine",
+    "credit": "NASA/JPL-Caltech",
+    "file": "lich-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1992",
+    "Discovered on 22 January with Poltergeist.",
+    "Découverte le 22 janvier avec Poltergeist."
+   ],
+   [
+    "2015",
+    "Named Phobetor.",
+    "Baptisée Phobetor."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does it go round?",
+    "Autour de quoi tourne-t-elle ?",
+    [
+     "A pulsar, a dead star",
+     "The Sun",
+     "Jupiter"
+    ],
+    [
+     "Un pulsar, une étoile morte",
+     "Le Soleil",
+     "Jupiter"
+    ]
+   ],
+   [
+    "Phobetor is named after a god of…",
+    "Phobetor porte le nom d'un dieu des…",
+    [
+     "Nightmares",
+     "Sunshine",
+     "The sea"
+    ],
+    [
+     "Cauchemars",
+     "Rayons de soleil",
+     "Mers"
+    ]
+   ],
+   [
+    "Is it hot or cold?",
+    "Fait-il chaud ou froid ?",
+    [
+     "Frozen, about −104 °C",
+     "Boiling",
+     "Just right"
+    ],
+    [
+     "Glacial, environ −104 °C",
+     "Bouillant",
+     "Juste bien"
+    ]
+   ]
+  ],
+  "next": [
+   "Lich",
+   "Poltergeist",
+   "Draugr"
+  ]
+ },
+ "Draugr": {
+  "slug": "draugr",
+  "go": "Draugr",
+  "lane": "horror",
+  "name": [
+   "Draugr",
+   "Draugr"
+  ],
+  "kind": [
+   "Exoplanet · pulsar planet",
+   "Exoplanète · planète de pulsar"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#c8d8ff",
+   "g": [
+    "#9aa7a0",
+    "#58635c",
+    "#232a26"
+   ]
+  },
+  "intro": [
+   "One of the smallest planets known, about twice the mass of our Moon, bathed in the pulsar's deadly radiation.",
+   "L'une des plus petites planètes connues, environ deux fois la masse de notre Lune, baignée dans les radiations mortelles du pulsar."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 2 Moons",
+    "Environ 2 Lunes"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "25 days",
+    "25 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1994",
+    "1994"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 2,300 light-years away",
+    "à environ 2 300 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "A draugr is an undead creature from Norse legends.",
+    "Un draugr est un mort-vivant des légendes nordiques."
+   ],
+   [
+    "It is the innermost and smallest of the three pulsar planets.",
+    "C'est la plus proche et la plus petite des trois planètes du pulsar."
+   ],
+   [
+    "It features in NASA's \"Galaxy of Horrors\" series of spooky exoplanet posters.",
+    "Elle figure dans la série d'affiches « Galaxy of Horrors » de la NASA, sur des exoplanètes effrayantes."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1994",
+    "Discovered by Aleksander Wolszczan.",
+    "Découverte par Aleksander Wolszczan."
+   ],
+   [
+    "2015",
+    "Named Draugr.",
+    "Baptisée Draugr."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does it go round?",
+    "Autour de quoi tourne-t-elle ?",
+    [
+     "A pulsar, a dead star",
+     "The Sun",
+     "Jupiter"
+    ],
+    [
+     "Un pulsar, une étoile morte",
+     "Le Soleil",
+     "Jupiter"
+    ]
+   ],
+   [
+    "How heavy is Draugr?",
+    "Combien pèse Draugr ?",
+    [
+     "About two Moons",
+     "Ten Jupiters",
+     "As much as the Sun"
+    ],
+    [
+     "Environ deux Lunes",
+     "Dix Jupiter",
+     "Autant que le Soleil"
+    ]
+   ],
+   [
+    "A draugr is…",
+    "Un draugr est…",
+    [
+     "An undead creature from Norse legends",
+     "A dragon",
+     "A fairy"
+    ],
+    [
+     "Un mort-vivant des légendes nordiques",
+     "Un dragon",
+     "Une fée"
+    ]
+   ]
+  ],
+  "next": [
+   "Lich",
+   "Poltergeist",
+   "Phobetor"
+  ]
+ },
+ "Kepler70b": {
+  "slug": "kepler-70-b",
+  "go": "Kepler70b",
+  "lane": "horror",
+  "name": [
+   "Kepler-70 b",
+   "Kepler-70 b"
+  ],
+  "kind": [
+   "Exoplanet · possible inferno world",
+   "Exoplanète · monde infernal (possible)"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#cfe0ff",
+   "g": [
+    "#ffcf8a",
+    "#e0602a",
+    "#5a1a06"
+   ]
+  },
+  "intro": [
+   "Possibly the hottest planet known, around 6,800 °C. It may once have been Jupiter-sized before spending time inside its star when the star swelled up.",
+   "Peut-être la planète la plus chaude connue, environ 6 800 °C. Elle a peut-être été de la taille de Jupiter avant de séjourner à l'intérieur de son étoile quand celle-ci a gonflé."
+  ],
+  "tiles": [
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "About 5.8 hours",
+    "Environ 5,8 heures"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "Around 6,800 °C",
+    "Environ 6 800 °C"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2011, from Kepler data",
+    "2011, grâce aux données de Kepler"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 3,850 light-years away",
+    "à environ 3 850 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It would be hotter than the surface of the Sun (about 5,500 °C).",
+    "Elle serait plus chaude que la surface du Soleil (environ 5 500 °C)."
+   ],
+   [
+    "Some astronomers think the signal may come from the star itself, so the planet may not exist.",
+    "Certains astronomes pensent que le signal viendrait de l'étoile elle-même : la planète n'existe peut-être pas."
+   ],
+   [
+    "It features in NASA's \"Galaxy of Horrors\" series of spooky exoplanet posters.",
+    "Elle figure dans la série d'affiches « Galaxy of Horrors » de la NASA, sur des exoplanètes effrayantes."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2011",
+    "Two possible planets are announced around Kepler-70.",
+    "Deux planètes possibles sont annoncées autour de Kepler-70."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which is hotter?",
+    "Laquelle est la plus chaude ?",
+    [
+     "Kepler-70 b",
+     "The surface of the Sun",
+     "Earth"
+    ],
+    [
+     "Kepler-70 b",
+     "La surface du Soleil",
+     "La Terre"
+    ]
+   ],
+   [
+    "How long is its year?",
+    "Combien dure son année ?",
+    [
+     "Under 6 hours",
+     "A month",
+     "A century"
+    ],
+    [
+     "Moins de 6 heures",
+     "Un mois",
+     "Un siècle"
+    ]
+   ],
+   [
+    "Is everyone sure it exists?",
+    "Tout le monde est-il sûr qu'elle existe ?",
+    [
+     "No",
+     "Yes",
+     "We have visited it"
+    ],
+    [
+     "Non",
+     "Oui",
+     "On l'a visitée"
+    ]
+   ]
+  ],
+  "next": [
+   "WASP12b",
+   "Cnc55e",
+   "Kepler"
+  ]
+ },
+ "WASP12b": {
+  "slug": "wasp-12b",
+  "go": "WASP12b",
+  "lane": "horror",
+  "name": [
+   "WASP-12 b",
+   "WASP-12 b"
+  ],
+  "kind": [
+   "Exoplanet · being eaten",
+   "Exoplanète · en train d'être dévorée"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#fff0c0",
+   "g": [
+    "#ff8a5a",
+    "#a8361a",
+    "#3a0d05"
+   ]
+  },
+  "intro": [
+   "So close to its star that gravity stretches it into an egg shape and strips its gas away. Its orbit is shrinking: in a few million years it will plunge in.",
+   "Si proche de son étoile que la gravité l'étire en forme d'œuf et lui arrache son gaz. Son orbite rétrécit : dans quelques millions d'années, elle plongera dans l'étoile."
+  ],
+  "tiles": [
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "About 26 hours",
+    "Environ 26 heures"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "About 2,200 °C",
+    "Environ 2 200 °C"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2008",
+    "2008"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 1,400 light-years away",
+    "à environ 1 400 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Hubble found it reflects almost no light: it is as dark as fresh asphalt.",
+    "Hubble a découvert qu'elle ne renvoie presque pas de lumière : elle est aussi sombre que de l'asphalte frais."
+   ],
+   [
+    "In 2020 astronomers measured its orbit shrinking: in about 3 million years it will fall into its star.",
+    "En 2020, des astronomes ont mesuré que son orbite se rétrécit : dans environ 3 millions d'années, elle tombera dans son étoile."
+   ],
+   [
+    "It features in NASA's \"Galaxy of Horrors\" series of spooky exoplanet posters.",
+    "Elle figure dans la série d'affiches « Galaxy of Horrors » de la NASA, sur des exoplanètes effrayantes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA13691",
+    "en": "WASP-12b, a hot planet rich in carbon (artist's concept)",
+    "fr": "WASP-12b, une planète chaude riche en carbone (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "wasp-12b-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2008",
+    "Discovered by the SuperWASP survey.",
+    "Découverte par le programme SuperWASP."
+   ],
+   [
+    "2010",
+    "Hubble sees gas streaming off it.",
+    "Hubble voit du gaz s'en échapper."
+   ],
+   [
+    "2020",
+    "Its shrinking orbit is confirmed.",
+    "Le rétrécissement de son orbite est confirmé."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is happening to WASP-12b?",
+    "Que se passe-t-il pour WASP-12b ?",
+    [
+     "Its star is eating it",
+     "It is growing moons",
+     "It is cooling down"
+    ],
+    [
+     "Son étoile la dévore",
+     "Elle se fait des lunes",
+     "Elle refroidit"
+    ]
+   ],
+   [
+    "What shape has gravity pulled it into?",
+    "Quelle forme la gravité lui a-t-elle donnée ?",
+    [
+     "An egg",
+     "A cube",
+     "A ring"
+    ],
+    [
+     "Un œuf",
+     "Un cube",
+     "Un anneau"
+    ]
+   ],
+   [
+    "How dark is it?",
+    "À quel point est-elle sombre ?",
+    [
+     "As dark as asphalt",
+     "As bright as snow",
+     "Glowing pink"
+    ],
+    [
+     "Sombre comme l'asphalte",
+     "Brillante comme la neige",
+     "Rose fluo"
+    ]
+   ]
+  ],
+  "next": [
+   "TrES2b",
+   "Kepler70b",
+   "HD80606b"
+  ]
+ },
+ "TrES2b": {
+  "slug": "tres-2b",
+  "go": "TrES2b",
+  "lane": "horror",
+  "name": [
+   "TrES-2 b",
+   "TrES-2 b"
+  ],
+  "kind": [
+   "Exoplanet · darkest planet known",
+   "Exoplanète · la plus sombre connue"
+  ],
+  "hero": {
+   "t": "exo",
+   "star": "#fff0c0",
+   "g": [
+    "#3b3540",
+    "#1c1820",
+    "#08060a"
+   ]
+  },
+  "intro": [
+   "The planet of eternal night: it reflects less light than coal, yet its air is as hot as lava, glowing a faint dull red.",
+   "La planète de la nuit éternelle : elle reflète moins de lumière que du charbon, mais son air est aussi chaud que de la lave et luit d'un rouge sombre."
+  ],
+  "tiles": [
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "2.5 days",
+    "2,5 jours"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "Over 1,000 °C",
+    "Plus de 1 000 °C"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "2006",
+    "2006"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 750 light-years away",
+    "à environ 750 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It reflects less than 1% of the light that hits it, darker than any planet or moon in our Solar System.",
+    "Elle renvoie moins de 1 % de la lumière qu'elle reçoit, plus sombre que n'importe quelle planète ou lune de notre Système solaire."
+   ],
+   [
+    "Scientists are not sure what makes it so dark; it may have gases in its air that soak up light.",
+    "Les scientifiques ne savent pas exactement ce qui la rend si sombre ; des gaz dans son atmosphère absorberaient la lumière."
+   ],
+   [
+    "It features in NASA's \"Galaxy of Horrors\" series of spooky exoplanet posters.",
+    "Elle figure dans la série d'affiches « Galaxy of Horrors » de la NASA, sur des exoplanètes effrayantes."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2006",
+    "Discovered by the TrES survey.",
+    "Découverte par le programme TrES."
+   ],
+   [
+    "2011",
+    "Kepler measures how dark it is.",
+    "Kepler mesure à quel point elle est sombre."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is special about TrES-2b?",
+    "Qu'a de spécial TrES-2b ?",
+    [
+     "It is the darkest planet known",
+     "It is made of ice",
+     "It is the closest planet"
+    ],
+    [
+     "C'est la planète connue la plus sombre",
+     "Elle est en glace",
+     "C'est la planète la plus proche"
+    ]
+   ],
+   [
+    "It is darker than…",
+    "Elle est plus sombre que…",
+    [
+     "Coal",
+     "Snow",
+     "Milk"
+    ],
+    [
+     "Le charbon",
+     "La neige",
+     "Le lait"
+    ]
+   ],
+   [
+    "Which telescope measured its darkness?",
+    "Quel télescope a mesuré sa noirceur ?",
+    [
+     "Kepler",
+     "Voyager 1",
+     "Apollo 11"
+    ],
+    [
+     "Kepler",
+     "Voyager 1",
+     "Apollo 11"
+    ]
+   ]
+  ],
+  "next": [
+   "WASP12b",
+   "Kepler70b",
+   "Kepler"
+  ]
+ },
+ "CygX1": {
+  "slug": "cygnus-x-1",
+  "go": "CygX1",
+  "lane": "bh",
+  "name": [
+   "Cygnus X-1",
+   "Cygnus X-1"
+  ],
+  "kind": [
+   "Black hole · stellar",
+   "Trou noir · stellaire"
+  ],
+  "hero": {
+   "t": "bh",
+   "c": "#7fb0ff"
+  },
+  "intro": [
+   "The first object widely accepted as a black hole. About 21 times the Sun's mass, it pulls gas off a blue supergiant partner.",
+   "Le premier objet largement reconnu comme un trou noir. Environ 21 fois la masse du Soleil, il arrache du gaz à sa partenaire, une supergéante bleue."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 21 Suns",
+    "Environ 21 Soleils"
+   ],
+   [
+    "⭐",
+    "Partner star",
+    "Étoile compagne",
+    "A blue supergiant, round every 5.6 days",
+    "Une supergéante bleue, un tour en 5,6 jours"
+   ],
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Cygnus, the Swan",
+    "Le Cygne"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 7,200 light-years",
+    "environ 7 200 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 1974 Stephen Hawking bet that it was not a black hole. He happily admitted losing in 1990.",
+    "En 1974, Stephen Hawking a parié que ce n'était pas un trou noir. Il a admis avoir perdu en 1990, avec plaisir."
+   ],
+   [
+    "It is in the Galaxy of Horrors because it pulls gas off its partner star, which glows in X-rays as it falls in.",
+    "Il est dans la galaxie des horreurs car il arrache du gaz à son étoile compagne, qui brille en rayons X en tombant."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1964",
+    "A rocket carrying X-ray detectors discovers it.",
+    "Une fusée équipée de détecteurs de rayons X le découvre."
+   ],
+   [
+    "1971",
+    "Astronomers find its blue partner star and work out that the unseen companion must be a black hole.",
+    "Des astronomes trouvent son étoile compagne bleue et comprennent que le compagnon invisible doit être un trou noir."
+   ],
+   [
+    "1990",
+    "Hawking concedes his bet.",
+    "Hawking reconnaît avoir perdu son pari."
+   ],
+   [
+    "2021",
+    "New measurements show it is about 21 times the Sun's mass.",
+    "De nouvelles mesures montrent qu'il pèse environ 21 fois le Soleil."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who bet that Cygnus X-1 was not a black hole?",
+    "Qui a parié que Cygnus X-1 n'était pas un trou noir ?",
+    [
+     "Stephen Hawking",
+     "Isaac Newton",
+     "Neil Armstrong"
+    ],
+    [
+     "Stephen Hawking",
+     "Isaac Newton",
+     "Neil Armstrong"
+    ]
+   ],
+   [
+    "What light does it give off as gas falls in?",
+    "Quelle lumière émet le gaz qui tombe ?",
+    [
+     "X-rays",
+     "Green light only",
+     "None"
+    ],
+    [
+     "Des rayons X",
+     "Seulement du vert",
+     "Aucune"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-il ?",
+    [
+     "The Swan",
+     "The Lion",
+     "The Fish"
+    ],
+    [
+     "Le Cygne",
+     "Le Lion",
+     "Le Poisson"
+    ]
+   ]
+  ],
+  "next": [
+   "V404Cyg",
+   "GaiaBH1",
+   "SgrA",
+   "Chandra"
+  ]
+ },
+ "SgrA": {
+  "slug": "sagittarius-a-star",
+  "go": "SgrA",
+  "lane": "bh",
+  "name": [
+   "Sagittarius A*",
+   "Sagittarius A*"
+  ],
+  "kind": [
+   "Supermassive black hole",
+   "Trou noir supermassif"
+  ],
+  "hero": {
+   "t": "bh",
+   "c": "#ffb347"
+  },
+  "intro": [
+   "The supermassive black hole at the centre of our galaxy.",
+   "Le trou noir supermassif au centre de notre galaxie."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 26,700 light-years",
+    "environ 26 700 années-lumière"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "about 4 million Suns",
+    "environ 4 millions de Soleils"
+   ],
+   [
+    "✨",
+    "First picture",
+    "Première image",
+    "May 2022, Event Horizon Telescope",
+    "mai 2022, Event Horizon Telescope"
+   ]
+  ],
+  "facts": [
+   [
+    "The black hole at the centre of our Milky Way, about 4 million times the Sun's mass. First imaged in 2022.",
+    "Le trou noir au centre de notre Voie lactée, environ 4 millions de fois la masse du Soleil. Photographié pour la première fois en 2022."
+   ],
+   [
+    "Astronomers weighed it by watching stars whip around it for decades: a Nobel Prize in 2020.",
+    "Les astronomes l'ont pesé en observant pendant des décennies des étoiles tourner autour : prix Nobel 2020."
+   ],
+   [
+    "It is a quiet eater, swallowing very little gas compared with other giant black holes.",
+    "C'est un mangeur discret, qui avale très peu de gaz comparé à d'autres trous noirs géants."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "eso2208-eht-mwa",
+    "en": "The first picture of Sagittarius A*, by the Event Horizon Telescope, 2022",
+    "fr": "La première image de Sagittarius A*, par l'Event Horizon Telescope, 2022",
+    "credit": "EHT Collaboration",
+    "file": "sagittarius-a-star-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1974",
+    "Radio astronomers discover a bright, tiny source at the centre of the galaxy.",
+    "Des radioastronomes découvrent une source minuscule et brillante au centre de la galaxie."
+   ],
+   [
+    "2002",
+    "Teams led by Reinhard Genzel and Andrea Ghez track a star racing around it.",
+    "Des équipes menées par Reinhard Genzel et Andrea Ghez suivent une étoile qui file autour."
+   ],
+   [
+    "2020",
+    "Genzel and Ghez win the Nobel Prize.",
+    "Genzel et Ghez reçoivent le prix Nobel."
+   ],
+   [
+    "2022",
+    "The Event Horizon Telescope shows its first picture.",
+    "L'Event Horizon Telescope dévoile sa première image."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where is Sagittarius A*?",
+    "Où se trouve Sagittarius A* ?",
+    [
+     "At the centre of our galaxy",
+     "Next to the Moon",
+     "In the Sun"
+    ],
+    [
+     "Au centre de notre galaxie",
+     "À côté de la Lune",
+     "Dans le Soleil"
+    ]
+   ],
+   [
+    "About how heavy is it?",
+    "Combien pèse-t-il environ ?",
+    [
+     "4 million Suns",
+     "1 Sun",
+     "1 Earth"
+    ],
+    [
+     "4 millions de Soleils",
+     "1 Soleil",
+     "1 Terre"
+    ]
+   ],
+   [
+    "When was it first photographed?",
+    "Quand a-t-il été photographié pour la première fois ?",
+    [
+     "2022",
+     "1969",
+     "1900"
+    ],
+    [
+     "2022",
+     "1969",
+     "1900"
+    ]
+   ]
+  ],
+  "next": [
+   "M87BH",
+   "MilkyWay",
+   "Z_Sgr",
+   "GaiaBH1"
+  ]
+ },
+ "M87BH": {
+  "slug": "m87-black-hole",
+  "go": "M87BH",
+  "lane": "bh",
+  "name": [
+   "M87*",
+   "M87*"
+  ],
+  "kind": [
+   "Supermassive black hole",
+   "Trou noir supermassif"
+  ],
+  "hero": {
+   "t": "bh",
+   "c": "#ff8a3a"
+  },
+  "intro": [
+   "The first black hole ever photographed, at the heart of the galaxy M87.",
+   "Le premier trou noir jamais photographié, au cœur de la galaxie M87."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 55 million light-years",
+    "environ 55 millions d'années-lumière"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "about 6.5 billion Suns",
+    "environ 6,5 milliards de Soleils"
+   ],
+   [
+    "✨",
+    "First picture",
+    "Première image",
+    "April 2019, Event Horizon Telescope",
+    "avril 2019, Event Horizon Telescope"
+   ]
+  ],
+  "facts": [
+   [
+    "The first black hole ever photographed (2019): about 6.5 billion times the Sun's mass, firing a jet of particles thousands of light-years long.",
+    "Le premier trou noir jamais photographié (2019) : environ 6,5 milliards de fois la masse du Soleil, il projette un jet de particules long de milliers d'années-lumière."
+   ],
+   [
+    "The picture needed radio telescopes all over the world working together as one Earth-sized dish.",
+    "Cette image a demandé des radiotélescopes du monde entier, travaillant ensemble comme une antenne de la taille de la Terre."
+   ],
+   [
+    "It fires a jet of particles about 5,000 light-years long, close to the speed of light.",
+    "Il lance un jet de particules d'environ 5 000 années-lumière, presque à la vitesse de la lumière."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "eso1907a",
+    "en": "The first picture of a black hole ever taken: M87*, by the Event Horizon Telescope, 2019",
+    "fr": "La toute première image d'un trou noir : M87*, par l'Event Horizon Telescope, 2019",
+    "credit": "EHT Collaboration",
+    "file": "m87-black-hole-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1918",
+    "Heber Curtis notices a strange straight \"ray\" coming out of galaxy M87: its jet.",
+    "Heber Curtis remarque un étrange « rayon » droit qui sort de la galaxie M87 : son jet."
+   ],
+   [
+    "2017",
+    "Eight radio telescopes around the world observe it together, making an Earth-size telescope.",
+    "Huit radiotélescopes du monde entier l'observent ensemble, comme un télescope grand comme la Terre."
+   ],
+   [
+    "2019",
+    "On 10 April the first image of a black hole is shown to the world.",
+    "Le 10 avril, la première image d'un trou noir est montrée au monde."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is M87* famous for?",
+    "Pour quoi M87* est-il célèbre ?",
+    [
+     "The first black hole ever photographed",
+     "The first star",
+     "The first planet"
+    ],
+    [
+     "Le premier trou noir photographié",
+     "La première étoile",
+     "La première planète"
+    ]
+   ],
+   [
+    "How was the photo taken?",
+    "Comment la photo a-t-elle été prise ?",
+    [
+     "Radio telescopes all around Earth",
+     "A phone camera",
+     "From the Moon"
+    ],
+    [
+     "Avec des radiotélescopes partout sur Terre",
+     "Avec un téléphone",
+     "Depuis la Lune"
+    ]
+   ],
+   [
+    "About how heavy is it?",
+    "Combien pèse-t-il environ ?",
+    [
+     "6.5 billion Suns",
+     "1 Sun",
+     "100 Earths"
+    ],
+    [
+     "6,5 milliards de Soleils",
+     "1 Soleil",
+     "100 Terres"
+    ]
+   ]
+  ],
+  "next": [
+   "SgrA",
+   "M87",
+   "TON618"
+  ]
+ },
+ "TON618": {
+  "slug": "ton-618",
+  "go": "TON618",
+  "lane": "bh",
+  "name": [
+   "TON 618",
+   "TON 618"
+  ],
+  "kind": [
+   "Ultramassive black hole · quasar",
+   "Trou noir ultramassif · quasar"
+  ],
+  "hero": {
+   "t": "bh",
+   "c": "#a0c8ff"
+  },
+  "intro": [
+   "One of the most massive black holes known: around 40 billion times the Sun's mass. The gas falling into it shines brighter than 100 trillion Suns.",
+   "L'un des trous noirs les plus massifs connus : environ 40 milliards de fois la masse du Soleil. Le gaz qui y tombe brille plus que 100 000 milliards de Soleils."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "Around 40 billion Suns",
+    "Environ 40 milliards de Soleils"
+   ],
+   [
+    "🏷️",
+    "Name",
+    "Nom",
+    "From the Tonantzintla observatory in Mexico",
+    "De l'observatoire de Tonantzintla, au Mexique"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "light travelled about 10 billion years to reach us",
+    "sa lumière a voyagé environ 10 milliards d'années pour nous parvenir"
+   ]
+  ],
+  "facts": [
+   [
+    "Its edge, the event horizon, would be far wider than the orbit of Neptune.",
+    "Son bord, l'horizon des événements, serait bien plus large que l'orbite de Neptune."
+   ],
+   [
+    "It is so far away that we see it as it was about 10 billion years ago.",
+    "Il est si loin qu'on le voit tel qu'il était il y a environ 10 milliards d'années."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA16114",
+    "en": "A quasar: gas swirling into a giant black hole shines brighter than a whole galaxy (artist's concept)",
+    "fr": "Un quasar : le gaz qui tourbillonne vers un trou noir géant brille plus qu'une galaxie entière (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "ton-618-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1957",
+    "Astronomers in Mexico list it as a faint blue star.",
+    "Des astronomes au Mexique le notent comme une faible étoile bleue."
+   ],
+   [
+    "1970",
+    "It is recognised as a quasar, a hugely bright galaxy core.",
+    "On reconnaît que c'est un quasar, un cœur de galaxie extrêmement brillant."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is TON 618?",
+    "Qu'est-ce que TON 618 ?",
+    [
+     "One of the biggest black holes known",
+     "A planet",
+     "A comet"
+    ],
+    [
+     "L'un des plus gros trous noirs connus",
+     "Une planète",
+     "Une comète"
+    ]
+   ],
+   [
+    "What makes it shine?",
+    "Qu'est-ce qui le fait briller ?",
+    [
+     "Gas falling into it",
+     "Its own fire",
+     "Reflected moonlight"
+    ],
+    [
+     "Le gaz qui tombe dedans",
+     "Son propre feu",
+     "La lumière de la Lune"
+    ]
+   ],
+   [
+    "Where was it first noticed?",
+    "Où a-t-il été remarqué la première fois ?",
+    [
+     "In Mexico",
+     "In Iceland",
+     "On Mars"
+    ],
+    [
+     "Au Mexique",
+     "En Islande",
+     "Sur Mars"
+    ]
+   ]
+  ],
+  "next": [
+   "M87BH",
+   "SgrA",
+   "CenA"
+  ]
+ },
+ "GaiaBH1": {
+  "slug": "gaia-bh1",
+  "go": "GaiaBH1",
+  "lane": "bh",
+  "name": [
+   "Gaia BH1",
+   "Gaia BH1"
+  ],
+  "kind": [
+   "Black hole · dormant",
+   "Trou noir · dormant"
+  ],
+  "hero": {
+   "t": "bh",
+   "c": "#c0c8e0",
+   "quiet": true
+  },
+  "intro": [
+   "One of the nearest known black holes, found in 2022. It is \"quiet\": no glowing disk, just a Sun-like star orbiting it.",
+   "L'un des trous noirs connus les plus proches, découvert en 2022. Il est « calme » : pas de disque lumineux, juste une étoile semblable au Soleil qui tourne autour."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 10 Suns",
+    "Environ 10 Soleils"
+   ],
+   [
+    "⭐",
+    "Partner star",
+    "Étoile compagne",
+    "A Sun-like star, round every 185 days",
+    "Une étoile comme le Soleil, un tour en 185 jours"
+   ],
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Ophiuchus",
+    "Ophiuchus (le Serpentaire)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 1,560 light-years",
+    "environ 1 560 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It was found by watching how its partner star wobbles, using data from Europe's Gaia satellite.",
+    "Il a été trouvé en observant l'oscillation de son étoile compagne, grâce aux données du satellite européen Gaia."
+   ],
+   [
+    "In 2024 Gaia found Gaia BH3, a much heavier \"sleeping\" black hole of about 33 Suns.",
+    "En 2024, Gaia a trouvé Gaia BH3, un trou noir « endormi » bien plus lourd, d'environ 33 Soleils."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2013",
+    "Europe's Gaia satellite is launched to map a billion stars.",
+    "Le satellite européen Gaia est lancé pour cartographier un milliard d'étoiles."
+   ],
+   [
+    "2022",
+    "Kareem El-Badry's team announces Gaia BH1.",
+    "L'équipe de Kareem El-Badry annonce Gaia BH1."
+   ],
+   [
+    "2024",
+    "Gaia BH3 is announced.",
+    "Gaia BH3 est annoncé."
+   ]
+  ],
+  "quiz": [
+   [
+    "Why is Gaia BH1 called \"quiet\"?",
+    "Pourquoi dit-on que Gaia BH1 est « calme » ?",
+    [
+     "Nothing is falling into it to make it glow",
+     "It never moves",
+     "It is made of foam"
+    ],
+    [
+     "Rien n'y tombe pour le faire briller",
+     "Il ne bouge jamais",
+     "Il est en mousse"
+    ]
+   ],
+   [
+    "Which satellite helped find it?",
+    "Quel satellite a aidé à le trouver ?",
+    [
+     "Gaia",
+     "Hubble",
+     "Sputnik"
+    ],
+    [
+     "Gaia",
+     "Hubble",
+     "Spoutnik"
+    ]
+   ],
+   [
+    "What orbits it?",
+    "Qu'est-ce qui tourne autour ?",
+    [
+     "A Sun-like star",
+     "A comet",
+     "Nothing"
+    ],
+    [
+     "Une étoile comme le Soleil",
+     "Une comète",
+     "Rien"
+    ]
+   ]
+  ],
+  "next": [
+   "CygX1",
+   "V404Cyg",
+   "SgrA"
+  ]
+ },
+ "V404Cyg": {
+  "slug": "v404-cygni",
+  "go": "V404Cyg",
+  "lane": "bh",
+  "name": [
+   "V404 Cygni",
+   "V404 Cygni"
+  ],
+  "kind": [
+   "Black hole · stellar",
+   "Trou noir · stellaire"
+  ],
+  "hero": {
+   "t": "bh",
+   "c": "#ff9a6a"
+  },
+  "intro": [
+   "A black hole about 9 times the Sun's mass, slowly stripping gas from a companion star. In 2015 it flared up so brightly that amateur astronomers could see it.",
+   "Un trou noir d'environ 9 fois la masse du Soleil, qui arrache lentement du gaz à une étoile compagne. En 2015, il s'est embrasé si fort que des astronomes amateurs ont pu le voir."
+  ],
+  "tiles": [
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 9 Suns",
+    "Environ 9 Soleils"
+   ],
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Cygnus, the Swan",
+    "Le Cygne"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 7,800 light-years",
+    "environ 7 800 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "When gas piles up around it, it suddenly flares, sometimes after decades of calm.",
+    "Quand du gaz s'accumule autour de lui, il s'emballe soudain, parfois après des dizaines d'années de calme."
+   ],
+   [
+    "In 2024 astronomers found that a third star circles far out around the pair.",
+    "En 2024, des astronomes ont découvert qu'une troisième étoile tourne loin autour du couple."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e000698",
+    "en": "A black hole pulling gas from its partner star (artist's concept)",
+    "fr": "Un trou noir qui arrache du gaz à son étoile compagne (vue d'artiste)",
+    "credit": "NASA's Goddard Space Flight Center",
+    "file": "v404-cygni-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1938",
+    "An outburst is seen and recorded as a \"nova\".",
+    "Un sursaut est observé et noté comme une « nova »."
+   ],
+   [
+    "1989",
+    "A Japanese X-ray satellite catches a huge outburst.",
+    "Un satellite japonais à rayons X capte un énorme sursaut."
+   ],
+   [
+    "2015",
+    "It wakes up again for two weeks of wild flares.",
+    "Il se réveille à nouveau pour deux semaines d'éruptions folles."
+   ]
+  ],
+  "quiz": [
+   [
+    "What happened to V404 Cygni in 2015?",
+    "Que s'est-il passé pour V404 Cygni en 2015 ?",
+    [
+     "It flared up brightly",
+     "It disappeared",
+     "It turned into a planet"
+    ],
+    [
+     "Il s'est embrasé",
+     "Il a disparu",
+     "Il est devenu une planète"
+    ]
+   ],
+   [
+    "About how heavy is it?",
+    "Combien pèse-t-il environ ?",
+    [
+     "9 Suns",
+     "9 Earths",
+     "9 Moons"
+    ],
+    [
+     "9 Soleils",
+     "9 Terres",
+     "9 Lunes"
+    ]
+   ],
+   [
+    "How many stars are in the system with it?",
+    "Combien d'étoiles l'accompagnent ?",
+    [
+     "Two",
+     "None",
+     "A hundred"
+    ],
+    [
+     "Deux",
+     "Aucune",
+     "Cent"
+    ]
+   ]
+  ],
+  "next": [
+   "CygX1",
+   "GaiaBH1",
+   "Swift"
+  ]
  }
 }

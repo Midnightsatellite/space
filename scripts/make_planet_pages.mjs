@@ -284,6 +284,13 @@ const OCSS = `.ph{width:min(330px,82vw);aspect-ratio:1;border-radius:24px;overfl
 .ray{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 22%,transparent) 0 4deg,transparent 4deg 18deg);
  -webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);animation:sp 60s linear infinite}
 @keyframes pl{50%{transform:scale(1.04);filter:brightness(1.12)}}
+.exo .hplanet{box-shadow:inset -50px -10px 60px rgba(0,0,0,.92),inset 8px 4px 24px rgba(255,255,255,.15),0 0 50px color-mix(in srgb,var(--c) 35%,transparent)}
+.exstar{position:absolute;left:-60px;top:20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--c) 35%,transparent 70%);filter:blur(2px);animation:pl 4s ease-in-out infinite}
+.beam{position:absolute;left:50%;top:50%;width:600px;height:600px;margin:-300px;background:conic-gradient(from 0deg,transparent 0 80deg,rgba(190,215,255,.55) 88deg,transparent 96deg 260deg,rgba(190,215,255,.55) 268deg,transparent 276deg);animation:sp 1.2s linear infinite;-webkit-mask:radial-gradient(circle,#000 5%,transparent 65%);mask:radial-gradient(circle,#000 5%,transparent 65%)}
+.bhx .disk{position:absolute;left:50%;top:50%;width:420px;height:420px;margin:-210px;border-radius:50%;background:conic-gradient(var(--c),#fff3d0,var(--c),#7a2a0a,var(--c),#fff3d0,var(--c));transform:scaleY(.28);filter:blur(3px);-webkit-mask:radial-gradient(circle,transparent 26%,#000 30%,#000 52%,transparent 70%);mask:radial-gradient(circle,transparent 26%,#000 30%,#000 52%,transparent 70%);animation:dk 3s linear infinite}
+@keyframes dk{to{transform:scaleY(.28) rotate(360deg)}}
+.bhx .ring2{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px;border-radius:50%;box-shadow:0 0 30px 10px var(--c),inset 0 0 18px 6px var(--c);animation:pl 3s ease-in-out infinite}
+.bhx .hole{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;background:#000}
 .tv.nc{font-size:15px}.grid .tile{padding-right:34px}`;
 
 function oHero(k, F) {
@@ -317,6 +324,12 @@ function oHero(k, F) {
   if (h.t === 'site') return `<div class="hero"><div class="ph rnd site"><img src="${F ? '../' : ''}img/${h.img}" alt="${esc(o.name[i])}"><b class="pin"></b></div></div>`;
   if (h.t === 'star') { const sz = Math.round(110 + 90 * Math.min(1.3, h.k)); let st = ''; for (let n = 0; n < 40; n++) st += `<s style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></s>`;
     return `<div class="hero"><div class="met stb" style="--c:${h.c}">${st}<span class="ray"></span><span class="orbstar" style="--z:${sz}px"></span></div></div>`; }
+  if (h.t === 'exo') { const bg = h.tex ? `url(${up}tex/mini/${h.tex}.jpg)` : `linear-gradient(90deg,${h.g[0]},${h.g[1]} 35%,${h.g[0]} 55%,${h.g[2]} 80%,${h.g[1]})`;
+    return `<div class="hero"><div class="sys exo" style="--c:${h.star}"><span class="exstar"></span><span class="hplanet" style="--tx:${bg}"></span></div></div>`; }
+  if (h.t === 'system') { let m = ''; for (let j = 0; j < h.n; j++) m += `<span class="mo" style="--r:${108 + j * 12}px;--t:${(2.2 + j * 1.6).toFixed(1)}s;--o:${(-j * 1.3).toFixed(1)}s"><span class="rot"><i style="background:radial-gradient(circle at 35% 35%,#e8d6c0,#8a6a52)"></i></span></span>`;
+    return `<div class="hero"><div class="sys"><span class="halo" style="background:radial-gradient(circle,rgba(255,90,40,.3),transparent 70%)"></span><span class="orbstar" style="--c:${h.star};--z:110px;z-index:2"></span>${m}</div></div>`; }
+  if (h.t === 'pulsar') return `<div class="hero"><div class="met stb" style="--c:#bcd6ff"><span class="beam"></span><span class="orbstar" style="--z:44px"></span></div></div>`;
+  if (h.t === 'bh') return `<div class="hero"><div class="met stb bhx" style="--c:${h.c}">${h.quiet ? '' : '<span class="disk"></span>'}<span class="ring2"></span><span class="hole"></span>${h.quiet ? '<span class="mo" style="--r:150px;--t:8s;--o:0s"><span class="rot"><i style="background:radial-gradient(circle at 35% 35%,#fff7d0,#ffb347);box-shadow:0 0 18px #ffd27a"></i></span></span>' : ''}</div></div>`;
   if (h.t === 'tex') return `<div class="hero"><div class="sys"><span class="halo"></span><span class="hplanet" style="--tx:url(${up}tex/mini/${h.tex}.jpg)"></span></div></div>`;
   if (h.t === 'scope') { let st = ''; for (let n = 0; n < 46; n++) st += `<s style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></s>`;
     return `<div class="hero"><div class="met scope" style="--c:#9fd0ff">${st}<span>🔭</span></div></div>`; }
