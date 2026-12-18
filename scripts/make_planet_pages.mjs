@@ -229,7 +229,7 @@ function page(k, F) {
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${GC}</head><body><div class="wrap">
-<header><a href="index.html">🪐 ${F ? 'Les mondes en 3D' : 'Worlds in 3D'}</a><a href="${F ? '../' : 'fr/'}${slug(k)}.html">${F ? 'English' : 'Français'}</a></header>
+<header><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../../sky.html?lang=fr' : '../sky.html'}">🌙 ${F ? 'Le ciel ce soir' : 'Tonight\'s sky'}</a><a href="${F ? '../' : 'fr/'}${slug(k)}.html">${F ? 'English' : 'Français'}</a></header>
 <h1>${esc(F ? title.replace(/ ([?:!])/g, '\u00a0$1') : title)}</h1>
 ${body}
 <footer>Space Explorer · Midnight Satellite™ · <a href="https://midnightsatellite.space/explorer/">${F ? 'À propos' : 'About'}</a> · <a href="https://www.youtube.com/@MidnightSatellite${F ? 'FR' : ''}">YouTube</a></footer>
@@ -412,7 +412,7 @@ function objPage(k, F) {
 <style>${CSS}\n${OCSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${GC}</head><body><div class="wrap">
-<header><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../' : 'fr/'}${o.slug}.html">${F ? 'English' : 'Français'}</a></header>
+<header><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../../sky.html?lang=fr' : '../sky.html'}">🌙 ${F ? 'Le ciel ce soir' : 'Tonight\'s sky'}</a><a href="${F ? '../' : 'fr/'}${o.slug}.html">${F ? 'English' : 'Français'}</a></header>
 <h1>${esc(F ? title.replace(/ ([?:!])/g, '\u00a0$1') : title)}</h1>
 ${body}
 <footer>Space Explorer · Midnight Satellite™ · <a href="https://midnightsatellite.space/explorer/">${F ? 'À propos' : 'About'}</a> · <a href="https://www.youtube.com/@MidnightSatellite${F ? 'FR' : ''}">YouTube</a></footer>
@@ -421,6 +421,9 @@ ${body}
 }
 
 fs.mkdirSync(DOCS + 'planets/fr', { recursive: true });
+// Tonight's sky (docs/sky.html): same look as the world pages; live maths in scripts/sky_math.js, page in scripts/sky_template.html
+fs.writeFileSync(DOCS + 'sky.html', fs.readFileSync(new URL('./sky_template.html', import.meta.url), 'utf8')
+  .replace('%%CSS%%', () => CSS).replace('%%MATH%%', () => fs.readFileSync(new URL('./sky_math.js', import.meta.url), 'utf8')));
 let n = 0;
 for (const F of [false, true]) {
   for (const k of ORDER) { if (!W[k] && !FACTS[k]) continue; fs.writeFileSync(DOCS + `planets/${F ? 'fr/' : ''}${slug(k)}.html`, page(k, F)); n++; }

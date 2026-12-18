@@ -4,7 +4,7 @@ name: Planet pages and sitemap
 on:
   push:
     branches: [main]
-    paths: ['docs/planetinfo.js', 'docs/interior.js', 'scripts/make_planet_pages.mjs', 'scripts/make_worlds_index.py', 'scripts/worlds_*.html', 'scripts/world_extras.json', 'docs/passport.js']
+    paths: ['docs/planetinfo.js', 'docs/interior.js', 'scripts/make_planet_pages.mjs', 'scripts/make_worlds_index.py', 'scripts/worlds_*.html', 'scripts/world_extras.json', 'scripts/object_pages.json', 'scripts/sky_template.html', 'scripts/sky_math.js', 'docs/passport.js']
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,5 +21,5 @@ jobs:
         run: |
           git config user.name "pages-bot"
           git config user.email "pages-bot@users.noreply.github.com"
-          git add docs/planets docs/sitemap.xml
+          git add docs/planets docs/sitemap.xml docs/sky.html
           git diff --cached --quiet || (git commit -m "Rebuild planet pages and sitemap" && git push)
