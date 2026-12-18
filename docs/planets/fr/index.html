@@ -1,18 +1,61 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Les planètes et les lunes en 3D : ce qu'il y a à l'intérieur – Space Explorer</title><meta name="description" content="Le Soleil, les planètes et leurs lunes en 3D, gratuitement : ouvrez-les pour voir leurs couches, du cœur à la surface.">
+<title>Planètes et lunes en 3D : ce qu’il y a à l’intérieur – Space Explorer</title>
+<meta name="description" content="Le Soleil, les planètes et leurs lunes en 3D, gratuit : ouvrez-les pour voir leurs couches, du noyau à la surface.">
 <link rel="canonical" href="https://midnightsatellite.space/space/planets/fr/"><link rel="alternate" hreflang="en" href="https://midnightsatellite.space/space/planets/"><link rel="alternate" hreflang="fr" href="https://midnightsatellite.space/space/planets/fr/">
-<style>body{margin:0;background:#070b1c;color:#e8ecff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:#ffd27a}.wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}header a{text-decoration:none}
-h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:26px 0 8px}h2{margin:34px 0 10px;color:#ffd27a;font-size:22px}
-.lead{font-size:18px;color:#cfd6f5}.go{display:inline-block;margin:18px 0 6px;padding:14px 22px;border-radius:999px;background:#ffd27a;color:#241a00;font-weight:800;text-decoration:none;font-size:18px}
-.go:hover{background:#ffe3a6}.sub{opacity:.75;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
-.tile{background:rgba(140,160,255,.08);border-radius:10px;padding:8px 11px}.tile b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.65;font-weight:600}
-.inside{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}.layers{flex:1;min-width:260px;margin:0;padding:0;list-style:none}
-.layers li{display:flex;gap:10px;margin:9px 0}.sw{flex:0 0 26px;height:26px;border-radius:50%;color:#000;font-weight:800;font-size:13px;text-align:center;line-height:26px}
-.badge{display:inline-block;padding:2px 10px;border-radius:10px;color:#000;font-size:13px;font-weight:700}
-.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.nav a{padding:5px 11px;border:1px solid rgba(255,210,122,.4);border-radius:999px;text-decoration:none;font-size:14px}
-footer{margin-top:44px;font-size:13px;opacity:.7}</style><script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body><div class="wrap"><header><a href="../../">🔭 Space Explorer</a><a href="../">English</a></header>
-<h1>Les planètes et les lunes en 3D : ce qu'il y a à l'intérieur</h1><p class="lead">Choisissez un monde : chaque page montre ses couches, ses chiffres clés, et l'ouvre en 3D dans Space Explorer.</p>
-<div class="nav"><a href="sun.html">Soleil</a><a href="mercury.html">Mercure</a><a href="venus.html">Vénus</a><a href="earth.html">Terre</a><a href="moon.html">Lune</a><a href="mars.html">Mars</a><a href="ceres.html">Cérès</a><a href="jupiter.html">Jupiter</a><a href="io.html">Io</a><a href="europa.html">Europe</a><a href="ganymede.html">Ganymède</a><a href="callisto.html">Callisto</a><a href="saturn.html">Saturne</a><a href="mimas.html">Mimas</a><a href="enceladus.html">Encelade</a><a href="titan.html">Titan</a><a href="uranus.html">Uranus</a><a href="miranda.html">Miranda</a><a href="neptune.html">Neptune</a><a href="triton.html">Triton</a><a href="pluto.html">Pluton</a></div><a class="go" href="../../?lang=fr&ref=planets-index">🔭 Ouvrir Space Explorer →</a>
-<footer>Space Explorer · Midnight Satellite™</footer></div></body></html>
+<meta property="og:image" content="https://midnightsatellite.space/space/og.jpg"><link rel="icon" href="../../icon-192.png"><meta name="theme-color" content="#05060f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#eef1ff;--mut:#a9b1d6;--gold:#ffd27a;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;background:#05060f;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 35%,#ffe9b0,transparent),
+ radial-gradient(1px 1px at 75% 60%,#cfe0ff,transparent),radial-gradient(1px 1px at 90% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 20% 55%,#fff,transparent),
+ radial-gradient(1px 1px at 65% 90%,#fff,transparent),radial-gradient(1px 1px at 45% 10%,#cfe0ff,transparent),radial-gradient(900px 500px at 80% -10%,#1c2960,transparent);
+ background-size:400px 400px,400px 400px,400px 400px,400px 400px,400px 400px,400px 400px,400px 400px,400px 400px,auto;animation:drift 120s linear infinite}
+@keyframes drift{to{background-position:0 400px,0 400px,0 400px,0 400px,0 400px,0 400px,0 400px,0 400px,0 0}}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:var(--ink);text-decoration:none;font-weight:600}
+h1{font:700 clamp(32px,5.5vw,52px)/1.08 'Space Grotesk',sans-serif;margin:26px 0 10px}
+.lead{font-size:19px;color:var(--mut);max-width:36em;margin:0 0 8px}
+h2{font:700 24px 'Space Grotesk',sans-serif;margin:38px 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+a.w{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:22px;padding:18px 12px 16px;transition:transform .25s,background .25s,border-color .25s}
+a.w:hover{transform:translateY(-4px);background:rgba(255,255,255,.08);border-color:rgba(255,210,122,.45)}
+a.w b{font:700 19px 'Space Grotesk',sans-serif;margin-top:12px}
+a.w small{color:var(--mut);font-size:13.5px;line-height:1.35;margin-top:4px}
+.orb{position:relative;width:110px;height:110px;display:grid;place-items:center}
+.globe{--s:96px;width:var(--s);height:var(--s);border-radius:50%;display:block;background:var(--tx) 0 0/auto 100% repeat-x;
+ box-shadow:inset -18px -10px 30px rgba(0,0,0,.85),inset 5px 4px 14px rgba(255,255,255,.18),0 0 22px rgba(140,170,255,.18);transition:transform .3s}
+.globe.flat{background:var(--bg);background-size:100% 100%}
+.star .globe{box-shadow:inset -6px -4px 18px rgba(160,50,0,.5),0 0 40px rgba(255,170,60,.75),0 0 90px rgba(255,140,40,.35)}
+.moon .globe,.dwarf .globe{--s:78px}
+a.w:hover .globe{transform:scale(1.1)}
+.ring{position:absolute;left:50%;top:50%;width:150px;height:40px;margin:-20px 0 0 -75px;border-radius:50%;border:7px solid rgba(226,205,160,.75);
+ box-shadow:0 0 0 3px rgba(180,160,120,.35);transform:rotate(-18deg);clip-path:polygon(0 0,100% 0,100% 52%,0 52%,0 100%,100% 100%,100% 0);pointer-events:none}
+.ring{clip-path:none;-webkit-mask:linear-gradient(#000 0 0);}
+.saturn .orb::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:40px;margin:-20px 0 0 -75px;border-radius:50%;border:7px solid rgba(226,205,160,.55);transform:rotate(-18deg);z-index:0}
+.saturn .globe{position:relative;z-index:1}
+.saturn .ring{z-index:2;border-color:transparent;border-bottom-color:rgba(236,215,170,.95);box-shadow:none}
+@media (prefers-reduced-motion:no-preference){
+ .globe{animation:spin var(--sp,30s) linear infinite}
+ .globe.flat{animation:wob 8s ease-in-out infinite}
+ .star .globe{animation:spin var(--sp) linear infinite,pulse 3s ease-in-out infinite}
+ a.w:hover .globe{animation-duration:calc(var(--sp,30s) / 4),3s}
+}
+@keyframes spin{to{background-position-x:calc(var(--s) * -2)}}
+@keyframes wob{50%{transform:rotate(8deg) scale(1.02)}}
+@keyframes pulse{50%{box-shadow:inset -6px -4px 18px rgba(160,50,0,.5),0 0 55px rgba(255,170,60,.9),0 0 120px rgba(255,140,40,.45)}}
+.go{display:inline-block;margin:34px 0 10px;padding:15px 26px;border-radius:999px;background:var(--gold);color:#241a00;font:700 18px 'Space Grotesk',sans-serif;text-decoration:none}
+footer{color:var(--mut);font-size:14px;margin-top:20px}
+</style>
+<script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head><body><div class="wrap">
+<header><a href="https://midnightsatellite.space/explorateur/">🌙 Midnight Satellite</a><a href="../">English</a></header>
+<h1>Planètes et lunes en 3D</h1>
+<p class="lead">Choisis un monde : chacun tourne ici, et sa page montre ce qu’il y a à l’intérieur, du noyau à la surface.</p>
+<h2>☀️ Notre étoile</h2><div class="grid"><a class="w star" href="sun.html"><span class="orb"><span class="globe sun" style="--tx:url(../../tex/mini/sun.jpg);--sp:60s"></span></span><b>Soleil</b><small>Notre étoile : 109 Terres côte à côte</small></a></div><h2>🪐 Les 8 planètes</h2><div class="grid"><a class="w planet" href="mercury.html"><span class="orb"><span class="globe mercury" style="--tx:url(../../tex/mini/mercury.jpg);--sp:40s"></span></span><b>Mercure</b><small>La plus petite planète, la plus proche du Soleil</small></a><a class="w planet" href="venus.html"><span class="orb"><span class="globe venus" style="--tx:url(../../tex/mini/venus.jpg);--sp:50s"></span></span><b>Vénus</b><small>La planète la plus chaude, environ 465 °C</small></a><a class="w planet" href="earth.html"><span class="orb"><span class="globe earth" style="--tx:url(../../tex/mini/earth-day.jpg);--sp:24s"></span></span><b>Terre</b><small>Notre maison, le seul monde où l’on connaît la vie</small></a><a class="w planet" href="mars.html"><span class="orb"><span class="globe mars" style="--tx:url(../../tex/mini/mars.jpg);--sp:26s"></span></span><b>Mars</b><small>La planète rouge, avec le plus haut volcan</small></a><a class="w planet" href="jupiter.html"><span class="orb"><span class="globe jupiter" style="--tx:url(../../tex/mini/jupiter.jpg);--sp:12s"></span></span><b>Jupiter</b><small>La plus grosse planète ; sa tache rouge est une tempête géante</small></a><a class="w planet" href="saturn.html"><span class="orb"><span class="globe saturn" style="--tx:url(../../tex/mini/saturn.jpg);--sp:14s"></span><span class=ring></span></span><b>Saturne</b><small>Ses anneaux sont faits surtout de glace</small></a><a class="w planet" href="uranus.html"><span class="orb"><span class="globe uranus" style="--tx:url(../../tex/mini/uranus.jpg);--sp:20s"></span></span><b>Uranus</b><small>Elle tourne autour du Soleil couchée sur le côté</small></a><a class="w planet" href="neptune.html"><span class="orb"><span class="globe neptune" style="--tx:url(../../tex/mini/neptune.jpg);--sp:18s"></span></span><b>Neptune</b><small>Les vents les plus rapides du Système solaire</small></a></div><h2>🌙 Les lunes</h2><div class="grid"><a class="w moon" href="moon.html"><span class="orb"><span class="globe moon" style="--tx:url(../../tex/mini/moon.jpg);--sp:45s"></span></span><b>Lune</b><small>À environ 384 000 km de la Terre</small></a><a class="w moon" href="io.html"><span class="orb"><span class="globe io" style="--tx:url(../../tex/mini/io.jpg);--sp:30s"></span></span><b>Io</b><small>Le monde le plus volcanique que l’on connaisse</small></a><a class="w moon" href="europa.html"><span class="orb"><span class="globe europa" style="--tx:url(../../tex/mini/europa.jpg);--sp:34s"></span></span><b>Europe</b><small>Un océan caché sous sa glace</small></a><a class="w moon" href="ganymede.html"><span class="orb"><span class="globe ganymede" style="--tx:url(../../tex/mini/ganymede.jpg);--sp:38s"></span></span><b>Ganymède</b><small>La plus grosse lune, plus grande que Mercure</small></a><a class="w moon" href="callisto.html"><span class="orb"><span class="globe callisto" style="--tx:url(../../tex/mini/callisto.jpg);--sp:42s"></span></span><b>Callisto</b><small>L’un des mondes les plus cratérisés</small></a><a class="w moon" href="mimas.html"><span class="orb"><span class="globe mimas" style="--tx:url(../../tex/mini/mimas.jpg);--sp:36s"></span></span><b>Mimas</b><small>Un cratère géant couvre un tiers de sa largeur</small></a><a class="w moon" href="enceladus.html"><span class="orb"><span class="globe enceladus" style="--tx:url(../../tex/mini/enceladus.jpg);--sp:32s"></span></span><b>Encelade</b><small>Des geysers projettent de la glace dans l’espace</small></a><a class="w moon" href="titan.html"><span class="orb"><span class="globe flat titan" style="--bg:radial-gradient(circle at 35% 35%,#e9a24f,#b8661f 55%,#7a3c10);--sp:40s"></span></span><b>Titan</b><small>Un air orange épais et des lacs de méthane</small></a><a class="w moon" href="miranda.html"><span class="orb"><span class="globe miranda" style="--tx:url(../../tex/mini/miranda.jpg);--sp:34s"></span></span><b>Miranda</b><small>Des falaises d’environ 20 km de haut</small></a><a class="w moon" href="triton.html"><span class="orb"><span class="globe flat triton" style="--bg:radial-gradient(circle at 35% 35%,#f0d9cc,#c9a693 55%,#8a6a5c);--sp:36s"></span></span><b>Triton</b><small>Il tourne autour de Neptune à l’envers</small></a></div><h2>🧊 Les planètes naines</h2><div class="grid"><a class="w dwarf" href="ceres.html"><span class="orb"><span class="globe flat ceres" style="--bg:radial-gradient(circle at 35% 35%,#a8a39b,#6d6a65 55%,#3e3c39);--sp:40s"></span></span><b>Cérès</b><small>Le plus gros objet de la ceinture d’astéroïdes</small></a><a class="w dwarf" href="pluto.html"><span class="orb"><span class="globe pluto" style="--tx:url(../../tex/mini/pluto.jpg);--sp:40s"></span></span><b>Pluton</b><small>Une plaine de glace en forme de cœur</small></a></div>
+<a class="go" href="../../?lang=fr&ref=planets-index">🚀 Y aller dans Space Explorer</a>
+<footer>Cartes des planètes : Solar System Scope (CC BY 4.0) · © Midnight Satellite</footer>
+</div></body></html>
