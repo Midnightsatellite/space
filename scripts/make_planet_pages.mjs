@@ -65,7 +65,7 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:26px 0 8px}h2{margin:3
 .inside{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
 .hero{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;margin:6px 0 4px;min-height:300px}
 .sys{position:relative;width:300px;height:300px;display:grid;place-items:center}
-.big{--s:190px;position:relative;z-index:2;width:190px;height:190px;border-radius:50%;background:var(--tx) 0 0/auto 100% repeat-x;
+.hplanet{--s:190px;position:relative;z-index:2;width:190px;height:190px;border-radius:50%;background:var(--tx) 0 0/auto 100% repeat-x;
  box-shadow:inset -40px -22px 60px rgba(0,0,0,.9),inset 10px 8px 26px rgba(255,255,255,.18),0 0 60px rgba(255,200,140,.18)}
 .sunb{box-shadow:inset -14px -8px 40px rgba(160,50,0,.5),0 0 70px rgba(255,170,60,.85),0 0 160px rgba(255,140,40,.4)}
 .halo{position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,122,.16),transparent 70%)}
@@ -80,7 +80,7 @@ h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:26px 0 8px}h2{margin:3
 .lay{transform-origin:170px 170px;transition:filter .2s}.lay.hi{filter:brightness(1.35) drop-shadow(0 0 6px #fff8)}.layers li{transition:background .2s;border-radius:10px;padding:2px 4px}.layers li.hi{background:rgba(255,255,255,.07)}
 .tile{position:relative}.ti{position:absolute;right:9px;top:7px;font-size:20px;opacity:.9}
 @media (prefers-reduced-motion:no-preference){
- .big,.ball{animation:spin 40s linear infinite}
+ .hplanet,.ball{animation:spin 40s linear infinite}
  .cut.vis .lay{animation:grow .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}.cut:not(.vis) .lay,.cut:not(.vis) .num{opacity:0}
  .cut.vis .num{animation:fade .4s both;animation-delay:var(--d)}.tile.vis{animation:up .5s both}
  .scale .e{animation:spin 24s linear infinite}
@@ -114,7 +114,7 @@ function hero(k, F, w) {
   let earth = '';
   if (w && k !== 'Earth') { const e = Math.max(3, Math.min(150, 180 * 6371 / w.km));
     earth = `<div class="scale"><span class="e" style="--e:${e.toFixed(1)}px;--et:url(${up}tex/mini/earth-day.jpg)"></span><small>${F ? 'La Terre, à la même échelle' : 'Earth, to the same scale'}</small></div>`; }
-  return `<div class="hero"><div class="sys"><span class="halo"></span><span class="big${k === 'Sun' ? ' sunb' : ''}" style="--tx:${tex}"></span>${ring}${moons}</div>${earth}</div>`;
+  return `<div class="hero"><div class="sys"><span class="halo"></span><span class="hplanet${k === 'Sun' ? ' sunb' : ''}" style="--tx:${tex}"></span>${ring}${moons}</div>${earth}</div>`;
 }
 
 // ---------- extra sections: Short, listen, photos, timeline, "You on…", quiz, next worlds ----------
