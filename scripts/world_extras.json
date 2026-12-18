@@ -96,5 +96,1795 @@
    "Ganymede",
    "Callisto"
   ]
+ },
+ "Sun": {
+  "short": {
+   "en": "UJoJ8nwYSQc",
+   "fr": "jLRofn-hFJg"
+  },
+  "photos": [
+   {
+    "file": "sun-1.jpg",
+    "en": "The Sun flaring, seen by NASA's Solar Dynamics Observatory",
+    "fr": "Le Soleil en éruption, vu par l'observatoire SDO de la NASA",
+    "credit": "NASA/SDO"
+   },
+   {
+    "file": "sun-2.jpg",
+    "en": "A burst of gas thrown into space (a CME), with the Sun hidden behind a disc",
+    "fr": "Une bouffée de gaz projetée dans l'espace, le Soleil caché derrière un disque",
+    "credit": "NASA/GSFC/SDO"
+   },
+   {
+    "file": "sun-3.jpg",
+    "en": "A giant prominence: a loop of glowing gas taller than many Earths",
+    "fr": "Une protubérance géante : une boucle de gaz brûlant plus haute que plusieurs Terres",
+    "credit": "NASA/GSFC/SDO"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Galileo and others spot dark sunspots moving across the Sun.",
+    "Galilée et d'autres voient des taches sombres traverser le Soleil."
+   ],
+   [
+    "1859",
+    "The Carrington event: the biggest solar storm on record makes auroras glow as far as the tropics.",
+    "L'événement de Carrington : la plus grosse tempête solaire connue fait briller des aurores jusqu'aux tropiques."
+   ],
+   [
+    "1920s",
+    "Scientists find that the Sun shines by fusing hydrogen into helium.",
+    "Les scientifiques comprennent que le Soleil brille en fusionnant l'hydrogène en hélium."
+   ],
+   [
+    "1995",
+    "SOHO starts watching the Sun non-stop from a point 1.5 million km away.",
+    "SOHO commence à surveiller le Soleil sans arrêt, depuis un point à 1,5 million de km."
+   ],
+   [
+    "2010",
+    "SDO starts filming the Sun in high definition, every 12 seconds.",
+    "SDO commence à filmer le Soleil en haute définition, toutes les 12 secondes."
+   ],
+   [
+    "2018",
+    "Parker Solar Probe launches; it later becomes the first spacecraft to fly through the Sun's outer air.",
+    "Lancement de la sonde Parker, qui deviendra le premier engin à traverser l'atmosphère du Soleil."
+   ],
+   [
+    "2025",
+    "Solar Orbiter takes the first pictures of the Sun's south pole.",
+    "Solar Orbiter prend les premières images du pôle Sud du Soleil."
+   ]
+  ],
+  "you": {
+   "gravity": 28,
+   "year": null
+  },
+  "next": [
+   "Mercury",
+   "Venus",
+   "Earth",
+   "Jupiter"
+  ],
+  "quiz": [
+   [
+    "What is the Sun?",
+    "Qu'est-ce que le Soleil ?",
+    [
+     "A star",
+     "A planet",
+     "A comet"
+    ],
+    [
+     "Une étoile",
+     "Une planète",
+     "Une comète"
+    ]
+   ],
+   [
+    "How many Earths would fit across the Sun?",
+    "Combien de Terres tiendraient sur la largeur du Soleil ?",
+    [
+     "About 109",
+     "About 10",
+     "About 1,000"
+    ],
+    [
+     "Environ 109",
+     "Environ 10",
+     "Environ 1 000"
+    ]
+   ],
+   [
+    "How long does sunlight take to reach Earth?",
+    "Combien de temps met la lumière du Soleil pour arriver sur Terre ?",
+    [
+     "About 8 minutes",
+     "1 second",
+     "1 day"
+    ],
+    [
+     "Environ 8 minutes",
+     "1 seconde",
+     "1 jour"
+    ]
+   ]
+  ]
+ },
+ "Mercury": {
+  "photos": [
+   {
+    "file": "mercury-1.jpg",
+    "en": "Mercury in false colours that show the different rocks (MESSENGER)",
+    "fr": "Mercure en fausses couleurs, qui montrent les différentes roches (MESSENGER)",
+    "credit": "NASA/JHUAPL/Carnegie Institution of Washington"
+   },
+   {
+    "file": "mercury-2.jpg",
+    "en": "Derain crater, with unusually dark rock (MESSENGER)",
+    "fr": "Le cratère Derain, aux roches très sombres (MESSENGER)",
+    "credit": "NASA/JHUAPL/Carnegie Institution of Washington"
+   },
+   {
+    "file": "mercury-3.jpg",
+    "en": "Craters splashed with fresh, bright material (MESSENGER)",
+    "fr": "Des cratères éclaboussés de roche claire et récente (MESSENGER)",
+    "credit": "NASA/JHUAPL/Carnegie Institution of Washington"
+   }
+  ],
+  "timeline": [
+   [
+    "1631",
+    "Pierre Gassendi watches Mercury cross in front of the Sun.",
+    "Pierre Gassendi observe Mercure passer devant le Soleil."
+   ],
+   [
+    "1974",
+    "Mariner 10 is the first spacecraft to fly past Mercury.",
+    "Mariner 10 est le premier engin à survoler Mercure."
+   ],
+   [
+    "2011",
+    "MESSENGER goes into orbit and maps the whole planet.",
+    "MESSENGER se met en orbite et cartographie toute la planète."
+   ],
+   [
+    "2012",
+    "MESSENGER finds water ice hiding in dark craters at the poles.",
+    "MESSENGER trouve de la glace d'eau cachée dans des cratères sombres aux pôles."
+   ],
+   [
+    "2018",
+    "Europe and Japan launch BepiColombo towards Mercury.",
+    "L'Europe et le Japon lancent BepiColombo vers Mercure."
+   ],
+   [
+    "2026",
+    "BepiColombo arrives and starts its mission around Mercury.",
+    "BepiColombo arrive et commence sa mission autour de Mercure."
+   ]
+  ],
+  "you": {
+   "gravity": 0.38,
+   "year": 0.241
+  },
+  "next": [
+   "Venus",
+   "Sun",
+   "Earth",
+   "Moon"
+  ]
+ },
+ "Venus": {
+  "short": {
+   "en": "6MtyllLpV4U",
+   "fr": "ioJ81pq_kxo"
+  },
+  "photos": [
+   {
+    "file": "venus-1.jpg",
+    "en": "Venus without its clouds: radar map by Magellan, with Pioneer and Venera data",
+    "fr": "Vénus sans ses nuages : carte radar de Magellan, avec des données Pioneer et Venera",
+    "credit": "NASA/JPL"
+   },
+   {
+    "file": "venus-2.jpg",
+    "en": "The northern half of Venus, from Magellan radar",
+    "fr": "La moitié nord de Vénus, vue par le radar de Magellan",
+    "credit": "NASA/JPL"
+   },
+   {
+    "file": "venus-3.jpg",
+    "en": "Another side of Venus, mapped through the clouds by Magellan",
+    "fr": "Une autre face de Vénus, cartographiée à travers les nuages par Magellan",
+    "credit": "NASA/JPL"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Galileo sees Venus change shape like the Moon: proof that it goes round the Sun.",
+    "Galilée voit Vénus changer de forme comme la Lune : la preuve qu'elle tourne autour du Soleil."
+   ],
+   [
+    "1962",
+    "Mariner 2 is the first spacecraft to visit another planet: Venus.",
+    "Mariner 2 est le premier engin à visiter une autre planète : Vénus."
+   ],
+   [
+    "1970",
+    "Venera 7 is the first to land on another planet and send back data.",
+    "Venera 7 est le premier engin à se poser sur une autre planète et à envoyer des données."
+   ],
+   [
+    "1975",
+    "Venera 9 sends the first pictures from the surface.",
+    "Venera 9 envoie les premières photos de la surface."
+   ],
+   [
+    "1990",
+    "Magellan maps almost all of Venus with radar, through the clouds.",
+    "Magellan cartographie presque toute Vénus au radar, à travers les nuages."
+   ],
+   [
+    "2030s",
+    "New missions (VERITAS, DAVINCI, EnVision) are planned.",
+    "De nouvelles missions (VERITAS, DAVINCI, EnVision) sont prévues."
+   ]
+  ],
+  "you": {
+   "gravity": 0.9,
+   "year": 0.615
+  },
+  "next": [
+   "Earth",
+   "Mercury",
+   "Mars",
+   "Sun"
+  ]
+ },
+ "Earth": {
+  "short": {
+   "fr": "G5O5pdgQBaM"
+  },
+  "photos": [
+   {
+    "file": "earth-1.jpg",
+    "en": "Earth rising over the Moon, seen by NASA's Lunar Reconnaissance Orbiter",
+    "fr": "La Terre se lève au-dessus de la Lune, vue par la sonde LRO de la NASA",
+    "credit": "NASA/Goddard/Arizona State University"
+   },
+   {
+    "file": "earth-2.jpg",
+    "en": "The Pale Blue Dot: Earth seen by Voyager 1 from 6 billion km away",
+    "fr": "Le point bleu pâle : la Terre vue par Voyager 1 à 6 milliards de km",
+    "credit": "NASA/JPL-Caltech"
+   },
+   {
+    "file": "earth-3.jpg",
+    "en": "The Day the Earth Smiled: Earth is the tiny dot under Saturn's rings",
+    "fr": "Le jour où la Terre a souri : la Terre est le petit point sous les anneaux de Saturne",
+    "credit": "NASA/JPL-Caltech/SSI"
+   }
+  ],
+  "timeline": [
+   [
+    "4.5 billion years ago|Il y a 4,5 milliards d'années",
+    "Earth forms from dust and rocks around the young Sun.",
+    "La Terre se forme à partir de poussières et de roches autour du jeune Soleil."
+   ],
+   [
+    "1957",
+    "Sputnik 1, the first artificial satellite, goes round Earth.",
+    "Spoutnik 1, le premier satellite artificiel, fait le tour de la Terre."
+   ],
+   [
+    "1961",
+    "Yuri Gagarin is the first person to fly round Earth.",
+    "Youri Gagarine est le premier humain à faire le tour de la Terre."
+   ],
+   [
+    "1968",
+    "Apollo 8 takes \"Earthrise\", the first colour photo of Earth from the Moon.",
+    "Apollo 8 prend « Lever de Terre », la première photo en couleur de la Terre vue de la Lune."
+   ],
+   [
+    "1990",
+    "Voyager 1 looks back and takes the \"Pale Blue Dot\".",
+    "Voyager 1 se retourne et prend le « point bleu pâle »."
+   ],
+   [
+    "2000",
+    "People start living on the International Space Station, non-stop ever since.",
+    "Des humains commencent à vivre à bord de la Station spatiale internationale, sans interruption depuis."
+   ]
+  ],
+  "next": [
+   "Moon",
+   "Mars",
+   "Venus",
+   "Sun"
+  ],
+  "heroMoons": [
+   "Moon"
+  ]
+ },
+ "Moon": {
+  "short": {
+   "en": "1imeJvJg70o",
+   "fr": "f2J3kd8jJXk"
+  },
+  "photos": [
+   {
+    "file": "moon-1.jpg",
+    "en": "The full Moon, made from Lunar Reconnaissance Orbiter pictures",
+    "fr": "La pleine Lune, faite à partir des images de la sonde LRO",
+    "credit": "NASA/Goddard/Arizona State University"
+   },
+   {
+    "file": "moon-2.jpg",
+    "en": "Buzz Aldrin steps down onto the Moon, Apollo 11, July 1969",
+    "fr": "Buzz Aldrin descend sur la Lune, Apollo 11, juillet 1969",
+    "credit": "NASA"
+   },
+   {
+    "file": "moon-3.jpg",
+    "en": "Earth rising over the Moon's horizon (LRO)",
+    "fr": "La Terre se lève au-dessus de l'horizon de la Lune (LRO)",
+    "credit": "NASA/Goddard/Arizona State University"
+   }
+  ],
+  "timeline": [
+   [
+    "1609",
+    "Thomas Harriot and Galileo draw the Moon through a telescope.",
+    "Thomas Harriot et Galilée dessinent la Lune à travers une lunette."
+   ],
+   [
+    "1959",
+    "Luna 3 takes the first pictures of the far side.",
+    "Luna 3 prend les premières photos de la face cachée."
+   ],
+   [
+    "1966",
+    "Luna 9 makes the first soft landing.",
+    "Luna 9 réussit le premier atterrissage en douceur."
+   ],
+   [
+    "1969",
+    "Apollo 11: Neil Armstrong and Buzz Aldrin walk on the Moon.",
+    "Apollo 11 : Neil Armstrong et Buzz Aldrin marchent sur la Lune."
+   ],
+   [
+    "1972",
+    "Apollo 17: the last people to walk on the Moon, so far.",
+    "Apollo 17 : les derniers humains à avoir marché sur la Lune, pour l'instant."
+   ],
+   [
+    "2019",
+    "China's Chang'e 4 is the first to land on the far side.",
+    "Chang'e 4 (Chine) est le premier engin à se poser sur la face cachée."
+   ],
+   [
+    "2026",
+    "Artemis II flies four astronauts around the Moon.",
+    "Artemis II emmène quatre astronautes autour de la Lune."
+   ]
+  ],
+  "you": {
+   "gravity": 0.165,
+   "year": null
+  },
+  "next": [
+   "Earth",
+   "Mars",
+   "Europa",
+   "Titan"
+  ],
+  "quiz": [
+   [
+    "Who were the first people to walk on the Moon?",
+    "Qui sont les premiers humains à avoir marché sur la Lune ?",
+    [
+     "Armstrong and Aldrin",
+     "Gagarin and Leonov",
+     "Pesquet and Peake"
+    ],
+    [
+     "Armstrong et Aldrin",
+     "Gagarine et Leonov",
+     "Pesquet et Peake"
+    ]
+   ],
+   [
+    "Why do we always see the same face of the Moon?",
+    "Pourquoi voit-on toujours la même face de la Lune ?",
+    [
+     "It spins once per orbit",
+     "It does not spin at all",
+     "The other side is dark"
+    ],
+    [
+     "Elle tourne sur elle-même une fois par tour de la Terre",
+     "Elle ne tourne pas du tout",
+     "L'autre face est toujours dans le noir"
+    ]
+   ],
+   [
+    "How far away is the Moon, roughly?",
+    "À quelle distance est la Lune, environ ?",
+    [
+     "384,000 km",
+     "3,840 km",
+     "38 million km"
+    ],
+    [
+     "384 000 km",
+     "3 840 km",
+     "38 millions de km"
+    ]
+   ]
+  ]
+ },
+ "Mars": {
+  "photos": [
+   {
+    "file": "mars-1.jpg",
+    "en": "A selfie of the Perseverance rover in Jezero crater, 2023",
+    "fr": "Un selfie du robot Perseverance dans le cratère Jezero, 2023",
+    "credit": "NASA/JPL-Caltech/MSSS"
+   },
+   {
+    "file": "mars-2.jpg",
+    "en": "Perseverance next to the rock \"Cheyava Falls\", 2024",
+    "fr": "Perseverance à côté de la roche « Cheyava Falls », 2024",
+    "credit": "NASA/JPL-Caltech/MSSS"
+   },
+   {
+    "file": "mars-3.jpg",
+    "en": "Valles Marineris, a canyon as long as the USA is wide",
+    "fr": "Valles Marineris, un canyon aussi long que les États-Unis sont larges",
+    "credit": "NASA/JPL/Arizona State University"
+   }
+  ],
+  "timeline": [
+   [
+    "1877",
+    "Asaph Hall discovers Mars's two little moons, Phobos and Deimos.",
+    "Asaph Hall découvre les deux petites lunes de Mars, Phobos et Déimos."
+   ],
+   [
+    "1965",
+    "Mariner 4 sends the first close-up pictures: craters everywhere.",
+    "Mariner 4 envoie les premières photos de près : des cratères partout."
+   ],
+   [
+    "1976",
+    "Viking 1 and 2 land and look for life.",
+    "Viking 1 et 2 se posent et cherchent la vie."
+   ],
+   [
+    "1997",
+    "Sojourner, the first rover, drives on Mars.",
+    "Sojourner, le premier robot roulant, se promène sur Mars."
+   ],
+   [
+    "2012",
+    "Curiosity lands and finds that Mars once had lakes.",
+    "Curiosity se pose et découvre que Mars avait autrefois des lacs."
+   ],
+   [
+    "2021",
+    "Perseverance lands with the Ingenuity helicopter, the first to fly on another planet.",
+    "Perseverance se pose avec l'hélicoptère Ingenuity, le premier à voler sur une autre planète."
+   ]
+  ],
+  "you": {
+   "gravity": 0.38,
+   "year": 1.88
+  },
+  "next": [
+   "Earth",
+   "Jupiter",
+   "Ceres",
+   "Moon"
+  ],
+  "heroMoons": [
+   "Phobos",
+   "Deimos"
+  ]
+ },
+ "Saturn": {
+  "short": {
+   "en": "Ic_wkzjGEK0"
+  },
+  "photos": [
+   {
+    "file": "saturn-1.jpg",
+    "en": "The Day the Earth Smiled: Saturn lit from behind, seen by Cassini in 2013",
+    "fr": "Le jour où la Terre a souri : Saturne éclairée par derrière, vue par Cassini en 2013",
+    "credit": "NASA/JPL-Caltech/SSI"
+   },
+   {
+    "file": "saturn-2.jpg",
+    "en": "A giant storm wraps around Saturn (Cassini, 2011)",
+    "fr": "Une tempête géante fait le tour de Saturne (Cassini, 2011)",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   },
+   {
+    "file": "saturn-3.jpg",
+    "en": "The hexagon: a six-sided jet stream at Saturn's north pole",
+    "fr": "L'hexagone : un courant-jet à six côtés au pôle Nord de Saturne",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   {
+    "file": "saturn-4.jpg",
+    "en": "The rings up close: made of billions of pieces of ice",
+    "fr": "Les anneaux de près : des milliards de morceaux de glace",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Galileo sees odd \"ears\" on Saturn; he cannot tell they are rings.",
+    "Galilée voit d'étranges « oreilles » à Saturne ; il ne comprend pas que ce sont des anneaux."
+   ],
+   [
+    "1655",
+    "Christiaan Huygens explains the rings and finds the moon Titan.",
+    "Christiaan Huygens explique les anneaux et découvre la lune Titan."
+   ],
+   [
+    "1979",
+    "Pioneer 11 is the first spacecraft to fly past Saturn.",
+    "Pioneer 11 est le premier engin à survoler Saturne."
+   ],
+   [
+    "1980–81",
+    "Voyager 1 and 2 show thousands of ringlets.",
+    "Voyager 1 et 2 montrent des milliers de petits anneaux."
+   ],
+   [
+    "2004",
+    "Cassini goes into orbit for 13 years; its Huygens probe lands on Titan in 2005.",
+    "Cassini se met en orbite pour 13 ans ; sa sonde Huygens se pose sur Titan en 2005."
+   ],
+   [
+    "2017",
+    "Cassini ends its mission by diving into Saturn.",
+    "Cassini termine sa mission en plongeant dans Saturne."
+   ]
+  ],
+  "you": {
+   "gravity": 1.07,
+   "year": 29.46
+  },
+  "next": [
+   "Titan",
+   "Enceladus",
+   "Mimas",
+   "Jupiter",
+   "Uranus"
+  ],
+  "heroMoons": [
+   "Mimas",
+   "Enceladus",
+   "Dione",
+   "Rhea"
+  ]
+ },
+ "Uranus": {
+  "photos": [
+   {
+    "file": "uranus-1.jpg",
+    "en": "Uranus seen by Voyager 2 in 1986, a calm blue-green ball",
+    "fr": "Uranus vue par Voyager 2 en 1986, une boule bleu-vert très calme",
+    "credit": "NASA/JPL-Caltech"
+   },
+   {
+    "file": "uranus-2.jpg",
+    "en": "Uranus and its rings in infrared, from the Keck telescope",
+    "fr": "Uranus et ses anneaux en infrarouge, vus par le télescope Keck",
+    "credit": "Lawrence Sromovsky, University of Wisconsin-Madison/W.M. Keck Observatory"
+   },
+   {
+    "file": "uranus-3.jpg",
+    "en": "A thin crescent of Uranus, Voyager 2",
+    "fr": "Un fin croissant d'Uranus, Voyager 2",
+    "credit": "NASA/JPL/USGS"
+   }
+  ],
+  "timeline": [
+   [
+    "1781",
+    "William Herschel discovers Uranus with his telescope: the first planet found in modern times.",
+    "William Herschel découvre Uranus avec son télescope : la première planète découverte à l'époque moderne."
+   ],
+   [
+    "1787",
+    "Herschel finds its moons Titania and Oberon.",
+    "Herschel découvre ses lunes Titania et Obéron."
+   ],
+   [
+    "1977",
+    "Its thin dark rings are discovered when it passes in front of a star.",
+    "Ses fins anneaux sombres sont découverts quand elle passe devant une étoile."
+   ],
+   [
+    "1986",
+    "Voyager 2 flies past: the only spacecraft ever to visit Uranus.",
+    "Voyager 2 la survole : le seul engin à avoir jamais visité Uranus."
+   ],
+   [
+    "2023",
+    "The James Webb telescope photographs its rings and glowing poles.",
+    "Le télescope James Webb photographie ses anneaux et ses pôles brillants."
+   ]
+  ],
+  "you": {
+   "gravity": 0.9,
+   "year": 84.0
+  },
+  "next": [
+   "Miranda",
+   "Neptune",
+   "Saturn"
+  ],
+  "heroMoons": [
+   "Miranda",
+   "Ariel",
+   "Umbriel",
+   "Titania",
+   "Oberon"
+  ]
+ },
+ "Neptune": {
+  "photos": [
+   {
+    "file": "neptune-1.jpg",
+    "en": "Neptune seen by Voyager 2 in 1989",
+    "fr": "Neptune vue par Voyager 2 en 1989",
+    "credit": "NASA/JPL"
+   },
+   {
+    "file": "neptune-2.jpg",
+    "en": "The Great Dark Spot, a storm as big as Earth",
+    "fr": "La Grande Tache sombre, une tempête grande comme la Terre",
+    "credit": "NASA/JPL"
+   },
+   {
+    "file": "neptune-3.jpg",
+    "en": "White clouds and storms racing round Neptune",
+    "fr": "Des nuages blancs et des tempêtes qui foncent autour de Neptune",
+    "credit": "NASA/JPL"
+   }
+  ],
+  "timeline": [
+   [
+    "1846",
+    "Neptune is found by maths first: Le Verrier predicts where it is, and Galle sees it the same night.",
+    "Neptune est d'abord trouvée par le calcul : Le Verrier prédit sa place, et Galle la voit le soir même."
+   ],
+   [
+    "1846",
+    "Seventeen days later, its big moon Triton is discovered.",
+    "Dix-sept jours plus tard, sa grande lune Triton est découverte."
+   ],
+   [
+    "1989",
+    "Voyager 2 flies past: the only visit so far. It sees the Great Dark Spot.",
+    "Voyager 2 la survole : la seule visite à ce jour. Elle voit la Grande Tache sombre."
+   ],
+   [
+    "2011",
+    "Neptune completes its first full orbit since it was discovered.",
+    "Neptune boucle son premier tour du Soleil depuis sa découverte."
+   ],
+   [
+    "2022",
+    "The James Webb telescope shows its faint rings clearly.",
+    "Le télescope James Webb montre clairement ses fins anneaux."
+   ]
+  ],
+  "you": {
+   "gravity": 1.14,
+   "year": 164.8
+  },
+  "next": [
+   "Triton",
+   "Uranus",
+   "Pluto"
+  ]
+ },
+ "Io": {
+  "photos": [
+   {
+    "file": "io-1.jpg",
+    "en": "A volcano plume rising from Io, seen by Juno in 2023",
+    "fr": "Le panache d'un volcan s'élève au-dessus d'Io, vu par Juno en 2023",
+    "credit": "NASA/JPL-Caltech/SwRI/MSSS"
+   },
+   {
+    "file": "io-2.jpg",
+    "en": "Io spouting off: an eruption on the edge, Juno 2024",
+    "fr": "Io en éruption, sur le bord, Juno 2024",
+    "credit": "NASA/JPL-Caltech/SwRI/MSSS, image Andrea Luck (CC BY)"
+   },
+   {
+    "file": "io-3.jpg",
+    "en": "The Tvashtar volcano erupting, seen by New Horizons on its way to Pluto",
+    "fr": "Le volcan Tvashtar en éruption, vu par New Horizons en route vers Pluton",
+    "credit": "NASA/JHUAPL/SwRI"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Galileo discovers Io, one of Jupiter's four big moons.",
+    "Galilée découvre Io, l'une des quatre grandes lunes de Jupiter."
+   ],
+   [
+    "1979",
+    "Voyager 1 sees erupting volcanoes on Io: the first found beyond Earth.",
+    "Voyager 1 voit des volcans en éruption sur Io : les premiers découverts hors de la Terre."
+   ],
+   [
+    "1995–2003",
+    "Galileo watches more than a hundred volcanoes change over the years.",
+    "Galileo observe plus d'une centaine de volcans changer au fil des ans."
+   ],
+   [
+    "2007",
+    "New Horizons films a giant plume on its way to Pluto.",
+    "New Horizons filme un panache géant en route vers Pluton."
+   ],
+   [
+    "2023–24",
+    "Juno flies close and photographs lava lakes.",
+    "Juno passe tout près et photographie des lacs de lave."
+   ]
+  ],
+  "you": {
+   "gravity": 0.183,
+   "year": null
+  },
+  "next": [
+   "Europa",
+   "Ganymede",
+   "Callisto",
+   "Jupiter"
+  ],
+  "quiz": [
+   [
+    "What makes Io special?",
+    "Qu'a de spécial Io ?",
+    [
+     "It has hundreds of volcanoes",
+     "It has oceans",
+     "It has rings"
+    ],
+    [
+     "Elle a des centaines de volcans",
+     "Elle a des océans",
+     "Elle a des anneaux"
+    ]
+   ],
+   [
+    "Which planet does Io go round?",
+    "Autour de quelle planète tourne Io ?",
+    [
+     "Jupiter",
+     "Saturn",
+     "Mars"
+    ],
+    [
+     "Jupiter",
+     "Saturne",
+     "Mars"
+    ]
+   ],
+   [
+    "Who discovered Io in 1610?",
+    "Qui a découvert Io en 1610 ?",
+    [
+     "Galileo",
+     "Newton",
+     "Einstein"
+    ],
+    [
+     "Galilée",
+     "Newton",
+     "Einstein"
+    ]
+   ]
+  ]
+ },
+ "Europa": {
+  "photos": [
+   {
+    "file": "europa-1.jpg",
+    "en": "Europa seen by Juno in 2022",
+    "fr": "Europe vue par Juno en 2022",
+    "credit": "NASA/JPL-Caltech/SwRI/MSSS, image Kevin M. Gill (CC BY)"
+   },
+   {
+    "file": "europa-2.jpg",
+    "en": "Reddish cracks across Europa's ice (Galileo)",
+    "fr": "Des fissures rougeâtres sur la glace d'Europe (Galileo)",
+    "credit": "NASA/JPL-Caltech/SETI Institute"
+   },
+   {
+    "file": "europa-3.jpg",
+    "en": "Europa's night side, looking for eruptions (Juno)",
+    "fr": "La face nocturne d'Europe, à la recherche d'éruptions (Juno)",
+    "credit": "NASA/JPL-Caltech/SwRI/MSSS, image Brian Swift (CC BY)"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Galileo discovers Europa.",
+    "Galilée découvre Europe."
+   ],
+   [
+    "1979",
+    "Voyager shows a smooth, cracked ball of ice.",
+    "Voyager montre une boule de glace lisse et fissurée."
+   ],
+   [
+    "1990s",
+    "Galileo finds clues of a salty ocean under the ice.",
+    "Galileo trouve des indices d'un océan salé sous la glace."
+   ],
+   [
+    "2022",
+    "Juno flies past at only 352 km.",
+    "Juno passe à seulement 352 km."
+   ],
+   [
+    "2024",
+    "NASA launches Europa Clipper to study the ocean.",
+    "La NASA lance Europa Clipper pour étudier l'océan."
+   ],
+   [
+    "2030",
+    "Europa Clipper arrives at Jupiter.",
+    "Europa Clipper arrive à Jupiter."
+   ]
+  ],
+  "you": {
+   "gravity": 0.134,
+   "year": null
+  },
+  "next": [
+   "Io",
+   "Ganymede",
+   "Callisto",
+   "Enceladus"
+  ],
+  "quiz": [
+   [
+    "What is hidden under Europa's ice?",
+    "Qu'y a-t-il sous la glace d'Europe ?",
+    [
+     "A salty ocean",
+     "Lava",
+     "A rocky desert"
+    ],
+    [
+     "Un océan salé",
+     "De la lave",
+     "Un désert de roche"
+    ]
+   ],
+   [
+    "Which spacecraft is on its way to Europa?",
+    "Quelle sonde est en route vers Europe ?",
+    [
+     "Europa Clipper",
+     "Voyager 1",
+     "Hubble"
+    ],
+    [
+     "Europa Clipper",
+     "Voyager 1",
+     "Hubble"
+    ]
+   ],
+   [
+    "What covers Europa's surface?",
+    "Qu'est-ce qui recouvre la surface d'Europe ?",
+    [
+     "Ice with cracks",
+     "Sand dunes",
+     "Forests"
+    ],
+    [
+     "De la glace fissurée",
+     "Des dunes de sable",
+     "Des forêts"
+    ]
+   ]
+  ]
+ },
+ "Ganymede": {
+  "photos": [
+   {
+    "file": "ganymede-1.jpg",
+    "en": "Ganymede up close, seen by Juno in 2021",
+    "fr": "Ganymède de près, vue par Juno en 2021",
+    "credit": "NASA/JPL-Caltech/SwRI/MSSS"
+   },
+   {
+    "file": "ganymede-2.jpg",
+    "en": "Grooved and cratered ground, from Galileo",
+    "fr": "Un sol strié et cratérisé, vu par Galileo",
+    "credit": "NASA/JPL"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Galileo discovers Ganymede.",
+    "Galilée découvre Ganymède."
+   ],
+   [
+    "1979",
+    "Voyager shows dark old land and bright grooved land.",
+    "Voyager montre des terres sombres et anciennes, et des terres claires et striées."
+   ],
+   [
+    "1996",
+    "Galileo finds that Ganymede has its own magnetic field: the only moon that does.",
+    "Galileo découvre que Ganymède a son propre champ magnétique : la seule lune dans ce cas."
+   ],
+   [
+    "2021",
+    "Juno flies past, the closest visit in over 20 years.",
+    "Juno la survole, la visite la plus proche depuis plus de 20 ans."
+   ],
+   [
+    "2034",
+    "ESA's JUICE plans to orbit Ganymede: the first spacecraft to orbit another planet's moon.",
+    "JUICE (ESA) doit se mettre en orbite autour de Ganymède : le premier engin à tourner autour de la lune d'une autre planète."
+   ]
+  ],
+  "you": {
+   "gravity": 0.146,
+   "year": null
+  },
+  "next": [
+   "Io",
+   "Europa",
+   "Callisto",
+   "Mercury"
+  ],
+  "quiz": [
+   [
+    "What is special about Ganymede's size?",
+    "Qu'a de spécial la taille de Ganymède ?",
+    [
+     "It is the biggest moon",
+     "It is the smallest moon",
+     "It is bigger than Jupiter"
+    ],
+    [
+     "C'est la plus grande lune",
+     "C'est la plus petite lune",
+     "Elle est plus grande que Jupiter"
+    ]
+   ],
+   [
+    "Which planet is smaller than Ganymede?",
+    "Quelle planète est plus petite que Ganymède ?",
+    [
+     "Mercury",
+     "Mars",
+     "Earth"
+    ],
+    [
+     "Mercure",
+     "Mars",
+     "La Terre"
+    ]
+   ],
+   [
+    "What does Ganymede have that no other moon has?",
+    "Qu'a Ganymède qu'aucune autre lune n'a ?",
+    [
+     "Its own magnetic field",
+     "Rings",
+     "Trees"
+    ],
+    [
+     "Son propre champ magnétique",
+     "Des anneaux",
+     "Des arbres"
+    ]
+   ]
+  ]
+ },
+ "Callisto": {
+  "photos": [
+   {
+    "file": "callisto-1.jpg",
+    "en": "Callisto in colour, covered in craters (Galileo)",
+    "fr": "Callisto en couleurs, couverte de cratères (Galileo)",
+    "credit": "NASA/JPL/DLR"
+   },
+   {
+    "file": "callisto-2.jpg",
+    "en": "Jupiter's four big moons side by side: Io, Europa, Ganymede, Callisto",
+    "fr": "Les quatre grandes lunes de Jupiter : Io, Europe, Ganymède, Callisto",
+    "credit": "NASA/JPL/DLR"
+   },
+   {
+    "file": "callisto-3.jpg",
+    "en": "Callisto seen by Voyager and by Galileo",
+    "fr": "Callisto vue par Voyager et par Galileo",
+    "credit": "NASA/JPL/DLR"
+   }
+  ],
+  "timeline": [
+   [
+    "1610",
+    "Galileo discovers Callisto.",
+    "Galilée découvre Callisto."
+   ],
+   [
+    "1979",
+    "Voyager shows a dark world packed with craters.",
+    "Voyager montre un monde sombre rempli de cratères."
+   ],
+   [
+    "1990s",
+    "Galileo finds hints of a salty ocean deep inside.",
+    "Galileo trouve des indices d'un océan salé en profondeur."
+   ],
+   [
+    "2030s",
+    "ESA's JUICE will fly past Callisto many times.",
+    "JUICE (ESA) survolera Callisto de nombreuses fois."
+   ]
+  ],
+  "you": {
+   "gravity": 0.126,
+   "year": null
+  },
+  "next": [
+   "Ganymede",
+   "Europa",
+   "Io",
+   "Jupiter"
+  ],
+  "quiz": [
+   [
+    "What is Callisto covered in?",
+    "De quoi est couverte Callisto ?",
+    [
+     "Craters",
+     "Volcanoes",
+     "Oceans"
+    ],
+    [
+     "De cratères",
+     "De volcans",
+     "D'océans"
+    ]
+   ],
+   [
+    "Which planet does Callisto go round?",
+    "Autour de quelle planète tourne Callisto ?",
+    [
+     "Jupiter",
+     "Uranus",
+     "Venus"
+    ],
+    [
+     "Jupiter",
+     "Uranus",
+     "Vénus"
+    ]
+   ],
+   [
+    "Callisto is one of Jupiter's…",
+    "Callisto est l'une des…",
+    [
+     "Four big moons",
+     "Rings",
+     "Storms"
+    ],
+    [
+     "Quatre grandes lunes de Jupiter",
+     "Anneaux de Jupiter",
+     "Tempêtes de Jupiter"
+    ]
+   ]
+  ]
+ },
+ "Mimas": {
+  "photos": [
+   {
+    "file": "mimas-1.jpg",
+    "en": "Mimas and its giant crater Herschel: the \"Death Star\" moon (Cassini)",
+    "fr": "Mimas et son cratère géant Herschel : la lune « Étoile de la Mort » (Cassini)",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   },
+   {
+    "file": "mimas-2.jpg",
+    "en": "Herschel crater, about 130 km wide",
+    "fr": "Le cratère Herschel, environ 130 km de large",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   },
+   {
+    "file": "mimas-3.jpg",
+    "en": "Mimas above Saturn's rings",
+    "fr": "Mimas au-dessus des anneaux de Saturne",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  ],
+  "timeline": [
+   [
+    "1789",
+    "William Herschel discovers Mimas.",
+    "William Herschel découvre Mimas."
+   ],
+   [
+    "1980",
+    "Voyager 1 sees the giant crater later named after Herschel.",
+    "Voyager 1 voit le cratère géant, plus tard baptisé Herschel."
+   ],
+   [
+    "2010",
+    "Cassini maps a \"Pac-Man\" pattern of heat on Mimas.",
+    "Cassini découvre une forme de « Pac-Man » dans la chaleur de Mimas."
+   ],
+   [
+    "2024",
+    "Scientists find signs of a young ocean hidden inside.",
+    "Des scientifiques trouvent des signes d'un jeune océan caché à l'intérieur."
+   ]
+  ],
+  "you": {
+   "gravity": 0.0065,
+   "year": null
+  },
+  "next": [
+   "Enceladus",
+   "Titan",
+   "Saturn"
+  ],
+  "quiz": [
+   [
+    "What makes Mimas look like the Death Star?",
+    "Qu'est-ce qui fait ressembler Mimas à l'Étoile de la Mort ?",
+    [
+     "A giant crater",
+     "A giant volcano",
+     "A giant ring"
+    ],
+    [
+     "Un cratère géant",
+     "Un volcan géant",
+     "Un anneau géant"
+    ]
+   ],
+   [
+    "Which planet does Mimas go round?",
+    "Autour de quelle planète tourne Mimas ?",
+    [
+     "Saturn",
+     "Neptune",
+     "Mars"
+    ],
+    [
+     "Saturne",
+     "Neptune",
+     "Mars"
+    ]
+   ],
+   [
+    "What is the giant crater on Mimas called?",
+    "Comment s'appelle le cratère géant de Mimas ?",
+    [
+     "Herschel",
+     "Galileo",
+     "Apollo"
+    ],
+    [
+     "Herschel",
+     "Galilée",
+     "Apollo"
+    ]
+   ]
+  ]
+ },
+ "Enceladus": {
+  "photos": [
+   {
+    "file": "enceladus-1.jpg",
+    "en": "Jets of ice spraying from Enceladus's south pole (Cassini)",
+    "fr": "Des jets de glace jaillissent du pôle Sud d'Encelade (Cassini)",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   {
+    "file": "enceladus-2.jpg",
+    "en": "Enceladus lit from behind, with its glowing plumes",
+    "fr": "Encelade éclairée par derrière, avec ses panaches brillants",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   {
+    "file": "enceladus-3.jpg",
+    "en": "A \"tiger stripe\" crack in 3D: where the jets come from",
+    "fr": "Une « rayure de tigre » en 3D : d'où sortent les jets",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  ],
+  "timeline": [
+   [
+    "1789",
+    "William Herschel discovers Enceladus.",
+    "William Herschel découvre Encelade."
+   ],
+   [
+    "1981",
+    "Voyager 2 sees a bright, smooth surface: something keeps it fresh.",
+    "Voyager 2 voit une surface claire et lisse : quelque chose la renouvelle."
+   ],
+   [
+    "2005",
+    "Cassini discovers geysers of water spraying into space.",
+    "Cassini découvre des geysers d'eau qui jaillissent dans l'espace."
+   ],
+   [
+    "2015",
+    "Cassini flies through a plume, just 49 km above the surface.",
+    "Cassini traverse un panache, à seulement 49 km de la surface."
+   ],
+   [
+    "2023",
+    "Phosphorus, a building block of life, is found in the spray.",
+    "Du phosphore, une brique de la vie, est trouvé dans les jets."
+   ]
+  ],
+  "you": {
+   "gravity": 0.0115,
+   "year": null
+  },
+  "next": [
+   "Titan",
+   "Mimas",
+   "Europa",
+   "Saturn"
+  ],
+  "quiz": [
+   [
+    "What sprays out of Enceladus's south pole?",
+    "Qu'est-ce qui jaillit du pôle Sud d'Encelade ?",
+    [
+     "Jets of water and ice",
+     "Lava",
+     "Sand"
+    ],
+    [
+     "Des jets d'eau et de glace",
+     "De la lave",
+     "Du sable"
+    ]
+   ],
+   [
+    "Which spacecraft discovered the geysers?",
+    "Quelle sonde a découvert les geysers ?",
+    [
+     "Cassini",
+     "Apollo 11",
+     "Perseverance"
+    ],
+    [
+     "Cassini",
+     "Apollo 11",
+     "Perseverance"
+    ]
+   ],
+   [
+    "Why is Enceladus so bright?",
+    "Pourquoi Encelade est-elle si brillante ?",
+    [
+     "Fresh white ice",
+     "It is on fire",
+     "It is made of gold"
+    ],
+    [
+     "De la glace blanche toute fraîche",
+     "Elle est en feu",
+     "Elle est en or"
+    ]
+   ]
+  ]
+ },
+ "Titan": {
+  "photos": [
+   {
+    "file": "titan-1.jpg",
+    "en": "Sunlight glinting off a methane sea on Titan (Cassini, infrared)",
+    "fr": "Le Soleil se reflète sur une mer de méthane de Titan (Cassini, infrarouge)",
+    "credit": "NASA/JPL-Caltech/University of Arizona/University of Idaho"
+   },
+   {
+    "file": "titan-2.jpg",
+    "en": "Titan's surface seen through the haze in infrared",
+    "fr": "La surface de Titan vue à travers la brume, en infrarouge",
+    "credit": "NASA/JPL/University of Arizona"
+   },
+   {
+    "file": "titan-3.jpg",
+    "en": "Titan's thick orange haze",
+    "fr": "L'épaisse brume orange de Titan",
+    "credit": "NASA/JPL"
+   }
+  ],
+  "timeline": [
+   [
+    "1655",
+    "Christiaan Huygens discovers Titan.",
+    "Christiaan Huygens découvre Titan."
+   ],
+   [
+    "1944",
+    "Gerard Kuiper finds that Titan has an atmosphere.",
+    "Gerard Kuiper découvre que Titan a une atmosphère."
+   ],
+   [
+    "1980",
+    "Voyager 1 sees only a fuzzy orange ball.",
+    "Voyager 1 ne voit qu'une boule orange et floue."
+   ],
+   [
+    "2005",
+    "The Huygens probe lands on Titan: the farthest landing ever.",
+    "La sonde Huygens se pose sur Titan : l'atterrissage le plus lointain jamais réussi."
+   ],
+   [
+    "2006",
+    "Cassini finds lakes and seas of liquid methane.",
+    "Cassini découvre des lacs et des mers de méthane liquide."
+   ],
+   [
+    "2028",
+    "NASA plans to launch Dragonfly, a drone that will fly on Titan.",
+    "La NASA prévoit de lancer Dragonfly, un drone qui volera sur Titan."
+   ]
+  ],
+  "you": {
+   "gravity": 0.138,
+   "year": null
+  },
+  "next": [
+   "Enceladus",
+   "Mimas",
+   "Saturn",
+   "Earth"
+  ],
+  "quiz": [
+   [
+    "What fills Titan's lakes?",
+    "Qu'y a-t-il dans les lacs de Titan ?",
+    [
+     "Liquid methane",
+     "Water",
+     "Lava"
+    ],
+    [
+     "Du méthane liquide",
+     "De l'eau",
+     "De la lave"
+    ]
+   ],
+   [
+    "Which probe landed on Titan in 2005?",
+    "Quelle sonde s'est posée sur Titan en 2005 ?",
+    [
+     "Huygens",
+     "Curiosity",
+     "Luna 9"
+    ],
+    [
+     "Huygens",
+     "Curiosity",
+     "Luna 9"
+    ]
+   ],
+   [
+    "What colour is Titan's thick air?",
+    "De quelle couleur est l'épaisse atmosphère de Titan ?",
+    [
+     "Orange",
+     "Green",
+     "Pink"
+    ],
+    [
+     "Orange",
+     "Verte",
+     "Rose"
+    ]
+   ]
+  ]
+ },
+ "Miranda": {
+  "photos": [
+   {
+    "file": "miranda-1.jpg",
+    "en": "Miranda's patchwork face, seen by Voyager 2 in 1986",
+    "fr": "Le visage en patchwork de Miranda, vu par Voyager 2 en 1986",
+    "credit": "NASA/JPL-Caltech"
+   },
+   {
+    "file": "miranda-2.jpg",
+    "en": "A high-resolution mosaic of Miranda (Voyager 2)",
+    "fr": "Une mosaïque détaillée de Miranda (Voyager 2)",
+    "credit": "NASA/JPL"
+   }
+  ],
+  "timeline": [
+   [
+    "1948",
+    "Gerard Kuiper discovers Miranda.",
+    "Gerard Kuiper découvre Miranda."
+   ],
+   [
+    "1986",
+    "Voyager 2 flies past and shows giant cliffs and strange patches.",
+    "Voyager 2 la survole et montre des falaises géantes et d'étranges motifs."
+   ],
+   [
+    "Today|Aujourd'hui",
+    "Verona Rupes, a cliff about 20 km high, is one of the tallest in the Solar System.",
+    "Verona Rupes, une falaise d'environ 20 km, est l'une des plus hautes du Système solaire."
+   ]
+  ],
+  "you": {
+   "gravity": 0.0079,
+   "year": null
+  },
+  "next": [
+   "Uranus",
+   "Triton",
+   "Mimas"
+  ],
+  "quiz": [
+   [
+    "What is Miranda famous for?",
+    "Pourquoi Miranda est-elle célèbre ?",
+    [
+     "Giant cliffs",
+     "Volcanoes",
+     "Rings"
+    ],
+    [
+     "Ses falaises géantes",
+     "Ses volcans",
+     "Ses anneaux"
+    ]
+   ],
+   [
+    "Which planet does Miranda go round?",
+    "Autour de quelle planète tourne Miranda ?",
+    [
+     "Uranus",
+     "Jupiter",
+     "Earth"
+    ],
+    [
+     "Uranus",
+     "Jupiter",
+     "La Terre"
+    ]
+   ],
+   [
+    "Which spacecraft is the only one to have visited Miranda?",
+    "Quelle sonde est la seule à avoir visité Miranda ?",
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ],
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ]
+   ]
+  ]
+ },
+ "Triton": {
+  "photos": [
+   {
+    "file": "triton-1.jpg",
+    "en": "A colour map of Triton from Voyager 2 pictures",
+    "fr": "Une carte en couleurs de Triton, faite avec les images de Voyager 2",
+    "credit": "NASA/JPL-Caltech/Lunar & Planetary Institute"
+   },
+   {
+    "file": "triton-2.jpg",
+    "en": "Triton's \"cantaloupe\" ground (Voyager 2)",
+    "fr": "Le sol de Triton en « peau de melon » (Voyager 2)",
+    "credit": "NASA/JPL"
+   }
+  ],
+  "timeline": [
+   [
+    "1846",
+    "William Lassell discovers Triton, 17 days after Neptune was found.",
+    "William Lassell découvre Triton, 17 jours après Neptune."
+   ],
+   [
+    "1989",
+    "Voyager 2 sees geysers of nitrogen on Triton.",
+    "Voyager 2 voit des geysers d'azote sur Triton."
+   ],
+   [
+    "Far future|Futur lointain",
+    "Triton is slowly falling towards Neptune and may one day break into a ring.",
+    "Triton se rapproche lentement de Neptune et pourrait un jour se briser en anneau."
+   ]
+  ],
+  "you": {
+   "gravity": 0.08,
+   "year": null
+  },
+  "next": [
+   "Neptune",
+   "Pluto",
+   "Miranda"
+  ],
+  "quiz": [
+   [
+    "What is strange about Triton's orbit?",
+    "Qu'a d'étrange l'orbite de Triton ?",
+    [
+     "It goes round backwards",
+     "It is square",
+     "It never moves"
+    ],
+    [
+     "Elle tourne à l'envers",
+     "Elle est carrée",
+     "Elle ne bouge jamais"
+    ]
+   ],
+   [
+    "What did Voyager 2 see on Triton?",
+    "Qu'a vu Voyager 2 sur Triton ?",
+    [
+     "Nitrogen geysers",
+     "Forests",
+     "Oceans of water"
+    ],
+    [
+     "Des geysers d'azote",
+     "Des forêts",
+     "Des océans d'eau"
+    ]
+   ],
+   [
+    "Which planet does Triton go round?",
+    "Autour de quelle planète tourne Triton ?",
+    [
+     "Neptune",
+     "Saturn",
+     "Mercury"
+    ],
+    [
+     "Neptune",
+     "Saturne",
+     "Mercure"
+    ]
+   ]
+  ]
+ },
+ "Pluto": {
+  "short": {
+   "en": "Thjb4iSJzHQ",
+   "fr": "oKKLJhIowQ8"
+  },
+  "photos": [
+   {
+    "file": "pluto-1.jpg",
+    "en": "Pluto in enhanced colour, with its big icy \"heart\" (New Horizons)",
+    "fr": "Pluton en couleurs renforcées, avec son grand « cœur » de glace (New Horizons)",
+    "credit": "NASA/JHUAPL/SwRI"
+   },
+   {
+    "file": "pluto-2.jpg",
+    "en": "Pluto's blue sky: a ring of haze lit by the Sun",
+    "fr": "Le ciel bleu de Pluton : un anneau de brume éclairé par le Soleil",
+    "credit": "NASA/JHUAPL/SwRI"
+   },
+   {
+    "file": "pluto-3.jpg",
+    "en": "Ice mountains inside the heart",
+    "fr": "Des montagnes de glace dans le cœur",
+    "credit": "NASA/JHUAPL/SwRI"
+   }
+  ],
+  "timeline": [
+   [
+    "1930",
+    "Clyde Tombaugh, aged 24, discovers Pluto.",
+    "Clyde Tombaugh, 24 ans, découvre Pluton."
+   ],
+   [
+    "1978",
+    "Its big moon Charon is discovered.",
+    "Sa grande lune Charon est découverte."
+   ],
+   [
+    "2006",
+    "Pluto is renamed a dwarf planet; New Horizons is launched.",
+    "Pluton devient une planète naine ; New Horizons est lancée."
+   ],
+   [
+    "2015",
+    "New Horizons flies past and reveals the heart-shaped plain.",
+    "New Horizons la survole et révèle la plaine en forme de cœur."
+   ]
+  ],
+  "you": {
+   "gravity": 0.063,
+   "year": 248
+  },
+  "next": [
+   "Triton",
+   "Neptune",
+   "Ceres"
+  ],
+  "heroMoons": [
+   "Charon"
+  ],
+  "quiz": [
+   [
+    "What shape is the big icy plain on Pluto?",
+    "Quelle forme a la grande plaine de glace de Pluton ?",
+    [
+     "A heart",
+     "A star",
+     "A square"
+    ],
+    [
+     "Un cœur",
+     "Une étoile",
+     "Un carré"
+    ]
+   ],
+   [
+    "Which spacecraft flew past Pluto in 2015?",
+    "Quelle sonde a survolé Pluton en 2015 ?",
+    [
+     "New Horizons",
+     "Voyager 1",
+     "Apollo 13"
+    ],
+    [
+     "New Horizons",
+     "Voyager 1",
+     "Apollo 13"
+    ]
+   ],
+   [
+    "What is Pluto now called?",
+    "Comment appelle-t-on Pluton aujourd'hui ?",
+    [
+     "A dwarf planet",
+     "A star",
+     "A comet"
+    ],
+    [
+     "Une planète naine",
+     "Une étoile",
+     "Une comète"
+    ]
+   ]
+  ]
+ },
+ "Ceres": {
+  "photos": [
+   {
+    "file": "ceres-1.jpg",
+    "en": "The bright spots of Occator crater, made of salts (Dawn)",
+    "fr": "Les taches brillantes du cratère Occator, faites de sels (Dawn)",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   },
+   {
+    "file": "ceres-2.jpg",
+    "en": "Ahuna Mons, an ice volcano about 4 km high",
+    "fr": "Ahuna Mons, un volcan de glace d'environ 4 km de haut",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   },
+   {
+    "file": "ceres-3.jpg",
+    "en": "Occator crater and its brightest spots",
+    "fr": "Le cratère Occator et ses taches les plus brillantes",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI"
+   }
+  ],
+  "timeline": [
+   [
+    "1801",
+    "Giuseppe Piazzi discovers Ceres on New Year's Day: the first asteroid ever found.",
+    "Giuseppe Piazzi découvre Cérès le jour de l'An : le premier astéroïde jamais trouvé."
+   ],
+   [
+    "2006",
+    "Ceres becomes a dwarf planet, like Pluto.",
+    "Cérès devient une planète naine, comme Pluton."
+   ],
+   [
+    "2015",
+    "Dawn goes into orbit and finds mysterious bright spots.",
+    "Dawn se met en orbite et découvre de mystérieuses taches brillantes."
+   ],
+   [
+    "2018",
+    "Dawn runs out of fuel and stays in orbit around Ceres.",
+    "Dawn n'a plus de carburant et reste en orbite autour de Cérès."
+   ]
+  ],
+  "you": {
+   "gravity": 0.029,
+   "year": 4.6
+  },
+  "next": [
+   "Mars",
+   "Jupiter",
+   "Pluto"
+  ],
+  "quiz": [
+   [
+    "Where does Ceres live?",
+    "Où se trouve Cérès ?",
+    [
+     "In the asteroid belt",
+     "Next to the Sun",
+     "Beyond Pluto"
+    ],
+    [
+     "Dans la ceinture d'astéroïdes",
+     "Tout près du Soleil",
+     "Au-delà de Pluton"
+    ]
+   ],
+   [
+    "What are Ceres's bright spots made of?",
+    "De quoi sont faites les taches brillantes de Cérès ?",
+    [
+     "Salts",
+     "Diamonds",
+     "Lights"
+    ],
+    [
+     "De sels",
+     "De diamants",
+     "De lampes"
+    ]
+   ],
+   [
+    "Which spacecraft orbited Ceres?",
+    "Quelle sonde a tourné autour de Cérès ?",
+    [
+     "Dawn",
+     "Juno",
+     "Hubble"
+    ],
+    [
+     "Dawn",
+     "Juno",
+     "Hubble"
+    ]
+   ]
+  ]
  }
 }
