@@ -41,6 +41,7 @@ function build() {
       border-top: 1px solid rgba(140,160,255,.18); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); }
     #tabbar button { flex: 1; background: none; border: 0; color: #aab3d8; font: 600 11px system-ui, sans-serif; padding: 6px 0 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     #tabbar button span { font-size: 21px; line-height: 1; }
+    #tabbar button.gear { flex: 0 0 56px; justify-content: center; } #tabbar button.gear span { font-size: 19px; opacity: .8; }
     #tabbar button { min-width: 0; }
     #tabbar button em { font-style: normal; color: #ffd27a; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 4px; box-sizing: border-box; }
     #tabbar button.on { color: #ffd27a; }
@@ -132,7 +133,7 @@ function build() {
   const sheet = document.createElement('div'); sheet.id = 'sheet';
   document.body.append(sheet, bar);
   const panes = {};
-  for (const k of ['explore', 'watch', 'play', 'learn', 'settings']) { const p = document.createElement('div'); p.hidden = true; panes[k] = p; }
+  for (const k of ['explore', 'play', 'learn', 'settings']) { const p = document.createElement('div'); p.hidden = true; panes[k] = p; }
 
   // Explore: search on top, then the sections
   const searchBox = $('search')?.parentElement;
@@ -145,7 +146,7 @@ function build() {
     for (const id of ids) { const b = $(id); if (b) { g.append(b); b.addEventListener('click', () => setTimeout(close, 50)); } }
     pane.append(h, g); };
   // 📺 New on Midnight Satellite: latest Shorts (EN or FR channel), what's new in the app, follow links
-  { const WN = [['2026-12-18', '🌙', "Tonight's sky, printable sheets and 14 space questions", 'Le ciel de ce soir, des fiches à imprimer et 14 questions sur l\'espace', 'sky.html'], ['2026-12-17', '🧪', '6 new lessons: eclipses, comets, rings, light-years, exoplanets, orbits', '6 nouvelles leçons : éclipses, comètes, anneaux, années-lumière, exoplanètes, orbites', 'explain.html#eclipse']];
+  { const WN = [['2026-12-18', '🌙', "Tonight's sky and printable sheets, now in Learn", 'Le ciel de ce soir et des fiches à imprimer, dans Apprendre', 'sky.html'], ['2026-12-17', '🧪', '6 new lessons: eclipses, comets, rings, light-years, exoplanets, orbits', '6 nouvelles leçons : éclipses, comètes, anneaux, années-lumière, exoplanètes, orbites', 'explain.html#eclipse']];
     const h = document.createElement('h3'); h.dataset.k = 'channel'; const box = document.createElement('div'); box.className = 'news';
     const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     let items = { en: null, fr: null };
@@ -163,9 +164,9 @@ function build() {
     SS.newsDraw = () => { draw(); SS.redrawTabs?.(); };
     const t10 = Math.floor(Date.now() / 600000);
     Promise.all(['shorts', 'shorts-fr'].map(f => fetch(`/explorer/${f}.json?t=${t10}`).then(r => r.ok ? r.json() : null).catch(() => null))).then(([a, b]) => { items = { en: a?.items || [], fr: b?.items || [] }; SS.newsDraw(); });
-    draw(); panes.watch.append(h, box); }
-  tiles(panes.watch, ['tourBtn', 'docBtn', 'doc2Btn', 'cineBtn'], 'watch');
-  tiles(panes.watch, ['todayBtn', 'launchBtn', 'boardBtn', 'stationsBtn', 'wxBtn', 'newsBtn'], 'live');
+    draw(); var newsBits = [h, box]; }
+  tiles(panes.explore, ['todayBtn', 'launchBtn', 'boardBtn', 'stationsBtn', 'wxBtn', 'newsBtn'], 'live');
+  tiles(panes.explore, ['tourBtn', 'docBtn', 'doc2Btn', 'cineBtn'], 'watch');
   // ⭐ Game Zone Galaxy: its own section at the top of Play, so the games are easy to find
   { const b = $('arcadeBtn'); if (b) { const h = document.createElement('h3'); h.id = 'gzHead'; const g = document.createElement('div'); g.className = 'grid'; for (const e of [$('gmBtn'), b]) if (e) { g.append(e); e.addEventListener('click', () => setTimeout(close, 50)); }
     const q = document.createElement('button'); q.type = 'button'; q.id = 'questTile'; q.className = 'gzEntry'; q.style.background = 'linear-gradient(120deg,rgba(95,211,176,.35),rgba(58,123,213,.35))'; q.style.borderColor = '#5fd3b0'; q.onclick = () => { close(); SS.quests?.open?.(); }; g.append(q);
@@ -179,13 +180,16 @@ function build() {
     const draw = () => { g.innerHTML = ''; L.forEach(([k, en, frn], i) => { const a = document.createElement('a'); a.className = 'lsn'; a.href = 'explain.html' + (fr() ? '?lang=fr' : '') + '#' + k;
       a.innerHTML = `<img src="video/${k}-photo.jpg" alt="" loading="lazy"><b>${i + 1}</b><span>${fr() ? frn : en}</span>`; g.append(a); }); };
     const x = document.createElement('div'); x.className = 'grid';   // more ways to learn: tonight's sky, printables
-    const xd = () => { const F = fr(); x.innerHTML = [['sky.html', '🌙', F ? 'Le ciel de ce soir' : "Tonight's sky", F ? 'Lune, planètes, ISS en direct' : 'Moon, planets, the ISS live', 'learn-sky'],
-      ['parents.html', '🖨️', F ? 'Fiches à imprimer' : 'Printable sheets', F ? 'Passeport, quiz, coloriage' : 'Passport, quiz cards, colouring', 'learn-print'],
-      [F ? 'learn/fr/' : 'learn/', '📚', F ? 'Toutes les questions' : 'All the questions', F ? '14 réponses simples' : '14 simple answers', 'learn-questions']]
-      .map(([u, e, a, b, k]) => `<a class="gzEntry" data-goatcounter-click="${k}" href="${u}${F && !u.startsWith('learn') ? '?lang=fr' : ''}"><span class="e">${e}</span><span>${a}<small>${b}</small></span></a>`).join(''); };
+    const PR = { en: [['planet-passport', '🛂 Planet Passport'], ['quiz-cards', '🃏 Quiz cards'], ['colouring-solar-system', '🖍️ Colouring page'], ['moon-diary', '🌙 Moon diary']],
+      fr: [['passeport-des-planetes', '🛂 Passeport des planètes'], ['cartes-quiz', '🃏 Cartes quiz'], ['coloriage-systeme-solaire', '🖍️ Coloriage'], ['journal-de-la-lune', '🌙 Journal de la Lune']] };
+    const xd = () => { const F = fr(); x.innerHTML = `<a class="gzEntry" data-goatcounter-click="learn-sky" href="sky.html${F ? '?lang=fr' : ''}"><span class="e">🌙</span><span>${F ? 'Le ciel de ce soir' : "Tonight's sky"}<small>${F ? 'Lune, planètes, ISS en direct' : 'Moon, planets, the ISS live'}</small></span></a>`
+      + `<button type="button" class="gzEntry" id="prBtn" data-goatcounter-click="learn-print"><span class="e">🖨️</span><span>${F ? 'Fiches à imprimer' : 'Printable sheets'}<small>${F ? 'Passeport, quiz, coloriage' : 'Passport, quiz cards, colouring'}</small></span></button>`
+      + `<div id="prList" hidden style="grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px">${PR[F ? 'fr' : 'en'].map(([f, n]) => `<a class="gzEntry" style="grid-column:auto;text-decoration:none;padding:10px 12px;font-size:14px" href="print/${f}.pdf" target="_blank" rel="noopener" data-goatcounter-click="print-${f}"><span>${n}<small style="text-decoration:none">PDF · A4</small></span></a>`).join('')}</div>`;
+      x.querySelector('#prBtn').onclick = () => { const l = x.querySelector('#prList'); l.hidden = !l.hidden; l.style.display = l.hidden ? 'none' : 'grid'; }; x.querySelector('#prList').style.display = 'none'; };
     xd(); const prevDraw = draw; SS.lessonTiles = () => { prevDraw(); xd(); }; panes.learn.append(h, g, x); }
   tiles(panes.play, ['quizBtn', 'passBtn'], 'games');
-  tiles(panes.play, ['factBtn', 'cmpBtn', 'ageBtn', 'rocketsBtn'], 'discover');
+  tiles(panes.learn, ['factBtn', 'cmpBtn', 'ageBtn', 'rocketsBtn'], 'discover');
+  if (newsBits) panes.learn.append(...newsBits);
   tiles(panes.play, ['photoBtn', 'viewsBtn', 'postBtn', 'shortBtn'], 'create');
 
   // Settings: time, then every switch, then app + credits
@@ -226,9 +230,9 @@ function build() {
 
   // ---------- tabs ----------
   let cur = null;
-  const TABS = [['explore', '🔭'], ['watch', '🎬'], ['play', '🎮'], ['learn', '🧪'], ['settings', '⚙️']];
+  const TABS = [['explore', '🔭'], ['play', '🎮'], ['learn', '🧪'], ['settings', '⚙️']];
   function drawBar() { bar.innerHTML = ''; for (const [k, ic] of TABS) { const b = document.createElement('button'); b.type = 'button'; b.className = cur === k ? 'on' : '';
-      const me = k === 'quests' ? SS.quests?.me?.() : null; b.innerHTML = me ? `<span>${me.avatar}</span><em>${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}</em>` : `<span>${ic}</span>${t(k)}`; if (k === 'watch' && SS.watchDot) b.insertAdjacentHTML('beforeend', '<i class="ndot" aria-label="new"></i>'); if (me) b.title = t(k); b.onclick = () => { if (k === 'watch' && SS.watchDot) { try { localStorage.setItem('ms_watch_seen', SS.watchNewest); } catch (e) { } SS.watchDot = false; } k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); }; bar.append(b); } }
+      const me = k === 'quests' ? SS.quests?.me?.() : null; b.innerHTML = me ? `<span>${me.avatar}</span><em>${String(me.nickname).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';')}</em>` : k === 'settings' ? `<span>${ic}</span>` : `<span>${ic}</span>${t(k)}`; if (k === 'settings') { b.classList.add('gear'); b.title = b.ariaLabel = t(k); } if (k === 'learn' && SS.watchDot) b.insertAdjacentHTML('beforeend', '<i class="ndot" aria-label="new"></i>'); if (me) b.title = t(k); b.onclick = () => { if (k === 'learn' && SS.watchDot) { try { localStorage.setItem('ms_watch_seen', SS.watchNewest); } catch (e) { } SS.watchDot = false; } k === 'quests' ? (close(), SS.quests?.open?.()) : cur === k ? close() : open(k); }; bar.append(b); } }
   SS.redrawTabs = () => drawBar();
   function relabel() { for (const h of sheet.querySelectorAll('h3[data-k]')) h.textContent = t(h.dataset.k); SS.questTileLabel?.(); SS.lessonTiles?.(); SS.newsDraw?.(); drawBar(); if (cur === 'explore') showSections(); }
   function open(k) { cur = k; for (const [n, p] of Object.entries(panes)) p.hidden = n !== k; if (k === 'explore') { showSections(); if (matchMedia('(pointer: fine)').matches) setTimeout(() => $('search')?.focus(), 260); } sheet.classList.add('open'); sheet.scrollTop = 0; drawBar(); }
@@ -246,4 +250,5 @@ function build() {
   // English / French switch
   const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); setTimeout(relabel, 30); return r; };
   SS.mobile = { open, close };
+  { const q = new URLSearchParams(location.search).get('tab'); if (TABS.some(([k]) => k === q)) setTimeout(() => open(q), 400); }
 }

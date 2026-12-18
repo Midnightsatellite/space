@@ -19,7 +19,7 @@ function start() {
   st.textContent = '.mini .mini3d{z-index:0}.mini.on3d img{opacity:0}.mini.on3d:hover img{transform:none}';
   document.head.append(st);
   const TL = new THREE.TextureLoader(), tex = {};
-  const T = n => tex[n] || (tex[n] = TL.load('tex/mini/' + n, t => { t.colorSpace = THREE.SRGBColorSpace; }));
+  const T = n => tex[n] || (tex[n] = TL.load(new URL('tex/mini/' + n, import.meta.url).href, t => { t.colorSpace = THREE.SRGBColorSpace; }));
   const D2R = Math.PI / 180, DAY = 864e5;
 
   // ---- helpers ----

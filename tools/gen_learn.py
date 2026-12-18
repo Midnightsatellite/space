@@ -131,7 +131,7 @@ def page(lid, lang):
 <section class="card yt"><span>📺 {u['ytsub']}</span><a class="btn" href="https://www.youtube.com/@MidnightSatellite{'FR' if lang == 'fr' else ''}?sub_confirmation=1" target="_blank" rel="noopener" data-goatcounter-click="learn-yt-{lid}">{u['ytbtn']}</a></section>
 <h2 style="font:800 22px 'Space Grotesk',system-ui;margin:28px 0 10px">{u['more']}</h2>
 <div class="grid">{others}</div>
-<footer><a href="{up}?ref={ref}">{u['open']}</a><a href="index.html">{u['all']}</a><a href="{up}parents.html{'?lang=fr' if lang == 'fr' else ''}">{u['parents']}</a><a href="{up}terms.html{'?lang=fr' if lang == 'fr' else ''}">{u['terms']}</a><a href="{up}privacy.html{'?lang=fr' if lang == 'fr' else ''}">{u['privacy']}</a><span>© Midnight Satellite</span></footer>
+<footer><a href="{up}?ref={ref}">{u['open']}</a><a href="index.html">{u['all']}</a><a href="{up}terms.html{'?lang=fr' if lang == 'fr' else ''}">{u['terms']}</a><a href="{up}privacy.html{'?lang=fr' if lang == 'fr' else ''}">{u['privacy']}</a><span>© Midnight Satellite</span></footer>
 </main>
 {QUIZ_JS}
 </body>

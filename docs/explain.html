@@ -1050,7 +1050,7 @@ requestAnimationFrame(loop);
 }
 </script>
 <script src="tryit.js?v=1" defer></script>
-<script type="module">import('./minilive.js?v=1').catch(()=>{});</script>
+<script type="module">import('./minilive.js?v=2').catch(()=>{});</script>
 <script>// anonymous count of which lessons get read (no cookies, nothing personal)
 (()=>{const seen=new Set(),cnt=n=>{const go=t=>{if(window.goatcounter&&goatcounter.count){try{goatcounter.count({path:'ev-'+n,title:n,event:true})}catch(e){}}else if(t<20)setTimeout(()=>go(t+1),600)};go(0)};
 addEventListener('load',()=>{try{const timers={};const io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;if(e.isIntersecting){if(!seen.has(id)&&!timers[id])timers[id]=setTimeout(()=>{seen.add(id);cnt('lesson-'+id)},4000)}else{clearTimeout(timers[id]);timers[id]=0}}),{threshold:.4});
