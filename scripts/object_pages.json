@@ -4320,6 +4320,15 @@
    "Swarms",
    "Satellite",
    "Earth"
+  ],
+  "photos": [
+   {
+    "src": "commons:Chinese_Tiangong_Space_Station.jpg",
+    "file": "tiangong-1.jpg",
+    "en": "The complete Tiangong station, with a Tianzhou cargo ship and two Shenzhou crew ships docked (3D rendering)",
+    "fr": "La station Tiangong complète, avec un cargo Tianzhou et deux vaisseaux Shenzhou amarrés (rendu 3D)",
+    "credit": "Shujianyang, CC BY-SA 4.0, via Wikimedia Commons"
+   }
   ]
  },
  "Swarms": {
