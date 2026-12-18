@@ -145,7 +145,7 @@ function build() {
     for (const id of ids) { const b = $(id); if (b) { g.append(b); b.addEventListener('click', () => setTimeout(close, 50)); } }
     pane.append(h, g); };
   // 📺 New on Midnight Satellite: latest Shorts (EN or FR channel), what's new in the app, follow links
-  { const WN = [['2026-12-17', '🧪', '6 new lessons: eclipses, comets, rings, light-years, exoplanets, orbits', '6 nouvelles leçons : éclipses, comètes, anneaux, années-lumière, exoplanètes, orbites', 'explain.html#eclipse']];
+  { const WN = [['2026-12-18', '🌙', "Tonight's sky, printable sheets and 14 space questions", 'Le ciel de ce soir, des fiches à imprimer et 14 questions sur l\'espace', 'sky.html'], ['2026-12-17', '🧪', '6 new lessons: eclipses, comets, rings, light-years, exoplanets, orbits', '6 nouvelles leçons : éclipses, comètes, anneaux, années-lumière, exoplanètes, orbites', 'explain.html#eclipse']];
     const h = document.createElement('h3'); h.dataset.k = 'channel'; const box = document.createElement('div'); box.className = 'news';
     const esc = v => String(v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     let items = { en: null, fr: null };
@@ -178,7 +178,12 @@ function build() {
     const h = document.createElement('h3'); h.dataset.k = 'lessons'; const g = document.createElement('div'); g.className = 'grid lessons';
     const draw = () => { g.innerHTML = ''; L.forEach(([k, en, frn], i) => { const a = document.createElement('a'); a.className = 'lsn'; a.href = 'explain.html' + (fr() ? '?lang=fr' : '') + '#' + k;
       a.innerHTML = `<img src="video/${k}-photo.jpg" alt="" loading="lazy"><b>${i + 1}</b><span>${fr() ? frn : en}</span>`; g.append(a); }); };
-    draw(); SS.lessonTiles = draw; panes.learn.append(h, g); }
+    const x = document.createElement('div'); x.className = 'grid';   // more ways to learn: tonight's sky, printables
+    const xd = () => { const F = fr(); x.innerHTML = [['sky.html', '🌙', F ? 'Le ciel de ce soir' : "Tonight's sky", F ? 'Lune, planètes, ISS en direct' : 'Moon, planets, the ISS live', 'learn-sky'],
+      ['parents.html', '🖨️', F ? 'Fiches à imprimer' : 'Printable sheets', F ? 'Passeport, quiz, coloriage' : 'Passport, quiz cards, colouring', 'learn-print'],
+      [F ? 'learn/fr/' : 'learn/', '📚', F ? 'Toutes les questions' : 'All the questions', F ? '14 réponses simples' : '14 simple answers', 'learn-questions']]
+      .map(([u, e, a, b, k]) => `<a class="gzEntry" data-goatcounter-click="${k}" href="${u}${F && !u.startsWith('learn') ? '?lang=fr' : ''}"><span class="e">${e}</span><span>${a}<small>${b}</small></span></a>`).join(''); };
+    xd(); const prevDraw = draw; SS.lessonTiles = () => { prevDraw(); xd(); }; panes.learn.append(h, g, x); }
   tiles(panes.play, ['quizBtn', 'passBtn'], 'games');
   tiles(panes.play, ['factBtn', 'cmpBtn', 'ageBtn', 'rocketsBtn'], 'discover');
   tiles(panes.play, ['photoBtn', 'viewsBtn', 'postBtn', 'shortBtn'], 'create');
