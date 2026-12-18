@@ -4812,5 +4812,5409 @@
    "Satellite",
    "ISS"
   ]
+ },
+ "Phobos": {
+  "slug": "phobos",
+  "go": "Phobos",
+  "lane": "moons",
+  "name": [
+   "Phobos",
+   "Phobos"
+  ],
+  "kind": [
+   "Moon of Mars",
+   "Lune de Mars"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "phobos"
+  },
+  "intro": [
+   "Mars's larger moon, a dark lumpy rock skimming just 6,000 km above the planet.",
+   "La plus grande lune de Mars, un rocher sombre et bosselé qui frôle la planète à seulement 6 000 km."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "about 27 × 22 × 18 km",
+    "environ 27 × 22 × 18 km"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "7 h 39 min, faster than Mars spins",
+    "7 h 39 min, plus vite que Mars ne tourne"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1877, Asaph Hall",
+    "1877, Asaph Hall"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 6,000 km above Mars",
+    "environ 6 000 km au-dessus de Mars"
+   ]
+  ],
+  "facts": [
+   [
+    "Mars's larger moon is slowly spiralling inward and will one day break apart or crash into Mars.",
+    "La plus grande lune de Mars se rapproche lentement en spirale et finira par se briser ou s'écraser sur Mars."
+   ],
+   [
+    "Seen from Mars, it rises in the west and sets in the east, twice a day.",
+    "Vue de Mars, elle se lève à l'ouest et se couche à l'est, deux fois par jour."
+   ],
+   [
+    "It is slowly falling towards Mars and will break apart or crash in tens of millions of years.",
+    "Elle tombe lentement vers Mars et se brisera ou s'écrasera dans quelques dizaines de millions d'années."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA10368",
+    "en": "Phobos in colour, photographed by the HiRISE camera on Mars Reconnaissance Orbiter",
+    "fr": "Phobos en couleur, photographiée par la caméra HiRISE de Mars Reconnaissance Orbiter",
+    "credit": "NASA/JPL-Caltech/University of Arizona",
+    "file": "phobos-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1877",
+    "Asaph Hall discovers Phobos, six days after Deimos.",
+    "Asaph Hall découvre Phobos, six jours après Déimos."
+   ],
+   [
+    "1971",
+    "Mariner 9 takes the first close-up pictures of it.",
+    "Mariner 9 prend les premières photos de près."
+   ],
+   [
+    "1989",
+    "The Soviet Phobos 2 probe photographs it before contact is lost.",
+    "La sonde soviétique Phobos 2 la photographie avant que le contact ne soit perdu."
+   ],
+   [
+    "2008",
+    "HiRISE takes a sharp colour portrait of it.",
+    "HiRISE en prend un portrait net et en couleur."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet does Phobos go round?",
+    "Autour de quelle planète tourne Phobos ?",
+    [
+     "Mars",
+     "Jupiter",
+     "Earth"
+    ],
+    [
+     "Mars",
+     "Jupiter",
+     "La Terre"
+    ]
+   ],
+   [
+    "Seen from Mars, where does Phobos rise?",
+    "Vue de Mars, où se lève Phobos ?",
+    [
+     "In the west",
+     "In the east",
+     "It never rises"
+    ],
+    [
+     "À l'ouest",
+     "À l'est",
+     "Elle ne se lève jamais"
+    ]
+   ],
+   [
+    "What will happen to Phobos one day?",
+    "Que va-t-il arriver à Phobos un jour ?",
+    [
+     "It will break apart or crash into Mars",
+     "It will fly away to Jupiter",
+     "It will turn into a star"
+    ],
+    [
+     "Elle se brisera ou s'écrasera sur Mars",
+     "Elle partira vers Jupiter",
+     "Elle deviendra une étoile"
+    ]
+   ]
+  ],
+  "next": [
+   "Deimos",
+   "Mars",
+   "Moon"
+  ]
+ },
+ "Deimos": {
+  "slug": "deimos",
+  "go": "Deimos",
+  "lane": "moons",
+  "name": [
+   "Deimos",
+   "Deimos"
+  ],
+  "kind": [
+   "Moon of Mars",
+   "Lune de Mars"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "deimos"
+  },
+  "intro": [
+   "A tiny moon, just 12 km across: a lumpy rock you could drive around in an afternoon.",
+   "Une minuscule lune de 12 km : un rocher bosselé dont on pourrait faire le tour en voiture en un après-midi."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 15 × 12 × 11 km",
+    "Environ 15 × 12 × 11 km"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "30.3 hours",
+    "30,3 heures"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1877, Asaph Hall",
+    "1877, Asaph Hall"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 23,460 km from Mars",
+    "environ 23 460 km de Mars"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name means \"dread\". Phobos means \"fear\": they are the sons of Ares, the Greek god of war (Mars for the Romans).",
+    "Son nom veut dire « terreur ». Phobos veut dire « peur » : ce sont les fils d'Arès, le dieu grec de la guerre (Mars pour les Romains)."
+   ],
+   [
+    "From the ground on Mars, it looks like a bright star rather than a moon.",
+    "Depuis le sol de Mars, elle ressemble plus à une étoile brillante qu'à une lune."
+   ],
+   [
+    "It may be a captured asteroid, or rubble from a giant crash on Mars long ago.",
+    "Ce serait un astéroïde capturé, ou des débris d'un énorme choc sur Mars il y a longtemps."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA11826",
+    "en": "Deimos photographed by HiRISE in 2009: the craters are filled with dust",
+    "fr": "Déimos photographiée par HiRISE en 2009 : ses cratères sont remplis de poussière",
+    "credit": "NASA/JPL-Caltech/University of Arizona",
+    "file": "deimos-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1877",
+    "Asaph Hall discovers Deimos on 12 August.",
+    "Asaph Hall découvre Déimos le 12 août."
+   ],
+   [
+    "1977",
+    "Viking 2 flies just 30 km from it.",
+    "Viking 2 passe à seulement 30 km."
+   ],
+   [
+    "2009",
+    "HiRISE photographs it in colour.",
+    "HiRISE la photographie en couleur."
+   ],
+   [
+    "2023",
+    "The UAE's Hope probe flies close by and studies it.",
+    "La sonde Hope des Émirats arabes unis passe tout près et l'étudie."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet does Deimos go round?",
+    "Autour de quelle planète tourne Déimos ?",
+    [
+     "Mars",
+     "Saturn",
+     "Venus"
+    ],
+    [
+     "Mars",
+     "Saturne",
+     "Vénus"
+    ]
+   ],
+   [
+    "What does \"Deimos\" mean?",
+    "Que veut dire « Déimos » ?",
+    [
+     "Dread",
+     "Moonlight",
+     "Rock"
+    ],
+    [
+     "Terreur",
+     "Clair de lune",
+     "Rocher"
+    ]
+   ],
+   [
+    "Which is bigger?",
+    "Laquelle est la plus grande ?",
+    [
+     "Phobos",
+     "Deimos",
+     "They are the same"
+    ],
+    [
+     "Phobos",
+     "Déimos",
+     "Elles sont pareilles"
+    ]
+   ]
+  ],
+  "next": [
+   "Phobos",
+   "Mars",
+   "Moon"
+  ]
+ },
+ "Tethys": {
+  "slug": "tethys",
+  "go": "Tethys",
+  "lane": "moons",
+  "name": [
+   "Tethys",
+   "Téthys"
+  ],
+  "kind": [
+   "Moon of Saturn",
+   "Lune de Saturne"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "tethys"
+  },
+  "intro": [
+   "Made almost entirely of water ice, with a canyon, Ithaca Chasma, about 2,000 km long.",
+   "Faite presque entièrement de glace d'eau, avec un canyon, Ithaca Chasma, long d'environ 2 000 km."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,060 km across",
+    "Environ 1 060 km de large"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "1.9 days",
+    "1,9 jour"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1684, Giovanni Cassini",
+    "1684, Jean-Dominique Cassini"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "orbits Saturn at 294,700 km",
+    "orbite autour de Saturne à 294 700 km"
+   ]
+  ],
+  "facts": [
+   [
+    "Its giant crater Odysseus is about 450 km wide, almost half as wide as Tethys itself.",
+    "Son cratère géant Ulysse fait environ 450 km de large, presque la moitié de Téthys."
+   ],
+   [
+    "Two tiny moons, Telesto and Calypso, share its orbit, one ahead and one behind: they sit at its Lagrange points.",
+    "Deux minuscules lunes, Télesto et Calypso, partagent son orbite, l'une devant et l'autre derrière : elles sont à ses points de Lagrange."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA11624",
+    "en": "Tethys and its big crater Penelope, seen by Cassini",
+    "fr": "Téthys et son grand cratère Pénélope, vus par Cassini",
+    "credit": "NASA/JPL/Space Science Institute",
+    "file": "tethys-1.jpg"
+   },
+   {
+    "src": "PIA14622",
+    "en": "The giant crater Odysseus up close",
+    "fr": "Le cratère géant Ulysse de près",
+    "credit": "NASA/JPL/Space Science Institute",
+    "file": "tethys-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1684",
+    "Giovanni Cassini discovers Tethys from Paris.",
+    "Jean-Dominique Cassini découvre Téthys depuis Paris."
+   ],
+   [
+    "1981",
+    "Voyager 2 spots the huge canyon Ithaca Chasma.",
+    "Voyager 2 repère l'immense canyon Ithaca Chasma."
+   ],
+   [
+    "2005",
+    "Cassini flies close by and maps it.",
+    "Cassini passe tout près et la cartographie."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Tethys mostly made of?",
+    "De quoi est surtout faite Téthys ?",
+    [
+     "Water ice",
+     "Iron",
+     "Gold"
+    ],
+    [
+     "De glace d'eau",
+     "De fer",
+     "D'or"
+    ]
+   ],
+   [
+    "Which planet does it go round?",
+    "Autour de quelle planète tourne-t-elle ?",
+    [
+     "Saturn",
+     "Uranus",
+     "Mars"
+    ],
+    [
+     "Saturne",
+     "Uranus",
+     "Mars"
+    ]
+   ],
+   [
+    "What is its giant crater called?",
+    "Comment s'appelle son cratère géant ?",
+    [
+     "Odysseus",
+     "Herschel",
+     "Copernicus"
+    ],
+    [
+     "Ulysse",
+     "Herschel",
+     "Copernic"
+    ]
+   ]
+  ],
+  "next": [
+   "Dione",
+   "Rhea",
+   "Mimas",
+   "Saturn",
+   "Lagrange"
+  ]
+ },
+ "Dione": {
+  "slug": "dione",
+  "go": "Dione",
+  "lane": "moons",
+  "name": [
+   "Dione",
+   "Dione"
+  ],
+  "kind": [
+   "Moon of Saturn",
+   "Lune de Saturne"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "dione"
+  },
+  "intro": [
+   "Bright cliffs of ice, hundreds of metres high, streak across one side of it.",
+   "De brillantes falaises de glace, hautes de centaines de mètres, strient l'une de ses faces."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,120 km across",
+    "Environ 1 120 km de large"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "2.7 days",
+    "2,7 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1684, Giovanni Cassini",
+    "1684, Jean-Dominique Cassini"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "orbits Saturn at 377,400 km",
+    "orbite autour de Saturne à 377 400 km"
+   ]
+  ],
+  "facts": [
+   [
+    "Like Tethys, it has two tiny moons sharing its orbit: Helene and Polydeuces.",
+    "Comme Téthys, elle a deux minuscules lunes qui partagent son orbite : Hélène et Pollux."
+   ],
+   [
+    "Scientists think there may be a hidden ocean deep under its ice.",
+    "Les scientifiques pensent qu'un océan pourrait se cacher sous sa glace."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA12778",
+    "en": "Dione in front of hazy Titan, seen by Cassini",
+    "fr": "Dioné devant Titan et sa brume, vue par Cassini",
+    "credit": "NASA/JPL/Space Science Institute",
+    "file": "dione-1.jpg"
+   },
+   {
+    "src": "PIA19653",
+    "en": "Dione's cratered surface in one of Cassini's last close-ups, 2015",
+    "fr": "La surface cratérisée de Dioné dans l'un des derniers gros plans de Cassini, 2015",
+    "credit": "NASA/JPL/Space Science Institute",
+    "file": "dione-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1684",
+    "Giovanni Cassini discovers Dione.",
+    "Jean-Dominique Cassini découvre Dioné."
+   ],
+   [
+    "1980",
+    "Voyager 1 sees bright wispy streaks on one side.",
+    "Voyager 1 voit des traînées claires sur une face."
+   ],
+   [
+    "2005",
+    "Cassini shows the streaks are ice cliffs.",
+    "Cassini montre que ces traînées sont des falaises de glace."
+   ],
+   [
+    "2015",
+    "Cassini's last close flyby.",
+    "Dernier survol rapproché de Cassini."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet does Dione go round?",
+    "Autour de quelle planète tourne Dioné ?",
+    [
+     "Saturn",
+     "Neptune",
+     "Jupiter"
+    ],
+    [
+     "Saturne",
+     "Neptune",
+     "Jupiter"
+    ]
+   ],
+   [
+    "The bright streaks on Dione are…",
+    "Les traînées claires de Dioné sont…",
+    [
+     "Cliffs of ice",
+     "Rivers",
+     "Clouds"
+    ],
+    [
+     "Des falaises de glace",
+     "Des rivières",
+     "Des nuages"
+    ]
+   ],
+   [
+    "Who discovered it?",
+    "Qui l'a découverte ?",
+    [
+     "Giovanni Cassini",
+     "Galileo",
+     "Edmond Halley"
+    ],
+    [
+     "Jean-Dominique Cassini",
+     "Galilée",
+     "Edmond Halley"
+    ]
+   ]
+  ],
+  "next": [
+   "Tethys",
+   "Rhea",
+   "Enceladus",
+   "Saturn"
+  ]
+ },
+ "Rhea": {
+  "slug": "rhea",
+  "go": "Rhea",
+  "lane": "moons",
+  "name": [
+   "Rhea",
+   "Rhéa"
+  ],
+  "kind": [
+   "Moon of Saturn",
+   "Lune de Saturne"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "rhea"
+  },
+  "intro": [
+   "Saturn's second-largest moon: a cold, cratered ball of ice and rock about 1,500 km across.",
+   "La deuxième plus grande lune de Saturne : une boule froide et cratérisée de glace et de roche, d'environ 1 500 km."
+  ],
+  "tiles": [
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "4.5 days",
+    "4,5 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1672, Giovanni Cassini",
+    "1672, Jean-Dominique Cassini"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "orbits Saturn at 527,000 km",
+    "orbite autour de Saturne à 527 000 km"
+   ]
+  ],
+  "facts": [
+   [
+    "In 2010 Cassini found a very thin \"air\" of oxygen and carbon dioxide around it.",
+    "En 2010, Cassini a trouvé un « air » très fin d'oxygène et de dioxyde de carbone autour d'elle."
+   ],
+   [
+    "It is the ninth-biggest moon in the Solar System.",
+    "C'est la neuvième plus grande lune du Système solaire."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA17155",
+    "en": "Rhea in sunlight, seen by Cassini",
+    "fr": "Rhéa au soleil, vue par Cassini",
+    "credit": "NASA/JPL/Space Science Institute",
+    "file": "rhea-1.jpg"
+   },
+   {
+    "src": "PIA12546",
+    "en": "A thin crescent of Rhea",
+    "fr": "Un fin croissant de Rhéa",
+    "credit": "NASA/JPL/Space Science Institute",
+    "file": "rhea-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1672",
+    "Giovanni Cassini discovers Rhea.",
+    "Jean-Dominique Cassini découvre Rhéa."
+   ],
+   [
+    "1980",
+    "Voyager 1 photographs it from about 74,000 km.",
+    "Voyager 1 la photographie à environ 74 000 km."
+   ],
+   [
+    "2005",
+    "Cassini flies within 500 km of it.",
+    "Cassini passe à moins de 500 km."
+   ],
+   [
+    "2010",
+    "Cassini detects its thin oxygen air.",
+    "Cassini détecte son air très fin d'oxygène."
+   ]
+  ],
+  "quiz": [
+   [
+    "Rhea is Saturn's… largest moon",
+    "Rhéa est la… plus grande lune de Saturne",
+    [
+     "Second",
+     "First",
+     "Tenth"
+    ],
+    [
+     "Deuxième",
+     "Première",
+     "Dixième"
+    ]
+   ],
+   [
+    "What did Cassini find around Rhea?",
+    "Qu'a trouvé Cassini autour de Rhéa ?",
+    [
+     "A very thin air of oxygen",
+     "Rings of gold",
+     "An ocean on top"
+    ],
+    [
+     "Un air très fin d'oxygène",
+     "Des anneaux d'or",
+     "Un océan en surface"
+    ]
+   ],
+   [
+    "Which planet does Rhea go round?",
+    "Autour de quelle planète tourne Rhéa ?",
+    [
+     "Saturn",
+     "Uranus",
+     "Mars"
+    ],
+    [
+     "Saturne",
+     "Uranus",
+     "Mars"
+    ]
+   ]
+  ],
+  "next": [
+   "Dione",
+   "Titan",
+   "Iapetus",
+   "Saturn"
+  ]
+ },
+ "Iapetus": {
+  "slug": "iapetus",
+  "go": "Iapetus",
+  "lane": "moons",
+  "name": [
+   "Iapetus",
+   "Japet"
+  ],
+  "kind": [
+   "Moon of Saturn",
+   "Lune de Saturne"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "iapetus"
+  },
+  "intro": [
+   "Two-faced: one half is as dark as coal, the other as bright as snow. A 13 km-high ridge runs around its middle.",
+   "Deux visages : une moitié est noire comme du charbon, l'autre blanche comme la neige. Une crête de 13 km de haut fait le tour de son équateur."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,470 km across",
+    "Environ 1 470 km de large"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "79 days",
+    "79 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1671, Giovanni Cassini",
+    "1671, Jean-Dominique Cassini"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "orbits Saturn at 3.56 million km",
+    "orbite autour de Saturne à 3,56 millions de km"
+   ]
+  ],
+  "facts": [
+   [
+    "Cassini noticed in 1671 that he could only see it on one side of Saturn: the other half was too dark.",
+    "Cassini a remarqué en 1671 qu'il ne la voyait que d'un côté de Saturne : l'autre moitié était trop sombre."
+   ],
+   [
+    "Its ridge around the middle makes it look like a walnut.",
+    "Sa crête autour de l'équateur lui donne l'air d'une noix."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA11690",
+    "en": "Both faces of Iapetus: dark as coal on one side, bright as snow on the other",
+    "fr": "Les deux faces de Japet : noire comme le charbon d'un côté, blanche comme la neige de l'autre",
+    "credit": "NASA/JPL/Space Science Institute",
+    "file": "iapetus-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1671",
+    "Giovanni Cassini discovers Iapetus.",
+    "Jean-Dominique Cassini découvre Japet."
+   ],
+   [
+    "1705",
+    "Cassini works out that one side is much darker than the other.",
+    "Cassini comprend qu'une face est bien plus sombre que l'autre."
+   ],
+   [
+    "2004",
+    "The Cassini spacecraft discovers the giant ridge.",
+    "La sonde Cassini découvre la crête géante."
+   ],
+   [
+    "2007",
+    "Cassini flies past at 1,640 km.",
+    "Cassini passe à 1 640 km."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is strange about Iapetus?",
+    "Qu'a d'étrange Japet ?",
+    [
+     "One half is dark, the other bright",
+     "It is square",
+     "It glows green"
+    ],
+    [
+     "Une moitié est sombre, l'autre claire",
+     "Elle est carrée",
+     "Elle brille en vert"
+    ]
+   ],
+   [
+    "What runs around its middle?",
+    "Qu'y a-t-il autour de son équateur ?",
+    [
+     "A huge ridge",
+     "A river",
+     "A ring of trees"
+    ],
+    [
+     "Une immense crête",
+     "Une rivière",
+     "Un anneau d'arbres"
+    ]
+   ],
+   [
+    "Which planet does it go round?",
+    "Autour de quelle planète tourne-t-elle ?",
+    [
+     "Saturn",
+     "Jupiter",
+     "Neptune"
+    ],
+    [
+     "Saturne",
+     "Jupiter",
+     "Neptune"
+    ]
+   ]
+  ],
+  "next": [
+   "Rhea",
+   "Titan",
+   "Saturn"
+  ]
+ },
+ "Ariel": {
+  "slug": "ariel",
+  "go": "Ariel",
+  "lane": "moons",
+  "name": [
+   "Ariel",
+   "Ariel"
+  ],
+  "kind": [
+   "Moon of Uranus",
+   "Lune d'Uranus"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "ariel"
+  },
+  "intro": [
+   "The brightest of Uranus's moons, criss-crossed by long valleys. It has the youngest surface of them all.",
+   "La plus brillante des lunes d'Uranus, sillonnée de longues vallées. C'est elle qui a la surface la plus jeune."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,160 km across",
+    "Environ 1 160 km de large"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "2.5 days",
+    "2,5 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1851, William Lassell",
+    "1851, William Lassell"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "orbits Uranus at 191,000 km",
+    "orbite autour d'Uranus à 191 000 km"
+   ]
+  ],
+  "facts": [
+   [
+    "It is named after a spirit in Shakespeare's play The Tempest.",
+    "Elle porte le nom d'un esprit de la pièce La Tempête de Shakespeare."
+   ],
+   [
+    "Uranus's moons are named after characters from Shakespeare and from a poem by Alexander Pope.",
+    "Les lunes d'Uranus portent les noms de personnages de Shakespeare et d'un poème d'Alexander Pope."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA00037",
+    "en": "Ariel seen by Voyager 2, January 1986",
+    "fr": "Ariel vue par Voyager 2, janvier 1986",
+    "credit": "NASA/JPL",
+    "file": "ariel-1.jpg"
+   },
+   {
+    "src": "PIA01361",
+    "en": "Uranus's five largest moons to scale: Miranda, Ariel, Umbriel, Titania and Oberon (Voyager 2)",
+    "fr": "Les cinq plus grandes lunes d'Uranus à l'échelle : Miranda, Ariel, Umbriel, Titania et Obéron (Voyager 2)",
+    "credit": "NASA/JPL",
+    "file": "ariel-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1851",
+    "William Lassell discovers Ariel and Umbriel on the same night.",
+    "William Lassell découvre Ariel et Umbriel la même nuit."
+   ],
+   [
+    "1986",
+    "Voyager 2 flies past: still the only spacecraft to visit Uranus.",
+    "Voyager 2 passe : c'est toujours le seul engin à avoir visité Uranus."
+   ],
+   [
+    "2023",
+    "The James Webb telescope detects carbon dioxide ice on it.",
+    "Le télescope James Webb détecte de la glace de dioxyde de carbone à sa surface."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet does Ariel go round?",
+    "Autour de quelle planète tourne Ariel ?",
+    [
+     "Uranus",
+     "Saturn",
+     "Mars"
+    ],
+    [
+     "Uranus",
+     "Saturne",
+     "Mars"
+    ]
+   ],
+   [
+    "Which spacecraft is the only one to have visited it?",
+    "Quelle sonde est la seule à l'avoir visitée ?",
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ],
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ]
+   ],
+   [
+    "Ariel is named after a character from…",
+    "Ariel porte le nom d'un personnage de…",
+    [
+     "Shakespeare",
+     "Harry Potter",
+     "Greek myths"
+    ],
+    [
+     "Shakespeare",
+     "Harry Potter",
+     "La mythologie grecque"
+    ]
+   ]
+  ],
+  "next": [
+   "Umbriel",
+   "Titania",
+   "Miranda",
+   "Uranus"
+  ]
+ },
+ "Umbriel": {
+  "slug": "umbriel",
+  "go": "Umbriel",
+  "lane": "moons",
+  "name": [
+   "Umbriel",
+   "Umbriel"
+  ],
+  "kind": [
+   "Moon of Uranus",
+   "Lune d'Uranus"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "umbriel"
+  },
+  "intro": [
+   "The darkest of Uranus's big moons, with a strange bright ring on its surface.",
+   "La plus sombre des grandes lunes d'Uranus, avec un étrange anneau brillant à sa surface."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,170 km across",
+    "Environ 1 170 km de large"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "4.1 days",
+    "4,1 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1851, William Lassell",
+    "1851, William Lassell"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "orbits Uranus at 266,000 km",
+    "orbite autour d'Uranus à 266 000 km"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name comes from a gloomy sprite in Alexander Pope's poem The Rape of the Lock.",
+    "Son nom vient d'un lutin mélancolique du poème La Boucle de cheveux enlevée d'Alexander Pope."
+   ],
+   [
+    "Uranus's moons are named after characters from Shakespeare and from a poem by Alexander Pope.",
+    "Les lunes d'Uranus portent les noms de personnages de Shakespeare et d'un poème d'Alexander Pope."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA00040",
+    "en": "Umbriel seen by Voyager 2: the bright ring at the top is the crater Wunda",
+    "fr": "Umbriel vue par Voyager 2 : l'anneau clair en haut est le cratère Wunda",
+    "credit": "NASA/JPL",
+    "file": "umbriel-1.jpg"
+   },
+   {
+    "src": "PIA01361",
+    "en": "Uranus's five largest moons to scale: Miranda, Ariel, Umbriel, Titania and Oberon (Voyager 2)",
+    "fr": "Les cinq plus grandes lunes d'Uranus à l'échelle : Miranda, Ariel, Umbriel, Titania et Obéron (Voyager 2)",
+    "credit": "NASA/JPL",
+    "file": "ariel-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1851",
+    "William Lassell discovers it.",
+    "William Lassell la découvre."
+   ],
+   [
+    "1986",
+    "Voyager 2 flies past: still the only spacecraft to visit Uranus.",
+    "Voyager 2 passe : c'est toujours le seul engin à avoir visité Uranus."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet does Umbriel go round?",
+    "Autour de quelle planète tourne Umbriel ?",
+    [
+     "Uranus",
+     "Saturn",
+     "Mars"
+    ],
+    [
+     "Uranus",
+     "Saturne",
+     "Mars"
+    ]
+   ],
+   [
+    "Which spacecraft is the only one to have visited it?",
+    "Quelle sonde est la seule à l'avoir visitée ?",
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ],
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ]
+   ],
+   [
+    "What is special about Umbriel?",
+    "Qu'a de spécial Umbriel ?",
+    [
+     "It is the darkest of Uranus's big moons",
+     "It is made of gold",
+     "It has volcanoes of lava"
+    ],
+    [
+     "C'est la plus sombre des grandes lunes d'Uranus",
+     "Elle est en or",
+     "Elle a des volcans de lave"
+    ]
+   ]
+  ],
+  "next": [
+   "Ariel",
+   "Titania",
+   "Oberon",
+   "Uranus"
+  ]
+ },
+ "Titania": {
+  "slug": "titania",
+  "go": "Titania",
+  "lane": "moons",
+  "name": [
+   "Titania",
+   "Titania"
+  ],
+  "kind": [
+   "Moon of Uranus",
+   "Lune d'Uranus"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "titania"
+  },
+  "intro": [
+   "Uranus's largest moon, covered in canyons.",
+   "La plus grande lune d'Uranus, couverte de canyons."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,580 km across",
+    "Environ 1 580 km de large"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "8.7 days",
+    "8,7 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1787, William Herschel",
+    "1787, William Herschel"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "orbits Uranus at 436,000 km",
+    "orbite autour d'Uranus à 436 000 km"
+   ]
+  ],
+  "facts": [
+   [
+    "It is named after the queen of the fairies in Shakespeare's A Midsummer Night's Dream.",
+    "Elle porte le nom de la reine des fées dans Le Songe d'une nuit d'été de Shakespeare."
+   ],
+   [
+    "Its longest canyon, Messina Chasma, is about 1,500 km long.",
+    "Son plus long canyon, Messina Chasma, mesure environ 1 500 km."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA01979",
+    "en": "Titania seen by Voyager 2",
+    "fr": "Titania vue par Voyager 2",
+    "credit": "NASA/JPL",
+    "file": "titania-1.jpg"
+   },
+   {
+    "src": "PIA01361",
+    "en": "Uranus's five largest moons to scale: Miranda, Ariel, Umbriel, Titania and Oberon (Voyager 2)",
+    "fr": "Les cinq plus grandes lunes d'Uranus à l'échelle : Miranda, Ariel, Umbriel, Titania et Obéron (Voyager 2)",
+    "credit": "NASA/JPL",
+    "file": "ariel-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1787",
+    "William Herschel discovers Titania and Oberon, six years after finding Uranus.",
+    "William Herschel découvre Titania et Obéron, six ans après avoir trouvé Uranus."
+   ],
+   [
+    "1986",
+    "Voyager 2 flies past: still the only spacecraft to visit Uranus.",
+    "Voyager 2 passe : c'est toujours le seul engin à avoir visité Uranus."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet does Titania go round?",
+    "Autour de quelle planète tourne Titania ?",
+    [
+     "Uranus",
+     "Saturn",
+     "Mars"
+    ],
+    [
+     "Uranus",
+     "Saturne",
+     "Mars"
+    ]
+   ],
+   [
+    "Which spacecraft is the only one to have visited it?",
+    "Quelle sonde est la seule à l'avoir visitée ?",
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ],
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ]
+   ],
+   [
+    "Titania is the… moon of Uranus",
+    "Titania est la… lune d'Uranus",
+    [
+     "Biggest",
+     "Smallest",
+     "Only"
+    ],
+    [
+     "Plus grande",
+     "Plus petite",
+     "Seule"
+    ]
+   ]
+  ],
+  "next": [
+   "Oberon",
+   "Ariel",
+   "Umbriel",
+   "Uranus"
+  ]
+ },
+ "Oberon": {
+  "slug": "oberon",
+  "go": "Oberon",
+  "lane": "moons",
+  "name": [
+   "Oberon",
+   "Obéron"
+  ],
+  "kind": [
+   "Moon of Uranus",
+   "Lune d'Uranus"
+  ],
+  "hero": {
+   "t": "tex",
+   "tex": "oberon"
+  },
+  "intro": [
+   "The outermost of Uranus's large moons, with a mountain about 11 km high.",
+   "La plus lointaine des grandes lunes d'Uranus, avec une montagne d'environ 11 km de haut."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,520 km across",
+    "Environ 1 520 km de large"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "13.5 days",
+    "13,5 jours"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1787, William Herschel",
+    "1787, William Herschel"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "orbits Uranus at 584,000 km",
+    "orbite autour d'Uranus à 584 000 km"
+   ]
+  ],
+  "facts": [
+   [
+    "It is named after the king of the fairies in A Midsummer Night's Dream.",
+    "Elle porte le nom du roi des fées dans Le Songe d'une nuit d'été."
+   ],
+   [
+    "Uranus's moons are named after characters from Shakespeare and from a poem by Alexander Pope.",
+    "Les lunes d'Uranus portent les noms de personnages de Shakespeare et d'un poème d'Alexander Pope."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA00034",
+    "en": "Oberon seen by Voyager 2: a tall mountain sticks out on the lower left edge",
+    "fr": "Obéron vue par Voyager 2 : une haute montagne dépasse sur le bord en bas à gauche",
+    "credit": "NASA/JPL",
+    "file": "oberon-1.jpg"
+   },
+   {
+    "src": "PIA01361",
+    "en": "Uranus's five largest moons to scale: Miranda, Ariel, Umbriel, Titania and Oberon (Voyager 2)",
+    "fr": "Les cinq plus grandes lunes d'Uranus à l'échelle : Miranda, Ariel, Umbriel, Titania et Obéron (Voyager 2)",
+    "credit": "NASA/JPL",
+    "file": "ariel-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1787",
+    "William Herschel discovers it.",
+    "William Herschel la découvre."
+   ],
+   [
+    "1986",
+    "Voyager 2 flies past: still the only spacecraft to visit Uranus.",
+    "Voyager 2 passe : c'est toujours le seul engin à avoir visité Uranus."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet does Oberon go round?",
+    "Autour de quelle planète tourne Obéron ?",
+    [
+     "Uranus",
+     "Saturn",
+     "Mars"
+    ],
+    [
+     "Uranus",
+     "Saturne",
+     "Mars"
+    ]
+   ],
+   [
+    "Which spacecraft is the only one to have visited it?",
+    "Quelle sonde est la seule à l'avoir visitée ?",
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ],
+    [
+     "Voyager 2",
+     "Cassini",
+     "Juno"
+    ]
+   ],
+   [
+    "Oberon is named after…",
+    "Obéron porte le nom…",
+    [
+     "The king of the fairies",
+     "A Roman emperor",
+     "A dog"
+    ],
+    [
+     "Du roi des fées",
+     "D'un empereur romain",
+     "D'un chien"
+    ]
+   ]
+  ],
+  "next": [
+   "Titania",
+   "Miranda",
+   "Uranus"
+  ]
+ },
+ "Voyager1": {
+  "slug": "voyager-1",
+  "go": "Voyager1",
+  "lane": "craft",
+  "name": [
+   "Voyager 1",
+   "Voyager 1"
+  ],
+  "kind": [
+   "Spacecraft · probe",
+   "Engin spatial · sonde"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "voyager-1-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The most distant human-made object, travelling through interstellar space since 2012.",
+   "L'objet humain le plus lointain, en voyage dans l'espace interstellaire depuis 2012."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "5 Sep 1977 · Titan IIIE, Cape Canaveral",
+    "5 sept. 1977 · Titan IIIE, cap Canaveral"
+   ],
+   [
+    "🪐",
+    "Visited",
+    "Visites",
+    "Jupiter (1979), Saturn (1980)",
+    "Jupiter (1979), Saturne (1980)"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "about 61,000 km/h",
+    "environ 61 000 km/h"
+   ],
+   [
+    "🌌",
+    "Interstellar since",
+    "Interstellaire depuis",
+    "August 2012",
+    "août 2012"
+   ],
+   [
+    "🔋",
+    "Power",
+    "Énergie",
+    "plutonium generator, now under half its first power",
+    "générateur au plutonium, moins de la moitié de sa puissance initiale"
+   ],
+   [
+    "🔧",
+    "Instruments on",
+    "Instruments allumés",
+    "2 of 10 (plasma waves, magnetic field)",
+    "2 sur 10 (ondes de plasma, champ magnétique)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "over 25 billion km from Earth",
+    "plus de 25 milliards de km de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "Launched in 1977, it is the most distant human-made object. It crossed into interstellar space in 2012.",
+    "Lancée en 1977, c'est l'objet humain le plus lointain. Elle est entrée dans l'espace interstellaire en 2012."
+   ],
+   [
+    "On 14 February 1990 it turned round and took the \"Pale Blue Dot\" photo of Earth from 6 billion km.",
+    "Le 14 février 1990, elle s'est retournée pour prendre la photo du « point bleu pâle », la Terre vue à 6 milliards de km."
+   ],
+   [
+    "In November 2026 it became the first spacecraft one light-day from Earth: a radio signal takes 24 hours each way.",
+    "En novembre 2026, elle est devenue le premier engin à un jour-lumière de la Terre : un signal radio met 24 heures dans chaque sens."
+   ],
+   [
+    "Engineers switch instruments off one by one to save power; the latest went off in April 2026.",
+    "Les ingénieurs éteignent les instruments un par un pour économiser l'énergie ; le plus récent a été éteint en avril 2026."
+   ],
+   [
+    "It carries the Golden Record, a message from Earth with sounds, music and pictures.",
+    "Elle emporte le disque d'or, un message de la Terre avec des sons, de la musique et des images."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA14113",
+    "en": "The Golden Record and the Voyager spacecraft that carries it",
+    "fr": "Le disque d'or et la sonde Voyager qui l'emporte",
+    "credit": "NASA/JPL-Caltech",
+    "file": "voyager-1-1.jpg"
+   },
+   {
+    "src": "PIA21741",
+    "en": "Preparing the Golden Record in 1977",
+    "fr": "La préparation du disque d'or en 1977",
+    "credit": "NASA/JPL-Caltech",
+    "file": "voyager-1-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1977",
+    "Launched on 5 September.",
+    "Lancée le 5 septembre."
+   ],
+   [
+    "1979",
+    "Flies past Jupiter and discovers volcanoes on Io.",
+    "Survole Jupiter et découvre des volcans sur Io."
+   ],
+   [
+    "1980",
+    "Flies past Saturn and Titan.",
+    "Survole Saturne et Titan."
+   ],
+   [
+    "1990",
+    "Turns around and takes the \"Pale Blue Dot\" photo of Earth.",
+    "Se retourne et prend la photo du « point bleu pâle » de la Terre."
+   ],
+   [
+    "2012",
+    "Enters interstellar space.",
+    "Entre dans l'espace interstellaire."
+   ],
+   [
+    "2026",
+    "Reaches one light-day from Earth: radio messages take a whole day to arrive.",
+    "Atteint un jour-lumière de la Terre : les messages radio mettent une journée entière à arriver."
+   ]
+  ],
+  "quiz": [
+   [
+    "In which year was Voyager 1 launched?",
+    "En quelle année Voyager 1 a-t-elle été lancée ?",
+    [
+     "1977",
+     "1999",
+     "2012"
+    ],
+    [
+     "1977",
+     "1999",
+     "2012"
+    ]
+   ],
+   [
+    "What does it carry for any aliens who find it?",
+    "Qu'emporte-t-elle pour d'éventuels extraterrestres ?",
+    [
+     "A golden record of sounds and pictures",
+     "A flag",
+     "A letter from a king"
+    ],
+    [
+     "Un disque d'or avec des sons et des images",
+     "Un drapeau",
+     "Une lettre d'un roi"
+    ]
+   ],
+   [
+    "What is special about Voyager 1?",
+    "Qu'a de spécial Voyager 1 ?",
+    [
+     "It is the farthest human-made object",
+     "It landed on Mars",
+     "It orbits the Moon"
+    ],
+    [
+     "C'est l'objet humain le plus lointain",
+     "Elle s'est posée sur Mars",
+     "Elle tourne autour de la Lune"
+    ]
+   ]
+  ],
+  "next": [
+   "Voyager2",
+   "NewHorizons",
+   "Earth",
+   "Jupiter"
+  ]
+ },
+ "Voyager2": {
+  "slug": "voyager-2",
+  "go": "Voyager2",
+  "lane": "craft",
+  "name": [
+   "Voyager 2",
+   "Voyager 2"
+  ],
+  "kind": [
+   "Spacecraft · probe",
+   "Engin spatial · sonde"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "voyager-2-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The only spacecraft ever to visit Uranus and Neptune, now in interstellar space.",
+   "Le seul engin à avoir visité Uranus et Neptune, aujourd'hui dans l'espace interstellaire."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "20 Aug 1977, 16 days before Voyager 1",
+    "20 août 1977, 16 jours avant Voyager 1"
+   ],
+   [
+    "🪐",
+    "Visited",
+    "Visites",
+    "Jupiter, Saturn, Uranus (1986), Neptune (1989)",
+    "Jupiter, Saturne, Uranus (1986), Neptune (1989)"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "about 55,000 km/h",
+    "environ 55 000 km/h"
+   ],
+   [
+    "🌌",
+    "Interstellar since",
+    "Interstellaire depuis",
+    "November 2018",
+    "novembre 2018"
+   ],
+   [
+    "🔧",
+    "Instruments on",
+    "Instruments allumés",
+    "3 of 10 (cosmic rays, magnetic field, plasma waves)",
+    "3 sur 10 (rayons cosmiques, champ magnétique, ondes de plasma)"
+   ],
+   [
+    "🔋",
+    "Power",
+    "Énergie",
+    "plutonium generator",
+    "générateur au plutonium"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "over 21 billion km from Earth",
+    "plus de 21 milliards de km de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "Launched in 1977. The only spacecraft to visit Uranus and Neptune; it entered interstellar space in 2018.",
+    "Lancée en 1977. La seule sonde à avoir visité Uranus et Neptune ; elle est entrée dans l'espace interstellaire en 2018."
+   ],
+   [
+    "It used a rare line-up of the outer planets that happens about once every 175 years.",
+    "Elle a profité d'un alignement rare des planètes extérieures, qui ne se produit qu'environ tous les 175 ans."
+   ],
+   [
+    "It discovered 10 moons of Uranus and 6 of Neptune, and Neptune's Great Dark Spot.",
+    "Elle a découvert 10 lunes d'Uranus et 6 de Neptune, ainsi que la Grande Tache sombre de Neptune."
+   ],
+   [
+    "In 2026 engineers tried a clever power-saving trick on it first, before Voyager 1, to keep its instruments running longer.",
+    "En 2026, les ingénieurs ont d'abord testé sur elle une astuce pour économiser l'énergie, avant Voyager 1, afin de garder ses instruments plus longtemps."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA22915",
+    "en": "Voyager 2 and its instruments",
+    "fr": "Voyager 2 et ses instruments",
+    "credit": "NASA/JPL-Caltech",
+    "file": "voyager-2-1.jpg"
+   },
+   {
+    "src": "PIA01492",
+    "en": "Neptune, photographed by Voyager 2 in 1989",
+    "fr": "Neptune, photographiée par Voyager 2 en 1989",
+    "credit": "NASA/JPL",
+    "file": "voyager-2-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1977",
+    "Launched on 20 August.",
+    "Lancée le 20 août."
+   ],
+   [
+    "1979",
+    "Jupiter.",
+    "Jupiter."
+   ],
+   [
+    "1981",
+    "Saturn.",
+    "Saturne."
+   ],
+   [
+    "1986",
+    "Uranus.",
+    "Uranus."
+   ],
+   [
+    "1989",
+    "Neptune and Triton.",
+    "Neptune et Triton."
+   ],
+   [
+    "2018",
+    "Enters interstellar space.",
+    "Entre dans l'espace interstellaire."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which two planets has only Voyager 2 visited?",
+    "Quelles planètes seule Voyager 2 a-t-elle visitées ?",
+    [
+     "Uranus and Neptune",
+     "Mars and Venus",
+     "Mercury and Pluto"
+    ],
+    [
+     "Uranus et Neptune",
+     "Mars et Vénus",
+     "Mercure et Pluton"
+    ]
+   ],
+   [
+    "Was it launched before or after Voyager 1?",
+    "A-t-elle été lancée avant ou après Voyager 1 ?",
+    [
+     "Before, by 16 days",
+     "After, by 10 years",
+     "On the same day"
+    ],
+    [
+     "Avant, de 16 jours",
+     "Après, de 10 ans",
+     "Le même jour"
+    ]
+   ],
+   [
+    "What powers it?",
+    "Qu'est-ce qui l'alimente ?",
+    [
+     "A plutonium generator",
+     "Solar panels",
+     "A battery from 1977"
+    ],
+    [
+     "Un générateur au plutonium",
+     "Des panneaux solaires",
+     "Une pile de 1977"
+    ]
+   ]
+  ],
+  "next": [
+   "Voyager1",
+   "Uranus",
+   "Neptune",
+   "Triton"
+  ]
+ },
+ "NewHorizons": {
+  "slug": "new-horizons",
+  "go": "NewHorizons",
+  "lane": "craft",
+  "name": [
+   "New Horizons",
+   "New Horizons"
+  ],
+  "kind": [
+   "Spacecraft · probe",
+   "Engin spatial · sonde"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "new-horizons-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The first spacecraft to explore Pluto up close (14 July 2015), then the Kuiper Belt object Arrokoth (1 January 2019), the most distant world ever visited. It is still flying outward at about 480 million km a year.",
+   "Le premier engin à explorer Pluton de près (14 juillet 2015), puis l’objet de la ceinture de Kuiper Arrokoth (1er janvier 2019), le monde le plus lointain jamais visité. Il file toujours vers l’extérieur à environ 480 millions de km par an."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "19 Jan 2006 · Atlas V 551, Cape Canaveral",
+    "19 janv. 2006 · Atlas V 551, cap Canaveral"
+   ],
+   [
+    "💨",
+    "Speed record",
+    "Record",
+    "left Earth at 58,536 km/h, the fastest launch ever",
+    "a quitté la Terre à 58 536 km/h, le lancement le plus rapide de l’histoire"
+   ],
+   [
+    "✨",
+    "Pluto flyby",
+    "Survol de Pluton",
+    "14 July 2015, 12,500 km from Pluto, 28,800 km from Charon",
+    "14 juillet 2015, à 12 500 km de Pluton et 28 800 km de Charon"
+   ],
+   [
+    "✨",
+    "Arrokoth flyby",
+    "Survol d’Arrokoth",
+    "1 Jan 2019, 3,500 km away",
+    "1er janv. 2019, à 3 500 km"
+   ],
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 9.5 billion km; signals take nearly 9 hours",
+    "environ 9,5 milliards de km ; les signaux mettent près de 9 heures"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "about a grand piano, 478 kg, with a 2.1 m dish",
+    "à peu près un piano à queue, 478 kg, avec une antenne de 2,1 m"
+   ],
+   [
+    "🔋",
+    "Power",
+    "Énergie",
+    "plutonium generator (RTG), a spare from Cassini: 250 W at launch",
+    "générateur au plutonium (RTG), une pièce de rechange de Cassini : 250 W au lancement"
+   ],
+   [
+    "🔧",
+    "Instruments",
+    "Instruments",
+    "7: Ralph, Alice, LORRI, REX, SWAP, PEPSSI and the Student Dust Counter",
+    "7 : Ralph, Alice, LORRI, REX, SWAP, PEPSSI et le compteur de poussière étudiant"
+   ],
+   [
+    "👩‍🔬",
+    "Team",
+    "Équipe",
+    "PI Alan Stern (SwRI); built and flown by Johns Hopkins APL",
+    "Responsable Alan Stern (SwRI) ; construit et piloté par le Johns Hopkins APL"
+   ],
+   [
+    "✅",
+    "Status",
+    "Statut",
+    "Woke on 23 June 2026 from a 321-day sleep, healthy",
+    "Réveillée le 23 juin 2026 après 321 jours de sommeil, en bonne santé"
+   ]
+  ],
+  "facts": [
+   [
+    "Flew past Pluto in 2015, then the Kuiper Belt object Arrokoth in 2019.",
+    "A survolé Pluton en 2015, puis l'objet de la ceinture de Kuiper Arrokoth en 2019."
+   ],
+   [
+    "Jupiter’s gravity (28 Feb 2007) sped it up by about 14,000 km/h and cut three years off the trip. On the way it photographed Io’s volcanoes erupting.",
+    "La gravité de Jupiter (28 févr. 2007) l’a accéléré d’environ 14 000 km/h et a raccourci le voyage de trois ans. Au passage, il a photographié des volcans d’Io en éruption."
+   ],
+   [
+    "It slept through most of the trip, waking for about two months each year, to save wear on its systems.",
+    "Il a dormi pendant la plus grande partie du voyage, se réveillant environ deux mois par an, pour ménager ses systèmes."
+   ],
+   [
+    "It settled Pluto’s size: about 2,370 km across, slightly bigger than thought. Charon is about 1,208 km across.",
+    "Il a fixé la taille de Pluton : environ 2 370 km de diamètre, un peu plus que prévu. Charon mesure environ 1 208 km."
+   ],
+   [
+    "Pluto’s \"heart\" is Sputnik Planitia, a nitrogen-ice glacier about 1,000 km wide, the largest known glacier in the Solar System. Pluto may even hide an ocean under its ice.",
+    "Le « cœur » de Pluton est Sputnik Planitia, un glacier d’azote d’environ 1 000 km de large, le plus grand glacier connu du Système solaire. Pluton cache peut-être même un océan sous sa glace."
+   ],
+   [
+    "Sending all 6.25 gigabytes of Pluto data home took over 15 months, at just 1 to 2 kilobits per second.",
+    "Envoyer les 6,25 gigaoctets de données sur Pluton a pris plus de 15 mois, à seulement 1 à 2 kilobits par seconde."
+   ],
+   [
+    "Arrokoth is a reddish \"snowman\" 35 km long made of two flattened lobes stuck together, unlike anything seen before.",
+    "Arrokoth est un « bonhomme de neige » rougeâtre de 35 km de long, fait de deux lobes aplatis collés ensemble, comme on n’en avait jamais vu."
+   ],
+   [
+    "Beyond the expected edge of the Kuiper Belt it still finds a lot of dust, so the belt may stretch much farther than thought.",
+    "Au-delà du bord supposé de la ceinture de Kuiper, il trouve encore beaucoup de poussière : la ceinture s’étend peut-être bien plus loin qu’on ne le pensait."
+   ],
+   [
+    "It carries some of the ashes of Clyde Tombaugh, who discovered Pluto in 1930.",
+    "Il emporte une partie des cendres de Clyde Tombaugh, qui a découvert Pluton en 1930."
+   ],
+   [
+    "It carries some of the ashes of Clyde Tombaugh, the astronomer who discovered Pluto in 1930.",
+    "Elle emporte une partie des cendres de Clyde Tombaugh, l'astronome qui a découvert Pluton en 1930."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA19952",
+    "en": "Pluto, photographed by New Horizons in July 2015",
+    "fr": "Pluton, photographiée par New Horizons en juillet 2015",
+    "credit": "NASA/JHUAPL/SwRI",
+    "file": "new-horizons-1.jpg"
+   },
+   {
+    "src": "PIA21589",
+    "en": "New Horizons' path through the Solar System, from 2006 to the Kuiper Belt",
+    "fr": "Le trajet de New Horizons dans le Système solaire, de 2006 à la ceinture de Kuiper",
+    "credit": "NASA/JHUAPL/SwRI",
+    "file": "new-horizons-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2006",
+    "Launched on 19 January, the fastest launch ever from Earth.",
+    "Lancée le 19 janvier, le lancement le plus rapide jamais réalisé depuis la Terre."
+   ],
+   [
+    "2007",
+    "Flies past Jupiter for a speed boost.",
+    "Frôle Jupiter pour prendre de la vitesse."
+   ],
+   [
+    "2015",
+    "Flies past Pluto on 14 July.",
+    "Survole Pluton le 14 juillet."
+   ],
+   [
+    "2019",
+    "Flies past Arrokoth on 1 January.",
+    "Survole Arrokoth le 1er janvier."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which world did New Horizons fly past in 2015?",
+    "Quel monde New Horizons a-t-elle survolé en 2015 ?",
+    [
+     "Pluto",
+     "Mars",
+     "Venus"
+    ],
+    [
+     "Pluton",
+     "Mars",
+     "Vénus"
+    ]
+   ],
+   [
+    "What did it visit in 2019?",
+    "Qu'a-t-elle visité en 2019 ?",
+    [
+     "Arrokoth",
+     "The Sun",
+     "Halley's Comet"
+    ],
+    [
+     "Arrokoth",
+     "Le Soleil",
+     "La comète de Halley"
+    ]
+   ],
+   [
+    "Whose ashes does it carry?",
+    "Les cendres de qui emporte-t-elle ?",
+    [
+     "Clyde Tombaugh, who discovered Pluto",
+     "Galileo",
+     "Isaac Newton"
+    ],
+    [
+     "Clyde Tombaugh, qui a découvert Pluton",
+     "Galilée",
+     "Isaac Newton"
+    ]
+   ]
+  ],
+  "next": [
+   "Pluto",
+   "Kuiper",
+   "Voyager1"
+  ]
+ },
+ "Parker": {
+  "slug": "parker-solar-probe",
+  "go": "Parker",
+  "lane": "craft",
+  "name": [
+   "Parker Solar Probe",
+   "Sonde solaire Parker"
+  ],
+  "kind": [
+   "Spacecraft · solar probe · active",
+   "Spacecraft · solar probe · active"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "parker-solar-probe-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The fastest object ever built. On 24 December 2024 it flew through the Sun's outer atmosphere at about 690,000 km/h, shielded by a 11 cm-thick carbon heat shield.",
+   "L'objet le plus rapide jamais construit. Le 24 décembre 2024, elle a traversé l'atmosphère extérieure du Soleil à environ 690 000 km/h, protégée par un bouclier thermique en carbone de 11 cm d'épaisseur."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "12 August 2018 · Delta IV Heavy",
+    "12 août 2018 · Delta IV Heavy"
+   ],
+   [
+    "☀️",
+    "Closest to the Sun",
+    "Au plus près du Soleil",
+    "About 6.1 million km from its surface",
+    "Environ 6,1 millions de km de sa surface"
+   ],
+   [
+    "💨",
+    "Top speed",
+    "Vitesse maximale",
+    "About 690,000 km/h",
+    "Environ 690 000 km/h"
+   ],
+   [
+    "🛡️",
+    "Heat shield",
+    "Bouclier thermique",
+    "11.4 cm of carbon foam, facing about 1,400 °C",
+    "11,4 cm de mousse de carbone, face à environ 1 400 °C"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "dives to about 6.1 million km from the Sun",
+    "dives to about 6.1 million km from the Sun"
+   ]
+  ],
+  "facts": [
+   [
+    "It is named after Eugene Parker, who predicted the solar wind in 1958. It was the first NASA spacecraft named after a living person.",
+    "Elle porte le nom d'Eugene Parker, qui a prédit le vent solaire en 1958. C'est le premier engin de la NASA nommé d'après une personne vivante."
+   ],
+   [
+    "It uses flybys of Venus to swing closer and closer to the Sun.",
+    "Elle se sert de survols de Vénus pour s'approcher de plus en plus du Soleil."
+   ],
+   [
+    "Behind its shield, its instruments stay at about room temperature.",
+    "Derrière son bouclier, ses instruments restent à peu près à température ambiante."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-20180419-PH_KLS01_0054",
+    "en": "Parker Solar Probe being tested before launch, 2018",
+    "fr": "La sonde Parker testée avant son lancement, 2018",
+    "credit": "NASA",
+    "file": "parker-solar-probe-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1958",
+    "Eugene Parker predicts the solar wind.",
+    "Eugene Parker prédit le vent solaire."
+   ],
+   [
+    "2018",
+    "Launched on 12 August.",
+    "Lancée le 12 août."
+   ],
+   [
+    "2021",
+    "Becomes the first spacecraft to fly through the Sun's outer atmosphere, the corona.",
+    "Devient le premier engin à traverser l'atmosphère extérieure du Soleil, la couronne."
+   ],
+   [
+    "2024",
+    "On 24 December it makes its closest pass ever.",
+    "Le 24 décembre, elle fait son passage le plus proche."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Parker Solar Probe studying?",
+    "Qu'étudie la sonde Parker ?",
+    [
+     "The Sun",
+     "Mars",
+     "The Moon"
+    ],
+    [
+     "Le Soleil",
+     "Mars",
+     "La Lune"
+    ]
+   ],
+   [
+    "Which planet helps it get closer to the Sun?",
+    "Quelle planète l'aide à s'approcher du Soleil ?",
+    [
+     "Venus",
+     "Jupiter",
+     "Neptune"
+    ],
+    [
+     "Vénus",
+     "Jupiter",
+     "Neptune"
+    ]
+   ],
+   [
+    "What protects it from the heat?",
+    "Qu'est-ce qui la protège de la chaleur ?",
+    [
+     "A carbon heat shield",
+     "An umbrella",
+     "Ice"
+    ],
+    [
+     "Un bouclier en carbone",
+     "Un parapluie",
+     "De la glace"
+    ]
+   ]
+  ],
+  "next": [
+   "Sun",
+   "Mercury",
+   "Venus",
+   "Lagrange"
+  ]
+ },
+ "Juno": {
+  "slug": "juno",
+  "go": "Juno",
+  "lane": "craft",
+  "name": [
+   "Juno",
+   "Juno"
+  ],
+  "kind": [
+   "Spacecraft · Jupiter orbiter",
+   "Engin spatial · orbiteur de Jupiter"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "juno-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "NASA's solar-powered orbiter at Jupiter, studying the planet's insides, storms, auroras and big moons.",
+   "L'orbiteur solaire de la NASA autour de Jupiter, qui étudie son intérieur, ses tempêtes, ses aurores et ses grandes lunes."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "5 Aug 2011 · Atlas V",
+    "5 août 2011 · Atlas V"
+   ],
+   [
+    "✨",
+    "At Jupiter since",
+    "À Jupiter depuis",
+    "4 July 2016",
+    "4 juillet 2016"
+   ],
+   [
+    "🔋",
+    "Power",
+    "Énergie",
+    "three 9 m solar wings",
+    "trois ailes solaires de 9 m"
+   ],
+   [
+    "🛡️",
+    "Shield",
+    "Blindage",
+    "a titanium vault protects its electronics from radiation",
+    "un coffre en titane protège son électronique des radiations"
+   ],
+   [
+    "✅",
+    "Status",
+    "Statut",
+    "Second extended mission since October 2025",
+    "Deuxième mission prolongée depuis octobre 2025"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "in orbit around Jupiter since 2016",
+    "en orbite autour de Jupiter depuis 2016"
+   ]
+  ],
+  "facts": [
+   [
+    "Solar-powered, even at Jupiter. It swoops over the planet's poles, under the clouds' cyclones, carrying three LEGO figures: Galileo, Jupiter and Juno.",
+    "Alimentée à l'énergie solaire, même à Jupiter. Elle passe au-dessus des pôles de la planète, sous les cyclones des nuages, avec à bord trois figurines LEGO : Galilée, Jupiter et Junon."
+   ],
+   [
+    "The first solar-powered spacecraft to work at Jupiter, where sunlight is 25 times weaker than at Earth.",
+    "Le premier engin solaire à travailler autour de Jupiter, où le Soleil est 25 fois plus faible que sur Terre."
+   ],
+   [
+    "It found that Jupiter's core is \"fuzzy\", blended into the layers around it rather than a neat solid ball.",
+    "Elle a découvert que le cœur de Jupiter est « flou », mélangé aux couches qui l'entourent plutôt qu'une boule solide bien nette."
+   ],
+   [
+    "It flew close past Ganymede (2021), Europa (2022) and Io (2023–24).",
+    "Elle est passée tout près de Ganymède (2021), d'Europe (2022) et d'Io (2023–24)."
+   ],
+   [
+    "It carries three LEGO figures: Galileo, the god Jupiter and the goddess Juno.",
+    "Elle emporte trois figurines LEGO : Galilée, le dieu Jupiter et la déesse Junon."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA20702",
+    "en": "Juno arriving at Jupiter (artist's concept)",
+    "fr": "Juno arrive à Jupiter (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "juno-1.jpg"
+   },
+   {
+    "src": "PIA25014",
+    "en": "Jupiter with Io and Europa, seen by Juno",
+    "fr": "Jupiter avec Io et Europe, vue par Juno",
+    "credit": "NASA/JPL-Caltech/SwRI/MSSS",
+    "file": "juno-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2011",
+    "Launched on 5 August.",
+    "Lancée le 5 août."
+   ],
+   [
+    "2013",
+    "Swings past Earth for a speed boost.",
+    "Frôle la Terre pour prendre de la vitesse."
+   ],
+   [
+    "2016",
+    "Arrives at Jupiter on 4 July.",
+    "Arrive à Jupiter le 4 juillet."
+   ],
+   [
+    "2021",
+    "Flies past Ganymede.",
+    "Survole Ganymède."
+   ],
+   [
+    "2022",
+    "Flies past Europa.",
+    "Survole Europe."
+   ],
+   [
+    "2023–24",
+    "Flies close to Io's volcanoes.",
+    "Passe près des volcans d'Io."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet does Juno orbit?",
+    "Autour de quelle planète tourne Juno ?",
+    [
+     "Jupiter",
+     "Saturn",
+     "Venus"
+    ],
+    [
+     "Jupiter",
+     "Saturne",
+     "Vénus"
+    ]
+   ],
+   [
+    "What powers Juno?",
+    "Qu'est-ce qui alimente Juno ?",
+    [
+     "Solar panels",
+     "Wind",
+     "Petrol"
+    ],
+    [
+     "Des panneaux solaires",
+     "Le vent",
+     "L'essence"
+    ]
+   ],
+   [
+    "Which toys does it carry?",
+    "Quels jouets emporte-t-elle ?",
+    [
+     "Three LEGO figures",
+     "A teddy bear",
+     "A football"
+    ],
+    [
+     "Trois figurines LEGO",
+     "Un ours en peluche",
+     "Un ballon de foot"
+    ]
+   ]
+  ],
+  "next": [
+   "Jupiter",
+   "Io",
+   "Europa",
+   "Ganymede"
+  ]
+ },
+ "Perseverance": {
+  "slug": "perseverance",
+  "go": "Perseverance",
+  "lane": "craft",
+  "name": [
+   "Perseverance",
+   "Perseverance"
+  ],
+  "kind": [
+   "Mars rover",
+   "robot martien"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "perseverance-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "NASA's car-sized rover has been exploring Jezero Crater on Mars since 18 February 2021. Jezero was once a lake, and Perseverance collects rock samples that could one day be brought back to Earth.",
+   "Le robot de la NASA, grand comme une voiture, explore le cratère Jezero sur Mars depuis le 18 février 2021. Jezero était autrefois un lac, et Perseverance récolte des échantillons de roche qui pourraient un jour être rapportés sur Terre."
+  ],
+  "tiles": [
+   [
+    "🏁",
+    "Landed",
+    "Atterrissage",
+    "18 February 2021",
+    "18 février 2021"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Jezero Crater, an old lake",
+    "Le cratère Jezero, un ancien lac"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 3 m long, 1,025 kg",
+    "Environ 3 m de long, 1 025 kg"
+   ],
+   [
+    "🔋",
+    "Power",
+    "Énergie",
+    "Plutonium generator",
+    "Générateur au plutonium"
+   ],
+   [
+    "🚁",
+    "Helicopter flights",
+    "Vols de l'hélicoptère",
+    "72 by Ingenuity",
+    "72 pour Ingenuity"
+   ]
+  ],
+  "facts": [
+   [
+    "Its little helicopter, Ingenuity, made the first powered flight on another planet on 19 April 2021, and flew 72 times.",
+    "Son petit hélicoptère, Ingenuity, a fait le premier vol motorisé sur une autre planète le 19 avril 2021, et a volé 72 fois."
+   ],
+   [
+    "An experiment called MOXIE made oxygen out of the Martian air.",
+    "Une expérience appelée MOXIE a fabriqué de l'oxygène à partir de l'air martien."
+   ],
+   [
+    "Its microphones recorded the first sounds of wind on Mars.",
+    "Ses micros ont enregistré les premiers sons du vent sur Mars."
+   ],
+   [
+    "In 2024 it found a rock with \"leopard spots\" that might be a sign of ancient life. Scientists are still checking.",
+    "En 2024, il a trouvé une roche avec des « taches de léopard » qui pourrait être un signe de vie ancienne. Les scientifiques vérifient encore."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA24542",
+    "en": "Perseverance's selfie with the Ingenuity helicopter, April 2021",
+    "fr": "Le selfie de Perseverance avec l'hélicoptère Ingenuity, avril 2021",
+    "credit": "NASA/JPL-Caltech/MSSS",
+    "file": "perseverance-1.jpg"
+   },
+   {
+    "src": "PIA23882",
+    "en": "The Ingenuity helicopter before launch",
+    "fr": "L'hélicoptère Ingenuity avant le lancement",
+    "credit": "NASA/JPL-Caltech",
+    "file": "perseverance-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2020",
+    "Launched on 30 July.",
+    "Lancé le 30 juillet."
+   ],
+   [
+    "2021",
+    "Lands on 18 February; Ingenuity flies on 19 April.",
+    "Se pose le 18 février ; Ingenuity vole le 19 avril."
+   ],
+   [
+    "2024",
+    "Ingenuity's last flight in January; the \"leopard spots\" rock in July.",
+    "Dernier vol d'Ingenuity en janvier ; la roche aux « taches de léopard » en juillet."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which planet is Perseverance exploring?",
+    "Quelle planète explore Perseverance ?",
+    [
+     "Mars",
+     "Venus",
+     "The Moon"
+    ],
+    [
+     "Mars",
+     "Vénus",
+     "La Lune"
+    ]
+   ],
+   [
+    "What was Jezero Crater long ago?",
+    "Qu'était le cratère Jezero il y a longtemps ?",
+    [
+     "A lake",
+     "A volcano",
+     "A forest"
+    ],
+    [
+     "Un lac",
+     "Un volcan",
+     "Une forêt"
+    ]
+   ],
+   [
+    "What was the name of its helicopter?",
+    "Comment s'appelait son hélicoptère ?",
+    [
+     "Ingenuity",
+     "Curiosity",
+     "Rosetta"
+    ],
+    [
+     "Ingenuity",
+     "Curiosity",
+     "Rosetta"
+    ]
+   ]
+  ],
+  "next": [
+   "Mars",
+   "Phobos",
+   "Juno"
+  ]
+ },
+ "Apollo11": {
+  "slug": "apollo-11",
+  "go": "Apollo11",
+  "lane": "craft",
+  "name": [
+   "Apollo 11",
+   "Apollo 11"
+  ],
+  "kind": [
+   "first crewed Moon landing",
+   "premier alunissage habité"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "apollo-11-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "On 20 July 1969 Neil Armstrong and Buzz Aldrin became the first people to walk on the Moon, while Michael Collins circled overhead in the command module Columbia.",
+   "Le 20 juillet 1969, Neil Armstrong et Buzz Aldrin sont devenus les premiers humains à marcher sur la Lune, pendant que Michael Collins tournait au-dessus d'eux dans le module de commande Columbia."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "16 July 1969 · Saturn V, pad 39A",
+    "16 juillet 1969 · Saturn V, pas de tir 39A"
+   ],
+   [
+    "🏁",
+    "Landing",
+    "Alunissage",
+    "20 July 1969 · Sea of Tranquillity",
+    "20 juillet 1969 · mer de la Tranquillité"
+   ],
+   [
+    "🧑‍🚀",
+    "Crew",
+    "Équipage",
+    "Armstrong, Aldrin, Collins",
+    "Armstrong, Aldrin, Collins"
+   ],
+   [
+    "👣",
+    "Moonwalk",
+    "Sortie sur la Lune",
+    "About 2 h 30 min",
+    "Environ 2 h 30"
+   ],
+   [
+    "🪨",
+    "Rocks brought back",
+    "Roches rapportées",
+    "21.5 kg",
+    "21,5 kg"
+   ],
+   [
+    "🌊",
+    "Splashdown",
+    "Amerrissage",
+    "24 July 1969, Pacific Ocean",
+    "24 juillet 1969, océan Pacifique"
+   ]
+  ],
+  "facts": [
+   [
+    "Armstrong had to fly the lander by hand over a field of boulders, landing with less than a minute of fuel to spare.",
+    "Armstrong a dû piloter l'atterrisseur à la main au-dessus d'un champ de rochers, et s'est posé avec moins d'une minute de carburant."
+   ],
+   [
+    "About 600 million people watched on television.",
+    "Environ 600 millions de personnes ont regardé à la télévision."
+   ],
+   [
+    "They left a mirror on the Moon that scientists still bounce lasers off to measure its distance.",
+    "Ils ont laissé sur la Lune un miroir sur lequel les scientifiques envoient encore des lasers pour mesurer sa distance."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "as11-40-5903",
+    "en": "Buzz Aldrin on the Moon, photographed by Neil Armstrong",
+    "fr": "Buzz Aldrin sur la Lune, photographié par Neil Armstrong",
+    "credit": "NASA",
+    "file": "apollo-11-1.jpg"
+   },
+   {
+    "src": "6900937",
+    "en": "Aldrin climbs down the ladder of the lunar module Eagle",
+    "fr": "Aldrin descend l'échelle du module lunaire Eagle",
+    "credit": "NASA",
+    "file": "apollo-11-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1961",
+    "President Kennedy sets the goal of landing on the Moon before 1970.",
+    "Le président Kennedy fixe l'objectif d'aller sur la Lune avant 1970."
+   ],
+   [
+    "1968",
+    "Apollo 8 is the first crew to fly around the Moon.",
+    "Apollo 8 est le premier équipage à faire le tour de la Lune."
+   ],
+   [
+    "1969",
+    "Launch on 16 July, landing on 20 July, home on 24 July.",
+    "Lancement le 16 juillet, alunissage le 20 juillet, retour le 24 juillet."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who was the first person to walk on the Moon?",
+    "Qui a marché le premier sur la Lune ?",
+    [
+     "Neil Armstrong",
+     "Buzz Aldrin",
+     "Michael Collins"
+    ],
+    [
+     "Neil Armstrong",
+     "Buzz Aldrin",
+     "Michael Collins"
+    ]
+   ],
+   [
+    "In which year did Apollo 11 land?",
+    "En quelle année Apollo 11 s'est-elle posée ?",
+    [
+     "1969",
+     "1959",
+     "1979"
+    ],
+    [
+     "1969",
+     "1959",
+     "1979"
+    ]
+   ],
+   [
+    "What was the lunar module called?",
+    "Comment s'appelait le module lunaire ?",
+    [
+     "Eagle",
+     "Falcon",
+     "Orion"
+    ],
+    [
+     "Eagle",
+     "Falcon",
+     "Orion"
+    ]
+   ]
+  ],
+  "next": [
+   "Moon",
+   "MS_A12",
+   "ArtemisAll",
+   "LS_KSC"
+  ],
+  "alias": [
+   "EV_apollo",
+   "MS_A11"
+  ]
+ },
+ "JWST": {
+  "slug": "james-webb",
+  "go": "JWST",
+  "lane": "scope",
+  "name": [
+   "James Webb Space Telescope",
+   "Le télescope spatial James Webb"
+  ],
+  "kind": [
+   "Spacecraft · infrared space observatory",
+   "Spacecraft · infrared space observatory"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "james-webb-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The James Webb Space Telescope is the biggest telescope ever sent into space. It sees infrared light, so it can look through dust and back to the first galaxies, more than 13 billion years ago.",
+   "Le télescope spatial James Webb est le plus grand télescope jamais envoyé dans l'espace. Il voit la lumière infrarouge : il peut regarder à travers la poussière et jusqu'aux premières galaxies, il y a plus de 13 milliards d'années."
+  ],
+  "tiles": [
+   [
+    "🪞",
+    "Mirror",
+    "Miroir",
+    "6.5 m, 18 gold-coated pieces",
+    "6,5 m, 18 morceaux dorés"
+   ],
+   [
+    "🛡️",
+    "Sunshield",
+    "Pare-soleil",
+    "As big as a tennis court",
+    "Grand comme un court de tennis"
+   ],
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "25 December 2021 · Ariane 5, Kourou",
+    "25 décembre 2021 · Ariane 5, Kourou"
+   ],
+   [
+    "🌡️",
+    "Mirror temperature",
+    "Température du miroir",
+    "About −233 °C",
+    "Environ −233 °C"
+   ],
+   [
+    "🤝",
+    "Partners",
+    "Partenaires",
+    "NASA, ESA, CSA",
+    "NASA, ESA, ASC"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 1.5 million km from Earth (Sun–Earth L2)",
+    "environ 1,5 million de km de la Terre (point L2 Soleil–Terre)"
+   ]
+  ],
+  "facts": [
+   [
+    "Launched in December 2021. Its tennis-court-sized sunshield keeps the gold mirror cold enough to see infrared light from the first galaxies.",
+    "Lancé en décembre 2021. Son pare-soleil, grand comme un court de tennis, garde le miroir doré assez froid pour voir la lumière infrarouge des premières galaxies."
+   ],
+   [
+    "It was folded up like origami to fit in its rocket, then unfolded itself in space.",
+    "Il a été plié comme un origami pour tenir dans sa fusée, puis s'est déplié tout seul dans l'espace."
+   ],
+   [
+    "In 2022 it found carbon dioxide in the air of a planet around another star.",
+    "En 2022, il a trouvé du dioxyde de carbone dans l'air d'une planète autour d'une autre étoile."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "webb_first_deep_field",
+    "en": "Webb's First Deep Field: thousands of galaxies in a patch of sky the size of a grain of sand held at arm's length",
+    "fr": "Le premier champ profond de Webb : des milliers de galaxies dans un bout de ciel grand comme un grain de sable tenu à bout de bras",
+    "credit": "NASA, ESA, CSA, STScI",
+    "file": "james-webb-1.jpg"
+   },
+   {
+    "src": "carina_nebula",
+    "en": "The \"Cosmic Cliffs\" of the Carina Nebula, one of Webb's first pictures, July 2022",
+    "fr": "Les « falaises cosmiques » de la nébuleuse de la Carène, l'une des premières images de Webb, juillet 2022",
+    "credit": "NASA, ESA, CSA, STScI",
+    "file": "james-webb-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1996",
+    "Planning starts for a \"Next Generation Space Telescope\".",
+    "Le projet de « télescope spatial de nouvelle génération » démarre."
+   ],
+   [
+    "2002",
+    "It is named after James Webb, who led NASA in the 1960s.",
+    "Il prend le nom de James Webb, qui a dirigé la NASA dans les années 1960."
+   ],
+   [
+    "2021",
+    "Launched on Christmas Day from Kourou.",
+    "Lancé le jour de Noël depuis Kourou."
+   ],
+   [
+    "2022",
+    "Reaches L2 in January; first pictures on 12 July.",
+    "Atteint L2 en janvier ; premières images le 12 juillet."
+   ]
+  ],
+  "quiz": [
+   [
+    "What kind of light does Webb see?",
+    "Quelle lumière Webb voit-il ?",
+    [
+     "Infrared",
+     "Sound",
+     "X-rays only"
+    ],
+    [
+     "Infrarouge",
+     "Le son",
+     "Seulement les rayons X"
+    ]
+   ],
+   [
+    "Where does Webb live?",
+    "Où vit Webb ?",
+    [
+     "At L2, 1.5 million km away",
+     "On the Moon",
+     "In a museum"
+    ],
+    [
+     "En L2, à 1,5 million de km",
+     "Sur la Lune",
+     "Dans un musée"
+    ]
+   ],
+   [
+    "What is its mirror coated with?",
+    "De quoi son miroir est-il recouvert ?",
+    [
+     "Gold",
+     "Chocolate",
+     "Glass only"
+    ],
+    [
+     "D'or",
+     "De chocolat",
+     "Seulement de verre"
+    ]
+   ]
+  ],
+  "next": [
+   "Hubble",
+   "Lagrange",
+   "LS_Kourou",
+   "Roman"
+  ]
+ },
+ "Hubble": {
+  "slug": "hubble",
+  "go": "Hubble",
+  "lane": "scope",
+  "name": [
+   "Hubble",
+   "Hubble"
+  ],
+  "kind": [
+   "Spacecraft · space telescope",
+   "Engin spatial · télescope spatial"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "hubble-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "Launched in 1990, the telescope that changed how we see the universe, and still at work.",
+   "Lancé en 1990, le télescope qui a changé notre regard sur l'Univers, et toujours au travail."
+  ],
+  "tiles": [
+   [
+    "🏷️",
+    "Type",
+    "Type",
+    "Visible and ultraviolet space telescope",
+    "Télescope spatial visible et ultraviolet"
+   ],
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "24 Apr 1990 · Space Shuttle Discovery",
+    "24 avr. 1990 · navette Discovery"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "about 500 km up, once every ~95 minutes",
+    "à environ 500 km, un tour toutes les ~95 minutes"
+   ],
+   [
+    "🪞",
+    "Mirror",
+    "Miroir",
+    "2.4 m",
+    "2,4 m"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "13.2 m long, like a bus",
+    "13,2 m de long, comme un bus"
+   ],
+   [
+    "✅",
+    "Status",
+    "Statut",
+    "Working on one gyroscope since June 2024, expected into the 2030s",
+    "Fonctionne sur un seul gyroscope depuis juin 2024, prévu jusque dans les années 2030"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 540 km above Earth",
+    "environ 540 km au-dessus de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "Launched in 1990, Hubble has taken some of the most famous pictures of the universe.",
+    "Lancé en 1990, Hubble a pris certaines des photos les plus célèbres de l'Univers."
+   ],
+   [
+    "Its main mirror was ground very slightly wrong. Astronauts fitted corrective optics in 1993, like glasses.",
+    "Son miroir principal avait été poli très légèrement de travers. Des astronautes lui ont posé une optique correctrice en 1993, comme des lunettes."
+   ],
+   [
+    "Shuttle astronauts visited it five times, from 1993 to 2009, to repair and upgrade it in orbit.",
+    "Les astronautes de la navette lui ont rendu visite cinq fois, de 1993 à 2009, pour le réparer et l'améliorer en orbite."
+   ],
+   [
+    "The Hubble Deep Field (1995) pointed at a tiny, empty-looking patch of sky and found thousands of galaxies.",
+    "Le Hubble Deep Field (1995) a visé un minuscule coin de ciel qui semblait vide et y a trouvé des milliers de galaxies."
+   ],
+   [
+    "It helped show that the universe's expansion is speeding up, and pin its age at about 13.8 billion years.",
+    "Il a aidé à montrer que l'expansion de l'Univers accélère et à fixer son âge à environ 13,8 milliards d'années."
+   ],
+   [
+    "Named after Edwin Hubble, who proved in the 1920s that there are galaxies beyond our own.",
+    "Il porte le nom d'Edwin Hubble, qui a prouvé dans les années 1920 qu'il existe des galaxies au-delà de la nôtre."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA18165",
+    "en": "Hubble above Earth, photographed by Space Shuttle astronauts in 1997",
+    "fr": "Hubble au-dessus de la Terre, photographié par les astronautes de la navette en 1997",
+    "credit": "NASA",
+    "file": "hubble-1.jpg"
+   },
+   {
+    "src": "GSFC_20171208_Archive_e000842",
+    "en": "The Pillars of Creation, one of Hubble's most famous pictures",
+    "fr": "Les Piliers de la création, l'une des images les plus célèbres de Hubble",
+    "credit": "NASA, ESA/Hubble and the Hubble Heritage Team",
+    "file": "hubble-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1946",
+    "Lyman Spitzer suggests putting a telescope in space.",
+    "Lyman Spitzer propose de mettre un télescope dans l'espace."
+   ],
+   [
+    "1990",
+    "Launched on 24 April by Space Shuttle Discovery.",
+    "Lancé le 24 avril par la navette Discovery."
+   ],
+   [
+    "1993",
+    "Astronauts fix its blurry vision.",
+    "Des astronautes corrigent sa vue floue."
+   ],
+   [
+    "1995",
+    "The Hubble Deep Field and the Pillars of Creation.",
+    "Le champ profond de Hubble et les Piliers de la création."
+   ],
+   [
+    "2009",
+    "The last repair mission.",
+    "La dernière mission de réparation."
+   ]
+  ],
+  "quiz": [
+   [
+    "When was Hubble launched?",
+    "Quand Hubble a-t-il été lancé ?",
+    [
+     "1990",
+     "1969",
+     "2021"
+    ],
+    [
+     "1990",
+     "1969",
+     "2021"
+    ]
+   ],
+   [
+    "How was its blurry mirror fixed?",
+    "Comment son miroir flou a-t-il été corrigé ?",
+    [
+     "Astronauts added corrective optics",
+     "It was thrown away",
+     "It fixed itself"
+    ],
+    [
+     "Des astronautes ont ajouté une optique correctrice",
+     "On l'a jeté",
+     "Il s'est réparé tout seul"
+    ]
+   ],
+   [
+    "What is one of its most famous pictures?",
+    "Quelle est l'une de ses images les plus célèbres ?",
+    [
+     "The Pillars of Creation",
+     "The first Moon landing",
+     "A selfie on Mars"
+    ],
+    [
+     "Les Piliers de la création",
+     "Le premier alunissage",
+     "Un selfie sur Mars"
+    ]
+   ]
+  ],
+  "next": [
+   "JWST",
+   "Eagle",
+   "Roman",
+   "Spitzer"
+  ]
+ },
+ "Roman": {
+  "slug": "roman",
+  "go": "Roman",
+  "lane": "scope",
+  "name": [
+   "Nancy Grace Roman Space Telescope",
+   "Le télescope spatial Nancy Grace Roman"
+  ],
+  "kind": [
+   "Space telescope · launched 30 Aug 2026",
+   "Space telescope · launched 30 Aug 2026"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "roman-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "Launched on 30 August 2026. Its camera sees an area 100 times bigger than Hubble's, and NASA expects it to discover about 100,000 more exoplanets. Science begins in early 2027.",
+   "Lancé le 30 août 2026. Sa caméra couvre une zone 100 fois plus grande que celle de Hubble, et la NASA s'attend à ce qu'il découvre environ 100 000 exoplanètes de plus. La science commence début 2027."
+  ],
+  "tiles": [
+   [
+    "🪞",
+    "Mirror",
+    "Miroir",
+    "2.4 m, the same size as Hubble's",
+    "2,4 m, comme celui de Hubble"
+   ],
+   [
+    "🔭",
+    "View",
+    "Champ de vision",
+    "About 100 times bigger than Hubble's",
+    "Environ 100 fois plus grand que celui de Hubble"
+   ],
+   [
+    "🪐",
+    "Goal",
+    "Objectif",
+    "About 100,000 new planets",
+    "Environ 100 000 nouvelles planètes"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "at Sun–Earth L2, about 1.5 million km from Earth",
+    "at Sun–Earth L2, about 1.5 million km from Earth"
+   ]
+  ],
+  "facts": [
+   [
+    "It is named after Nancy Grace Roman, NASA's first chief astronomer, known as the \"mother of Hubble\".",
+    "Il porte le nom de Nancy Grace Roman, la première astronome en chef de la NASA, surnommée la « mère de Hubble »."
+   ],
+   [
+    "It will also study dark energy, the mystery that makes the universe expand faster and faster.",
+    "Il étudiera aussi l'énergie noire, le mystère qui fait grandir l'Univers de plus en plus vite."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-20260824-PH-SER02_0001",
+    "en": "Roman packed inside its rocket nose, August 2026",
+    "fr": "Roman installé dans la coiffe de sa fusée, août 2026",
+    "credit": "NASA",
+    "file": "roman-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2016",
+    "NASA approves the mission, then called WFIRST.",
+    "La NASA approuve la mission, alors appelée WFIRST."
+   ],
+   [
+    "2020",
+    "It is renamed after Nancy Grace Roman.",
+    "Elle est rebaptisée en l'honneur de Nancy Grace Roman."
+   ],
+   [
+    "2026",
+    "Launched on 30 August.",
+    "Lancé le 30 août."
+   ],
+   [
+    "2027",
+    "Science observations begin.",
+    "Les observations scientifiques commencent."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who is the Roman telescope named after?",
+    "D'après qui le télescope Roman est-il nommé ?",
+    [
+     "Nancy Grace Roman",
+     "A Roman emperor",
+     "The city of Rome"
+    ],
+    [
+     "Nancy Grace Roman",
+     "Un empereur romain",
+     "La ville de Rome"
+    ]
+   ],
+   [
+    "How many new planets could it find?",
+    "Combien de nouvelles planètes pourrait-il trouver ?",
+    [
+     "About 100,000",
+     "About 10",
+     "None"
+    ],
+    [
+     "Environ 100 000",
+     "Environ 10",
+     "Aucune"
+    ]
+   ],
+   [
+    "How big is its view compared with Hubble's?",
+    "Quelle est la taille de son champ par rapport à Hubble ?",
+    [
+     "About 100 times bigger",
+     "The same",
+     "Smaller"
+    ],
+    [
+     "Environ 100 fois plus grand",
+     "Pareil",
+     "Plus petit"
+    ]
+   ]
+  ],
+  "next": [
+   "JWST",
+   "Hubble",
+   "TESS",
+   "Lagrange"
+  ]
+ },
+ "TESS": {
+  "slug": "tess",
+  "go": "TESS",
+  "lane": "scope",
+  "name": [
+   "TESS",
+   "TESS"
+  ],
+  "kind": [
+   "Spacecraft · planet-hunting telescope",
+   "Engin spatial · télescope chasseur de planètes"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "tess-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "NASA's planet hunter: it watches whole strips of sky for the tiny dip in starlight when a planet crosses its star.",
+   "Le chasseur de planètes de la NASA : il surveille de grandes bandes de ciel pour repérer la petite baisse de lumière quand une planète passe devant son étoile."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "18 Apr 2018 · Falcon 9",
+    "18 avr. 2018 · Falcon 9"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "13.7 days, in step with the Moon",
+    "13,7 jours, en cadence avec la Lune"
+   ],
+   [
+    "📷",
+    "Cameras",
+    "Caméras",
+    "4, together covering a 24° × 96° strip",
+    "4, couvrant ensemble une bande de 24° × 96°"
+   ],
+   [
+    "🪐",
+    "Planets",
+    "Planètes",
+    "about 700 confirmed and over 5,000 candidates by 2025",
+    "environ 700 confirmées et plus de 5 000 candidates en 2025"
+   ],
+   [
+    "✨",
+    "Led by",
+    "Dirigé par",
+    "MIT, for NASA",
+    "le MIT, pour la NASA"
+   ],
+   [
+    "✅",
+    "Status",
+    "Statut",
+    "Extended mission",
+    "Mission prolongée"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "loops out almost to the Moon every 13.7 days",
+    "s'éloigne presque jusqu'à la Lune tous les 13,7 jours"
+   ]
+  ],
+  "facts": [
+   [
+    "Launched in 2018, its four cameras watch over 85% of the sky for tiny dips in starlight as planets pass their stars. More than 1,000 of its planet discoveries have now been confirmed.",
+    "Lancé en 2018, ses quatre caméras surveillent plus de 85 % du ciel pour repérer les minuscules baisses de lumière quand une planète passe devant son étoile. Plus de 1 000 de ses découvertes sont désormais confirmées."
+   ],
+   [
+    "Its looping orbit is half the Moon's period, so the Moon's pull keeps it stable for decades.",
+    "Son orbite en boucle dure la moitié de celle de la Lune : l'attraction lunaire la garde stable pendant des décennies."
+   ],
+   [
+    "It found TOI-700 d, an Earth-sized planet in its star's habitable zone, in 2020.",
+    "Il a trouvé TOI-700 d, une planète de la taille de la Terre dans la zone habitable de son étoile, en 2020."
+   ],
+   [
+    "A 2026 re-analysis of its data turned up more than 10,000 new candidate planets.",
+    "En 2026, une nouvelle analyse de ses données a révélé plus de 10 000 nouvelles planètes candidates."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-20180416-PH_KLS01_0040",
+    "en": "The Falcon 9 rocket carrying TESS rolls out to the launch pad, April 2018",
+    "fr": "La fusée Falcon 9 qui emporte TESS sort vers le pas de tir, avril 2018",
+    "credit": "NASA",
+    "file": "tess-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2018",
+    "Launched on 18 April on a Falcon 9.",
+    "Lancé le 18 avril sur une Falcon 9."
+   ],
+   [
+    "2020",
+    "Finds TOI-700 d, an Earth-size planet in the habitable zone.",
+    "Trouve TOI-700 d, une planète de la taille de la Terre dans la zone habitable."
+   ],
+   [
+    "2020s",
+    "Its confirmed planet count passes 1,000.",
+    "Son nombre de planètes confirmées dépasse 1 000."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does TESS look for?",
+    "Que cherche TESS ?",
+    [
+     "Planets around other stars",
+     "Asteroids on Mars",
+     "Lost satellites"
+    ],
+    [
+     "Des planètes autour d'autres étoiles",
+     "Des astéroïdes sur Mars",
+     "Des satellites perdus"
+    ]
+   ],
+   [
+    "How does it spot planets?",
+    "Comment repère-t-il les planètes ?",
+    [
+     "Tiny dips in starlight",
+     "Listening to radio",
+     "Taking their temperature"
+    ],
+    [
+     "De petites baisses de lumière des étoiles",
+     "En écoutant la radio",
+     "En prenant leur température"
+    ]
+   ],
+   [
+    "How many cameras does it have?",
+    "Combien a-t-il de caméras ?",
+    [
+     "Four",
+     "One",
+     "Forty"
+    ],
+    [
+     "Quatre",
+     "Une",
+     "Quarante"
+    ]
+   ]
+  ],
+  "next": [
+   "Kepler",
+   "TOI700d",
+   "JWST"
+  ]
+ },
+ "Kepler": {
+  "slug": "kepler",
+  "go": "Kepler",
+  "lane": "scope",
+  "name": [
+   "Kepler",
+   "Kepler"
+  ],
+  "kind": [
+   "Spacecraft · planet hunter · retired 2018",
+   "Engin spatial · chasseur de planètes · retraité en 2018"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "kepler-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "NASA’s first planet-hunting telescope (2009–2018), which showed that planets are more common than stars in our galaxy.",
+   "Le premier télescope chasseur de planètes de la NASA (2009–2018), qui a montré que les planètes sont plus nombreuses que les étoiles dans notre galaxie."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "7 Mar 2009 · Delta II, Cape Canaveral",
+    "7 mars 2009 · Delta II, cap Canaveral"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "around the Sun, trailing behind Earth",
+    "autour du Soleil, derrière la Terre"
+   ],
+   [
+    "📷",
+    "Camera",
+    "Caméra",
+    "42 CCDs, 95 megapixels",
+    "42 capteurs CCD, 95 mégapixels"
+   ],
+   [
+    "🪐",
+    "Planets",
+    "Planètes",
+    "more than 2,600 confirmed",
+    "plus de 2 600 confirmées"
+   ],
+   [
+    "✨",
+    "Retired",
+    "Retrait",
+    "30 Oct 2018, out of fuel",
+    "30 oct. 2018, à court de carburant"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "MAST and the NASA Exoplanet Archive (NASA/IPAC)",
+    "MAST et la NASA Exoplanet Archive (NASA/IPAC)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "drifting around the Sun, trailing behind Earth",
+    "dérive autour du Soleil, derrière la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "From 2009 to 2018 it watched over 150,000 stars and found more than 2,600 planets, the most of any mission, proving there are more planets than stars in our galaxy.",
+    "De 2009 à 2018, il a surveillé plus de 150 000 étoiles et découvert plus de 2 600 planètes, record absolu, prouvant qu'il y a plus de planètes que d'étoiles dans notre galaxie."
+   ],
+   [
+    "For four years it stared at one patch of sky in Cygnus and Lyra, watching about 150,000 stars for tiny dips in light.",
+    "Pendant quatre ans, il a fixé une même zone du ciel dans le Cygne et la Lyre, surveillant environ 150 000 étoiles à la recherche de minuscules baisses de lumière."
+   ],
+   [
+    "After two of its reaction wheels failed, engineers balanced it against sunlight pressure for a second mission, K2 (2014–2018).",
+    "Après la panne de deux de ses roues de réaction, les ingénieurs l’ont équilibré grâce à la pression de la lumière du Soleil pour une seconde mission, K2 (2014–2018)."
+   ],
+   [
+    "It found Kepler-186f (2014), the first Earth-size planet in its star’s habitable zone.",
+    "Il a trouvé Kepler-186f (2014), la première planète de la taille de la Terre dans la zone habitable de son étoile."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-2009-1783",
+    "en": "Kepler and its rocket at Cape Canaveral, March 2009",
+    "fr": "Kepler et sa fusée à Cap Canaveral, mars 2009",
+    "credit": "NASA",
+    "file": "kepler-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2009",
+    "Launched on 7 March.",
+    "Lancé le 7 mars."
+   ],
+   [
+    "2014",
+    "After a breakdown, it starts a second mission called K2.",
+    "Après une panne, il commence une deuxième mission appelée K2."
+   ],
+   [
+    "2015",
+    "Finds Kepler-452b, \"Earth's cousin\".",
+    "Trouve Kepler-452b, la « cousine de la Terre »."
+   ],
+   [
+    "2018",
+    "Runs out of fuel and is retired on 30 October.",
+    "Tombe à court de carburant et est mis à la retraite le 30 octobre."
+   ]
+  ],
+  "quiz": [
+   [
+    "What did Kepler find?",
+    "Qu'a trouvé Kepler ?",
+    [
+     "Thousands of planets",
+     "New moons of Earth",
+     "Dinosaur fossils"
+    ],
+    [
+     "Des milliers de planètes",
+     "De nouvelles lunes pour la Terre",
+     "Des fossiles de dinosaures"
+    ]
+   ],
+   [
+    "What did Kepler show about our galaxy?",
+    "Qu'a montré Kepler sur notre galaxie ?",
+    [
+     "There are more planets than stars",
+     "There are no planets",
+     "Stars are square"
+    ],
+    [
+     "Il y a plus de planètes que d'étoiles",
+     "Il n'y a pas de planètes",
+     "Les étoiles sont carrées"
+    ]
+   ],
+   [
+    "Why did Kepler stop?",
+    "Pourquoi Kepler s'est-il arrêté ?",
+    [
+     "It ran out of fuel",
+     "It hit the Moon",
+     "It was too cold"
+    ],
+    [
+     "Il n'avait plus de carburant",
+     "Il a heurté la Lune",
+     "Il faisait trop froid"
+    ]
+   ]
+  ],
+  "next": [
+   "TESS",
+   "Kepler452b",
+   "Kepler7b"
+  ]
+ },
+ "Spitzer": {
+  "slug": "spitzer",
+  "go": "Spitzer",
+  "lane": "scope",
+  "name": [
+   "Spitzer",
+   "Spitzer"
+  ],
+  "kind": [
+   "Spacecraft · infrared telescope · retired 2020",
+   "Engin spatial · télescope infrarouge · retraité en 2020"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "spitzer-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "NASA’s infrared Great Observatory (2003–2020), which saw through dust to newborn stars, distant galaxies and planets around other stars.",
+   "Le grand observatoire infrarouge de la NASA (2003–2020), qui voyait à travers la poussière les étoiles naissantes, les galaxies lointaines et les planètes d’autres étoiles."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "25 Aug 2003 · Delta II, Cape Canaveral",
+    "25 août 2003 · Delta II, cap Canaveral"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "around the Sun, slowly trailing behind Earth",
+    "autour du Soleil, en traînant lentement derrière la Terre"
+   ],
+   [
+    "🪞",
+    "Mirror",
+    "Miroir",
+    "85 cm",
+    "85 cm"
+   ],
+   [
+    "🌈",
+    "Light",
+    "Lumière",
+    "infrared, 3.6 to 160 micrometres",
+    "infrarouge, de 3,6 à 160 micromètres"
+   ],
+   [
+    "✨",
+    "Retired",
+    "Retrait",
+    "30 Jan 2020, after 16 years",
+    "30 janv. 2020, après 16 ans"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "IRSA at NASA/IPAC",
+    "IRSA au NASA/IPAC"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "drifting around the Sun, trailing behind Earth",
+    "dérive autour du Soleil, derrière la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "An infrared telescope (2003–2020). It was the first to see light directly from an exoplanet, made the first weather map of one, and weighed the seven TRAPPIST-1 planets.",
+    "Un télescope infrarouge (2003–2020). Il a été le premier à capter directement la lumière d'une exoplanète, a réalisé la première carte météo de l'une d'elles et a pesé les sept planètes de TRAPPIST-1."
+   ],
+   [
+    "Its liquid-helium coolant ran out in 2009, but two of its cameras kept working \"warm\" for another decade.",
+    "Son hélium liquide s’est épuisé en 2009, mais deux de ses caméras ont continué à travailler « à chaud » pendant encore dix ans."
+   ],
+   [
+    "In 2005 it was one of the first telescopes to directly catch light from a planet around another star.",
+    "En 2005, il a été l’un des premiers télescopes à capter directement la lumière d’une planète autour d’une autre étoile."
+   ],
+   [
+    "It helped reveal the seven Earth-size planets of TRAPPIST-1 (2017) and found Saturn’s huge, faint Phoebe ring (2009).",
+    "Il a aidé à révéler les sept planètes de la taille de la Terre de TRAPPIST-1 (2017) et découvert l’immense et pâle anneau de Phœbé autour de Saturne (2009)."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA23643",
+    "en": "Spitzer in space (illustration)",
+    "fr": "Spitzer dans l'espace (illustration)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "spitzer-1.jpg"
+   },
+   {
+    "src": "PIA11796",
+    "en": "The Pinwheel Galaxy in infrared, seen by Spitzer",
+    "fr": "La galaxie du Moulinet en infrarouge, vue par Spitzer",
+    "credit": "NASA/JPL-Caltech",
+    "file": "spitzer-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2003",
+    "Launched on 25 August.",
+    "Lancé le 25 août."
+   ],
+   [
+    "2005",
+    "Sees light coming straight from planets around other stars for the first time.",
+    "Voit pour la première fois de la lumière venant directement de planètes autour d'autres étoiles."
+   ],
+   [
+    "2017",
+    "Helps reveal the seven planets of TRAPPIST-1.",
+    "Aide à révéler les sept planètes de TRAPPIST-1."
+   ],
+   [
+    "2020",
+    "Switched off on 30 January.",
+    "Éteint le 30 janvier."
+   ]
+  ],
+  "quiz": [
+   [
+    "What light did Spitzer see?",
+    "Quelle lumière voyait Spitzer ?",
+    [
+     "Infrared",
+     "X-rays",
+     "Sound"
+    ],
+    [
+     "Infrarouge",
+     "Rayons X",
+     "Le son"
+    ]
+   ],
+   [
+    "Which system of seven planets did it help reveal?",
+    "Quel système de sept planètes a-t-il aidé à révéler ?",
+    [
+     "TRAPPIST-1",
+     "The Solar System",
+     "Alpha Centauri"
+    ],
+    [
+     "TRAPPIST-1",
+     "Le Système solaire",
+     "Alpha du Centaure"
+    ]
+   ],
+   [
+    "When did it stop working?",
+    "Quand a-t-il cessé de fonctionner ?",
+    [
+     "2020",
+     "1990",
+     "2003"
+    ],
+    [
+     "2020",
+     "1990",
+     "2003"
+    ]
+   ]
+  ],
+  "next": [
+   "JWST",
+   "TRAPPIST1",
+   "Hubble"
+  ]
+ },
+ "Chandra": {
+  "slug": "chandra",
+  "go": "Chandra",
+  "lane": "scope",
+  "name": [
+   "Chandra",
+   "Chandra"
+  ],
+  "kind": [
+   "Spacecraft · X-ray telescope",
+   "Engin spatial · télescope à rayons X"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "chandra-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "NASA’s Chandra X-ray Observatory, the world’s most powerful X-ray telescope: about 8 times sharper than any X-ray telescope before it, and able to spot sources more than 20 times fainter. One of NASA’s Great Observatories, with Hubble and Webb.",
+   "L’observatoire de rayons X Chandra de la NASA, le télescope X le plus puissant du monde : environ 8 fois plus net que tous les télescopes X avant lui, et capable de repérer des sources plus de 20 fois plus faibles. L’un des Grands Observatoires de la NASA, avec Hubble et Webb."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "23 Jul 1999 · Space Shuttle Columbia (STS-93)",
+    "23 juil. 1999 · navette Columbia (STS-93)"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "a long oval reaching about a third of the way to the Moon, one lap every ~64 hours",
+    "un long ovale qui monte à environ un tiers de la distance de la Lune, un tour toutes les ~64 heures"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "13.8 m long, 19.5 m across with solar arrays open, about 4.8 tonnes",
+    "13,8 m de long, 19,5 m d’envergure panneaux ouverts, environ 4,8 tonnes"
+   ],
+   [
+    "🪞",
+    "Mirrors",
+    "Miroirs",
+    "4 nested pairs shaped like barrels, 10 m focal length",
+    "4 paires emboîtées en forme de tonneaux, 10 m de focale"
+   ],
+   [
+    "🌈",
+    "Light",
+    "Lumière",
+    "X-rays, about 0.1 to 10 keV",
+    "rayons X, environ 0,1 à 10 keV"
+   ],
+   [
+    "🔧",
+    "Instruments",
+    "Instruments",
+    "ACIS and HRC cameras, plus two grating spectrometers (HETG, LETG)",
+    "caméras ACIS et HRC, plus deux spectromètres à réseau (HETG, LETG)"
+   ],
+   [
+    "✨",
+    "Run by",
+    "Géré par",
+    "NASA Marshall; flown and its science run by the Smithsonian Astrophysical Observatory in Cambridge, Mass.",
+    "NASA Marshall ; piloté et exploité scientifiquement par le Smithsonian Astrophysical Observatory à Cambridge (Massachusetts)"
+   ],
+   [
+    "✨",
+    "Planned life",
+    "Durée prévue",
+    "5 years; still working after 27",
+    "5 ans ; toujours actif après 27"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "Chandra Data Archive (CXC) and HEASARC",
+    "Chandra Data Archive (CXC) et HEASARC"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "up to 139,000 km from Earth",
+    "jusqu'à 139 000 km de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "NASA's X-ray eye, launched in 1999. It sees the hottest, most violent places in the universe, and has even spotted what may be a planet in another galaxy.",
+    "L'œil à rayons X de la NASA, lancé en 1999. Il observe les endroits les plus chauds et violents de l'Univers, et a même repéré ce qui pourrait être une planète dans une autre galaxie."
+   ],
+   [
+    "X-rays hit a normal mirror like bullets into a wall, so Chandra’s mirrors are almost parallel to the incoming light: the X-rays just graze and ricochet off them to a focus.",
+    "Les rayons X frappent un miroir normal comme des balles dans un mur : les miroirs de Chandra sont donc presque parallèles à la lumière, que les rayons X effleurent avant de ricocher vers le foyer."
+   ],
+   [
+    "Raytheon polished the mirrors smooth to a few atoms: if Earth were that smooth, its highest mountain would be under 2 m tall.",
+    "Raytheon a poli les miroirs à quelques atomes près : si la Terre était aussi lisse, sa plus haute montagne ferait moins de 2 m."
+   ],
+   [
+    "Its orbit keeps it above Earth’s radiation belts most of the time, so it can stare at one target for many hours without a break.",
+    "Son orbite le garde au-dessus des ceintures de radiation de la Terre la plupart du temps : il peut fixer une cible pendant des heures sans interruption."
+   ],
+   [
+    "It was the heaviest payload ever carried by a Space Shuttle, on the flight commanded by Eileen Collins, the first woman to command one.",
+    "C’était la charge la plus lourde jamais emportée par une navette, lors du vol commandé par Eileen Collins, première femme commandante d’une navette."
+   ],
+   [
+    "Its very first image, of the Cassiopeia A supernova remnant, revealed the dead star left at the centre.",
+    "Sa toute première image, du reste de supernova Cassiopée A, a révélé l’étoile morte restée au centre."
+   ],
+   [
+    "In 2006 it looked at the Bullet Cluster, two colliding galaxy clusters, and gave some of the clearest evidence that dark matter exists.",
+    "En 2006, il a observé l’amas du Boulet, deux amas de galaxies en collision, et fourni l’une des preuves les plus claires de l’existence de la matière noire."
+   ],
+   [
+    "It heard a black hole \"sing\": pressure waves in the Perseus cluster correspond to a B-flat 57 octaves below middle C.",
+    "Il a « entendu » un trou noir chanter : des ondes de pression dans l’amas de Persée correspondent à un si bémol 57 octaves sous le do central."
+   ],
+   [
+    "February 2026: it caught HD 61005, a 100-million-year-old \"young Sun\" 120 light-years away, blowing a bubble of hot wind around itself: the first astrosphere seen around a Sun-like star.",
+    "Février 2026 : il a surpris HD 61005, un « jeune Soleil » de 100 millions d’années à 120 années-lumière, en train de souffler autour de lui une bulle de vent chaud : la première astrosphère vue autour d’une étoile comme le Soleil."
+   ],
+   [
+    "October 2026: it explained the \"Treble Clef\", a radio shape like the musical symbol hidden behind the Milky Way: a giant black hole outburst, then two galaxy clusters colliding.",
+    "Octobre 2026 : il a expliqué la « Clé de sol », une forme radio comme le symbole musical cachée derrière la Voie lactée : l’éruption d’un trou noir géant, puis la collision de deux amas de galaxies."
+   ],
+   [
+    "Before launch it was called AXAF; it was renamed after astrophysicist Subrahmanyan Chandrasekhar, whose name means \"luminous\" in Sanskrit, following a public naming contest.",
+    "Avant son lancement, il s’appelait AXAF ; il a été rebaptisé, après un concours public, du nom de l’astrophysicien Subrahmanyan Chandrasekhar, dont le nom signifie « lumineux » en sanskrit."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA11748",
+    "en": "Cassiopeia A, the remains of an exploded star, in X-rays from Chandra",
+    "fr": "Cassiopée A, les restes d'une étoile explosée, en rayons X par Chandra",
+    "credit": "NASA/CXC/MIT/T. Delaney et al.",
+    "file": "chandra-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1999",
+    "Launched on 23 July by Space Shuttle Columbia, commanded by Eileen Collins, the first woman to command a shuttle.",
+    "Lancé le 23 juillet par la navette Columbia, commandée par Eileen Collins, la première femme à commander une navette."
+   ],
+   [
+    "1999",
+    "Its first picture shows a dead star inside Cassiopeia A.",
+    "Sa première image montre une étoile morte au cœur de Cassiopée A."
+   ]
+  ],
+  "quiz": [
+   [
+    "What light does Chandra see?",
+    "Quelle lumière voit Chandra ?",
+    [
+     "X-rays",
+     "Radio",
+     "Visible light only"
+    ],
+    [
+     "Les rayons X",
+     "La radio",
+     "Seulement la lumière visible"
+    ]
+   ],
+   [
+    "Who is Chandra named after?",
+    "D'après qui Chandra est-il nommé ?",
+    [
+     "Subrahmanyan Chandrasekhar",
+     "A dog",
+     "A moon of Mars"
+    ],
+    [
+     "Subrahmanyan Chandrasekhar",
+     "Un chien",
+     "Une lune de Mars"
+    ]
+   ],
+   [
+    "What does X-ray light show?",
+    "Que montre la lumière X ?",
+    [
+     "The hottest, most violent places",
+     "Cold clouds only",
+     "Trees"
+    ],
+    [
+     "Les endroits les plus chauds et violents",
+     "Seulement des nuages froids",
+     "Des arbres"
+    ]
+   ]
+  ],
+  "next": [
+   "NuSTAR",
+   "IXPE",
+   "Crab",
+   "CygX1"
+  ]
+ },
+ "Fermi": {
+  "slug": "fermi",
+  "go": "Fermi",
+  "lane": "scope",
+  "name": [
+   "Fermi",
+   "Fermi"
+  ],
+  "kind": [
+   "Spacecraft · gamma-ray telescope",
+   "Engin spatial · télescope à rayons gamma"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "fermi-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "NASA’s Fermi Gamma-ray Space Telescope watches the whole sky in gamma rays, the most energetic light there is, from black hole jets, pulsars and exploding stars.",
+   "Le télescope spatial Fermi de la NASA surveille tout le ciel en rayons gamma, la lumière la plus énergétique qui existe, venant des jets de trous noirs, des pulsars et des explosions d’étoiles."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "11 Jun 2008 · Delta II, Cape Canaveral",
+    "11 juin 2008 · Delta II, cap Canaveral"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "about 550 km, every ~96 minutes",
+    "environ 550 km, toutes les ~96 minutes"
+   ],
+   [
+    "🔧",
+    "Instruments",
+    "Instruments",
+    "Large Area Telescope (LAT) and Gamma-ray Burst Monitor (GBM)",
+    "Large Area Telescope (LAT) et Gamma-ray Burst Monitor (GBM)"
+   ],
+   [
+    "🌈",
+    "Light",
+    "Lumière",
+    "gamma rays, from about 8 keV to over 300 GeV",
+    "rayons gamma, d’environ 8 keV à plus de 300 GeV"
+   ],
+   [
+    "✨",
+    "Sky",
+    "Ciel",
+    "the whole sky every 3 hours",
+    "tout le ciel toutes les 3 heures"
+   ],
+   [
+    "✨",
+    "Partners",
+    "Partenaires",
+    "NASA with the US Department of Energy, France, Germany, Italy, Japan and Sweden",
+    "la NASA avec le département de l’Énergie américain, la France, l’Allemagne, l’Italie, le Japon et la Suède"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "Fermi Science Support Center and HEASARC",
+    "Fermi Science Support Center et HEASARC"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 535 km above Earth",
+    "environ 535 km au-dessus de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "Launched in 2008, it watches the whole sky in gamma rays, the most energetic light there is, catching exploding stars and black hole jets.",
+    "Lancé en 2008, il surveille tout le ciel en rayons gamma, la lumière la plus énergétique qui soit, et capte étoiles qui explosent et jets de trous noirs."
+   ],
+   [
+    "Named after Enrico Fermi, who first explained how particles in space get pushed to such high energies.",
+    "Il porte le nom d’Enrico Fermi, qui a le premier expliqué comment des particules dans l’espace atteignent de si hautes énergies."
+   ],
+   [
+    "In 2010 it found the \"Fermi bubbles\", two giant gamma-ray lobes above and below the centre of the Milky Way, each about 25,000 light-years tall.",
+    "En 2010, il a découvert les « bulles de Fermi », deux lobes géants de rayons gamma au-dessus et au-dessous du centre de la Voie lactée, chacun haut d’environ 25 000 années-lumière."
+   ],
+   [
+    "On 17 August 2017 it caught a burst of gamma rays 1.7 seconds after gravitational waves from two colliding neutron stars, a first.",
+    "Le 17 août 2017, il a capté un sursaut gamma 1,7 seconde après les ondes gravitationnelles de deux étoiles à neutrons en collision, une première."
+   ],
+   [
+    "It even sees gamma-ray flashes made by thunderstorms here on Earth.",
+    "Il voit même des éclairs de rayons gamma produits par les orages sur Terre."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e002060",
+    "en": "Galaxy Centaurus A with gamma rays from Fermi shown in purple",
+    "fr": "La galaxie Centaurus A avec les rayons gamma de Fermi en violet",
+    "credit": "NASA/DOE/Fermi LAT Collaboration",
+    "file": "fermi-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2008",
+    "Launched on 11 June.",
+    "Lancé le 11 juin."
+   ],
+   [
+    "2010",
+    "Discovers giant bubbles of gamma rays above and below the Milky Way.",
+    "Découvre des bulles géantes de rayons gamma au-dessus et au-dessous de la Voie lactée."
+   ],
+   [
+    "2017",
+    "Catches a gamma-ray flash from two dead stars crashing together, at the same time as gravitational waves.",
+    "Capte un éclair gamma de deux étoiles mortes qui se percutent, en même temps que des ondes gravitationnelles."
+   ]
+  ],
+  "quiz": [
+   [
+    "What light does Fermi see?",
+    "Quelle lumière voit Fermi ?",
+    [
+     "Gamma rays",
+     "Infrared",
+     "Radio"
+    ],
+    [
+     "Les rayons gamma",
+     "L'infrarouge",
+     "La radio"
+    ]
+   ],
+   [
+    "What did Fermi find around the Milky Way?",
+    "Qu'a trouvé Fermi autour de la Voie lactée ?",
+    [
+     "Giant gamma-ray bubbles",
+     "A second Sun",
+     "A ring of planets"
+    ],
+    [
+     "Des bulles géantes de rayons gamma",
+     "Un second Soleil",
+     "Un anneau de planètes"
+    ]
+   ],
+   [
+    "Gamma rays are…",
+    "Les rayons gamma sont…",
+    [
+     "The most energetic light there is",
+     "A kind of sound",
+     "Very cold light"
+    ],
+    [
+     "La lumière la plus énergétique qui soit",
+     "Une sorte de son",
+     "Une lumière très froide"
+    ]
+   ]
+  ],
+  "next": [
+   "Swift",
+   "CenA",
+   "Chandra"
+  ]
+ },
+ "Swift": {
+  "slug": "swift",
+  "go": "Swift",
+  "lane": "scope",
+  "name": [
+   "Swift",
+   "Swift"
+  ],
+  "kind": [
+   "Spacecraft · gamma-ray burst observatory · 2004–2026",
+   "Engin spatial · observatoire des sursauts gamma · 2004–2026"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "swift-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The Neil Gehrels Swift Observatory (2004–2026) was built to react fast: when a gamma-ray burst flashed anywhere in the sky, it swung round within about a minute. It re-entered the atmosphere on 4 November 2026.",
+   "L’observatoire Neil Gehrels Swift (2004–2026) était conçu pour réagir vite : quand un sursaut gamma éclatait dans le ciel, il se tournait en environ une minute. Il est rentré dans l’atmosphère le 4 novembre 2026."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "20 Nov 2004 · Delta II, Cape Canaveral",
+    "20 nov. 2004 · Delta II, cap Canaveral"
+   ],
+   [
+    "🔭",
+    "Telescopes",
+    "Télescopes",
+    "3: gamma-ray (BAT), X-ray (XRT), ultraviolet and visible (UVOT)",
+    "3 : gamma (BAT), rayons X (XRT), ultraviolet et visible (UVOT)"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "about 1,450 kg",
+    "environ 1 450 kg"
+   ],
+   [
+    "✨",
+    "End",
+    "Fin",
+    "re-entered over Sumatra, Indonesia, on 4 Nov 2026",
+    "rentré au-dessus de Sumatra, en Indonésie, le 4 nov. 2026"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "HEASARC and the UK Swift Science Data Centre",
+    "HEASARC et le UK Swift Science Data Centre"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 585 km above Earth (re-entered on 4 November 2026)",
+    "environ 585 km au-dessus de la Terre (rentré dans l’atmosphère le 4 novembre 2026)"
+   ]
+  ],
+  "facts": [
+   [
+    "Built to react fast: when a gamma-ray burst flashes anywhere in the sky, it swings round to look within about a minute.",
+    "Conçu pour réagir vite : quand un sursaut gamma éclate quelque part dans le ciel, il se tourne pour l'observer en une minute environ."
+   ],
+   [
+    "Gamma-ray bursts are the most powerful explosions in the universe: dying giant stars and colliding neutron stars.",
+    "Les sursauts gamma sont les explosions les plus puissantes de l’Univers : étoiles géantes mourantes et étoiles à neutrons en collision."
+   ],
+   [
+    "Renamed in 2018 after its lead scientist, Neil Gehrels.",
+    "Renommé en 2018 en l’honneur de son scientifique principal, Neil Gehrels."
+   ],
+   [
+    "In 2022 it caught GRB 221009A, nicknamed the \"BOAT\", the brightest burst of all time.",
+    "En 2022, il a capté GRB 221009A, surnommé le « BOAT », le sursaut le plus brillant de tous les temps."
+   ],
+   [
+    "Strong solar activity made its orbit sink faster than expected. A robotic rescue craft, Katalyst’s LINK, launched in July 2026 but failed, so Swift fell back to Earth.",
+    "Une forte activité solaire a fait baisser son orbite plus vite que prévu. Un engin robotique de sauvetage, LINK de Katalyst, lancé en juillet 2026, a échoué, et Swift est retombé sur Terre."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "04pd2344",
+    "en": "Swift on its rocket before launch, November 2004",
+    "fr": "Swift sur sa fusée avant le lancement, novembre 2004",
+    "credit": "NASA",
+    "file": "swift-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2004",
+    "Launched on 20 November.",
+    "Lancé le 20 novembre."
+   ],
+   [
+    "2008",
+    "Catches a gamma-ray burst so bright it could be seen without a telescope.",
+    "Capte un sursaut gamma si brillant qu'on pouvait le voir sans télescope."
+   ],
+   [
+    "2022",
+    "Spots the brightest gamma-ray burst ever seen, nicknamed \"the BOAT\".",
+    "Repère le sursaut gamma le plus brillant jamais vu, surnommé « le BOAT »."
+   ],
+   [
+    "2026",
+    "Its orbit sinks and it re-enters the atmosphere on 4 November.",
+    "Son orbite baisse et il rentre dans l'atmosphère le 4 novembre."
+   ]
+  ],
+  "quiz": [
+   [
+    "What was Swift built to catch?",
+    "Qu'est-ce que Swift devait capter ?",
+    [
+     "Gamma-ray bursts",
+     "Comets",
+     "Clouds on Earth"
+    ],
+    [
+     "Les sursauts gamma",
+     "Les comètes",
+     "Les nuages sur Terre"
+    ]
+   ],
+   [
+    "How fast could it turn to look?",
+    "À quelle vitesse pouvait-il se tourner ?",
+    [
+     "In about a minute",
+     "In a year",
+     "It could not turn"
+    ],
+    [
+     "En environ une minute",
+     "En un an",
+     "Il ne pouvait pas tourner"
+    ]
+   ],
+   [
+    "Why is it called Swift?",
+    "Pourquoi s'appelle-t-il Swift ?",
+    [
+     "It reacts fast, like the bird",
+     "It was built in a day",
+     "It is very small"
+    ],
+    [
+     "Il réagit vite, comme l'oiseau martinet",
+     "Il a été construit en un jour",
+     "Il est tout petit"
+    ]
+   ]
+  ],
+  "next": [
+   "Fermi",
+   "Chandra",
+   "NuSTAR"
+  ]
+ },
+ "NuSTAR": {
+  "slug": "nustar",
+  "go": "NuSTAR",
+  "lane": "scope",
+  "name": [
+   "NuSTAR",
+   "NuSTAR"
+  ],
+  "kind": [
+   "Spacecraft · X-ray telescope",
+   "Engin spatial · télescope à rayons X"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "nustar-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The Nuclear Spectroscopic Telescope Array, a NASA Small Explorer: the first telescope in orbit to focus high-energy X-rays (3 to 79 keV) into images. It studies black holes, exploding stars, neutron stars and even our own Sun.",
+   "Le Nuclear Spectroscopic Telescope Array, un petit explorateur de la NASA : le premier télescope en orbite à focaliser les rayons X de haute énergie (3 à 79 keV) pour en faire des images. Il étudie les trous noirs, les étoiles qui explosent, les étoiles à neutrons et même notre Soleil."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "13 Jun 2012 · Pegasus XL rocket, dropped from the Stargazer L-1011 airliner near Kwajalein Atoll, Pacific",
+    "13 juin 2012 · fusée Pegasus XL, larguée de l’avion Stargazer (L-1011) près de l’atoll de Kwajalein, Pacifique"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "about 600 km, tilted only 6° to the equator, one lap every ~97 minutes",
+    "environ 600 km, inclinée de seulement 6° sur l’équateur, un tour toutes les ~97 minutes"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "10.9 m long in space, but under 2 m long at launch; 350 kg",
+    "10,9 m de long dans l’espace, mais moins de 2 m au lancement ; 350 kg"
+   ],
+   [
+    "🔭",
+    "Telescopes",
+    "Télescopes",
+    "2 identical telescopes, each with 133 nested mirror shells",
+    "2 télescopes identiques, chacun avec 133 coquilles de miroirs emboîtées"
+   ],
+   [
+    "✨",
+    "Focal length",
+    "Focale",
+    "10.14 m, held by the deployable mast",
+    "10,14 m, tenue par le mât déployable"
+   ],
+   [
+    "✨",
+    "Detectors",
+    "Détecteurs",
+    "cadmium zinc telluride (CdZnTe) chips, 2 × 2 in each focal plane",
+    "puces en tellurure de cadmium-zinc (CdZnTe), 2 × 2 dans chaque plan focal"
+   ],
+   [
+    "👩‍🔬",
+    "Team",
+    "Équipe",
+    "PI Fiona Harrison, Caltech; managed by NASA JPL; flown from UC Berkeley",
+    "Responsable Fiona Harrison, Caltech ; géré par le JPL de la NASA ; piloté depuis l’université de Berkeley"
+   ],
+   [
+    "✅",
+    "Status",
+    "Statut",
+    "Active, open to astronomers worldwide, 14+ years in space",
+    "En activité, ouvert aux astronomes du monde entier, plus de 14 ans dans l’espace"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "HEASARC (NASA Goddard)",
+    "HEASARC (NASA Goddard)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 610 km above Earth",
+    "environ 610 km au-dessus de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "Unfolded a 10-metre mast in space to focus high-energy X-rays, the light that pours out from around black holes.",
+    "Il a déployé dans l'espace un mât de 10 mètres pour concentrer les rayons X de haute énergie, la lumière qui jaillit autour des trous noirs."
+   ],
+   [
+    "High-energy X-rays only bounce off a mirror at a tiny grazing angle, so the mirrors must sit about 10 m from the detectors: far too long for the small Pegasus rocket.",
+    "Les rayons X de haute énergie ne rebondissent sur un miroir que sous un angle rasant minuscule : les miroirs doivent donc être à environ 10 m des détecteurs, bien trop long pour la petite fusée Pegasus."
+   ],
+   [
+    "The answer: a folding mast. On 21 June 2012, nine days after launch, it unfolded to its full 10 m, the first deployable mast ever used on a space telescope.",
+    "La solution : un mât pliant. Le 21 juin 2012, neuf jours après le lancement, il s’est déployé sur 10 m : le premier mât déployable jamais utilisé sur un télescope spatial."
+   ],
+   [
+    "The mast wobbles slightly, so lasers on the bus watch the optics bench and the computer corrects every picture for the movement.",
+    "Le mât bouge légèrement : des lasers sur la plateforme surveillent le banc optique et l’ordinateur corrige chaque image en conséquence."
+   ],
+   [
+    "Its mirrors are coated with ultra-thin layers of platinum, carbon, tungsten and silicon so they can reflect such energetic light.",
+    "Ses miroirs sont recouverts de couches ultrafines de platine, de carbone, de tungstène et de silicium pour réfléchir une lumière aussi énergétique."
+   ],
+   [
+    "It made the first precise measurement of a black hole’s spin, and mapped radioactive titanium in Cassiopeia A, showing how the star tore itself apart.",
+    "Il a fait la première mesure précise de la rotation d’un trou noir, et cartographié le titane radioactif de Cassiopée A, montrant comment l’étoile s’est déchirée."
+   ],
+   [
+    "It found a \"shockingly bright\" dead star in the galaxy M82: a pulsar giving off far more X-rays than thought possible.",
+    "Il a découvert une étoile morte « incroyablement brillante » dans la galaxie M82 : un pulsar émettant bien plus de rayons X qu’on ne le croyait possible."
+   ],
+   [
+    "It can even look at the Sun, catching tiny flares too faint for solar telescopes.",
+    "Il peut même regarder le Soleil et capter de minuscules éruptions trop faibles pour les télescopes solaires."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA15777",
+    "en": "NuSTAR in orbit, with its long mast (artist's concept)",
+    "fr": "NuSTAR en orbite, avec son long mât (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "nustar-1.jpg"
+   },
+   {
+    "src": "PIA17440",
+    "en": "Hidden black holes found by NuSTAR, shown in purple",
+    "fr": "Des trous noirs cachés trouvés par NuSTAR, en violet",
+    "credit": "NASA/JPL-Caltech",
+    "file": "nustar-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2012",
+    "Launched on 13 June by a Pegasus rocket dropped from a plane.",
+    "Lancé le 13 juin par une fusée Pegasus larguée d'un avion."
+   ],
+   [
+    "2012",
+    "Unfolds its 10 m mast in space.",
+    "Déplie son mât de 10 m dans l'espace."
+   ]
+  ],
+  "quiz": [
+   [
+    "How was NuSTAR launched?",
+    "Comment NuSTAR a-t-il été lancé ?",
+    [
+     "By a rocket dropped from a plane",
+     "From a balloon",
+     "By a cannon"
+    ],
+    [
+     "Par une fusée larguée d'un avion",
+     "D'un ballon",
+     "Par un canon"
+    ]
+   ],
+   [
+    "What light does it see?",
+    "Quelle lumière voit-il ?",
+    [
+     "High-energy X-rays",
+     "Infrared",
+     "Radio"
+    ],
+    [
+     "Les rayons X de haute énergie",
+     "L'infrarouge",
+     "La radio"
+    ]
+   ],
+   [
+    "Why does it need a long mast?",
+    "Pourquoi a-t-il besoin d'un long mât ?",
+    [
+     "To focus X-rays",
+     "To catch birds",
+     "To hang a flag"
+    ],
+    [
+     "Pour concentrer les rayons X",
+     "Pour attraper des oiseaux",
+     "Pour accrocher un drapeau"
+    ]
+   ]
+  ],
+  "next": [
+   "Chandra",
+   "IXPE",
+   "SgrA"
+  ]
+ },
+ "IXPE": {
+  "slug": "ixpe",
+  "go": "IXPE",
+  "lane": "scope",
+  "name": [
+   "IXPE",
+   "IXPE"
+  ],
+  "kind": [
+   "Spacecraft · X-ray telescope",
+   "Engin spatial · télescope à rayons X"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "ixpe-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The Imaging X-ray Polarimetry Explorer: the first mission built to measure the polarisation of X-rays, the direction their waves vibrate, from black holes, neutron stars and exploded stars.",
+   "L’Imaging X-ray Polarimetry Explorer : la première mission conçue pour mesurer la polarisation des rayons X, c’est-à-dire la direction dans laquelle vibrent leurs ondes, venant des trous noirs, des étoiles à neutrons et des étoiles explosées."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "9 Dec 2021 · Falcon 9, Kennedy Space Center",
+    "9 déc. 2021 · Falcon 9, centre spatial Kennedy"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "600 km, right over the equator",
+    "600 km, juste au-dessus de l’équateur"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "5.2 m long with its 4 m boom out, about 330 kg",
+    "5,2 m de long avec son mât de 4 m déployé, environ 330 kg"
+   ],
+   [
+    "🔭",
+    "Telescopes",
+    "Télescopes",
+    "3 identical X-ray mirror modules, each feeding its own detector",
+    "3 modules de miroirs X identiques, chacun avec son propre détecteur"
+   ],
+   [
+    "🌈",
+    "Light",
+    "Lumière",
+    "X-rays, 2 to 8 keV",
+    "rayons X, de 2 à 8 keV"
+   ],
+   [
+    "✨",
+    "Partners",
+    "Partenaires",
+    "NASA Marshall and the Italian Space Agency (ASI), built by Ball Aerospace",
+    "NASA Marshall et l’Agence spatiale italienne (ASI), construit par Ball Aerospace"
+   ],
+   [
+    "✨",
+    "Targets",
+    "Cibles",
+    "black holes, active galaxies, microquasars, pulsars, magnetars, supernova remnants",
+    "trous noirs, galaxies actives, microquasars, pulsars, magnétars, restes de supernovas"
+   ],
+   [
+    "✅",
+    "Status",
+    "Statut",
+    "Open to all astronomers since 2024, extended through 2028",
+    "Ouvert à tous les astronomes depuis 2024, prolongé jusqu’en 2028"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "HEASARC (NASA Goddard)",
+    "HEASARC (NASA Goddard)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 600 km above Earth",
+    "environ 600 km au-dessus de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "Launched in 2021 with three X-ray telescopes that measure the direction light waves vibrate, revealing the shape of space around black holes and dead stars.",
+    "Lancé en 2021 avec trois télescopes à rayons X qui mesurent la direction dans laquelle vibre la lumière, pour révéler la forme de l'espace autour des trous noirs et des étoiles mortes."
+   ],
+   [
+    "Polarisation tells you the shape and magnetic field of a source too small or far away to see directly, a bit like polarised sunglasses revealing glare.",
+    "La polarisation révèle la forme et le champ magnétique d’une source trop petite ou trop lointaine pour être vue directement, un peu comme des lunettes polarisées révèlent les reflets."
+   ],
+   [
+    "The rocket flew to an orbit with no tilt at all to the equator, so IXPE avoids the radiation of the South Atlantic Anomaly. Its data come down at Italy’s ground station in Malindi, Kenya.",
+    "La fusée l’a placé sur une orbite sans aucune inclinaison par rapport à l’équateur, pour éviter les radiations de l’anomalie de l’Atlantique Sud. Ses données arrivent à la station italienne de Malindi, au Kenya."
+   ],
+   [
+    "Its boom folded up like origami for launch and unfolded about a week later to put the mirrors 4 m from the detectors.",
+    "Son mât, plié comme un origami pour le lancement, s’est déployé environ une semaine plus tard pour placer les miroirs à 4 m des détecteurs."
+   ],
+   [
+    "Its longest look, over 600 hours of the Perseus galaxy cluster in early 2025, showed how a giant black hole’s jet makes its X-rays: particles kick ordinary light up to X-ray energy.",
+    "Sa plus longue observation, plus de 600 heures sur l’amas de Persée début 2025, a montré comment le jet d’un trou noir géant produit ses rayons X : des particules propulsent de la lumière ordinaire jusqu’à l’énergie des rayons X."
+   ],
+   [
+    "In January 2026 it measured a white dwarf for the first time, EX Hydrae, about 200 light-years away, as it pulls gas off its companion star.",
+    "En janvier 2026, il a mesuré pour la première fois une naine blanche, EX Hydrae, à environ 200 années-lumière, qui arrache du gaz à son étoile compagne."
+   ],
+   [
+    "It has mapped the magnetic fields around spinning pulsars, the \"cosmic lighthouses\", and taken a fresh look at RCW 86, the remains of a star seen exploding in the year 185.",
+    "Il a cartographié les champs magnétiques autour de pulsars en rotation, les « phares cosmiques », et revu RCW 86, les restes d’une étoile vue exploser en l’an 185."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202112090012",
+    "en": "IXPE lifts off on a Falcon 9, 9 December 2021",
+    "fr": "IXPE décolle sur une Falcon 9, le 9 décembre 2021",
+    "credit": "NASA/Joel Kowsky",
+    "file": "ixpe-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2021",
+    "Launched on 9 December, a mission of NASA and the Italian Space Agency.",
+    "Lancé le 9 décembre, une mission de la NASA et de l'Agence spatiale italienne."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does IXPE measure?",
+    "Que mesure IXPE ?",
+    [
+     "The direction X-ray light vibrates",
+     "The weight of stars",
+     "Wind on Earth"
+    ],
+    [
+     "La direction de vibration des rayons X",
+     "Le poids des étoiles",
+     "Le vent sur Terre"
+    ]
+   ],
+   [
+    "Which country worked with NASA on IXPE?",
+    "Quel pays a travaillé avec la NASA sur IXPE ?",
+    [
+     "Italy",
+     "Brazil",
+     "Canada"
+    ],
+    [
+     "L'Italie",
+     "Le Brésil",
+     "Le Canada"
+    ]
+   ],
+   [
+    "How many X-ray telescopes does it have?",
+    "Combien a-t-il de télescopes à rayons X ?",
+    [
+     "Three",
+     "One",
+     "Twelve"
+    ],
+    [
+     "Trois",
+     "Un",
+     "Douze"
+    ]
+   ]
+  ],
+  "next": [
+   "Chandra",
+   "NuSTAR",
+   "Crab"
+  ]
+ },
+ "SPHEREx": {
+  "slug": "spherex",
+  "go": "SPHEREx",
+  "lane": "scope",
+  "name": [
+   "SPHEREx",
+   "SPHEREx"
+  ],
+  "kind": [
+   "Spacecraft · sky-mapping telescope",
+   "Engin spatial · télescope cartographe du ciel"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "spherex-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "A cone-shaped infrared telescope that maps the entire sky every six months in 102 colours, to study how the universe began, how galaxies formed, and where the water in new planets comes from.",
+   "Un télescope infrarouge en forme de cornet qui cartographie tout le ciel tous les six mois en 102 couleurs, pour étudier le début de l’Univers, la formation des galaxies et l’origine de l’eau des nouvelles planètes."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "11 Mar 2025 · Falcon 9, Vandenberg, with NASA’s PUNCH",
+    "11 mars 2025 · Falcon 9, Vandenberg, avec PUNCH de la NASA"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "about 650 km, over the poles, every ~98 minutes",
+    "environ 650 km, au-dessus des pôles, toutes les ~98 minutes"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "2.6 m tall, 3.2 m across, like a giant bullhorn",
+    "2,6 m de haut, 3,2 m de large, comme un mégaphone géant"
+   ],
+   [
+    "🔭",
+    "Telescope",
+    "Télescope",
+    "3 mirrors, 20 cm main mirror, 6 detectors × 17 colours",
+    "3 miroirs, miroir principal de 20 cm, 6 détecteurs × 17 couleurs"
+   ],
+   [
+    "🌈",
+    "Light",
+    "Lumière",
+    "near-infrared, 0.75 to 5 micrometres",
+    "proche infrarouge, de 0,75 à 5 micromètres"
+   ],
+   [
+    "✨",
+    "Cooling",
+    "Refroidissement",
+    "below −210 °C with no fridge: three cone shields and radiators",
+    "sous −210 °C sans réfrigérateur : trois écrans coniques et des radiateurs"
+   ],
+   [
+    "👩‍🔬",
+    "Team",
+    "Équipe",
+    "Caltech and NASA JPL; bus and telescope by BAE Systems",
+    "Caltech et le JPL de la NASA ; plateforme et télescope de BAE Systems"
+   ],
+   [
+    "✨",
+    "Survey",
+    "Relevé",
+    "4 all-sky maps in 2 years; the first was finished in Dec 2025",
+    "4 cartes du ciel entier en 2 ans ; la première terminée en déc. 2025"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "IRSA at NASA/IPAC, public within days",
+    "IRSA au NASA/IPAC, publiques en quelques jours"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 650 km above Earth, over the poles",
+    "environ 650 km au-dessus de la Terre, en passant par les pôles"
+   ]
+  ],
+  "facts": [
+   [
+    "Launched in 2025, it maps the entire sky in 102 colours of infrared light, looking for the ices that may carry water to new planets.",
+    "Lancé en 2025, il cartographie tout le ciel dans 102 couleurs infrarouges, à la recherche des glaces qui pourraient apporter l'eau aux nouvelles planètes."
+   ],
+   [
+    "Each orbit it sweeps a 360° strip of sky; as Earth goes round the Sun the strip moves, so after six months it has seen everything.",
+    "À chaque orbite, il balaie une bande de ciel de 360° ; comme la Terre tourne autour du Soleil, la bande se décale, et en six mois il a tout vu."
+   ],
+   [
+    "It measures the distances to hundreds of millions of galaxies to look for traces of \"inflation\", the split-second burst of growth right after the Big Bang.",
+    "Il mesure la distance de centaines de millions de galaxies pour chercher la trace de l’« inflation », l’expansion éclair juste après le Big Bang."
+   ],
+   [
+    "It looks for frozen water, carbon dioxide, carbon monoxide, methanol and ammonia on dust grains in the Milky Way, where 90 to 99% of those molecules are locked up as ice.",
+    "Il cherche l’eau, le dioxyde de carbone, le monoxyde de carbone, le méthanol et l’ammoniac gelés sur les grains de poussière de la Voie lactée, où 90 à 99 % de ces molécules sont prisonnières de la glace."
+   ],
+   [
+    "It should collect ice spectra for 8 to 9 million sources; before Webb, astronomers had about 200.",
+    "Il devrait recueillir des spectres de glace pour 8 à 9 millions de sources ; avant Webb, les astronomes en avaient environ 200."
+   ],
+   [
+    "SPHEREx finds the targets, and Webb zooms in on the best ones in detail.",
+    "SPHEREx trouve les cibles, et Webb examine les meilleures en détail."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA26543",
+    "en": "SPHEREx being put together, with its cone-shaped shields",
+    "fr": "SPHEREx en cours d'assemblage, avec ses écrans en forme de cône",
+    "credit": "NASA/JPL-Caltech/BAE Systems",
+    "file": "spherex-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2025",
+    "Launched on 11 March and starts mapping the whole sky.",
+    "Lancé le 11 mars, il commence à cartographier tout le ciel."
+   ]
+  ],
+  "quiz": [
+   [
+    "How many colours of light does SPHEREx map?",
+    "Combien de couleurs de lumière SPHEREx cartographie-t-il ?",
+    [
+     "102",
+     "3",
+     "1"
+    ],
+    [
+     "102",
+     "3",
+     "1"
+    ]
+   ],
+   [
+    "What is it looking for?",
+    "Que cherche-t-il ?",
+    [
+     "Ices that may bring water to planets",
+     "Lost astronauts",
+     "Aliens' cities"
+    ],
+    [
+     "Des glaces qui pourraient apporter de l'eau aux planètes",
+     "Des astronautes perdus",
+     "Des villes extraterrestres"
+    ]
+   ],
+   [
+    "How much of the sky does it map?",
+    "Quelle part du ciel cartographie-t-il ?",
+    [
+     "All of it",
+     "Only the Moon",
+     "Only the north"
+    ],
+    [
+     "Tout le ciel",
+     "Seulement la Lune",
+     "Seulement le nord"
+    ]
+   ]
+  ],
+  "next": [
+   "JWST",
+   "Pandora",
+   "Hubble"
+  ]
+ },
+ "Pandora": {
+  "slug": "pandora",
+  "go": "Pandora",
+  "lane": "scope",
+  "name": [
+   "Pandora",
+   "Pandora"
+  ],
+  "kind": [
+   "Spacecraft · exoplanet satellite · launched 2026",
+   "Engin spatial · satellite d'exoplanètes · lancé en 2026"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "pandora-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "NASA’s first Astrophysics Pioneers satellite: a small telescope that studies the air of planets around other stars, and untangles their signals from the stars’ own spots and flares.",
+   "Le premier satellite du programme Astrophysics Pioneers de la NASA : un petit télescope qui étudie l’air des planètes autour d’autres étoiles, et sépare leur signal des taches et éruptions de l’étoile."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "11 Jan 2026 · Falcon 9, Vandenberg",
+    "11 janv. 2026 · Falcon 9, Vandenberg"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "low Earth orbit, about 600 km",
+    "orbite basse, environ 600 km"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "about the size of a mini fridge, 325 kg",
+    "à peu près la taille d’un mini-frigo, 325 kg"
+   ],
+   [
+    "🔭",
+    "Telescope",
+    "Télescope",
+    "45 cm all-aluminium, built by Corning and LLNL",
+    "45 cm tout en aluminium, construit par Corning et le LLNL"
+   ],
+   [
+    "🌈",
+    "Light",
+    "Lumière",
+    "visible and near-infrared at the same time",
+    "visible et proche infrarouge en même temps"
+   ],
+   [
+    "✨",
+    "Targets",
+    "Cibles",
+    "at least 20 planets, Earth-size to Jupiter-size, around cool K and M stars",
+    "au moins 20 planètes, de la taille de la Terre à celle de Jupiter, autour d’étoiles froides K et M"
+   ],
+   [
+    "✨",
+    "Mission",
+    "Mission",
+    "one year: each planet 10 times, 24-hour stares",
+    "un an : chaque planète 10 fois, en séances de 24 heures"
+   ],
+   [
+    "👩‍🔬",
+    "Team",
+    "Équipe",
+    "PI Elisa Quintana (NASA Goddard), LLNL, Blue Canyon Technologies, NASA Ames, University of Arizona",
+    "Responsable Elisa Quintana (NASA Goddard), LLNL, Blue Canyon Technologies, NASA Ames, université d’Arizona"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "NASA Exoplanet Archive (NASA/IPAC)",
+    "NASA Exoplanet Archive (NASA/IPAC)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 600 km above Earth",
+    "environ 600 km au-dessus de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "A small satellite launched on 11 January 2026. It stares at stars for long stretches to study the air of the planets passing in front of them, and the stars' own flickers.",
+    "Un petit satellite lancé le 11 janvier 2026. Il fixe longuement des étoiles pour étudier l'air des planètes qui passent devant elles, et les sursauts des étoiles elles-mêmes."
+   ],
+   [
+    "When a planet crosses its star, a little starlight passes through the planet’s air, which leaves fingerprints of hazes, clouds and water.",
+    "Quand une planète passe devant son étoile, un peu de lumière traverse son atmosphère, qui y laisse les empreintes de brumes, de nuages et d’eau."
+   ],
+   [
+    "The problem: dark star spots and bright patches (faculae) can fake or hide those fingerprints. Pandora watches the star and the planet together to tell them apart.",
+    "Le problème : les taches sombres et les zones brillantes (facules) de l’étoile peuvent imiter ou masquer ces empreintes. Pandora observe l’étoile et la planète ensemble pour les distinguer."
+   ],
+   [
+    "Its near-infrared detector is a spare built for the James Webb Space Telescope.",
+    "Son détecteur proche infrarouge est une pièce de rechange construite pour le télescope spatial James Webb."
+   ],
+   [
+    "Each 24-hour stare includes a full transit, so the team sees the star before, during and after the planet passes.",
+    "Chaque séance de 24 heures comprend un transit complet : l’équipe voit l’étoile avant, pendant et après le passage de la planète."
+   ],
+   [
+    "Its results will help read Webb’s exoplanet data more reliably, and guide future searches for habitable worlds.",
+    "Ses résultats aideront à lire plus sûrement les données de Webb sur les exoplanètes, et guideront la recherche de mondes habitables."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-20260111-PH-SPX01_0012",
+    "en": "The Falcon 9 rideshare launch that carried Pandora and SPARCS, 11 January 2026",
+    "fr": "Le lancement groupé en Falcon 9 qui a emporté Pandora et SPARCS, le 11 janvier 2026",
+    "credit": "NASA",
+    "file": "pandora-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2026",
+    "Launched on 11 January.",
+    "Lancé le 11 janvier."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does Pandora study?",
+    "Qu'étudie Pandora ?",
+    [
+     "The air of planets passing their stars",
+     "Rocks on the Moon",
+     "The weather in Paris"
+    ],
+    [
+     "L'air des planètes qui passent devant leur étoile",
+     "Les roches de la Lune",
+     "La météo à Paris"
+    ]
+   ],
+   [
+    "When was it launched?",
+    "Quand a-t-il été lancé ?",
+    [
+     "January 2026",
+     "1990",
+     "2010"
+    ],
+    [
+     "Janvier 2026",
+     "1990",
+     "2010"
+    ]
+   ],
+   [
+    "Pandora is…",
+    "Pandora est…",
+    [
+     "A small satellite",
+     "A giant telescope",
+     "A Moon rover"
+    ],
+    [
+     "Un petit satellite",
+     "Un télescope géant",
+     "Un robot lunaire"
+    ]
+   ]
+  ],
+  "next": [
+   "SPARCS",
+   "TESS",
+   "JWST"
+  ]
+ },
+ "SPARCS": {
+  "slug": "sparcs",
+  "go": "SPARCS",
+  "lane": "scope",
+  "name": [
+   "SPARCS",
+   "SPARCS"
+  ],
+  "kind": [
+   "Spacecraft · CubeSat · launched 2026",
+   "Engin spatial · CubeSat · lancé en 2026"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "pandora-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The Star-Planet Activity Research CubeSat: a tiny ultraviolet telescope that watches small red stars for weeks at a time, to learn how their flares affect the planets around them.",
+   "Le Star-Planet Activity Research CubeSat : un minuscule télescope ultraviolet qui observe de petites étoiles rouges pendant des semaines, pour comprendre l’effet de leurs éruptions sur leurs planètes."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "11 Jan 2026 · Falcon 9, Vandenberg, with Pandora",
+    "11 janv. 2026 · Falcon 9, Vandenberg, avec Pandora"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "sun-synchronous \"terminator\" orbit: always sunlit, for steady power and cooling",
+    "orbite héliosynchrone « terminateur » : toujours au soleil, pour une énergie et un refroidissement stables"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "6U CubeSat, about the size of a large cereal box",
+    "CubeSat 6U, à peu près la taille d’une grande boîte de céréales"
+   ],
+   [
+    "🔭",
+    "Telescope",
+    "Télescope",
+    "9 cm, field of view 0.7°",
+    "9 cm, champ de vision de 0,7°"
+   ],
+   [
+    "🌈",
+    "Light",
+    "Lumière",
+    "far-UV 153–171 nm and near-UV 258–308 nm, at the same time",
+    "UV lointain 153–171 nm et UV proche 258–308 nm, en même temps"
+   ],
+   [
+    "✨",
+    "Targets",
+    "Cibles",
+    "about 20 red dwarf stars, 5 to 45 days each",
+    "environ 20 naines rouges, de 5 à 45 jours chacune"
+   ],
+   [
+    "🌈",
+    "First light",
+    "Première lumière",
+    "6 Feb 2026, the star HD 71262",
+    "6 févr. 2026, l’étoile HD 71262"
+   ],
+   [
+    "👩‍🔬",
+    "Team",
+    "Équipe",
+    "PI Evgenya Shkolnik, Arizona State University; detectors by NASA JPL; bus by Blue Canyon",
+    "Responsable Evgenya Shkolnik, université d’État de l’Arizona ; détecteurs du JPL ; plateforme Blue Canyon"
+   ],
+   [
+    "✨",
+    "Data archive",
+    "Archives",
+    "MAST (Space Telescope Science Institute), coming soon",
+    "MAST (Space Telescope Science Institute), bientôt"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 600 km above Earth",
+    "environ 600 km au-dessus de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "A CubeSat about the size of a cereal box, launched on 11 January 2026. It keeps watch on 20 small red stars to measure the ultraviolet flares that hit their planets.",
+    "Un CubeSat de la taille d'une boîte de céréales, lancé le 11 janvier 2026. Il surveille 20 petites étoiles rouges pour mesurer les éruptions ultraviolettes qui frappent leurs planètes."
+   ],
+   [
+    "Red dwarfs are the most common stars in the galaxy and host most of its rocky planets in the \"habitable zone\", but they flare far more often than the Sun.",
+    "Les naines rouges sont les étoiles les plus courantes de la galaxie et abritent la plupart de ses planètes rocheuses en « zone habitable », mais elles ont bien plus d’éruptions que le Soleil."
+   ],
+   [
+    "Ultraviolet flares can break apart molecules like water, oxygen and ozone, changing what a planet’s air is made of.",
+    "Les éruptions ultraviolettes peuvent casser des molécules comme l’eau, l’oxygène et l’ozone, et changer la composition de l’air d’une planète."
+   ],
+   [
+    "Its detectors are ordinary silicon chips \"delta-doped\" at JPL so they see ultraviolet, with the filters built right onto them.",
+    "Ses détecteurs sont des puces de silicium ordinaires « delta-dopées » au JPL pour voir l’ultraviolet, avec les filtres intégrés directement dessus."
+   ],
+   [
+    "By spring 2026 its favourite target was the young flaring star AU Microscopii, watched for about 800 hours. It even took ultraviolet pictures of the Moon.",
+    "Au printemps 2026, sa cible préférée était la jeune étoile à éruptions AU Microscopii, observée environ 800 heures. Il a même photographié la Lune en ultraviolet."
+   ],
+   [
+    "More than 40 satellites flew on its rocket; only three were NASA missions. Students at Arizona State help run it.",
+    "Plus de 40 satellites étaient sur sa fusée ; seuls trois étaient des missions de la NASA. Des étudiants de l’université d’État de l’Arizona participent à son pilotage."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-20260111-PH-SPX01_0012",
+    "en": "The Falcon 9 rideshare launch that carried SPARCS, 11 January 2026",
+    "fr": "Le lancement groupé en Falcon 9 qui a emporté SPARCS, le 11 janvier 2026",
+    "credit": "NASA",
+    "file": "pandora-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2026",
+    "Launched on 11 January with Pandora.",
+    "Lancé le 11 janvier avec Pandora."
+   ]
+  ],
+  "quiz": [
+   [
+    "How big is SPARCS?",
+    "Quelle est la taille de SPARCS ?",
+    [
+     "About a cereal box",
+     "A bus",
+     "A house"
+    ],
+    [
+     "Comme une boîte de céréales",
+     "Comme un bus",
+     "Comme une maison"
+    ]
+   ],
+   [
+    "What does it watch?",
+    "Qu'observe-t-il ?",
+    [
+     "Flares from small red stars",
+     "Comets",
+     "Earth's oceans"
+    ],
+    [
+     "Les éruptions de petites étoiles rouges",
+     "Les comètes",
+     "Les océans de la Terre"
+    ]
+   ],
+   [
+    "What kind of light do the flares give?",
+    "Quelle lumière produisent ces éruptions ?",
+    [
+     "Ultraviolet",
+     "Radio",
+     "Sound"
+    ],
+    [
+     "Ultraviolet",
+     "Radio",
+     "Son"
+    ]
+   ]
+  ],
+  "next": [
+   "Pandora",
+   "Proxima",
+   "CUTE"
+  ]
+ },
+ "CUTE": {
+  "slug": "cute",
+  "go": "CUTE",
+  "lane": "scope",
+  "name": [
+   "CUTE",
+   "CUTE"
+  ],
+  "kind": [
+   "Spacecraft · CubeSat · 2021–2026",
+   "Engin spatial · CubeSat · 2021–2026"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "cute-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "The Colorado Ultraviolet Transit Experiment: a CubeSat that watched scorching \"hot Jupiter\" planets lose their atmospheres. It ran for nearly five years and sent its last data in July 2026.",
+   "Le Colorado Ultraviolet Transit Experiment : un CubeSat qui a observé des « Jupiter chauds » perdre leur atmosphère. Il a fonctionné près de cinq ans et envoyé ses dernières données en juillet 2026."
+  ],
+  "tiles": [
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "27 Sep 2021 · Atlas V, Vandenberg, with Landsat 9",
+    "27 sept. 2021 · Atlas V, Vandenberg, avec Landsat 9"
+   ],
+   [
+    "🛰️",
+    "Orbit",
+    "Orbite",
+    "polar, about 525 km",
+    "polaire, environ 525 km"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "6U CubeSat, 35.5 cm long, like a family-size cereal box",
+    "CubeSat 6U, 35,5 cm de long, comme une grande boîte de céréales"
+   ],
+   [
+    "🔭",
+    "Telescope",
+    "Télescope",
+    "rectangular, 20.6 × 8.4 cm, over 3× the area of a round one that fits",
+    "rectangulaire, 20,6 × 8,4 cm, plus de 3 fois la surface d’un télescope rond qui tiendrait"
+   ],
+   [
+    "🌈",
+    "Light",
+    "Lumière",
+    "near-ultraviolet spectra, about 250–340 nm",
+    "spectres en ultraviolet proche, environ 250–340 nm"
+   ],
+   [
+    "💰",
+    "Cost",
+    "Coût",
+    "about $4 million",
+    "environ 4 millions de dollars"
+   ],
+   [
+    "👩‍🔬",
+    "Team",
+    "Équipe",
+    "PI Kevin France, LASP, University of Colorado Boulder",
+    "Responsable Kevin France, LASP, université du Colorado à Boulder"
+   ],
+   [
+    "⏳",
+    "Lifetime",
+    "Durée",
+    "planned 8 months, worked almost 5 years; last data 17 July 2026",
+    "prévu 8 mois, a fonctionné près de 5 ans ; dernières données le 17 juillet 2026"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 525 km above Earth",
+    "environ 525 km au-dessus de la Terre"
+   ]
+  ],
+  "facts": [
+   [
+    "A tiny CubeSat launched in 2021 that watched hot planets lose their atmospheres, which stream away like a comet's tail. Its mission ended in July 2026.",
+    "Un minuscule CubeSat lancé en 2021 qui a observé des planètes brûlantes perdre leur atmosphère, qui s'échappe comme la queue d'une comète. Sa mission s'est terminée en juillet 2026."
+   ],
+   [
+    "Hot Jupiters orbit so close to their stars that their air puffs up and streams away, sometimes in a tail like a comet’s.",
+    "Les Jupiter chauds tournent si près de leur étoile que leur atmosphère gonfle et s’échappe, parfois en une queue comme celle d’une comète."
+   ],
+   [
+    "It found WASP-189b, over 300 light-years away, losing gas from a searing atmosphere at roughly 400 million kg every second.",
+    "Il a vu WASP-189b, à plus de 300 années-lumière, perdre le gaz de son atmosphère brûlante à environ 400 millions de kg par seconde."
+   ],
+   [
+    "Some planets barely seemed to lose any air at all, a sign that planets evolve in more complicated ways than expected.",
+    "Certaines planètes semblaient à peine perdre leur air, signe que les planètes évoluent de façon plus compliquée que prévu."
+   ],
+   [
+    "It was the first CubeSat to make detailed ultraviolet studies of planets, and trained more than 40 students and young engineers.",
+    "C’était le premier CubeSat à étudier en détail des planètes en ultraviolet, et il a formé plus de 40 étudiants et jeunes ingénieurs."
+   ],
+   [
+    "Its final data came down through Germany’s Neumayer III research station in Antarctica.",
+    "Ses dernières données sont arrivées par la station de recherche allemande Neumayer III, en Antarctique."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-20210927-PH-KLS01_0035",
+    "en": "The Atlas V rocket that carried Landsat 9 and CUTE, September 2021",
+    "fr": "La fusée Atlas V qui a emporté Landsat 9 et CUTE, septembre 2021",
+    "credit": "NASA",
+    "file": "cute-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2021",
+    "Launched on 27 September with Landsat 9.",
+    "Lancé le 27 septembre avec Landsat 9."
+   ],
+   [
+    "2026",
+    "Sends its last data on 17 July, after almost 5 years instead of 8 months.",
+    "Envoie ses dernières données le 17 juillet, après presque 5 ans au lieu de 8 mois."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is CUTE?",
+    "Qu'est-ce que CUTE ?",
+    [
+     "A tiny CubeSat",
+     "A giant telescope",
+     "A Mars rover"
+    ],
+    [
+     "Un minuscule CubeSat",
+     "Un télescope géant",
+     "Un robot martien"
+    ]
+   ],
+   [
+    "What did it watch?",
+    "Qu'a-t-il observé ?",
+    [
+     "Hot planets losing their air",
+     "Birds",
+     "The Moon's craters"
+    ],
+    [
+     "Des planètes chaudes qui perdent leur air",
+     "Des oiseaux",
+     "Les cratères de la Lune"
+    ]
+   ],
+   [
+    "How long was it planned to work?",
+    "Combien de temps devait-il fonctionner ?",
+    [
+     "8 months",
+     "50 years",
+     "1 day"
+    ],
+    [
+     "8 mois",
+     "50 ans",
+     "1 jour"
+    ]
+   ]
+  ],
+  "next": [
+   "SPARCS",
+   "Pandora",
+   "WASP12b"
+  ]
  }
 }

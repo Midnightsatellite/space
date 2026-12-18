@@ -137,7 +137,8 @@ ${y ? `<label>${F ? 'Votre âge' : 'Your age'} <input type="number" min="1" max=
   const qz = p ? p.quiz : x.quiz;
   if (qz) h += `<h2>❓ ${F ? 'Le quiz' : 'Quiz'}</h2><div class="quiz" data-quiz>${qz.map((q, n) => `<div class="q"><p>${n + 1}. ${esc(q[i])}</p>${q[2 + i].map((a, j) => `<button type="button" data-r="${j === 0 ? 1 : 0}">${esc(a)}</button>`).join('')}</div>`).join('')}
 <div class="score" data-score></div>${p ? `<a class="go" href="${up}?${F ? 'lang=fr&' : ''}open=passport&planet=${k}&ref=planet-page-quiz">🛂 ${F ? 'Gagnez le tampon dans le Passeport des planètes' : 'Win the stamp in the Planet Passport'} →</a>` : ''}</div>`;
-  if (x.next) h += `<h2>🧭 ${F ? 'À explorer ensuite' : 'Explore next'}</h2><div class="next">${x.next.map(n => `<a href="${slug(n)}.html"><i style="--tx:url(${OBJ[n] ? `${F ? '../' : ''}img/tile/${OBJ[n].slug}.jpg` : `${up}tex/mini/${MINI[n] || slug(n)}.jpg`})"></i>${esc(name(n, F))}</a>`).join('')}</div>`;
+  const nx = (x.next || []).filter(n => OBJ[n] || W[n] || FACTS[n]);
+  if (nx.length) h += `<h2>🧭 ${F ? 'À explorer ensuite' : 'Explore next'}</h2><div class="next">${nx.map(n => `<a href="${slug(n)}.html"><i style="--tx:url(${OBJ[n] ? `${F ? '../' : ''}img/tile/${OBJ[n].slug}.jpg` : `${up}tex/mini/${MINI[n] || slug(n)}.jpg`})"></i>${esc(name(n, F))}</a>`).join('')}</div>`;
   if (!h) return '';
   return h;
 }
@@ -273,6 +274,7 @@ const OCSS = `.ph{width:min(330px,82vw);aspect-ratio:1;border-radius:24px;overfl
 .belt .ring i{position:absolute;width:3px;height:3px;border-radius:50%;background:#bfe0ff}.belt .ring i.p{width:9px;height:9px;margin:-3px;background:#e7c7a8;box-shadow:0 0 8px #e7c7a8}
 .belt .sun0{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ffd27a;box-shadow:0 0 22px 8px rgba(255,190,80,.6)}
 .belt .orb0{position:absolute;border:1px solid rgba(160,180,255,.3);border-radius:50%}
+.met.scope span{position:absolute;left:50%;top:50%;font-size:110px;transform:translate(-50%,-50%);animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(150,190,255,.6))}
 .tv.nc{font-size:15px}.grid .tile{padding-right:34px}`;
 
 function oHero(k, F) {
@@ -303,6 +305,9 @@ function oHero(k, F) {
 <circle cx="180" cy="180" r="${R}" fill="none" stroke="#7f93d8" stroke-opacity=".55" stroke-dasharray="3 5"/><circle cx="180" cy="180" r="46" fill="url(#sg)"/><circle cx="180" cy="180" r="20" fill="#ffd979"/>
 <g class="spin"><circle cx="${c + R}" cy="${c}" r="11" fill="url(#et)" stroke="#9cc8ff" stroke-width="1"/>${pt}</g></svg></div>`;
   }
+  if (h.t === 'tex') return `<div class="hero"><div class="sys"><span class="halo"></span><span class="hplanet" style="--tx:url(${up}tex/mini/${h.tex}.jpg)"></span></div></div>`;
+  if (h.t === 'scope') { let st = ''; for (let n = 0; n < 46; n++) st += `<s style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></s>`;
+    return `<div class="hero"><div class="met scope" style="--c:#9fd0ff">${st}<span>🔭</span></div></div>`; }
   if (h.t === 'egg') return `<div class="hero"><div class="egg"><i></i><span></span></div></div>`;
   if (h.t === 'belt' || h.t === 'cloud') {
     let d = '';
@@ -333,7 +338,12 @@ function objPage(k, F) {
   const fam = Object.keys(OBJ).filter(x => OBJ[x].lane === o.lane && x !== k);
   if (o.lane === 'dwarf') fam.push('Ceres', 'Pluto');
   const LANE = { dwarf: ['More dwarf planets', 'Autres planètes naines'], small: ['More comets, asteroids and visitors', 'Autres comètes, astéroïdes et visiteurs'],
-    meteor: ['More meteor showers', "Autres pluies d'étoiles filantes"], earth: ['More around Earth', 'Autour de la Terre'] }[o.lane];
+    meteor: ['More meteor showers', "Autres pluies d'étoiles filantes"], earth: ['More around Earth', 'Autour de la Terre'],
+    moons: ['More moons', 'Autres lunes'], craft: ['More spacecraft', 'Autres sondes'], scope: ['More space telescopes', 'Autres télescopes spatiaux'],
+    artemis: ['Astronauts and Artemis', 'Astronautes et Artemis'], landing: ['More Moon landing sites', "Autres sites d'alunissage"], launch: ['More launch sites', 'Autres bases de lancement'],
+    stars: ['More stars', 'Autres étoiles'], exo: ['More exoplanets', 'Autres exoplanètes'], horror: ['More from the Galaxy of Horrors', 'Encore la galaxie des horreurs'],
+    neb: ['More star clusters and nebulae', "Autres amas d'étoiles et nébuleuses"], bh: ['More black holes', 'Autres trous noirs'], gal: ['More galaxies', 'Autres galaxies'],
+    zodiac: ['The other zodiac constellations', 'Les autres constellations du zodiaque'], events: ['More big sky events', 'Autres grands événements du ciel'] }[o.lane];
   body += `<a class="go" href="${app}">🔭 ${F ? `Voir ${ns} en 3D` : `See ${ns} in 3D`} →</a>
 <h2>${LANE[i]}</h2><div class="nav">${fam.map(x => `<a href="${slug(x)}.html">${esc(name(x, F))}</a>`).join('')}<a href="index.html">${F ? 'Tout voir' : 'See everything'} →</a></div>`;
   const ld = { '@context': 'https://schema.org', '@graph': [

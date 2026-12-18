@@ -16,6 +16,9 @@ HREF = {k: o['slug'] + '.html' for k, o in OBJ.items()}
 HREF.update({f'LP_L{n}': 'lagrange-points.html' for n in range(1, 6)})
 TILE = {k: o['slug'] for k, o in OBJ.items()}
 TILE.update({f'LP_L{n}': f'lagrange-l{n}' for n in range(1, 6)}); TILE['ISSlive'] = 'iss'
+for k, o in OBJ.items():
+    for al in o.get('alias', []): HREF[al] = o['slug'] + '.html'; TILE[al] = o['slug']
+TILE = {k: v for k, v in TILE.items() if (DOCS / 'planets' / 'img' / 'tile' / f'{v}.jpg').exists()}
 
 # one short line for the worlds that have their own page (EN, FR)
 LINE = {
@@ -220,7 +223,7 @@ def page(F):
             name = nf if F else n
             small = (LINE[key][1] if F else LINE[key][0]) if key in LINE else (sf if F else s)
             href = f'{key.lower()}.html' if key in PAGES else HREF.get(key) or f'../{UP}?{"lang=fr&" if F else ""}go={key}&ref=planets-index'
-            if key in TILE: pic = ('pic', TILE[key])
+            if key in TILE and (pic[0] == 'icon' or key in OBJ and OBJ[key]['hero']['t'] != 'tex'): pic = ('pic', TILE[key])
             cls = ' star' if key == 'Sun' else (' saturn' if key == 'Saturn' else '')
             tiles.append(f'<a class="w{cls}" href="{esc(href)}"><span class="orb">{picture(pic, key).replace("{UP}", UP)}</span><b>{esc(name)}</b>'
                          + (f'<small>{esc(small)}</small>' if small else '') + '</a>')
