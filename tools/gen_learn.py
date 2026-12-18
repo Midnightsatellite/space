@@ -17,12 +17,24 @@ UI = {
             fly='🚀 Fly there in 3D', watch='Watch', facts='Good to know', tryit='Try it at home', quiz='Quick quiz', right='✅ Right!', wrong='Not quite: try the other one',
             real='The real thing', credit='Credit', more='More questions about space', all='All 14 lessons', free='Free · no ads · no account · works on phones',
             app='Explore the whole Solar System in 3D, live', open='Open Space Explorer', terms='Terms & refunds', privacy='Privacy', parents='For parents & teachers',
-            sky="Tonight's sky", lang_other='Français', prev='Previous', next='Next', ytsub='New space Shorts every week on YouTube', ytbtn='▶ Subscribe'),
+            sky="Tonight's sky", lang_other='Français', prev='Previous', next='Next', ytsub='New space Shorts every week on YouTube', ytbtn='▶ Subscribe', short_tag='Watch the Short', short_go='▶ Watch on YouTube'),
  'fr': dict(home='Space Explorer', crumb="Comment marche l'espace", short='La réponse courte', lesson='La leçon', play='▶ Lancer la leçon interactive',
             fly='🚀 Y aller en 3D', watch='Regarder', facts='Bon à savoir', tryit='À essayer chez soi', quiz='Petit quiz', right='✅ Bravo !', wrong="Pas tout à fait : essaie l'autre",
             real='En vrai', credit='Crédit', more="D'autres questions sur l'espace", all='Les 14 leçons', free='Gratuit · sans pub · sans compte · marche sur téléphone',
             app='Explorez tout le Système solaire en 3D, en direct', open='Ouvrir Space Explorer', terms='Conditions et remboursements', privacy='Confidentialité', parents='Parents et enseignants',
-            sky='Le ciel de ce soir', lang_other='English', prev='Précédent', next='Suivant', ytsub="De nouveaux Shorts sur l'espace chaque semaine sur YouTube", ytbtn="▶ S'abonner"),
+            sky='Le ciel de ce soir', lang_other='English', prev='Précédent', next='Suivant', ytsub="De nouveaux Shorts sur l'espace chaque semaine sur YouTube", ytbtn="▶ S'abonner", short_tag='Voir le Short', short_go='▶ Voir sur YouTube'),
+}
+
+# Matching YouTube Shorts (thumbnail link, no embed/cookies). Keep adding as new Shorts come out.
+SHORTS = {
+ 'inside': {'en': ('LjBH836srOA', "What's inside Jupiter? We cut it open 🪐"), 'fr': ('gc4CceTf3Ms', "Qu'y a-t-il dans Jupiter ? On l'a ouverte 🪐")},
+ 'seasons': {'fr': ('G5O5pdgQBaM', "La Terre est au plus près du Soleil en janvier… alors pourquoi c'est l'hiver ?")},
+ 'moon': {'en': ('1imeJvJg70o', 'Christmas Eve Supermoon 2026 🌕 Closest Since 2018!'), 'fr': ('f2J3kd8jJXk', 'Super Lune de Noël 2026 🌕 La plus proche depuis 2018 !')},
+ 'rings': {'en': ('Ic_wkzjGEK0', 'One Fact: Saturn Would Float in Water 🪐')},
+ 'stars': {'en': ('Thjb4iSJzHQ', 'From Pluto to the biggest star in 60 seconds 🤯'), 'fr': ('oKKLJhIowQ8', "De Pluton à la plus grande étoile en 60 secondes 🤯")},
+ 'lightyear': {'en': ('F8Jgv31Ezlw', 'A 30-second tour of the universe, live 🌌'), 'fr': ('OZTn-Yl4NdA', "Le tour de l'univers en 30 secondes, en direct 🌌")},
+ 'orbit': {'en': ('AGYdJ5CMWJg', 'A spacecraft is about to skim past Earth 🌍🚀')},
+ 'hole': {'en': ('NwuFetxzt1w', 'How space works, in 40 seconds')},
 }
 EMOJI = {'seasons': '🌍', 'moon': '🌓', 'stars': '⭐', 'hole': '🕳️', 'inside': '🥚', 'volcano': '🌋', 'quake': '〰️', 'moons': '🌙', 'eclipse': '🌑',
          'comet': '☄️', 'rings': '🪐', 'lightyear': '💡', 'exoplanet': '🔭', 'orbit': '🛰️'}
@@ -50,6 +62,7 @@ ul{padding-left:20px;margin:6px 0}li{margin:4px 0}.cr{font-size:13px;color:var(-
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.grid a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);font-size:15px;line-height:1.3}
 .grid a span{font-size:22px}
 .yt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}.yt a{background:#e0122f;color:#fff}
+.sh{display:flex;gap:14px;align-items:center;text-decoration:none;color:#e8ecff}.sh img{width:96px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;flex:none}.sh b{display:block;font-size:17px;line-height:1.3}.sh span{display:inline-block;margin-top:8px;background:#e0122f;color:#fff;border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px}
 footer{font-size:13px;color:var(--mut);margin-top:34px;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:14px;flex-wrap:wrap}footer a{color:var(--mut)}
 """
 
@@ -73,6 +86,9 @@ def page(lid, lang):
     ref = f"learn-{lid}"
     lesson_url = f"{up}explain.html?lang={lang}&ref={ref}#{lid}"
     fly_url = f"{up}?go={go[0]}{fl}&ref={ref}" if go else f"{up}?ref={ref}"
+    sv = SHORTS.get(lid, {}).get(lang)
+    short_card = (f'<section class="card"><span class="tag">📺 {u["short_tag"]}</span><a class="sh" href="https://youtube.com/shorts/{sv[0]}" target="_blank" rel="noopener" data-goatcounter-click="learn-short-{lid}">'
+                  f'<img src="https://i.ytimg.com/vi/{sv[0]}/hqdefault.jpg" alt="" loading="lazy"><div><b>{E(sv[1])}</b><span>{u["short_go"]}</span></div></a></section>') if sv else ''
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": short}}]
            + [{"@type": "Question", "name": qq, "acceptedAnswer": {"@type": "Answer", "text": opts[a]}} for qq, opts, a in k.get('q', [])]}
     lr = {"@context": "https://schema.org", "@type": "LearningResource", "name": q, "description": desc, "inLanguage": lang, "url": url(lang, slug),
@@ -107,6 +123,7 @@ def page(lid, lang):
 {f'<figure class="hero" style="margin:16px 0"><img src="{img}" alt="{E(pho[1] if lang == "fr" else pho[0])}" loading="eager" width="900" height="600"><p>{u["real"]}: {E(pho[1] if lang == "fr" else pho[0])} · {E(pho[2])}</p></figure>' if pho else ''}
 <section class="card"><span class="tag">{u['lesson']}</span><h2>{E(L['h'])}</h2><p>{E(L['p'])}</p></section>
 {f'<section class="card"><span class="tag">{u["watch"]}</span><h2>{E(vid[1])}</h2><video src="{up}{vid[0]}-{lang}.mp4" poster="{up}{vid[0]}.jpg" controls playsinline preload="none"></video>{f"<p class=tag style=margin-top:12px>{u['facts']}</p><ul>{facts}</ul>" if facts else ""}<p class="cr">{u["credit"]}: {E(vid[2])}</p></section>' if vid else ''}
+{short_card}
 {f'<section class="card"><span class="tag">{u["tryit"]}</span><p style="margin:0">{E(k["t"])}</p></section>' if k.get('t') else ''}
 {f'<section class="card q" data-id="{lid}" data-right="{E(u["right"])}" data-wrong="{E(u["wrong"])}"><span class="tag">{u["quiz"]}</span>{quiz}</section>' if quiz else ''}
 <div class="cta"><a class="btn b1" href="{lesson_url}">{u['play']}</a></div>
