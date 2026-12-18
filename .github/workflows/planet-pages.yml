@@ -4,7 +4,7 @@ name: Planet pages and sitemap
 on:
   push:
     branches: [main]
-    paths: ['docs/planetinfo.js', 'docs/interior.js', 'scripts/make_planet_pages.mjs']
+    paths: ['docs/planetinfo.js', 'docs/interior.js', 'scripts/make_planet_pages.mjs', 'scripts/make_worlds_index.py', 'scripts/worlds_*.html']
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/make_planet_pages.mjs
+      - run: python3 scripts/make_worlds_index.py
       - name: Save if something changed
         run: |
           git config user.name "pages-bot"

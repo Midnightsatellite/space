@@ -137,11 +137,11 @@ fs.mkdirSync(DOCS + 'planets/fr', { recursive: true });
 let n = 0;
 for (const F of [false, true]) {
   for (const k of ORDER) { if (!W[k] && !FACTS[k]) continue; fs.writeFileSync(DOCS + `planets/${F ? 'fr/' : ''}${slug(k)}.html`, page(k, F)); n++; }
-  fs.writeFileSync(DOCS + `planets/${F ? 'fr/' : ''}index.html`, index(F));
+  // the index pages (planets/index.html, fr/index.html) are built by scripts/make_worlds_index.py
 }
 // sitemap: the app, the planet pages and the share pages
 const today = new Date().toISOString().slice(0, 10);
 const urls = [SITE, `${SITE}?lang=fr`, `${SITE}planets/`, `${SITE}planets/fr/`, `${SITE}galaxies.html`,
   ...ORDER.flatMap(k => [`${SITE}planets/${slug(k)}.html`, `${SITE}planets/fr/${slug(k)}.html`])];
 fs.writeFileSync(DOCS + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-console.log(`${n} planet pages, 2 index pages, sitemap with ${urls.length} addresses`);
+console.log(`${n} planet pages, sitemap with ${urls.length} addresses`);
