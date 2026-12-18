@@ -142,9 +142,9 @@ a.kc:hover{background:rgba(255,255,255,.1)}
       <div class="row"><button class="pill play" id="s-go" type="button" aria-label="Play or pause">❚❚</button><input type="range" id="s-r" min="0" max="364" value="171" aria-label="Day of the year"></div>
       <div class="ticks" id="s-ticks"></div>
       <div class="facts">
-        <div class="fact"><div class="lab" id="s-l1">Daylight in London</div><div class="big" id="s-d1"></div><div class="bar"><i id="s-b1"></i></div></div>
+        <div class="fact"><div class="lab" id="s-l1">Daylight in Paris</div><div class="big" id="s-d1"></div><div class="bar"><i id="s-b1"></i></div></div>
         <div class="fact"><div class="lab" id="s-l2">Daylight in Sydney</div><div class="big" id="s-d2"></div><div class="bar"><i id="s-b2"></i></div></div>
-        <div class="fact"><div class="lab" id="s-l3">Noon Sun in London</div><div class="big" id="s-d3"></div></div>
+        <div class="fact"><div class="lab" id="s-l3">Noon Sun in Paris</div><div class="big" id="s-d3"></div></div>
         <div class="fact"><div class="lab" id="s-l4">Earth to Sun</div><div class="big" id="s-d4"></div></div>
       </div>
       <p class="lab" id="s-note">Earth is closest to the Sun in early January, in the middle of the northern winter.</p>
@@ -426,11 +426,11 @@ const heroDraw = t => { const { x, w, h } = sky; x.clearRect(0, 0, w, h);
 };
 
 // ---------- seasons ----------
-const CITIES = [['London', 51.5, 'Europe/London'], ['Paris', 48.9, 'Europe/Paris'], ['Brussels', 50.8, 'Europe/Brussels'], ['Geneva', 46.2, 'Europe/Zurich'], ['Montreal', 45.5, 'America/Toronto'], ['New York', 40.7, 'America/New_York'], ['Los Angeles', 34.1, 'America/Los_Angeles'], ['Tokyo', 35.7, 'Asia/Tokyo'], ['Dakar', 14.7, 'Africa/Dakar'], ['Abidjan', 5.3, 'Africa/Abidjan'], ['Kinshasa', -4.3, 'Africa/Kinshasa'], ['Rio de Janeiro', -22.9, 'America/Sao_Paulo'], ['Cape Town', -33.9, 'Africa/Johannesburg'], ['Sydney', -33.9, 'Australia/Sydney']];
+const CITIES = [['Paris', 48.9, 'Europe/Paris'], ['London', 51.5, 'Europe/London'], ['Brussels', 50.8, 'Europe/Brussels'], ['Geneva', 46.2, 'Europe/Zurich'], ['Montreal', 45.5, 'America/Toronto'], ['New York', 40.7, 'America/New_York'], ['Los Angeles', 34.1, 'America/Los_Angeles'], ['Tokyo', 35.7, 'Asia/Tokyo'], ['Dakar', 14.7, 'Africa/Dakar'], ['Abidjan', 5.3, 'Africa/Abidjan'], ['Kinshasa', -4.3, 'Africa/Kinshasa'], ['Rio de Janeiro', -22.9, 'America/Sao_Paulo'], ['Cape Town', -33.9, 'Africa/Johannesburg'], ['Sydney', -33.9, 'Australia/Sydney']];
 const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ''; } })();
 const today = () => { const n = new Date(); return (Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(n.getFullYear(), 0, 1)) / 864e5; };
 const moonAge = () => (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % 29.530588 + 29.530588) % 29.530588;
-const S = { day: today(), play: false, live: true, city: (i => i < 0 || (fr && i === 0) ? (fr ? 1 : 0) : i)(CITIES.findIndex(c => c[2] === tz)) };
+const S = { day: today(), play: false, live: true, city: (i => i < 0 ? 0 : i)(CITIES.findIndex(c => c[2] === tz)) };
 const decl = d => 23.44 * Math.sin(TAU * (d - 80) / 365);
 const daylen = (lat, d) => { const v = -Math.tan(lat * Math.PI / 180) * Math.tan(decl(d) * Math.PI / 180); return v >= 1 ? 0 : v <= -1 ? 24 : 2 * Math.acos(v) * 12 / Math.PI; };
 const hm = v => `${Math.floor(v)}h ${String(Math.round((v % 1) * 60)).padStart(2, '0')}`;
@@ -586,7 +586,7 @@ function texts() { document.documentElement.lang = fr ? 'fr' : 'en'; document.ti
   set('h1', 'How space works', 'Comment marche l\'espace'); set('intro', 'A space science class in fourteen lessons. Drive each scene yourself, watch NASA\'s videos, see the real thing, try it at home, then take the quiz.', 'Un cours de sciences de l\'espace en quatorze leçons. Pilotez chaque scène, regardez les vidéos de la NASA, voyez les vraies images, essayez chez vous, puis faites le quiz.');
   set('s-h', 'Seasons come from Earth\'s tilt, not its distance from the Sun', 'Les saisons viennent de l\'inclinaison de la Terre, pas de sa distance au Soleil');
   set('s-p', 'Earth\'s axis leans about 23.4° and keeps pointing the same way all year. In June the north leans toward the Sun, so days are long and the Sun climbs high. In December it leans away.', 'L\'axe de la Terre penche d\'environ 23,4° et garde la même direction toute l\'année. En juin, le nord penche vers le Soleil : jours longs, Soleil haut. En décembre, il penche à l\'opposé.');
-  set('s-l1', 'Daylight in London', 'Jour à Londres'); set('s-l2', 'Daylight in Sydney', 'Jour à Sydney'); set('s-l3', 'Noon Sun in London', 'Soleil de midi à Londres'); set('s-l4', 'Earth to Sun', 'Terre–Soleil');
+  set('s-l1', 'Daylight in Paris', 'Jour à Paris'); set('s-l2', 'Daylight in Sydney', 'Jour à Sydney'); set('s-l3', 'Noon Sun in Paris', 'Soleil de midi à Paris'); set('s-l4', 'Earth to Sun', 'Terre–Soleil');
   set('s-note', 'Earth is closest to the Sun in early January, in the middle of the northern winter. Opens on today\'s date; pick your city to see your own daylight.', 'La Terre est au plus près du Soleil début janvier, en plein hiver au nord. S\'ouvre à la date du jour ; choisissez votre ville.');
   $('s-ticks').innerHTML = (fr ? ['janv', 'avr', 'juil', 'oct', 'déc'] : ['Jan', 'Apr', 'Jul', 'Oct', 'Dec']).map(v => `<span>${v}</span>`).join('');
   set('m-h', 'The Moon is always half lit. We just see that half from different angles', 'La Lune est toujours à moitié éclairée. On voit simplement cette moitié sous différents angles');
@@ -616,7 +616,7 @@ function texts() { document.documentElement.lang = fr ? 'fr' : 'en'; document.ti
 const KIT = () => ({
   seasons: { v: ['https://svs.gsfc.nasa.gov/11664/', T('A reason for the seasons', 'La raison des saisons'), 'NASA Goddard'], p: ['https://svs.gsfc.nasa.gov/11353', T('Real satellite time-lapse: watch day and night shift over a year', 'Vrai time-lapse satellite : le jour et la nuit qui bougent sur un an'), 'NASA SVS · Meteosat-9'],
     t: T('In a dark room, shine a torch on a ball with a pencil stuck through it. Keep the pencil leaning the same way and walk the ball round the torch.', 'Dans le noir, éclairez une balle traversée d\'un crayon. Gardez le crayon penché pareil et faites tourner la balle autour de la lampe.'),
-    q: [[T('When is Earth closest to the Sun?', 'Quand la Terre est-elle au plus près du Soleil ?'), [T('January', 'En janvier'), T('July', 'En juillet')], 0], [T('If it\'s summer in London, what is it in Sydney?', 'Si c\'est l\'été à Londres, c\'est quoi à Sydney ?'), [T('Summer too', 'L\'été aussi'), T('Winter', 'L\'hiver')], 1]] },
+    q: [[T('When is Earth closest to the Sun?', 'Quand la Terre est-elle au plus près du Soleil ?'), [T('January', 'En janvier'), T('July', 'En juillet')], 0], [T('If it\'s summer in Paris, what is it in Sydney?', 'Si c\'est l\'été à Paris, c\'est quoi à Sydney ?'), [T('Summer too', 'L\'été aussi'), T('Winter', 'L\'hiver')], 1]] },
   moon: { v: ['https://svs.gsfc.nasa.gov/5415', T('A whole year of Moon phases, hour by hour', 'Une année de phases de la Lune, heure par heure'), 'NASA SVS'], p: ['https://science.nasa.gov/moon/moon-phases/', T('Real photos of each phase', 'Vraies photos de chaque phase'), 'NASA Science'],
     t: T('Hold a ball at arm\'s length near a lamp and turn slowly on the spot. Watch the lit part of the ball grow and shrink.', 'Tenez une balle à bout de bras près d\'une lampe et tournez sur vous-même. La partie éclairée grandit puis rétrécit.'),
     q: [[T('Does Earth\'s shadow make the phases?', 'L\'ombre de la Terre fait-elle les phases ?'), [T('Yes', 'Oui'), T('No, it\'s the angle we see the lit half from', 'Non, c\'est l\'angle sous lequel on voit la moitié éclairée')], 1], [T('Where is the Moon at full Moon?', 'Où est la Lune à la pleine Lune ?'), [T('Opposite the Sun', 'À l\'opposé du Soleil'), T('Between Earth and the Sun', 'Entre la Terre et le Soleil')], 0]] },
