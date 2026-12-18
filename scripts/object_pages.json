@@ -1,0 +1,4816 @@
+{
+ "Haumea": {
+  "slug": "haumea",
+  "go": "Haumea",
+  "lane": "dwarf",
+  "name": [
+   "Haumea",
+   "Haumea"
+  ],
+  "kind": [
+   "dwarf planet",
+   "planète naine"
+  ],
+  "hero": {
+   "t": "egg"
+  },
+  "intro": [
+   "Haumea is a dwarf planet far beyond Neptune. It spins so fast, once every 4 hours, that it has stretched into the shape of an egg, and it even has a ring.",
+   "Haumea est une planète naine bien au-delà de Neptune. Elle tourne si vite, un tour toutes les 4 heures, qu'elle s'est étirée en forme d'œuf, et elle a même un anneau."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 2,300 km long",
+    "Environ 2 300 km de long"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "3.9 hours",
+    "3,9 heures"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "284 Earth years",
+    "284 années terrestres"
+   ],
+   [
+    "🛣️",
+    "From the Sun",
+    "Distance au Soleil",
+    "About 6.5 billion km",
+    "Environ 6,5 milliards de km"
+   ],
+   [
+    "🌙",
+    "Moons",
+    "Lunes",
+    "2: Hiʻiaka and Namaka",
+    "2 : Hiʻiaka et Namaka"
+   ]
+  ],
+  "facts": [
+   [
+    "It is one of the fastest-spinning big objects in the Solar System: a day lasts less than 4 hours.",
+    "C'est l'un des gros objets qui tournent le plus vite du Système solaire : une journée dure moins de 4 heures."
+   ],
+   [
+    "In 2017 astronomers found a thin ring around it, the first ring ever found around a dwarf planet.",
+    "En 2017, des astronomes ont trouvé un fin anneau autour d'elle, le premier anneau jamais découvert autour d'une planète naine."
+   ],
+   [
+    "It is named after the Hawaiian goddess of childbirth, and its two moons after her daughters.",
+    "Elle porte le nom de la déesse hawaïenne de la naissance, et ses deux lunes celui de ses filles."
+   ],
+   [
+    "Its surface is covered in water ice, which makes it very bright. A giant crash long ago probably made it spin so fast.",
+    "Sa surface est couverte de glace d'eau, ce qui la rend très brillante. Une énorme collision, il y a longtemps, l'a sans doute fait tourner aussi vite."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA17308",
+    "en": "The biggest worlds of the Kuiper Belt compared with Earth: Haumea is '2003 EL61', its old code name (artist's concept)",
+    "fr": "Les plus grands mondes de la ceinture de Kuiper comparés à la Terre : Haumea est « 2003 EL61 », son ancien nom de code (vue d'artiste)",
+    "credit": "NASA",
+    "file": "haumea-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2005",
+    "Two teams, one in the USA and one in Spain, announce they have found it. Who saw it first is still debated.",
+    "Deux équipes, l'une aux États-Unis et l'autre en Espagne, annoncent l'avoir trouvée. Qui l'a vue en premier fait encore débat."
+   ],
+   [
+    "2005",
+    "Its two small moons, Hiʻiaka and Namaka, are discovered.",
+    "Ses deux petites lunes, Hiʻiaka et Namaka, sont découvertes."
+   ],
+   [
+    "2008",
+    "It is named Haumea and becomes the fifth official dwarf planet.",
+    "Elle est baptisée Haumea et devient la cinquième planète naine officielle."
+   ],
+   [
+    "2017",
+    "When Haumea passes in front of a star, astronomers discover its ring.",
+    "Quand Haumea passe devant une étoile, les astronomes découvrent son anneau."
+   ]
+  ],
+  "quiz": [
+   [
+    "What shape is Haumea?",
+    "Quelle forme a Haumea ?",
+    [
+     "Like an egg",
+     "Like a cube",
+     "Perfectly round"
+    ],
+    [
+     "Comme un œuf",
+     "Comme un cube",
+     "Parfaitement ronde"
+    ]
+   ],
+   [
+    "How long is a day on Haumea?",
+    "Combien de temps dure une journée sur Haumea ?",
+    [
+     "About 4 hours",
+     "About 24 hours",
+     "About 1 year"
+    ],
+    [
+     "Environ 4 heures",
+     "Environ 24 heures",
+     "Environ 1 an"
+    ]
+   ],
+   [
+    "What was found around Haumea in 2017?",
+    "Qu'a-t-on trouvé autour de Haumea en 2017 ?",
+    [
+     "A ring",
+     "An ocean",
+     "A volcano"
+    ],
+    [
+     "Un anneau",
+     "Un océan",
+     "Un volcan"
+    ]
+   ]
+  ],
+  "next": [
+   "Makemake",
+   "Eris",
+   "Pluto",
+   "Kuiper"
+  ]
+ },
+ "Makemake": {
+  "slug": "makemake",
+  "go": "Makemake",
+  "lane": "dwarf",
+  "name": [
+   "Makemake",
+   "Makemake"
+  ],
+  "kind": [
+   "dwarf planet",
+   "planète naine"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "makemake-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "Makemake is a bright, reddish dwarf planet in the Kuiper Belt, a little smaller than Pluto. It was found just after Easter 2005, so its finders nicknamed it \"Easterbunny\".",
+   "Makemake est une planète naine brillante et rougeâtre de la ceinture de Kuiper, un peu plus petite que Pluton. Elle a été trouvée juste après Pâques 2005, alors ses découvreurs l'ont surnommée « Lapin de Pâques »."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,430 km across",
+    "Environ 1 430 km de large"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "About 23 hours",
+    "Environ 23 heures"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "About 305 Earth years",
+    "Environ 305 années terrestres"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "About −240 °C",
+    "Environ −240 °C"
+   ],
+   [
+    "🌙",
+    "Moons",
+    "Lunes",
+    "1, nicknamed MK2",
+    "1, surnommée MK2"
+   ]
+  ],
+  "facts": [
+   [
+    "It is named after the god who created humans in the stories of Rapa Nui, Easter Island.",
+    "Elle porte le nom du dieu qui a créé les humains dans les récits de Rapa Nui, l'île de Pâques."
+   ],
+   [
+    "Its surface is covered with frozen methane, which may give it its reddish colour.",
+    "Sa surface est couverte de méthane gelé, qui lui donne peut-être sa couleur rougeâtre."
+   ],
+   [
+    "In 2016 the Hubble Space Telescope found a small, dark moon going round it.",
+    "En 2016, le télescope spatial Hubble a trouvé une petite lune sombre qui tourne autour."
+   ],
+   [
+    "After Pluto, it is the brightest object in the Kuiper Belt as seen from Earth, but you still need a big telescope.",
+    "Après Pluton, c'est l'objet le plus brillant de la ceinture de Kuiper vu depuis la Terre, mais il faut quand même un grand télescope."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "opo1618d",
+    "en": "Makemake and its small dark moon (artist's concept)",
+    "fr": "Makemake et sa petite lune sombre (vue d'artiste)",
+    "credit": "NASA, ESA and A. Parker (Southwest Research Institute)",
+    "file": "makemake-1.jpg"
+   },
+   {
+    "src": "PIA17308",
+    "en": "The biggest Kuiper Belt worlds compared with Earth: Makemake is '2005 FY9', its old code name (artist's concept)",
+    "fr": "Les plus grands mondes de la ceinture de Kuiper comparés à la Terre : Makemake est « 2005 FY9 », son ancien nom de code (vue d'artiste)",
+    "credit": "NASA",
+    "file": "haumea-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2005",
+    "Mike Brown's team spots it on 31 March with a telescope at Palomar, California.",
+    "L'équipe de Mike Brown la repère le 31 mars avec un télescope du mont Palomar, en Californie."
+   ],
+   [
+    "2008",
+    "It is named Makemake and becomes the fourth official dwarf planet.",
+    "Elle est baptisée Makemake et devient la quatrième planète naine officielle."
+   ],
+   [
+    "2016",
+    "Hubble discovers its moon, nicknamed MK2.",
+    "Hubble découvre sa lune, surnommée MK2."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where is Makemake?",
+    "Où se trouve Makemake ?",
+    [
+     "In the Kuiper Belt",
+     "Between Earth and Mars",
+     "Around Jupiter"
+    ],
+    [
+     "Dans la ceinture de Kuiper",
+     "Entre la Terre et Mars",
+     "Autour de Jupiter"
+    ]
+   ],
+   [
+    "Makemake is named after a god from which island?",
+    "Makemake porte le nom d'un dieu de quelle île ?",
+    [
+     "Easter Island",
+     "Iceland",
+     "Madagascar"
+    ],
+    [
+     "L'île de Pâques",
+     "L'Islande",
+     "Madagascar"
+    ]
+   ],
+   [
+    "Which telescope found its moon?",
+    "Quel télescope a trouvé sa lune ?",
+    [
+     "Hubble",
+     "Kepler",
+     "Spitzer"
+    ],
+    [
+     "Hubble",
+     "Kepler",
+     "Spitzer"
+    ]
+   ]
+  ],
+  "next": [
+   "Haumea",
+   "Eris",
+   "Pluto",
+   "Kuiper"
+  ]
+ },
+ "Eris": {
+  "slug": "eris",
+  "go": "Eris",
+  "lane": "dwarf",
+  "name": [
+   "Eris",
+   "Éris"
+  ],
+  "kind": [
+   "dwarf planet",
+   "planète naine"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "eris-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "Eris is a dwarf planet almost exactly the size of Pluto, but heavier. Its discovery in 2005 started the big debate that turned Pluto into a dwarf planet.",
+   "Éris est une planète naine presque exactement de la taille de Pluton, mais plus lourde. Sa découverte en 2005 a lancé le grand débat qui a fait de Pluton une planète naine."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 2,330 km across",
+    "Environ 2 330 km de large"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "559 Earth years",
+    "559 années terrestres"
+   ],
+   [
+    "🛣️",
+    "From the Sun",
+    "Distance au Soleil",
+    "About 96 times farther than Earth",
+    "Environ 96 fois plus loin que la Terre"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 27% heavier than Pluto",
+    "Environ 27 % plus lourde que Pluton"
+   ],
+   [
+    "🌙",
+    "Moons",
+    "Lunes",
+    "1: Dysnomia",
+    "1 : Dysnomie"
+   ]
+  ],
+  "facts": [
+   [
+    "It is named after the Greek goddess of discord, a good name for a world that caused such an argument.",
+    "Elle porte le nom de la déesse grecque de la discorde, un bon nom pour un monde qui a causé une telle dispute."
+   ],
+   [
+    "Its surface reflects almost all the sunlight that hits it, so it is one of the shiniest objects in the Solar System.",
+    "Sa surface renvoie presque toute la lumière du Soleil qui la frappe : c'est l'un des objets les plus brillants du Système solaire."
+   ],
+   [
+    "Its path around the Sun is tilted by 44°, much more than any planet.",
+    "Son orbite autour du Soleil est inclinée de 44°, bien plus que celle de n'importe quelle planète."
+   ],
+   [
+    "It is one of the most distant natural objects in the Solar System that we can see, more than twice as far as Pluto today.",
+    "C'est l'un des objets naturels les plus lointains du Système solaire que l'on puisse voir, plus de deux fois plus loin que Pluton aujourd'hui."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA17307",
+    "en": "Eris and its moon Dysnomia (artist's concept)",
+    "fr": "Éris et sa lune Dysnomie (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "eris-1.jpg"
+   },
+   {
+    "src": "PIA17801",
+    "en": "Hubble showed that Eris is about as big as Pluto (artist's concept)",
+    "fr": "Hubble a montré qu'Éris est à peu près aussi grande que Pluton (vue d'artiste)",
+    "credit": "NASA/ESA/STScI",
+    "file": "eris-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2003",
+    "A telescope at Palomar photographs it, but nobody notices it yet.",
+    "Un télescope du mont Palomar la photographie, mais personne ne la remarque encore."
+   ],
+   [
+    "2005",
+    "Mike Brown, Chad Trujillo and David Rabinowitz find it in the pictures and nickname it \"Xena\".",
+    "Mike Brown, Chad Trujillo et David Rabinowitz la trouvent sur les images et la surnomment « Xena »."
+   ],
+   [
+    "2005",
+    "Its moon Dysnomia is discovered.",
+    "Sa lune Dysnomie est découverte."
+   ],
+   [
+    "2006",
+    "Astronomers vote to create the \"dwarf planet\" family: Eris, Pluto and Ceres become dwarf planets.",
+    "Les astronomes votent pour créer la famille des « planètes naines » : Éris, Pluton et Cérès en deviennent."
+   ]
+  ],
+  "quiz": [
+   [
+    "What did the discovery of Eris change?",
+    "Qu'a changé la découverte d'Éris ?",
+    [
+     "Pluto became a dwarf planet",
+     "Mars lost a moon",
+     "The Sun changed colour"
+    ],
+    [
+     "Pluton est devenue une planète naine",
+     "Mars a perdu une lune",
+     "Le Soleil a changé de couleur"
+    ]
+   ],
+   [
+    "Eris is named after the goddess of…",
+    "Éris porte le nom de la déesse de…",
+    [
+     "Discord",
+     "Love",
+     "The sea"
+    ],
+    [
+     "La discorde",
+     "L'amour",
+     "La mer"
+    ]
+   ],
+   [
+    "What is the name of its moon?",
+    "Comment s'appelle sa lune ?",
+    [
+     "Dysnomia",
+     "Charon",
+     "Phobos"
+    ],
+    [
+     "Dysnomie",
+     "Charon",
+     "Phobos"
+    ]
+   ]
+  ],
+  "next": [
+   "Pluto",
+   "Haumea",
+   "Makemake",
+   "Kuiper"
+  ]
+ },
+ "Halley": {
+  "slug": "halleys-comet",
+  "go": "Halley",
+  "lane": "small",
+  "name": [
+   "Halley's Comet",
+   "La comète de Halley"
+  ],
+  "kind": [
+   "comet",
+   "comète"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "halleys-comet-1.jpg",
+   "round": false,
+   "tail": true
+  },
+  "intro": [
+   "Halley's Comet is the most famous comet of all. It comes back about every 76 years and is bright enough to see without a telescope. Its next visit is in 2061.",
+   "La comète de Halley est la plus célèbre de toutes. Elle revient environ tous les 76 ans et elle est assez brillante pour être vue sans télescope. Sa prochaine visite aura lieu en 2061."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Heart (nucleus)",
+    "Cœur (noyau)",
+    "About 15 km long",
+    "Environ 15 km de long"
+   ],
+   [
+    "🗓️",
+    "Comes back every",
+    "Revient tous les",
+    "About 76 years",
+    "Environ 76 ans"
+   ],
+   [
+    "🛣️",
+    "Farthest point",
+    "Point le plus lointain",
+    "Beyond Neptune",
+    "Au-delà de Neptune"
+   ],
+   [
+    "📅",
+    "Next visit",
+    "Prochaine visite",
+    "28 July 2061",
+    "28 juillet 2061"
+   ]
+  ],
+  "facts": [
+   [
+    "In 1705 Edmond Halley worked out that comets seen in 1531, 1607 and 1682 were the same one, and predicted it would return in 1758. He died before it came back.",
+    "En 1705, Edmond Halley a compris que les comètes vues en 1531, 1607 et 1682 étaient la même, et a prédit son retour pour 1758. Il est mort avant de la revoir."
+   ],
+   [
+    "It appears on the Bayeux Tapestry, which shows the year 1066.",
+    "Elle apparaît sur la tapisserie de Bayeux, qui raconte l'année 1066."
+   ],
+   [
+    "Its dust makes two meteor showers every year: the Eta Aquariids in May and the Orionids in October.",
+    "Sa poussière crée deux pluies d'étoiles filantes chaque année : les Êta Aquarides en mai et les Orionides en octobre."
+   ],
+   [
+    "Its heart is darker than coal: the bright part we see is gas and dust boiling off it.",
+    "Son cœur est plus noir que le charbon : la partie brillante que l'on voit, c'est du gaz et de la poussière qui s'en échappent."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA17485",
+    "en": "The heart of Halley's Comet, photographed by Europe's Giotto probe in 1986",
+    "fr": "Le cœur de la comète de Halley, photographié par la sonde européenne Giotto en 1986",
+    "credit": "ESA/Giotto Project",
+    "file": "halleys-comet-1.jpg"
+   },
+   {
+    "src": "61c-05-026",
+    "en": "Astronaut George Nelson on the Space Shuttle with cameras to watch Halley's Comet, January 1986",
+    "fr": "L'astronaute George Nelson à bord de la navette spatiale, avec des appareils pour observer la comète de Halley, janvier 1986",
+    "credit": "NASA",
+    "file": "halleys-comet-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "240 BC|240 av. J.-C.",
+    "Chinese astronomers write down its visit: the oldest sure record.",
+    "Des astronomes chinois notent son passage : la plus ancienne trace certaine."
+   ],
+   [
+    "1066",
+    "It shines before the Battle of Hastings and is stitched into the Bayeux Tapestry.",
+    "Elle brille avant la bataille d'Hastings et est brodée sur la tapisserie de Bayeux."
+   ],
+   [
+    "1705",
+    "Edmond Halley predicts it will return.",
+    "Edmond Halley prédit son retour."
+   ],
+   [
+    "1758",
+    "On Christmas Day, Johann Palitzsch sees it come back, just as predicted.",
+    "Le jour de Noël, Johann Palitzsch la voit revenir, comme prévu."
+   ],
+   [
+    "1986",
+    "Five spacecraft visit it. Giotto flies within about 600 km and takes the first close-up of a comet's heart.",
+    "Cinq sondes la visitent. Giotto passe à environ 600 km et prend la première photo de près du cœur d'une comète."
+   ],
+   [
+    "2023",
+    "It reaches its farthest point from the Sun and starts heading back.",
+    "Elle atteint son point le plus éloigné du Soleil et commence à revenir."
+   ],
+   [
+    "2061",
+    "It will be back near the Sun, bright in our sky again.",
+    "Elle sera de retour près du Soleil, de nouveau brillante dans notre ciel."
+   ]
+  ],
+  "quiz": [
+   [
+    "About how often does Halley's Comet come back?",
+    "Environ tous les combien revient la comète de Halley ?",
+    [
+     "Every 76 years",
+     "Every year",
+     "Every 1,000 years"
+    ],
+    [
+     "Tous les 76 ans",
+     "Tous les ans",
+     "Tous les 1 000 ans"
+    ]
+   ],
+   [
+    "When is its next visit?",
+    "Quand aura lieu sa prochaine visite ?",
+    [
+     "2061",
+     "2030",
+     "2100"
+    ],
+    [
+     "2061",
+     "2030",
+     "2100"
+    ]
+   ],
+   [
+    "Which spacecraft photographed its heart in 1986?",
+    "Quelle sonde a photographié son cœur en 1986 ?",
+    [
+     "Giotto",
+     "Apollo 11",
+     "Voyager 1"
+    ],
+    [
+     "Giotto",
+     "Apollo 11",
+     "Voyager 1"
+    ]
+   ]
+  ],
+  "next": [
+   "Comet67P",
+   "MET_EtaAquariids",
+   "MET_Orionids",
+   "Oort"
+  ]
+ },
+ "Comet67P": {
+  "slug": "comet-67p",
+  "go": "Comet67P",
+  "lane": "small",
+  "name": [
+   "Comet 67P",
+   "La comète 67P"
+  ],
+  "kind": [
+   "comet",
+   "comète"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "comet-67p-1.jpg",
+   "round": false,
+   "spin": true
+  },
+  "intro": [
+   "Comet 67P/Churyumov–Gerasimenko is shaped like a rubber duck. In 2014 Europe's Rosetta became the first spacecraft to orbit a comet, and its little lander Philae made the first landing on one.",
+   "La comète 67P/Tchourioumov-Guérassimenko a la forme d'un canard en plastique. En 2014, la sonde européenne Rosetta est devenue la première à tourner autour d'une comète, et son petit atterrisseur Philae a réussi le premier atterrissage sur l'une d'elles."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 4 km long",
+    "Environ 4 km de long"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "12.4 hours",
+    "12,4 heures"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "6.4 Earth years",
+    "6,4 années terrestres"
+   ],
+   [
+    "⚖️",
+    "Gravity",
+    "Gravité",
+    "So weak you could jump off it",
+    "Si faible qu'on pourrait s'en échapper d'un saut"
+   ]
+  ],
+  "facts": [
+   [
+    "Philae bounced twice when it landed and ended up in a shady spot. Rosetta finally found it in a photo in 2016.",
+    "Philae a rebondi deux fois en se posant et a fini dans un coin à l'ombre. Rosetta l'a enfin retrouvé sur une photo en 2016."
+   ],
+   [
+    "Rosetta's instruments \"smelled\" the comet: rotten eggs, a horse stable and bitter almonds!",
+    "Les instruments de Rosetta ont « senti » la comète : œuf pourri, écurie et amande amère !"
+   ],
+   [
+    "Rosetta found glycine, one of the building blocks of life, in the gas around the comet.",
+    "Rosetta a trouvé de la glycine, une des briques de la vie, dans le gaz autour de la comète."
+   ],
+   [
+    "Its duck shape comes from two lumps that bumped gently together long ago.",
+    "Sa forme de canard vient de deux blocs qui se sont touchés doucement il y a très longtemps."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA21068",
+    "en": "The comet seen by Rosetta: two lumps joined by a neck",
+    "fr": "La comète vue par Rosetta : deux blocs reliés par un cou",
+    "credit": "ESA/Rosetta/MPS for OSIRIS Team",
+    "file": "comet-67p-1.jpg"
+   },
+   {
+    "src": "PIA18876",
+    "en": "Philae's first picture from the surface of a comet, November 2014",
+    "fr": "La première photo de Philae depuis la surface d'une comète, novembre 2014",
+    "credit": "ESA/Rosetta/Philae/CIVA",
+    "file": "comet-67p-2.jpg"
+   },
+   {
+    "src": "PIA18826",
+    "en": "A Rosetta \"selfie\": the comet behind one of its solar panels",
+    "fr": "Un « selfie » de Rosetta : la comète derrière l'un de ses panneaux solaires",
+    "credit": "ESA/Rosetta/Philae/CIVA",
+    "file": "comet-67p-3.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1969",
+    "Klim Churyumov and Svetlana Gerasimenko discover the comet.",
+    "Klim Tchourioumov et Svetlana Guérassimenko découvrent la comète."
+   ],
+   [
+    "2004",
+    "Europe launches Rosetta on a 10-year trip to catch it.",
+    "L'Europe lance Rosetta pour un voyage de 10 ans afin de la rattraper."
+   ],
+   [
+    "2014",
+    "In August Rosetta arrives; on 12 November Philae lands.",
+    "En août, Rosetta arrive ; le 12 novembre, Philae se pose."
+   ],
+   [
+    "2015",
+    "The comet passes closest to the Sun and sprays out jets of gas and dust.",
+    "La comète passe au plus près du Soleil et crache des jets de gaz et de poussière."
+   ],
+   [
+    "2016",
+    "On 30 September Rosetta ends its mission by landing gently on the comet.",
+    "Le 30 septembre, Rosetta termine sa mission en se posant doucement sur la comète."
+   ]
+  ],
+  "quiz": [
+   [
+    "What shape is Comet 67P?",
+    "Quelle forme a la comète 67P ?",
+    [
+     "Like a rubber duck",
+     "Like a ring",
+     "Like a star"
+    ],
+    [
+     "Comme un canard en plastique",
+     "Comme un anneau",
+     "Comme une étoile"
+    ]
+   ],
+   [
+    "What was the name of the lander?",
+    "Comment s'appelait l'atterrisseur ?",
+    [
+     "Philae",
+     "Curiosity",
+     "Huygens"
+    ],
+    [
+     "Philae",
+     "Curiosity",
+     "Huygens"
+    ]
+   ],
+   [
+    "Which mission orbited the comet?",
+    "Quelle mission a tourné autour de la comète ?",
+    [
+     "Rosetta",
+     "Juno",
+     "Cassini"
+    ],
+    [
+     "Rosetta",
+     "Juno",
+     "Cassini"
+    ]
+   ]
+  ],
+  "next": [
+   "Halley",
+   "IV_bor",
+   "Bennu",
+   "Oort"
+  ]
+ },
+ "Vesta": {
+  "slug": "vesta",
+  "go": "Vesta",
+  "lane": "small",
+  "name": [
+   "Vesta",
+   "Vesta"
+  ],
+  "kind": [
+   "asteroid",
+   "astéroïde"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "vesta-1.jpg",
+   "round": true,
+   "spin": true
+  },
+  "intro": [
+   "Vesta is the second-biggest object in the asteroid belt and the brightest asteroid in our sky. NASA's Dawn spacecraft orbited it in 2011 and 2012.",
+   "Vesta est le deuxième plus gros objet de la ceinture d'astéroïdes et l'astéroïde le plus brillant de notre ciel. La sonde Dawn de la NASA a tourné autour en 2011 et 2012."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 525 km across",
+    "Environ 525 km de large"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "5.3 hours",
+    "5,3 heures"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "3.6 Earth years",
+    "3,6 années terrestres"
+   ],
+   [
+    "⛰️",
+    "Tallest mountain",
+    "Plus haute montagne",
+    "About 22 km high",
+    "Environ 22 km de haut"
+   ]
+  ],
+  "facts": [
+   [
+    "A giant crater called Rheasilvia covers its south pole. It is about 500 km wide, almost as wide as Vesta itself.",
+    "Un cratère géant appelé Rheasilvia couvre son pôle Sud. Il fait environ 500 km de large, presque autant que Vesta elle-même."
+   ],
+   [
+    "In the middle of that crater is one of the tallest mountains in the Solar System, about two and a half times as high as Everest.",
+    "Au centre de ce cratère se dresse l'une des plus hautes montagnes du Système solaire, environ deux fois et demie plus haute que l'Everest."
+   ],
+   [
+    "Rocks blasted off Vesta have landed on Earth: about 1 meteorite in 20 found on Earth comes from it.",
+    "Des roches arrachées à Vesta sont tombées sur Terre : environ 1 météorite sur 20 trouvées sur Terre vient de là."
+   ],
+   [
+    "It has an iron core, a mantle and a crust like a small planet: a baby planet that never finished growing.",
+    "Elle a un noyau de fer, un manteau et une croûte comme une petite planète : un bébé planète qui n'a jamais fini de grandir."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA15678",
+    "en": "Vesta seen by NASA's Dawn spacecraft",
+    "fr": "Vesta vue par la sonde Dawn de la NASA",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+    "file": "vesta-1.jpg"
+   },
+   {
+    "src": "PIA15667",
+    "en": "The giant Rheasilvia crater at the south pole, coloured by height (blue low, red high)",
+    "fr": "Le cratère géant Rheasilvia au pôle Sud, coloré selon l'altitude (bleu en bas, rouge en haut)",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI",
+    "file": "vesta-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1807",
+    "Heinrich Olbers discovers Vesta from Bremen, Germany.",
+    "Heinrich Olbers découvre Vesta depuis Brême, en Allemagne."
+   ],
+   [
+    "1997",
+    "Hubble spots a huge crater at its south pole.",
+    "Hubble repère un énorme cratère à son pôle Sud."
+   ],
+   [
+    "2007",
+    "NASA launches Dawn, the first mission to orbit two different worlds.",
+    "La NASA lance Dawn, la première mission à tourner autour de deux mondes différents."
+   ],
+   [
+    "2011",
+    "Dawn arrives and maps Vesta for over a year.",
+    "Dawn arrive et cartographie Vesta pendant plus d'un an."
+   ],
+   [
+    "2012",
+    "Dawn leaves Vesta and heads for Ceres.",
+    "Dawn quitte Vesta et part vers Cérès."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which spacecraft orbited Vesta?",
+    "Quelle sonde a tourné autour de Vesta ?",
+    [
+     "Dawn",
+     "Rosetta",
+     "New Horizons"
+    ],
+    [
+     "Dawn",
+     "Rosetta",
+     "New Horizons"
+    ]
+   ],
+   [
+    "What is at its south pole?",
+    "Qu'y a-t-il à son pôle Sud ?",
+    [
+     "A giant crater",
+     "An ocean",
+     "A ring"
+    ],
+    [
+     "Un cratère géant",
+     "Un océan",
+     "Un anneau"
+    ]
+   ],
+   [
+    "Where have pieces of Vesta been found?",
+    "Où a-t-on trouvé des morceaux de Vesta ?",
+    [
+     "On Earth, as meteorites",
+     "On the Moon only",
+     "Nowhere"
+    ],
+    [
+     "Sur Terre, en météorites",
+     "Seulement sur la Lune",
+     "Nulle part"
+    ]
+   ]
+  ],
+  "next": [
+   "Ceres",
+   "Psyche",
+   "Eros",
+   "Mars"
+  ]
+ },
+ "Psyche": {
+  "slug": "psyche",
+  "go": "Psyche",
+  "lane": "small",
+  "name": [
+   "Psyche",
+   "Psyché"
+  ],
+  "kind": [
+   "asteroid",
+   "astéroïde"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "psyche-1.jpg",
+   "round": true,
+   "spin": true
+  },
+  "intro": [
+   "Psyche is an asteroid rich in metal, about 220 km wide. It may be part of the metal heart of a baby planet. NASA's Psyche spacecraft is on its way and arrives in 2029.",
+   "Psyché est un astéroïde riche en métal, d'environ 220 km de large. C'est peut-être un morceau du cœur de métal d'un bébé planète. La sonde Psyche de la NASA est en route et arrivera en 2029."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 220 km across",
+    "Environ 220 km de large"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "4.2 hours",
+    "4,2 heures"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "About 5 Earth years",
+    "Environ 5 années terrestres"
+   ],
+   [
+    "🚀",
+    "Spacecraft arrives",
+    "Arrivée de la sonde",
+    "August 2029",
+    "Août 2029"
+   ]
+  ],
+  "facts": [
+   [
+    "It was the 16th asteroid ever found, so its full name is 16 Psyche. It is named after the Greek goddess of the soul.",
+    "C'est le 16e astéroïde jamais découvert : son nom complet est 16 Psyché. Il porte le nom de la déesse grecque de l'âme."
+   ],
+   [
+    "Scientists think it is a mix of metal and rock. Nobody has ever seen a world like it up close.",
+    "Les scientifiques pensent qu'il mélange métal et roche. Personne n'a encore jamais vu un monde comme lui de près."
+   ],
+   [
+    "The Psyche spacecraft is pushed by electric thrusters that glow blue.",
+    "La sonde Psyche est poussée par des moteurs électriques qui brillent en bleu."
+   ],
+   [
+    "On the way, it tested sending messages by laser from millions of kilometres away.",
+    "En route, elle a testé l'envoi de messages par laser depuis des millions de kilomètres."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA24472",
+    "en": "Psyche as an artist imagines it",
+    "fr": "Psyché telle qu'un artiste l'imagine",
+    "credit": "NASA/JPL-Caltech/ASU",
+    "file": "psyche-1.jpg"
+   },
+   {
+    "src": "NHQ202310110002",
+    "en": "The Psyche spacecraft on its Falcon Heavy rocket, October 2023",
+    "fr": "La sonde Psyche sur sa fusée Falcon Heavy, octobre 2023",
+    "credit": "NASA",
+    "file": "psyche-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1852",
+    "Annibale de Gasparis discovers Psyche from Naples, Italy.",
+    "Annibale de Gasparis découvre Psyché depuis Naples, en Italie."
+   ],
+   [
+    "2017",
+    "NASA chooses a mission to visit it.",
+    "La NASA choisit une mission pour aller la voir."
+   ],
+   [
+    "2023",
+    "On 13 October the spacecraft launches on a Falcon Heavy rocket.",
+    "Le 13 octobre, la sonde décolle sur une fusée Falcon Heavy."
+   ],
+   [
+    "2026",
+    "It flies past Mars to get a speed boost.",
+    "Elle frôle Mars pour prendre de la vitesse."
+   ],
+   [
+    "2029",
+    "It is due to arrive and orbit Psyche.",
+    "Elle doit arriver et tourner autour de Psyché."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Psyche mostly made of?",
+    "De quoi est surtout fait Psyché ?",
+    [
+     "Metal and rock",
+     "Ice",
+     "Gas"
+    ],
+    [
+     "De métal et de roche",
+     "De glace",
+     "De gaz"
+    ]
+   ],
+   [
+    "When does the spacecraft arrive?",
+    "Quand la sonde arrive-t-elle ?",
+    [
+     "2029",
+     "2019",
+     "2050"
+    ],
+    [
+     "2029",
+     "2019",
+     "2050"
+    ]
+   ],
+   [
+    "What pushes the Psyche spacecraft?",
+    "Qu'est-ce qui pousse la sonde Psyche ?",
+    [
+     "Electric thrusters",
+     "Sails",
+     "Steam"
+    ],
+    [
+     "Des moteurs électriques",
+     "Des voiles",
+     "De la vapeur"
+    ]
+   ]
+  ],
+  "next": [
+   "Vesta",
+   "Eros",
+   "Mars",
+   "Jupiter"
+  ]
+ },
+ "Eros": {
+  "slug": "eros",
+  "go": "Eros",
+  "lane": "small",
+  "name": [
+   "Eros",
+   "Éros"
+  ],
+  "kind": [
+   "asteroid",
+   "astéroïde"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "eros-2.jpg",
+   "round": false
+  },
+  "intro": [
+   "Eros is a peanut-shaped asteroid that passes near Earth. In 2001 NASA's NEAR Shoemaker became the first spacecraft ever to land on an asteroid, right here.",
+   "Éros est un astéroïde en forme de cacahuète qui passe près de la Terre. En 2001, la sonde NEAR Shoemaker de la NASA est devenue la première à se poser sur un astéroïde, ici même."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "34 km long",
+    "34 km de long"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "5.3 hours",
+    "5,3 heures"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "1.8 Earth years",
+    "1,8 année terrestre"
+   ],
+   [
+    "🏁",
+    "First landing",
+    "Premier atterrissage",
+    "12 February 2001",
+    "12 février 2001"
+   ]
+  ],
+  "facts": [
+   [
+    "It was the first asteroid found that comes near Earth, in 1898.",
+    "C'est le premier astéroïde découvert qui passe près de la Terre, en 1898."
+   ],
+   [
+    "NEAR Shoemaker started orbiting it on Valentine's Day 2000, a good day for an asteroid named after the god of love.",
+    "NEAR Shoemaker a commencé à tourner autour le jour de la Saint-Valentin 2000, une bonne date pour un astéroïde qui porte le nom du dieu de l'amour."
+   ],
+   [
+    "The spacecraft was never built to land, but it touched down gently and kept sending data for two weeks.",
+    "La sonde n'était pas faite pour se poser, mais elle a atterri en douceur et a continué à envoyer des données pendant deux semaines."
+   ],
+   [
+    "In 1931 astronomers used Eros passing close by to measure the distance from Earth to the Sun.",
+    "En 1931, des astronomes ont profité du passage proche d'Éros pour mesurer la distance entre la Terre et le Soleil."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA18177",
+    "en": "NEAR Shoemaker arriving at Eros (artist's concept)",
+    "fr": "NEAR Shoemaker arrive près d'Éros (vue d'artiste)",
+    "credit": "NASA",
+    "file": "eros-1.jpg"
+   },
+   {
+    "src": "PIA02481",
+    "en": "A big crater on Eros, seen by NEAR Shoemaker",
+    "fr": "Un grand cratère sur Éros, vu par NEAR Shoemaker",
+    "credit": "NASA/JPL/JHUAPL",
+    "file": "eros-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1898",
+    "Gustav Witt in Berlin and Auguste Charlois in Nice discover Eros on the same night.",
+    "Gustav Witt à Berlin et Auguste Charlois à Nice découvrent Éros la même nuit."
+   ],
+   [
+    "1931",
+    "It passes close to Earth and helps measure the size of the Solar System.",
+    "Il passe près de la Terre et aide à mesurer la taille du Système solaire."
+   ],
+   [
+    "1996",
+    "NASA launches NEAR Shoemaker.",
+    "La NASA lance NEAR Shoemaker."
+   ],
+   [
+    "2000",
+    "On 14 February the spacecraft goes into orbit around Eros.",
+    "Le 14 février, la sonde se met en orbite autour d'Éros."
+   ],
+   [
+    "2001",
+    "On 12 February it lands: the first landing on an asteroid.",
+    "Le 12 février, elle se pose : le premier atterrissage sur un astéroïde."
+   ]
+  ],
+  "quiz": [
+   [
+    "What was the first spacecraft to land on an asteroid?",
+    "Quelle a été la première sonde à se poser sur un astéroïde ?",
+    [
+     "NEAR Shoemaker",
+     "Apollo 11",
+     "Hubble"
+    ],
+    [
+     "NEAR Shoemaker",
+     "Apollo 11",
+     "Hubble"
+    ]
+   ],
+   [
+    "What shape is Eros?",
+    "Quelle forme a Éros ?",
+    [
+     "Like a peanut",
+     "Like a ring",
+     "Perfectly round"
+    ],
+    [
+     "Comme une cacahuète",
+     "Comme un anneau",
+     "Parfaitement rond"
+    ]
+   ],
+   [
+    "On which special day did the spacecraft start orbiting Eros?",
+    "Quel jour spécial la sonde a-t-elle commencé à tourner autour d'Éros ?",
+    [
+     "Valentine's Day",
+     "Christmas Day",
+     "New Year's Day"
+    ],
+    [
+     "La Saint-Valentin",
+     "Noël",
+     "Le jour de l'An"
+    ]
+   ]
+  ],
+  "next": [
+   "Bennu",
+   "Apophis",
+   "Vesta",
+   "Psyche"
+  ]
+ },
+ "Bennu": {
+  "slug": "bennu",
+  "go": "Bennu",
+  "lane": "small",
+  "name": [
+   "Bennu",
+   "Bennu"
+  ],
+  "kind": [
+   "asteroid",
+   "astéroïde"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "bennu-1.jpg",
+   "round": true
+  },
+  "intro": [
+   "Bennu is a small asteroid about 500 m wide, a loose pile of rubble. NASA's OSIRIS-REx collected dust and pebbles from it and brought them back to Earth in 2023.",
+   "Bennu est un petit astéroïde d'environ 500 m de large, un tas de gravats mal tassé. La sonde OSIRIS-REx de la NASA y a récolté de la poussière et des cailloux et les a ramenés sur Terre en 2023."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 490 m across",
+    "Environ 490 m de large"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "4.3 hours",
+    "4,3 heures"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "1.2 Earth years",
+    "1,2 année terrestre"
+   ],
+   [
+    "🧪",
+    "Sample brought back",
+    "Échantillon rapporté",
+    "121.6 grams",
+    "121,6 grammes"
+   ]
+  ],
+  "facts": [
+   [
+    "When the spacecraft touched Bennu, its arm sank in like a hand in a ball pit: the surface is loose rubble.",
+    "Quand la sonde a touché Bennu, son bras s'est enfoncé comme une main dans une piscine à balles : la surface est faite de gravats."
+   ],
+   [
+    "The sample contains building blocks of life, and salts left behind by water that dried up long ago.",
+    "L'échantillon contient des briques de la vie, et des sels laissés par de l'eau qui s'est évaporée il y a longtemps."
+   ],
+   [
+    "It was named in 2013 by a 9-year-old boy, after a bird from ancient Egyptian stories.",
+    "Il a été baptisé en 2013 par un garçon de 9 ans, d'après un oiseau des légendes de l'Égypte ancienne."
+   ],
+   [
+    "There is a tiny chance it could hit Earth in 2182: about 1 in 2,700.",
+    "Il y a une toute petite chance qu'il heurte la Terre en 2182 : environ 1 sur 2 700."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "2019-02-25_regolith_image_compilation",
+    "en": "Boulders and gravel on Bennu, seen up close by OSIRIS-REx",
+    "fr": "Des rochers et des graviers sur Bennu, vus de près par OSIRIS-REx",
+    "credit": "NASA/Goddard/University of Arizona",
+    "file": "bennu-1.jpg"
+   },
+   {
+    "src": "NHQ202309240007",
+    "en": "The capsule with the Bennu sample after landing in the Utah desert, 24 September 2023",
+    "fr": "La capsule avec l'échantillon de Bennu après son atterrissage dans le désert de l'Utah, 24 septembre 2023",
+    "credit": "NASA/Keegan Barber",
+    "file": "bennu-2.jpg"
+   },
+   {
+    "src": "jsc2024e023024",
+    "en": "The sample container opened at NASA, with Bennu dust inside",
+    "fr": "Le conteneur de l'échantillon ouvert à la NASA, avec la poussière de Bennu dedans",
+    "credit": "NASA",
+    "file": "bennu-3.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1999",
+    "The LINEAR survey telescope discovers it.",
+    "Le télescope de surveillance LINEAR le découvre."
+   ],
+   [
+    "2016",
+    "OSIRIS-REx is launched.",
+    "OSIRIS-REx est lancée."
+   ],
+   [
+    "2018",
+    "The spacecraft arrives at Bennu.",
+    "La sonde arrive près de Bennu."
+   ],
+   [
+    "2020",
+    "On 20 October it touches the surface for a few seconds and grabs a sample.",
+    "Le 20 octobre, elle touche la surface quelques secondes et attrape un échantillon."
+   ],
+   [
+    "2023",
+    "On 24 September the capsule lands in the Utah desert.",
+    "Le 24 septembre, la capsule se pose dans le désert de l'Utah."
+   ],
+   [
+    "2025",
+    "Scientists announce they have found building blocks of life in the sample.",
+    "Les scientifiques annoncent avoir trouvé des briques de la vie dans l'échantillon."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which spacecraft brought back a piece of Bennu?",
+    "Quelle sonde a rapporté un morceau de Bennu ?",
+    [
+     "OSIRIS-REx",
+     "Voyager 2",
+     "Rosetta"
+    ],
+    [
+     "OSIRIS-REx",
+     "Voyager 2",
+     "Rosetta"
+    ]
+   ],
+   [
+    "Where did the capsule land?",
+    "Où la capsule s'est-elle posée ?",
+    [
+     "In the Utah desert",
+     "In the ocean near France",
+     "On the Moon"
+    ],
+    [
+     "Dans le désert de l'Utah",
+     "Dans l'océan près de la France",
+     "Sur la Lune"
+    ]
+   ],
+   [
+    "Who named Bennu?",
+    "Qui a donné son nom à Bennu ?",
+    [
+     "A 9-year-old boy",
+     "A king",
+     "A robot"
+    ],
+    [
+     "Un garçon de 9 ans",
+     "Un roi",
+     "Un robot"
+    ]
+   ]
+  ],
+  "next": [
+   "Apophis",
+   "Eros",
+   "Comet67P",
+   "Earth"
+  ]
+ },
+ "Apophis": {
+  "slug": "apophis",
+  "go": "Apophis",
+  "lane": "small",
+  "name": [
+   "Apophis",
+   "Apophis"
+  ],
+  "kind": [
+   "asteroid",
+   "astéroïde"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "apophis-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "Apophis is an asteroid about 340 m wide. On 13 April 2029 it will pass closer to Earth than some satellites, and people in Europe and Africa will see it without a telescope. It will not hit us.",
+   "Apophis est un astéroïde d'environ 340 m de large. Le 13 avril 2029, il passera plus près de la Terre que certains satellites, et on pourra le voir sans télescope depuis l'Europe et l'Afrique. Il ne nous touchera pas."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 340 m across",
+    "Environ 340 m de large"
+   ],
+   [
+    "📅",
+    "Big day",
+    "Le grand jour",
+    "13 April 2029",
+    "13 avril 2029"
+   ],
+   [
+    "🛣️",
+    "Closest distance",
+    "Plus courte distance",
+    "About 32,000 km from the ground",
+    "Environ 32 000 km du sol"
+   ],
+   [
+    "🗓️",
+    "Year",
+    "Année",
+    "0.9 Earth years",
+    "0,9 année terrestre"
+   ]
+  ],
+  "facts": [
+   [
+    "When it was found in 2004, early maths gave it a 2.7% chance of hitting Earth in 2029, the highest ever for an asteroid. Better measurements ruled that out.",
+    "Quand il a été découvert en 2004, les premiers calculs lui donnaient 2,7 % de chances de heurter la Terre en 2029, un record. De meilleures mesures l'ont exclu."
+   ],
+   [
+    "In 2021 radar measurements showed it will not hit Earth for at least 100 years.",
+    "En 2021, des mesures radar ont montré qu'il ne touchera pas la Terre pendant au moins 100 ans."
+   ],
+   [
+    "Earth's gravity will tug on it as it passes and may change how it spins.",
+    "La gravité de la Terre va le tirer pendant son passage et pourrait changer sa façon de tourner."
+   ],
+   [
+    "It is named after the Egyptian god of chaos. Spacecraft from NASA and Europe plan to visit it in 2029.",
+    "Il porte le nom du dieu égyptien du chaos. Des sondes de la NASA et de l'Europe prévoient de lui rendre visite en 2029."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA23195",
+    "en": "Apophis's path in April 2029 (orange) passes inside the ring of satellites around Earth",
+    "fr": "La trajectoire d'Apophis en avril 2029 (en orange) passe à l'intérieur de l'anneau de satellites autour de la Terre",
+    "credit": "NASA/JPL-Caltech",
+    "file": "apophis-1.jpg"
+   },
+   {
+    "src": "PIA24168",
+    "en": "Apophis seen by radar from Earth in March 2021",
+    "fr": "Apophis vu au radar depuis la Terre en mars 2021",
+    "credit": "NASA/JPL-Caltech and NSF/AUI/GBO",
+    "file": "apophis-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2004",
+    "Roy Tucker, David Tholen and Fabrizio Bernardi discover it from Kitt Peak, Arizona.",
+    "Roy Tucker, David Tholen et Fabrizio Bernardi le découvrent depuis Kitt Peak, en Arizona."
+   ],
+   [
+    "2004",
+    "For a few days it is the most worrying asteroid ever found, until new data rule out a hit in 2029.",
+    "Pendant quelques jours, c'est l'astéroïde le plus inquiétant jamais trouvé, jusqu'à ce que de nouvelles données excluent un impact en 2029."
+   ],
+   [
+    "2021",
+    "Radar confirms: no danger for at least 100 years.",
+    "Le radar confirme : aucun danger pendant au moins 100 ans."
+   ],
+   [
+    "2029",
+    "On 13 April it flies past Earth, visible as a moving dot of light.",
+    "Le 13 avril, il frôle la Terre, visible comme un point lumineux qui se déplace."
+   ],
+   [
+    "2029",
+    "NASA's OSIRIS-APEX, the spacecraft that visited Bennu, arrives to study it.",
+    "OSIRIS-APEX, la sonde de la NASA qui a visité Bennu, arrive pour l'étudier."
+   ]
+  ],
+  "quiz": [
+   [
+    "When will Apophis pass very close to Earth?",
+    "Quand Apophis passera-t-il très près de la Terre ?",
+    [
+     "13 April 2029",
+     "1 January 2050",
+     "14 July 2026"
+    ],
+    [
+     "Le 13 avril 2029",
+     "Le 1er janvier 2050",
+     "Le 14 juillet 2026"
+    ]
+   ],
+   [
+    "Will Apophis hit Earth in 2029?",
+    "Apophis va-t-il heurter la Terre en 2029 ?",
+    [
+     "No, it will miss",
+     "Yes",
+     "Nobody knows"
+    ],
+    [
+     "Non, il passera à côté",
+     "Oui",
+     "Personne ne sait"
+    ]
+   ],
+   [
+    "Which spacecraft will visit it after the flyby?",
+    "Quelle sonde ira le voir après son passage ?",
+    [
+     "OSIRIS-APEX",
+     "Apollo 13",
+     "Sputnik"
+    ],
+    [
+     "OSIRIS-APEX",
+     "Apollo 13",
+     "Spoutnik"
+    ]
+   ]
+  ],
+  "next": [
+   "Bennu",
+   "Eros",
+   "Earth",
+   "Satellite"
+  ]
+ },
+ "Kuiper": {
+  "slug": "kuiper-belt",
+  "go": "Kuiper",
+  "lane": "small",
+  "name": [
+   "The Kuiper Belt",
+   "La ceinture de Kuiper"
+  ],
+  "kind": [
+   "belt of icy worlds",
+   "ceinture de mondes glacés"
+  ],
+  "hero": {
+   "t": "belt"
+  },
+  "intro": [
+   "The Kuiper Belt is a huge ring of icy worlds beyond Neptune, left over from when the planets formed. Pluto is its most famous member, and there may be more than 100,000 objects in it bigger than 100 km.",
+   "La ceinture de Kuiper est un immense anneau de mondes glacés au-delà de Neptune, des restes de la formation des planètes. Pluton en est le membre le plus célèbre, et elle contiendrait plus de 100 000 objets de plus de 100 km."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Where",
+    "Où",
+    "30 to 50 times Earth's distance from the Sun",
+    "30 à 50 fois la distance Terre-Soleil"
+   ],
+   [
+    "🌡️",
+    "Temperature",
+    "Température",
+    "About −220 °C",
+    "Environ −220 °C"
+   ],
+   [
+    "🧊",
+    "Biggest members",
+    "Plus gros membres",
+    "Pluto and Eris",
+    "Pluton et Éris"
+   ],
+   [
+    "🚀",
+    "Farthest flyby",
+    "Survol le plus lointain",
+    "Arrokoth, 1 Jan 2019",
+    "Arrokoth, 1er janv. 2019"
+   ]
+  ],
+  "facts": [
+   [
+    "Many comets that come back every few years start their journey here.",
+    "Beaucoup de comètes qui reviennent toutes les quelques années commencent leur voyage ici."
+   ],
+   [
+    "On 1 January 2019 New Horizons flew past Arrokoth, the most distant object ever visited. It looks like a red snowman.",
+    "Le 1er janvier 2019, New Horizons a survolé Arrokoth, l'objet le plus lointain jamais visité. Il ressemble à un bonhomme de neige rouge."
+   ],
+   [
+    "It is named after astronomer Gerard Kuiper, although Kenneth Edgeworth had a similar idea a few years earlier.",
+    "Elle porte le nom de l'astronome Gerard Kuiper, même si Kenneth Edgeworth avait eu une idée proche quelques années plus tôt."
+   ],
+   [
+    "Haumea, Makemake, Eris and Pluto are all dwarf planets from out here.",
+    "Haumea, Makemake, Éris et Pluton sont toutes des planètes naines de cette région."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA22190",
+    "en": "New Horizons meeting Arrokoth (artist's impression)",
+    "fr": "New Horizons rencontre Arrokoth (vue d'artiste)",
+    "credit": "NASA/JHUAPL/SwRI",
+    "file": "kuiper-belt-1.jpg"
+   },
+   {
+    "src": "PIA17308",
+    "en": "The biggest Kuiper Belt worlds compared with Earth (artist's concept)",
+    "fr": "Les plus grands mondes de la ceinture de Kuiper comparés à la Terre (vue d'artiste)",
+    "credit": "NASA",
+    "file": "haumea-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1930",
+    "Clyde Tombaugh discovers Pluto.",
+    "Clyde Tombaugh découvre Pluton."
+   ],
+   [
+    "1951",
+    "Gerard Kuiper writes about a belt of small icy bodies beyond the planets.",
+    "Gerard Kuiper écrit sur une ceinture de petits corps glacés au-delà des planètes."
+   ],
+   [
+    "1992",
+    "David Jewitt and Jane Luu find the first other object out there, now called Albion.",
+    "David Jewitt et Jane Luu trouvent le premier autre objet là-bas, aujourd'hui appelé Albion."
+   ],
+   [
+    "2015",
+    "New Horizons flies past Pluto.",
+    "New Horizons survole Pluton."
+   ],
+   [
+    "2019",
+    "New Horizons flies past Arrokoth.",
+    "New Horizons survole Arrokoth."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where is the Kuiper Belt?",
+    "Où est la ceinture de Kuiper ?",
+    [
+     "Beyond Neptune",
+     "Between Earth and the Moon",
+     "Inside the Sun"
+    ],
+    [
+     "Au-delà de Neptune",
+     "Entre la Terre et la Lune",
+     "À l'intérieur du Soleil"
+    ]
+   ],
+   [
+    "What is its most famous member?",
+    "Quel est son membre le plus célèbre ?",
+    [
+     "Pluto",
+     "Mars",
+     "Halley's Comet"
+    ],
+    [
+     "Pluton",
+     "Mars",
+     "La comète de Halley"
+    ]
+   ],
+   [
+    "Which object looks like a red snowman?",
+    "Quel objet ressemble à un bonhomme de neige rouge ?",
+    [
+     "Arrokoth",
+     "Vesta",
+     "Phobos"
+    ],
+    [
+     "Arrokoth",
+     "Vesta",
+     "Phobos"
+    ]
+   ]
+  ],
+  "next": [
+   "Pluto",
+   "Eris",
+   "Haumea",
+   "Makemake",
+   "Oort"
+  ]
+ },
+ "Oort": {
+  "slug": "oort-cloud",
+  "go": "Oort",
+  "lane": "small",
+  "name": [
+   "The Oort Cloud",
+   "Le nuage d'Oort"
+  ],
+  "kind": [
+   "cloud of comets",
+   "nuage de comètes"
+  ],
+  "hero": {
+   "t": "cloud"
+  },
+  "intro": [
+   "The Oort Cloud is a giant bubble of icy comets thought to surround the whole Solar System, far beyond Pluto. Nobody has ever seen it directly: the comets that fall in from it tell us it is there.",
+   "Le nuage d'Oort est une bulle géante de comètes glacées qui entourerait tout le Système solaire, bien au-delà de Pluton. Personne ne l'a jamais vu directement : ce sont les comètes qui en tombent qui nous disent qu'il existe."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Where",
+    "Où",
+    "2,000 to 100,000 times Earth's distance from the Sun",
+    "2 000 à 100 000 fois la distance Terre-Soleil"
+   ],
+   [
+    "☄️",
+    "Comets",
+    "Comètes",
+    "Maybe trillions",
+    "Peut-être des milliers de milliards"
+   ],
+   [
+    "🚀",
+    "Voyager 1 arrives",
+    "Arrivée de Voyager 1",
+    "In about 300 years",
+    "Dans environ 300 ans"
+   ],
+   [
+    "⭐",
+    "Reaches",
+    "S'étend",
+    "Maybe halfway to the nearest stars",
+    "Peut-être jusqu'à mi-chemin des étoiles voisines"
+   ]
+  ],
+  "facts": [
+   [
+    "Comets that take thousands of years to go round the Sun come from here.",
+    "Les comètes qui mettent des milliers d'années à faire le tour du Soleil viennent d'ici."
+   ],
+   [
+    "A star passing nearby can nudge some comets so they fall towards the Sun.",
+    "Une étoile qui passe à proximité peut pousser certaines comètes, qui tombent alors vers le Soleil."
+   ],
+   [
+    "Voyager 1, the fastest probe leaving us, would need about 30,000 years to cross it.",
+    "Voyager 1, la sonde la plus rapide qui s'éloigne de nous, mettrait environ 30 000 ans à le traverser."
+   ],
+   [
+    "It is named after the Dutch astronomer Jan Oort, who described it in 1950.",
+    "Il porte le nom de l'astronome néerlandais Jan Oort, qui l'a décrit en 1950."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e001171",
+    "en": "The Solar System in perspective: the Oort Cloud lies far beyond the planets and the Kuiper Belt",
+    "fr": "Le Système solaire en perspective : le nuage d'Oort se trouve bien au-delà des planètes et de la ceinture de Kuiper",
+    "credit": "NASA",
+    "file": "oort-cloud-1.jpg"
+   },
+   {
+    "src": "PIA20118",
+    "en": "A comet coming from far away, seen in infrared by NEOWISE",
+    "fr": "Une comète venue de très loin, vue en infrarouge par NEOWISE",
+    "credit": "NASA/JPL-Caltech",
+    "file": "oort-cloud-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1932",
+    "Ernst Öpik suggests that far-away comets come from a cloud around the Sun.",
+    "Ernst Öpik suggère que les comètes lointaines viennent d'un nuage autour du Soleil."
+   ],
+   [
+    "1950",
+    "Jan Oort describes the cloud in detail.",
+    "Jan Oort décrit le nuage en détail."
+   ],
+   [
+    "2003",
+    "Sedna, a small world that may belong to the inner Oort Cloud, is discovered.",
+    "Sedna, un petit monde qui ferait partie du nuage d'Oort intérieur, est découvert."
+   ],
+   [
+    "2012",
+    "Voyager 1 enters interstellar space, still far from the cloud.",
+    "Voyager 1 entre dans l'espace interstellaire, encore loin du nuage."
+   ],
+   [
+    "About 2300|Vers 2300",
+    "Voyager 1 should reach the inner edge of the cloud.",
+    "Voyager 1 devrait atteindre le bord intérieur du nuage."
+   ]
+  ],
+  "quiz": [
+   [
+    "Has anyone seen the Oort Cloud directly?",
+    "Quelqu'un a-t-il déjà vu le nuage d'Oort directement ?",
+    [
+     "No, never",
+     "Yes, every night",
+     "Only from the Moon"
+    ],
+    [
+     "Non, jamais",
+     "Oui, chaque nuit",
+     "Seulement depuis la Lune"
+    ]
+   ],
+   [
+    "What is it full of?",
+    "De quoi est-il rempli ?",
+    [
+     "Icy comets",
+     "Planets like Earth",
+     "Black holes"
+    ],
+    [
+     "De comètes glacées",
+     "De planètes comme la Terre",
+     "De trous noirs"
+    ]
+   ],
+   [
+    "Who is it named after?",
+    "D'après qui est-il nommé ?",
+    [
+     "Jan Oort",
+     "Isaac Newton",
+     "Neil Armstrong"
+    ],
+    [
+     "Jan Oort",
+     "Isaac Newton",
+     "Neil Armstrong"
+    ]
+   ]
+  ],
+  "next": [
+   "Kuiper",
+   "Halley",
+   "IV_atl",
+   "Comet67P"
+  ]
+ },
+ "IV_oum": {
+  "slug": "oumuamua",
+  "go": "IV_oum",
+  "lane": "small",
+  "name": [
+   "ʻOumuamua",
+   "ʻOumuamua"
+  ],
+  "kind": [
+   "interstellar object",
+   "objet interstellaire"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "oumuamua-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "ʻOumuamua was the first object ever seen passing through our Solar System from another star. It was found in October 2017: long, reddish, tumbling, and gone again within weeks.",
+   "ʻOumuamua est le premier objet jamais vu traversant notre Système solaire en venant d'une autre étoile. Il a été trouvé en octobre 2017 : allongé, rougeâtre, tournoyant, et reparti en quelques semaines."
+  ],
+  "tiles": [
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 100 to 400 m long",
+    "Environ 100 à 400 m de long"
+   ],
+   [
+    "🔭",
+    "Found",
+    "Découvert",
+    "19 October 2017, Hawaii",
+    "19 octobre 2017, Hawaï"
+   ],
+   [
+    "💨",
+    "Speed coming in",
+    "Vitesse à l'arrivée",
+    "About 26 km/s",
+    "Environ 26 km/s"
+   ],
+   [
+    "🔢",
+    "Number",
+    "Numéro",
+    "1I: the first",
+    "1I : le premier"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name is Hawaiian and means roughly 'a messenger from afar arriving first'.",
+    "Son nom est hawaïen et veut dire à peu près « un messager venu de loin qui arrive le premier »."
+   ],
+   [
+    "Nobody saw its shape: from the way its brightness changed, it may be long like a cigar or flat like a pancake.",
+    "Personne n'a vu sa forme : d'après les variations de sa lumière, il serait allongé comme un cigare ou plat comme une crêpe."
+   ],
+   [
+    "It sped up slightly as it left, with no tail. Scientists think escaping gas gave it a little push.",
+    "Il a légèrement accéléré en repartant, sans queue visible. Les scientifiques pensent que du gaz qui s'échappait l'a un peu poussé."
+   ],
+   [
+    "It was moving too fast for the Sun to catch it, so it will never come back.",
+    "Il allait trop vite pour que le Soleil le retienne : il ne reviendra jamais."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA22357",
+    "en": "ʻOumuamua racing away from the Sun (artist's concept)",
+    "fr": "ʻOumuamua s'éloigne à toute vitesse du Soleil (vue d'artiste)",
+    "credit": "ESA/Hubble, NASA, ESO, M. Kornmesser",
+    "file": "oumuamua-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2017",
+    "In September it passes closest to the Sun, before anyone has noticed it.",
+    "En septembre, il passe au plus près du Soleil, avant que quiconque ne l'ait remarqué."
+   ],
+   [
+    "2017",
+    "On 19 October Robert Weryk spots it with the Pan-STARRS telescope in Hawaii.",
+    "Le 19 octobre, Robert Weryk le repère avec le télescope Pan-STARRS à Hawaï."
+   ],
+   [
+    "2017",
+    "Astronomers create a new name for objects from other stars: \"I\" for interstellar.",
+    "Les astronomes créent un nouveau nom pour les objets venus d'autres étoiles : « I » pour interstellaire."
+   ],
+   [
+    "2018",
+    "Scientists find that it sped up slightly as it left.",
+    "Les scientifiques découvrent qu'il a légèrement accéléré en repartant."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where did ʻOumuamua come from?",
+    "D'où venait ʻOumuamua ?",
+    [
+     "From another star",
+     "From Mars",
+     "From the Moon"
+    ],
+    [
+     "D'une autre étoile",
+     "De Mars",
+     "De la Lune"
+    ]
+   ],
+   [
+    "What language is its name?",
+    "Dans quelle langue est son nom ?",
+    [
+     "Hawaiian",
+     "Latin",
+     "Japanese"
+    ],
+    [
+     "Hawaïen",
+     "Latin",
+     "Japonais"
+    ]
+   ],
+   [
+    "Will it come back?",
+    "Reviendra-t-il ?",
+    [
+     "No, never",
+     "Yes, in 2061",
+     "Yes, every year"
+    ],
+    [
+     "Non, jamais",
+     "Oui, en 2061",
+     "Oui, chaque année"
+    ]
+   ]
+  ],
+  "next": [
+   "IV_bor",
+   "IV_atl",
+   "Oort",
+   "Halley"
+  ]
+ },
+ "IV_bor": {
+  "slug": "borisov",
+  "go": "IV_bor",
+  "lane": "small",
+  "name": [
+   "2I/Borisov",
+   "2I/Borisov"
+  ],
+  "kind": [
+   "interstellar comet",
+   "comète interstellaire"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "borisov-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "2I/Borisov was the first comet from another star ever seen. An amateur astronomer found it in 2019 with a telescope he had built himself.",
+   "2I/Borisov est la première comète venue d'une autre étoile jamais observée. Un astronome amateur l'a trouvée en 2019 avec un télescope qu'il avait construit lui-même."
+  ],
+  "tiles": [
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "30 August 2019, Crimea",
+    "30 août 2019, Crimée"
+   ],
+   [
+    "📏",
+    "Heart (nucleus)",
+    "Cœur (noyau)",
+    "Less than 1 km",
+    "Moins de 1 km"
+   ],
+   [
+    "💨",
+    "Speed coming in",
+    "Vitesse à l'arrivée",
+    "About 32 km/s",
+    "Environ 32 km/s"
+   ],
+   [
+    "🔢",
+    "Number",
+    "Numéro",
+    "2I: the second",
+    "2I : la deuxième"
+   ]
+  ],
+  "facts": [
+   [
+    "It looked a lot like the comets of our own Solar System, with a fuzzy head and a tail.",
+    "Elle ressemblait beaucoup aux comètes de notre Système solaire, avec une tête floue et une queue."
+   ],
+   [
+    "It had far more carbon monoxide gas than our comets. It may have been born around a cold, red star.",
+    "Elle contenait bien plus de monoxyde de carbone que nos comètes. Elle serait née autour d'une étoile froide et rouge."
+   ],
+   [
+    "In 2020 a small piece broke off it.",
+    "En 2020, un petit morceau s'en est détaché."
+   ],
+   [
+    "Gennady Borisov is an amateur astronomer: he found it from his own observatory.",
+    "Guennadi Borissov est un astronome amateur : il l'a trouvée depuis son propre observatoire."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic1922a",
+    "en": "Borisov (right) next to a distant galaxy, seen by Hubble in November 2019",
+    "fr": "Borisov (à droite) à côté d'une galaxie lointaine, vue par Hubble en novembre 2019",
+    "credit": "NASA, ESA and D. Jewitt (UCLA)",
+    "file": "borisov-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2019",
+    "On 30 August Gennady Borisov discovers it.",
+    "Le 30 août, Guennadi Borissov la découvre."
+   ],
+   [
+    "2019",
+    "It is confirmed to come from another star and named 2I.",
+    "On confirme qu'elle vient d'une autre étoile et elle est baptisée 2I."
+   ],
+   [
+    "2019",
+    "On 8 December it passes closest to the Sun.",
+    "Le 8 décembre, elle passe au plus près du Soleil."
+   ],
+   [
+    "2020",
+    "A piece breaks off, and it heads back out to the stars.",
+    "Un morceau s'en détache, et elle repart vers les étoiles."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who found 2I/Borisov?",
+    "Qui a trouvé 2I/Borisov ?",
+    [
+     "An amateur astronomer",
+     "A space station crew",
+     "A Mars rover"
+    ],
+    [
+     "Un astronome amateur",
+     "L'équipage d'une station spatiale",
+     "Un robot sur Mars"
+    ]
+   ],
+   [
+    "What was special about it?",
+    "Qu'avait-elle de spécial ?",
+    [
+     "It was the first comet from another star",
+     "It was made of gold",
+     "It hit the Moon"
+    ],
+    [
+     "C'était la première comète venue d'une autre étoile",
+     "Elle était en or",
+     "Elle a heurté la Lune"
+    ]
+   ],
+   [
+    "Which gas did it have a lot of?",
+    "Quel gaz contenait-elle en grande quantité ?",
+    [
+     "Carbon monoxide",
+     "Oxygen",
+     "Helium"
+    ],
+    [
+     "Du monoxyde de carbone",
+     "De l'oxygène",
+     "De l'hélium"
+    ]
+   ]
+  ],
+  "next": [
+   "IV_oum",
+   "IV_atl",
+   "Halley",
+   "Comet67P"
+  ]
+ },
+ "IV_atl": {
+  "slug": "3i-atlas",
+  "go": "IV_atl",
+  "lane": "small",
+  "name": [
+   "3I/ATLAS",
+   "3I/ATLAS"
+  ],
+  "kind": [
+   "interstellar comet",
+   "comète interstellaire"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "3i-atlas-1.jpg",
+   "round": false
+  },
+  "intro": [
+   "3I/ATLAS is only the third visitor from another star ever found. It was discovered on 1 July 2025, may be older than our Sun, and is now leaving the Solar System for good.",
+   "3I/ATLAS n'est que le troisième visiteur venu d'une autre étoile jamais découvert. Trouvé le 1er juillet 2025, il serait peut-être plus vieux que notre Soleil, et il quitte maintenant le Système solaire pour toujours."
+  ],
+  "tiles": [
+   [
+    "🔭",
+    "Found",
+    "Découverte",
+    "1 July 2025, Chile",
+    "1er juillet 2025, Chili"
+   ],
+   [
+    "☀️",
+    "Closest to the Sun",
+    "Au plus près du Soleil",
+    "29 October 2025",
+    "29 octobre 2025"
+   ],
+   [
+    "🌍",
+    "Closest to Earth",
+    "Au plus près de la Terre",
+    "19 Dec 2025, 270 million km",
+    "19 déc. 2025, 270 millions de km"
+   ],
+   [
+    "💨",
+    "Top speed",
+    "Vitesse maximale",
+    "About 210,000 km/h",
+    "Environ 210 000 km/h"
+   ]
+  ],
+  "facts": [
+   [
+    "It was found by the NASA-funded ATLAS survey telescope in Chile, which scans the sky for asteroids.",
+    "Elle a été trouvée par le télescope de surveillance ATLAS, financé par la NASA, au Chili, qui scrute le ciel à la recherche d'astéroïdes."
+   ],
+   [
+    "Spacecraft orbiting Mars photographed it when it passed Mars in October 2025.",
+    "Des sondes en orbite autour de Mars l'ont photographiée quand elle est passée près de Mars en octobre 2025."
+   ],
+   [
+    "It never came close to Earth: at its nearest it was almost twice as far as the Sun.",
+    "Elle ne s'est jamais approchée de la Terre : au plus près, elle était presque deux fois plus loin que le Soleil."
+   ],
+   [
+    "It is the fastest of the three interstellar visitors found so far.",
+    "C'est la plus rapide des trois visiteuses interstellaires trouvées jusqu'ici."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic2509a",
+    "en": "3I/ATLAS seen by Hubble in July 2025: the stars are streaks because Hubble was following the comet",
+    "fr": "3I/ATLAS vue par Hubble en juillet 2025 : les étoiles forment des traits car Hubble suivait la comète",
+    "credit": "NASA, ESA, D. Jewitt (UCLA); image processing: J. DePasquale (STScI)",
+    "file": "3i-atlas-1.jpg"
+   },
+   {
+    "src": "opo2520",
+    "en": "Hubble's view on 30 November 2025, as the comet headed out",
+    "fr": "La vue de Hubble le 30 novembre 2025, alors que la comète repartait",
+    "credit": "NASA, ESA, STScI, D. Jewitt (UCLA); image processing: J. DePasquale (STScI)",
+    "file": "3i-atlas-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2025",
+    "On 1 July the ATLAS telescope in Chile discovers it.",
+    "Le 1er juillet, le télescope ATLAS au Chili la découvre."
+   ],
+   [
+    "2025",
+    "In early October it passes Mars, and Mars orbiters take its picture.",
+    "Début octobre, elle passe près de Mars, et les sondes martiennes la photographient."
+   ],
+   [
+    "2025",
+    "On 29 October it passes closest to the Sun, hidden behind it from Earth.",
+    "Le 29 octobre, elle passe au plus près du Soleil, cachée derrière lui depuis la Terre."
+   ],
+   [
+    "2025",
+    "On 19 December it is closest to Earth, about 270 million km away.",
+    "Le 19 décembre, elle est au plus près de la Terre, à environ 270 millions de km."
+   ],
+   [
+    "2026",
+    "In March it passes Jupiter on its way out of the Solar System.",
+    "En mars, elle passe près de Jupiter en quittant le Système solaire."
+   ]
+  ],
+  "quiz": [
+   [
+    "How many visitors from other stars had been found before 3I/ATLAS?",
+    "Combien de visiteurs d'autres étoiles avait-on trouvés avant 3I/ATLAS ?",
+    [
+     "Two",
+     "None",
+     "A hundred"
+    ],
+    [
+     "Deux",
+     "Aucun",
+     "Une centaine"
+    ]
+   ],
+   [
+    "In which year was it discovered?",
+    "En quelle année a-t-elle été découverte ?",
+    [
+     "2025",
+     "1999",
+     "2010"
+    ],
+    [
+     "2025",
+     "1999",
+     "2010"
+    ]
+   ],
+   [
+    "Will it come back?",
+    "Reviendra-t-elle ?",
+    [
+     "No, it is leaving for good",
+     "Yes, next year",
+     "Yes, in 76 years"
+    ],
+    [
+     "Non, elle part pour toujours",
+     "Oui, l'an prochain",
+     "Oui, dans 76 ans"
+    ]
+   ]
+  ],
+  "next": [
+   "IV_bor",
+   "IV_oum",
+   "Mars",
+   "Oort"
+  ]
+ },
+ "MET_Quadrantids": {
+  "slug": "quadrantids",
+  "go": "MET_Quadrantids",
+  "lane": "meteor",
+  "name": [
+   "The Quadrantids",
+   "Les Quadrantides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#9fd0ff",
+   "rad": [
+    "Boötes, near the Plough",
+    "Le Bouvier, près de la Grande Ourse"
+   ]
+  },
+  "intro": [
+   "The Quadrantids are the first big meteor shower of the year, in early January. They can be as strong as the Geminids, but the peak lasts only a few hours.",
+   "Les Quadrantides sont la première grande pluie d'étoiles filantes de l'année, début janvier. Elles peuvent être aussi fortes que les Géminides, mais le maximum ne dure que quelques heures."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "3–4 January",
+    "3-4 janvier"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "28 Dec – 12 Jan",
+    "28 déc. – 12 janv."
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "Up to 110",
+    "Jusqu'à 110"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "41 km/s",
+    "41 km/s"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Asteroid 2003 EH1",
+    "L'astéroïde 2003 EH1"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "Boötes, near the Plough",
+    "Le Bouvier, près de la Grande Ourse"
+   ]
+  ],
+  "facts": [
+   [
+    "They are named after a constellation that no longer exists: Quadrans Muralis, the Wall Quadrant.",
+    "Elles portent le nom d'une constellation qui n'existe plus : Quadrans Muralis, le Quart de cercle mural."
+   ],
+   [
+    "Their parent is an asteroid, 2003 EH1, which may be a comet that has burned out.",
+    "Leur parent est un astéroïde, 2003 EH1, qui pourrait être une comète éteinte."
+   ],
+   [
+    "They are best seen from the Northern Hemisphere, in the hours before dawn.",
+    "On les voit mieux depuis l'hémisphère Nord, dans les heures avant l'aube."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202508030001",
+    "en": "A meteor crosses the night sky, August 2025",
+    "fr": "Une étoile filante traverse le ciel nocturne, août 2025",
+    "credit": "NASA",
+    "file": "quadrantids-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1795",
+    "The French astronomer Lalande creates the constellation Quadrans Muralis.",
+    "L'astronome français Lalande crée la constellation du Quart de cercle mural."
+   ],
+   [
+    "1825",
+    "The shower is first noticed, in Italy.",
+    "La pluie est remarquée pour la première fois, en Italie."
+   ],
+   [
+    "1922",
+    "Quadrans Muralis is dropped from the official list of constellations, but the shower keeps the name.",
+    "Le Quart de cercle mural est retiré de la liste officielle des constellations, mais la pluie garde le nom."
+   ],
+   [
+    "2003",
+    "The parent asteroid 2003 EH1 is discovered.",
+    "L'astéroïde parent 2003 EH1 est découvert."
+   ]
+  ],
+  "quiz": [
+   [
+    "When do the Quadrantids peak?",
+    "Quand les Quadrantides sont-elles à leur maximum ?",
+    [
+     "Early January",
+     "August",
+     "Late October"
+    ],
+    [
+     "Début janvier",
+     "En août",
+     "Fin octobre"
+    ]
+   ],
+   [
+    "Their name comes from…",
+    "Leur nom vient…",
+    [
+     "A constellation that no longer exists",
+     "A French king",
+     "A spacecraft"
+    ],
+    [
+     "D'une constellation qui n'existe plus",
+     "D'un roi de France",
+     "D'une sonde spatiale"
+    ]
+   ],
+   [
+    "How long does their peak last?",
+    "Combien de temps dure leur maximum ?",
+    [
+     "Only a few hours",
+     "A whole month",
+     "A whole year"
+    ],
+    [
+     "Seulement quelques heures",
+     "Un mois entier",
+     "Une année entière"
+    ]
+   ]
+  ],
+  "next": [
+   "MET_Lyrids",
+   "MET_Ursids"
+  ]
+ },
+ "MET_Lyrids": {
+  "slug": "lyrids",
+  "go": "MET_Lyrids",
+  "lane": "meteor",
+  "name": [
+   "The Lyrids",
+   "Les Lyrides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#cfe6ff",
+   "rad": [
+    "Lyra, near the bright star Vega",
+    "La Lyre, près de la brillante étoile Véga"
+   ]
+  },
+  "intro": [
+   "The Lyrids light up April nights. They are the oldest meteor shower on record: people in China wrote about them more than 2,600 years ago.",
+   "Les Lyrides illuminent les nuits d'avril. C'est la plus ancienne pluie d'étoiles filantes connue : en Chine, on les a décrites il y a plus de 2 600 ans."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "22 April",
+    "22 avril"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "14 – 30 April",
+    "14 – 30 avril"
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "About 18",
+    "Environ 18"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "49 km/s",
+    "49 km/s"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Comet Thatcher",
+    "La comète Thatcher"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "Lyra, near the bright star Vega",
+    "La Lyre, près de la brillante étoile Véga"
+   ]
+  ],
+  "facts": [
+   [
+    "Their parent, Comet Thatcher, takes about 415 years to go round the Sun. It will not be back until 2276.",
+    "Leur parent, la comète Thatcher, met environ 415 ans à faire le tour du Soleil. Elle ne reviendra pas avant 2276."
+   ],
+   [
+    "Now and then they surprise us with bursts of up to 100 meteors an hour.",
+    "De temps en temps, elles nous surprennent avec des sursauts jusqu'à 100 étoiles filantes par heure."
+   ],
+   [
+    "They seem to fly out of the constellation Lyra, the harp, next to the bright star Vega.",
+    "Elles semblent jaillir de la constellation de la Lyre, à côté de la brillante étoile Véga."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202108110003",
+    "en": "A bright meteor over the trees, August 2021",
+    "fr": "Une étoile filante brillante au-dessus des arbres, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "lyrids-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "687 BC|687 av. J.-C.",
+    "Chinese astronomers record stars falling \"like rain\".",
+    "Des astronomes chinois notent des étoiles qui tombent « comme la pluie »."
+   ],
+   [
+    "1803",
+    "A big burst is seen over Virginia in the USA.",
+    "Un gros sursaut est observé au-dessus de la Virginie, aux États-Unis."
+   ],
+   [
+    "1861",
+    "A. E. Thatcher discovers the parent comet.",
+    "A. E. Thatcher découvre la comète parente."
+   ],
+   [
+    "1982",
+    "Another burst: about 90 meteors an hour.",
+    "Nouveau sursaut : environ 90 étoiles filantes par heure."
+   ]
+  ],
+  "quiz": [
+   [
+    "In which month are the Lyrids?",
+    "En quel mois ont lieu les Lyrides ?",
+    [
+     "April",
+     "December",
+     "August"
+    ],
+    [
+     "Avril",
+     "Décembre",
+     "Août"
+    ]
+   ],
+   [
+    "Which bright star is near their starting point?",
+    "Quelle étoile brillante est près de leur point de départ ?",
+    [
+     "Vega",
+     "Sirius",
+     "Polaris"
+    ],
+    [
+     "Véga",
+     "Sirius",
+     "L'étoile Polaire"
+    ]
+   ],
+   [
+    "How long does their parent comet take to go round the Sun?",
+    "Combien de temps leur comète parente met-elle à faire le tour du Soleil ?",
+    [
+     "About 415 years",
+     "1 year",
+     "76 years"
+    ],
+    [
+     "Environ 415 ans",
+     "1 an",
+     "76 ans"
+    ]
+   ]
+  ],
+  "next": [
+   "MET_EtaAquariids",
+   "MET_Quadrantids"
+  ]
+ },
+ "MET_EtaAquariids": {
+  "slug": "eta-aquariids",
+  "go": "MET_EtaAquariids",
+  "lane": "meteor",
+  "name": [
+   "The Eta Aquariids",
+   "Les Êta Aquarides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#a8f0ff",
+   "rad": [
+    "Aquarius",
+    "Le Verseau"
+   ]
+  },
+  "intro": [
+   "The Eta Aquariids are made of dust from Halley's Comet. They are fast, often leave glowing trails, and are best seen before dawn from the Southern Hemisphere.",
+   "Les Êta Aquarides sont faites de poussière de la comète de Halley. Elles sont rapides, laissent souvent des traînées lumineuses, et se voient mieux avant l'aube depuis l'hémisphère Sud."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "5–6 May",
+    "5-6 mai"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "19 April – 28 May",
+    "19 avril – 28 mai"
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "About 50",
+    "Environ 50"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "66 km/s",
+    "66 km/s"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Halley's Comet",
+    "La comète de Halley"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "Aquarius",
+    "Le Verseau"
+   ]
+  ],
+  "facts": [
+   [
+    "Earth crosses the trail of Halley's Comet twice a year: in May (Eta Aquariids) and October (Orionids).",
+    "La Terre traverse la traînée de la comète de Halley deux fois par an : en mai (Êta Aquarides) et en octobre (Orionides)."
+   ],
+   [
+    "Some of the dust you see burning up left Halley hundreds or thousands of years ago.",
+    "Une partie de la poussière que l'on voit brûler a quitté Halley il y a des centaines ou des milliers d'années."
+   ],
+   [
+    "They are named after Eta Aquarii, a star in Aquarius near where they seem to come from.",
+    "Elles portent le nom d'Êta du Verseau, une étoile du Verseau près de l'endroit d'où elles semblent venir."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA17485",
+    "en": "The parent: the heart of Halley's Comet, photographed by Giotto in 1986",
+    "fr": "Le parent : le cœur de la comète de Halley, photographié par Giotto en 1986",
+    "credit": "ESA/Giotto Project",
+    "file": "halleys-comet-1.jpg"
+   },
+   {
+    "src": "NHQ202108110005",
+    "en": "A meteor streaks past the Milky Way during the Perseids, August 2021",
+    "fr": "Une étoile filante file près de la Voie lactée pendant les Perséides, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "eta-aquariids-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1870",
+    "The shower is first noticed by astronomers.",
+    "La pluie est remarquée pour la première fois par des astronomes."
+   ],
+   [
+    "1876",
+    "Alexander Herschel links it to Halley's Comet.",
+    "Alexander Herschel la relie à la comète de Halley."
+   ],
+   [
+    "1986",
+    "Halley's Comet passes by: the dust supply is refilled.",
+    "La comète de Halley passe : la réserve de poussière se remplit."
+   ],
+   [
+    "2013",
+    "A strong burst of meteors surprises watchers.",
+    "Un fort sursaut d'étoiles filantes surprend les observateurs."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where does the dust of the Eta Aquariids come from?",
+    "D'où vient la poussière des Êta Aquarides ?",
+    [
+     "Halley's Comet",
+     "The Moon",
+     "Mars"
+    ],
+    [
+     "De la comète de Halley",
+     "De la Lune",
+     "De Mars"
+    ]
+   ],
+   [
+    "In which month do they peak?",
+    "En quel mois sont-elles à leur maximum ?",
+    [
+     "May",
+     "January",
+     "December"
+    ],
+    [
+     "Mai",
+     "Janvier",
+     "Décembre"
+    ]
+   ],
+   [
+    "When is the best time to watch?",
+    "Quel est le meilleur moment pour les voir ?",
+    [
+     "Before dawn",
+     "At midday",
+     "At sunset"
+    ],
+    [
+     "Avant l'aube",
+     "À midi",
+     "Au coucher du soleil"
+    ]
+   ]
+  ],
+  "next": [
+   "Halley",
+   "MET_Perseids",
+   "MET_Lyrids"
+  ]
+ },
+ "MET_Perseids": {
+  "slug": "perseids",
+  "go": "MET_Perseids",
+  "lane": "meteor",
+  "name": [
+   "The Perseids",
+   "Les Perséides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#ffe08a",
+   "rad": [
+    "Perseus",
+    "Persée"
+   ]
+  },
+  "intro": [
+   "The Perseids are the most popular meteor shower: they come on warm summer nights in the north, with lots of bright meteors and fireballs.",
+   "Les Perséides sont la pluie d'étoiles filantes la plus populaire : elles arrivent pendant les douces nuits d'été dans l'hémisphère Nord, avec beaucoup d'étoiles filantes brillantes et de boules de feu."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "12–13 August",
+    "12-13 août"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "17 July – 24 August",
+    "17 juillet – 24 août"
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "About 100",
+    "Environ 100"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "59 km/s",
+    "59 km/s"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Comet Swift–Tuttle",
+    "La comète Swift-Tuttle"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "Perseus",
+    "Persée"
+   ]
+  ],
+  "facts": [
+   [
+    "Their parent, Comet Swift–Tuttle, has a heart about 26 km wide and comes back every 133 years.",
+    "Leur parent, la comète Swift-Tuttle, a un cœur d'environ 26 km et revient tous les 133 ans."
+   ],
+   [
+    "In some countries they are called the \"Tears of Saint Lawrence\", whose feast day is 10 August.",
+    "Dans certains pays, on les appelle les « larmes de saint Laurent », fêté le 10 août."
+   ],
+   [
+    "People have watched them for about 2,000 years.",
+    "On les observe depuis environ 2 000 ans."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202108110001",
+    "en": "What a meteor shower looks like: Perseid meteors over West Virginia, August 2021",
+    "fr": "À quoi ressemble une pluie d'étoiles filantes : des Perséides au-dessus de la Virginie-Occidentale, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "perseids-1.jpg"
+   },
+   {
+    "src": "NHQ202108110005",
+    "en": "A meteor streaks past the Milky Way during the Perseids, August 2021",
+    "fr": "Une étoile filante file près de la Voie lactée pendant les Perséides, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "eta-aquariids-2.jpg"
+   },
+   {
+    "src": "NHQ202108100009",
+    "en": "Watching for meteors under a dark sky, far from city lights, August 2021",
+    "fr": "Guetter les étoiles filantes sous un ciel noir, loin des lumières de la ville, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "perseids-3.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "36 AD|36 apr. J.-C.",
+    "Chinese records describe the shower.",
+    "Des écrits chinois décrivent la pluie."
+   ],
+   [
+    "1862",
+    "Lewis Swift and Horace Tuttle discover the parent comet.",
+    "Lewis Swift et Horace Tuttle découvrent la comète parente."
+   ],
+   [
+    "1866",
+    "Giovanni Schiaparelli shows that the meteors come from that comet: the first time a shower is linked to a comet.",
+    "Giovanni Schiaparelli montre que les étoiles filantes viennent de cette comète : c'est la première fois qu'on relie une pluie à une comète."
+   ],
+   [
+    "1992",
+    "Comet Swift–Tuttle passes by again.",
+    "La comète Swift-Tuttle repasse."
+   ],
+   [
+    "2126",
+    "The comet will be back.",
+    "La comète reviendra."
+   ]
+  ],
+  "quiz": [
+   [
+    "When are the Perseids at their best?",
+    "Quand les Perséides sont-elles à leur maximum ?",
+    [
+     "Mid-August",
+     "Mid-January",
+     "Mid-April"
+    ],
+    [
+     "Mi-août",
+     "Mi-janvier",
+     "Mi-avril"
+    ]
+   ],
+   [
+    "What is their parent?",
+    "Quel est leur parent ?",
+    [
+     "Comet Swift–Tuttle",
+     "The Moon",
+     "Jupiter"
+    ],
+    [
+     "La comète Swift-Tuttle",
+     "La Lune",
+     "Jupiter"
+    ]
+   ],
+   [
+    "Which constellation do they seem to come from?",
+    "De quelle constellation semblent-elles venir ?",
+    [
+     "Perseus",
+     "Orion",
+     "Leo"
+    ],
+    [
+     "Persée",
+     "Orion",
+     "Le Lion"
+    ]
+   ]
+  ],
+  "next": [
+   "MET_Draconids",
+   "MET_EtaAquariids"
+  ]
+ },
+ "MET_Draconids": {
+  "slug": "draconids",
+  "go": "MET_Draconids",
+  "lane": "meteor",
+  "name": [
+   "The Draconids",
+   "Les Draconides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#c6ffb0",
+   "rad": [
+    "Draco, the dragon",
+    "Le Dragon"
+   ]
+  },
+  "intro": [
+   "The Draconids are slow, gentle meteors in early October. Most years there are only a few, but sometimes they turn into a real storm.",
+   "Les Draconides sont des étoiles filantes lentes et douces, début octobre. La plupart des années, il y en a peu, mais parfois elles se transforment en véritable tempête."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "8–9 October",
+    "8-9 octobre"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "6 – 10 October",
+    "6 – 10 octobre"
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "Usually about 10",
+    "En général environ 10"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "20 km/s, very slow",
+    "20 km/s, très lentes"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Comet Giacobini–Zinner",
+    "La comète Giacobini-Zinner"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "Draco, the dragon",
+    "Le Dragon"
+   ]
+  ],
+  "facts": [
+   [
+    "Unlike most showers, they are best seen in the evening, not before dawn.",
+    "Contrairement à la plupart des pluies, on les voit mieux le soir, pas avant l'aube."
+   ],
+   [
+    "In 1933 and 1946 people saw thousands of meteors an hour.",
+    "En 1933 et en 1946, on a vu des milliers d'étoiles filantes par heure."
+   ],
+   [
+    "In 1985 their parent comet became the first comet ever visited by a spacecraft.",
+    "En 1985, leur comète parente est devenue la première comète visitée par une sonde."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202108100009",
+    "en": "Watching for meteors under a dark sky, far from city lights, August 2021",
+    "fr": "Guetter les étoiles filantes sous un ciel noir, loin des lumières de la ville, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "perseids-3.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1900",
+    "Michel Giacobini discovers the parent comet in Nice.",
+    "Michel Giacobini découvre la comète parente à Nice."
+   ],
+   [
+    "1933",
+    "A meteor storm over Europe.",
+    "Une tempête d'étoiles filantes au-dessus de l'Europe."
+   ],
+   [
+    "1946",
+    "Another storm, seen across the USA.",
+    "Une autre tempête, vue partout aux États-Unis."
+   ],
+   [
+    "1985",
+    "NASA's ICE spacecraft flies through the comet's tail.",
+    "La sonde ICE de la NASA traverse la queue de la comète."
+   ],
+   [
+    "2011",
+    "A strong burst is seen from Europe.",
+    "Un fort sursaut est vu depuis l'Europe."
+   ]
+  ],
+  "quiz": [
+   [
+    "When are the Draconids best seen?",
+    "Quand voit-on le mieux les Draconides ?",
+    [
+     "In the evening",
+     "At midday",
+     "Only in summer"
+    ],
+    [
+     "Le soir",
+     "À midi",
+     "Seulement en été"
+    ]
+   ],
+   [
+    "How fast are they compared with other meteors?",
+    "Quelle est leur vitesse par rapport aux autres ?",
+    [
+     "Very slow",
+     "The fastest",
+     "They do not move"
+    ],
+    [
+     "Très lentes",
+     "Les plus rapides",
+     "Elles ne bougent pas"
+    ]
+   ],
+   [
+    "Which creature are they named after?",
+    "Quel animal leur donne leur nom ?",
+    [
+     "A dragon",
+     "A lion",
+     "A bear"
+    ],
+    [
+     "Un dragon",
+     "Un lion",
+     "Un ours"
+    ]
+   ]
+  ],
+  "next": [
+   "MET_Orionids",
+   "MET_Perseids"
+  ]
+ },
+ "MET_Orionids": {
+  "slug": "orionids",
+  "go": "MET_Orionids",
+  "lane": "meteor",
+  "name": [
+   "The Orionids",
+   "Les Orionides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#ffc4a0",
+   "rad": [
+    "Orion, near Betelgeuse",
+    "Orion, près de Bételgeuse"
+   ]
+  },
+  "intro": [
+   "The Orionids are Halley's Comet's autumn shower. They are fast and bright, and seem to come from Orion, near the red giant Betelgeuse.",
+   "Les Orionides sont la pluie d'automne de la comète de Halley. Rapides et brillantes, elles semblent venir d'Orion, près de la géante rouge Bételgeuse."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "21–22 October",
+    "21-22 octobre"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "2 October – 7 November",
+    "2 octobre – 7 novembre"
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "About 20",
+    "Environ 20"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "66 km/s",
+    "66 km/s"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Halley's Comet",
+    "La comète de Halley"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "Orion, near Betelgeuse",
+    "Orion, près de Bételgeuse"
+   ]
+  ],
+  "facts": [
+   [
+    "You can see a little piece of Halley's Comet every October, even though the comet itself only comes back every 76 years.",
+    "On peut voir un petit bout de la comète de Halley chaque octobre, même si la comète elle-même ne revient que tous les 76 ans."
+   ],
+   [
+    "They hit our air at about 66 km per second, among the fastest meteors.",
+    "Elles percutent notre atmosphère à environ 66 km par seconde, parmi les plus rapides."
+   ],
+   [
+    "They can be seen from both hemispheres, after midnight.",
+    "On peut les voir depuis les deux hémisphères, après minuit."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA17485",
+    "en": "The parent: the heart of Halley's Comet, photographed by Giotto in 1986",
+    "fr": "Le parent : le cœur de la comète de Halley, photographié par Giotto en 1986",
+    "credit": "ESA/Giotto Project",
+    "file": "halleys-comet-1.jpg"
+   },
+   {
+    "src": "NHQ202108110003",
+    "en": "A bright meteor over the trees, August 2021",
+    "fr": "Une étoile filante brillante au-dessus des arbres, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "lyrids-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1839",
+    "The shower is first noticed in the USA.",
+    "La pluie est remarquée pour la première fois aux États-Unis."
+   ],
+   [
+    "1864",
+    "Alexander Herschel finds where in the sky they come from.",
+    "Alexander Herschel trouve d'où elles viennent dans le ciel."
+   ],
+   [
+    "1986",
+    "Halley's Comet passes by.",
+    "La comète de Halley passe."
+   ],
+   [
+    "2006",
+    "A strong burst of meteors lasts several years.",
+    "Un fort sursaut dure plusieurs années."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which comet do the Orionids come from?",
+    "De quelle comète viennent les Orionides ?",
+    [
+     "Halley's Comet",
+     "Comet 67P",
+     "3I/ATLAS"
+    ],
+    [
+     "La comète de Halley",
+     "La comète 67P",
+     "3I/ATLAS"
+    ]
+   ],
+   [
+    "In which month do they peak?",
+    "En quel mois sont-elles à leur maximum ?",
+    [
+     "October",
+     "March",
+     "June"
+    ],
+    [
+     "Octobre",
+     "Mars",
+     "Juin"
+    ]
+   ],
+   [
+    "Which star is near their starting point?",
+    "Quelle étoile est près de leur point de départ ?",
+    [
+     "Betelgeuse",
+     "Polaris",
+     "The Sun"
+    ],
+    [
+     "Bételgeuse",
+     "L'étoile Polaire",
+     "Le Soleil"
+    ]
+   ]
+  ],
+  "next": [
+   "Halley",
+   "MET_Leonids",
+   "MET_Draconids"
+  ]
+ },
+ "MET_Leonids": {
+  "slug": "leonids",
+  "go": "MET_Leonids",
+  "lane": "meteor",
+  "name": [
+   "The Leonids",
+   "Les Léonides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#ffd0f0",
+   "rad": [
+    "Leo, the lion",
+    "Le Lion"
+   ]
+  },
+  "intro": [
+   "The Leonids are the fastest meteors of all. Most years there are few, but about every 33 years they can become a storm with thousands of meteors an hour.",
+   "Les Léonides sont les étoiles filantes les plus rapides. La plupart des années, il y en a peu, mais environ tous les 33 ans, elles peuvent devenir une tempête avec des milliers d'étoiles filantes par heure."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "17–18 November",
+    "17-18 novembre"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "6 – 30 November",
+    "6 – 30 novembre"
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "About 15 (storms: thousands)",
+    "Environ 15 (tempêtes : des milliers)"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "71 km/s, the fastest",
+    "71 km/s, les plus rapides"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Comet Tempel–Tuttle",
+    "La comète Tempel-Tuttle"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "Leo, the lion",
+    "Le Lion"
+   ]
+  ],
+  "facts": [
+   [
+    "The great storm of 1833 was so amazing that it started the science of meteors.",
+    "La grande tempête de 1833 était si impressionnante qu'elle a lancé la science des étoiles filantes."
+   ],
+   [
+    "In 1966 people in Arizona saw up to 40 meteors a second for a few minutes.",
+    "En 1966, en Arizona, on a vu jusqu'à 40 étoiles filantes par seconde pendant quelques minutes."
+   ],
+   [
+    "Their parent comet, Tempel–Tuttle, comes back every 33 years, which is why the storms come in 33-year steps.",
+    "Leur comète parente, Tempel-Tuttle, revient tous les 33 ans : c'est pour ça que les tempêtes arrivent par cycles de 33 ans."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202108110001",
+    "en": "What a meteor shower looks like: Perseid meteors over West Virginia, August 2021",
+    "fr": "À quoi ressemble une pluie d'étoiles filantes : des Perséides au-dessus de la Virginie-Occidentale, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "perseids-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1833",
+    "A huge storm over North America: tens of thousands of meteors an hour.",
+    "Une énorme tempête au-dessus de l'Amérique du Nord : des dizaines de milliers d'étoiles filantes par heure."
+   ],
+   [
+    "1865",
+    "Ernst Tempel and Horace Tuttle discover the parent comet.",
+    "Ernst Tempel et Horace Tuttle découvrent la comète parente."
+   ],
+   [
+    "1966",
+    "Another great storm over the USA.",
+    "Une autre grande tempête au-dessus des États-Unis."
+   ],
+   [
+    "1999–2002",
+    "Several strong storms delight watchers around the world.",
+    "Plusieurs fortes tempêtes ravissent les observateurs du monde entier."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is special about the Leonids?",
+    "Qu'ont de spécial les Léonides ?",
+    [
+     "They are the fastest meteors",
+     "They are green",
+     "They only fall in Japan"
+    ],
+    [
+     "Ce sont les étoiles filantes les plus rapides",
+     "Elles sont vertes",
+     "Elles ne tombent qu'au Japon"
+    ]
+   ],
+   [
+    "About how often can they become a storm?",
+    "Environ tous les combien peuvent-elles devenir une tempête ?",
+    [
+     "Every 33 years",
+     "Every year",
+     "Never"
+    ],
+    [
+     "Tous les 33 ans",
+     "Tous les ans",
+     "Jamais"
+    ]
+   ],
+   [
+    "Which constellation are they named after?",
+    "Quelle constellation leur donne leur nom ?",
+    [
+     "Leo, the lion",
+     "Draco, the dragon",
+     "Orion"
+    ],
+    [
+     "Le Lion",
+     "Le Dragon",
+     "Orion"
+    ]
+   ]
+  ],
+  "next": [
+   "MET_Geminids",
+   "MET_Orionids"
+  ]
+ },
+ "MET_Geminids": {
+  "slug": "geminids",
+  "go": "MET_Geminids",
+  "lane": "meteor",
+  "name": [
+   "The Geminids",
+   "Les Géminides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#ffffff",
+   "rad": [
+    "Gemini, near Castor",
+    "Les Gémeaux, près de Castor"
+   ]
+  },
+  "intro": [
+   "The Geminids are the strongest meteor shower of the year, in mid-December. Their parent is unusual: a rocky asteroid, not a comet.",
+   "Les Géminides sont la plus forte pluie d'étoiles filantes de l'année, mi-décembre. Leur parent est inhabituel : un astéroïde rocheux, pas une comète."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "13–14 December",
+    "13-14 décembre"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "4 – 20 December",
+    "4 – 20 décembre"
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "Up to 150",
+    "Jusqu'à 150"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "35 km/s",
+    "35 km/s"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Asteroid 3200 Phaethon",
+    "L'astéroïde 3200 Phaéton"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "Gemini, near Castor",
+    "Les Gémeaux, près de Castor"
+   ]
+  ],
+  "facts": [
+   [
+    "They start early in the evening, so they are great for children: no need to stay up all night.",
+    "Elles commencent tôt le soir : parfait pour les enfants, pas besoin de veiller toute la nuit."
+   ],
+   [
+    "Their meteors are often white, yellow or even green.",
+    "Leurs étoiles filantes sont souvent blanches, jaunes ou même vertes."
+   ],
+   [
+    "Phaethon gets so close to the Sun that its rocks crack and shed dust.",
+    "Phaéton s'approche tellement du Soleil que ses roches se fissurent et perdent de la poussière."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA22185",
+    "en": "Asteroid Phaethon, the parent of the Geminids, seen by radar in December 2017",
+    "fr": "L'astéroïde Phaéton, parent des Géminides, vu au radar en décembre 2017",
+    "credit": "Arecibo Observatory/NASA/NSF",
+    "file": "geminids-1.jpg"
+   },
+   {
+    "src": "NHQ202108110005",
+    "en": "A meteor streaks past the Milky Way during the Perseids, August 2021",
+    "fr": "Une étoile filante file près de la Voie lactée pendant les Perséides, août 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "eta-aquariids-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1862",
+    "The shower is first seen, in England and the USA.",
+    "La pluie est vue pour la première fois, en Angleterre et aux États-Unis."
+   ],
+   [
+    "1983",
+    "The IRAS satellite discovers the parent asteroid, Phaethon.",
+    "Le satellite IRAS découvre l'astéroïde parent, Phaéton."
+   ],
+   [
+    "2017",
+    "Phaethon passes close to Earth and is photographed by radar.",
+    "Phaéton passe près de la Terre et est photographié au radar."
+   ],
+   [
+    "2026",
+    "The Geminids are still growing stronger and remain the year's best shower.",
+    "Les Géminides sont toujours de plus en plus fortes et restent la meilleure pluie de l'année."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is the parent of the Geminids?",
+    "Quel est le parent des Géminides ?",
+    [
+     "An asteroid called Phaethon",
+     "Halley's Comet",
+     "The Moon"
+    ],
+    [
+     "Un astéroïde appelé Phaéton",
+     "La comète de Halley",
+     "La Lune"
+    ]
+   ],
+   [
+    "In which month are they?",
+    "En quel mois ont-elles lieu ?",
+    [
+     "December",
+     "May",
+     "August"
+    ],
+    [
+     "Décembre",
+     "Mai",
+     "Août"
+    ]
+   ],
+   [
+    "Why are they great for children?",
+    "Pourquoi sont-elles parfaites pour les enfants ?",
+    [
+     "They start early in the evening",
+     "They happen at lunchtime",
+     "They are very loud"
+    ],
+    [
+     "Elles commencent tôt le soir",
+     "Elles ont lieu à l'heure du déjeuner",
+     "Elles font beaucoup de bruit"
+    ]
+   ]
+  ],
+  "next": [
+   "MET_Ursids",
+   "MET_Leonids"
+  ]
+ },
+ "MET_Ursids": {
+  "slug": "ursids",
+  "go": "MET_Ursids",
+  "lane": "meteor",
+  "name": [
+   "The Ursids",
+   "Les Ursides"
+  ],
+  "kind": [
+   "meteor shower",
+   "pluie d'étoiles filantes"
+  ],
+  "hero": {
+   "t": "meteor",
+   "c": "#b8c8ff",
+   "rad": [
+    "The Little Bear, near the Pole Star",
+    "La Petite Ourse, près de l'étoile Polaire"
+   ]
+  },
+  "intro": [
+   "The Ursids are a quiet shower around the winter solstice, just before Christmas. Because they come from near the Pole Star, northern watchers can see them all night.",
+   "Les Ursides sont une pluie discrète autour du solstice d'hiver, juste avant Noël. Comme elles viennent de près de l'étoile Polaire, on peut les voir toute la nuit dans l'hémisphère Nord."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "Peak",
+    "Maximum",
+    "22 December",
+    "22 décembre"
+   ],
+   [
+    "🗓️",
+    "Active",
+    "Période",
+    "17 – 26 December",
+    "17 – 26 décembre"
+   ],
+   [
+    "🌠",
+    "Meteors per hour (dark sky)",
+    "Étoiles filantes par heure (ciel noir)",
+    "About 10",
+    "Environ 10"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "33 km/s",
+    "33 km/s"
+   ],
+   [
+    "☄️",
+    "Parent",
+    "Parent",
+    "Comet 8P/Tuttle",
+    "La comète 8P/Tuttle"
+   ],
+   [
+    "🧭",
+    "Seems to come from",
+    "Semblent venir de",
+    "The Little Bear, near the Pole Star",
+    "La Petite Ourse, près de l'étoile Polaire"
+   ]
+  ],
+  "facts": [
+   [
+    "They seem to come from the Little Bear, the constellation with the Pole Star at the end of its tail.",
+    "Elles semblent venir de la Petite Ourse, la constellation qui a l'étoile Polaire au bout de sa queue."
+   ],
+   [
+    "Their parent, Comet 8P/Tuttle, goes round the Sun every 13.6 years.",
+    "Leur parent, la comète 8P/Tuttle, fait le tour du Soleil tous les 13,6 ans."
+   ],
+   [
+    "Some years they surprise us with bursts of 30 or more meteors an hour.",
+    "Certaines années, elles nous surprennent avec des sursauts de 30 étoiles filantes par heure ou plus."
+   ],
+   [
+    "A meteor is a grain of dust, often smaller than a grain of sand, burning up about 100 km above us.",
+    "Une étoile filante est un grain de poussière, souvent plus petit qu'un grain de sable, qui brûle à environ 100 km au-dessus de nous."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202508030001",
+    "en": "A meteor crosses the night sky, August 2025",
+    "fr": "Une étoile filante traverse le ciel nocturne, août 2025",
+    "credit": "NASA",
+    "file": "quadrantids-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1790",
+    "Pierre Méchain first sees the parent comet.",
+    "Pierre Méchain voit pour la première fois la comète parente."
+   ],
+   [
+    "1858",
+    "Horace Tuttle finds the comet again.",
+    "Horace Tuttle retrouve la comète."
+   ],
+   [
+    "1945",
+    "The Czech astronomer Antonín Bečvář notices a burst of meteors.",
+    "L'astronome tchèque Antonín Bečvář remarque un sursaut d'étoiles filantes."
+   ],
+   [
+    "2000",
+    "Another burst is seen.",
+    "Un autre sursaut est observé."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which star is near where the Ursids seem to come from?",
+    "Quelle étoile est près de l'endroit d'où semblent venir les Ursides ?",
+    [
+     "The Pole Star",
+     "Sirius",
+     "Betelgeuse"
+    ],
+    [
+     "L'étoile Polaire",
+     "Sirius",
+     "Bételgeuse"
+    ]
+   ],
+   [
+    "When do they happen?",
+    "Quand ont-elles lieu ?",
+    [
+     "Just before Christmas",
+     "In July",
+     "In April"
+    ],
+    [
+     "Juste avant Noël",
+     "En juillet",
+     "En avril"
+    ]
+   ],
+   [
+    "Which constellation are they named after?",
+    "Quelle constellation leur donne leur nom ?",
+    [
+     "The Little Bear",
+     "The Lion",
+     "The Swan"
+    ],
+    [
+     "La Petite Ourse",
+     "Le Lion",
+     "Le Cygne"
+    ]
+   ]
+  ],
+  "next": [
+   "MET_Quadrantids",
+   "MET_Geminids"
+  ]
+ },
+ "ISS": {
+  "slug": "iss",
+  "go": "ISS",
+  "lane": "earth",
+  "name": [
+   "The International Space Station",
+   "La Station spatiale internationale"
+  ],
+  "kind": [
+   "space station",
+   "station spatiale"
+  ],
+  "hero": {
+   "t": "orbit",
+   "mode": "iss"
+  },
+  "intro": [
+   "The International Space Station (ISS) is a home and laboratory going round Earth about 400 km up. People have lived on board without a break since 2 November 2000.",
+   "La Station spatiale internationale (ISS) est une maison et un laboratoire qui tourne autour de la Terre à environ 400 km d'altitude. Des humains y vivent sans interruption depuis le 2 novembre 2000."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Height",
+    "Altitude",
+    "About 400 km",
+    "Environ 400 km"
+   ],
+   [
+    "💨",
+    "Speed",
+    "Vitesse",
+    "About 28,000 km/h",
+    "Environ 28 000 km/h"
+   ],
+   [
+    "⏱️",
+    "Once round Earth",
+    "Un tour de la Terre",
+    "About 90 minutes",
+    "Environ 90 minutes"
+   ],
+   [
+    "🌅",
+    "Sunrises a day",
+    "Levers de soleil par jour",
+    "16",
+    "16"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 109 m wide, like a football pitch",
+    "Environ 109 m de large, comme un terrain de foot"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 420 tonnes",
+    "Environ 420 tonnes"
+   ]
+  ],
+  "facts": [
+   [
+    "It was built and is run by five space agencies: NASA (USA), Roscosmos (Russia), ESA (Europe), JAXA (Japan) and CSA (Canada).",
+    "Elle a été construite et est gérée par cinq agences spatiales : la NASA (États-Unis), Roscosmos (Russie), l'ESA (Europe), la JAXA (Japon) et l'ASC (Canada)."
+   ],
+   [
+    "It is the biggest thing people have ever put in space. You can see it from the ground as a bright, fast-moving star.",
+    "C'est le plus gros objet jamais mis dans l'espace. On peut la voir depuis le sol, comme une étoile brillante qui se déplace vite."
+   ],
+   [
+    "Astronauts recycle almost all their water, even their sweat and urine, back into drinking water.",
+    "Les astronautes recyclent presque toute leur eau, même leur sueur et leur urine, en eau potable."
+   ],
+   [
+    "It is planned to be guided down into a remote part of the Pacific Ocean around 2030.",
+    "Elle doit être guidée pour retomber dans une zone isolée de l'océan Pacifique vers 2030."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "iss066e080382",
+    "en": "The ISS photographed from a SpaceX Crew Dragon as it flew around the station, November 2021",
+    "fr": "L'ISS photographiée depuis un Crew Dragon de SpaceX qui faisait le tour de la station, novembre 2021",
+    "credit": "NASA",
+    "file": "iss-1.jpg"
+   },
+   {
+    "src": "iss066e080432",
+    "en": "The station from another angle during the same fly-around",
+    "fr": "La station sous un autre angle pendant le même tour",
+    "credit": "NASA",
+    "file": "iss-2.jpg"
+   },
+   {
+    "src": "iss066e079893",
+    "en": "Its huge solar wings make the power for the whole station",
+    "fr": "Ses immenses ailes solaires produisent l'électricité de toute la station",
+    "credit": "NASA",
+    "file": "iss-3.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1998",
+    "On 20 November the first piece, Zarya, is launched from Kazakhstan.",
+    "Le 20 novembre, le premier morceau, Zarya, est lancé depuis le Kazakhstan."
+   ],
+   [
+    "2000",
+    "On 2 November the first crew moves in.",
+    "Le 2 novembre, le premier équipage s'installe."
+   ],
+   [
+    "2008",
+    "Europe's Columbus laboratory is added.",
+    "Le laboratoire européen Columbus est ajouté."
+   ],
+   [
+    "2011",
+    "The main building work is finished.",
+    "Les grands travaux de construction sont terminés."
+   ],
+   [
+    "2020",
+    "For the first time, astronauts arrive on a spacecraft built by a private company (SpaceX).",
+    "Pour la première fois, des astronautes arrivent à bord d'un vaisseau construit par une entreprise privée (SpaceX)."
+   ],
+   [
+    "About 2030|Vers 2030",
+    "The station is planned to be brought down into the Pacific.",
+    "La station doit être ramenée dans le Pacifique."
+   ]
+  ],
+  "quiz": [
+   [
+    "How long does the ISS take to go round Earth?",
+    "Combien de temps met l'ISS pour faire le tour de la Terre ?",
+    [
+     "About 90 minutes",
+     "One day",
+     "One month"
+    ],
+    [
+     "Environ 90 minutes",
+     "Un jour",
+     "Un mois"
+    ]
+   ],
+   [
+    "Since when have people lived on board without a break?",
+    "Depuis quand des humains y vivent-ils sans interruption ?",
+    [
+     "2000",
+     "1969",
+     "2020"
+    ],
+    [
+     "2000",
+     "1969",
+     "2020"
+    ]
+   ],
+   [
+    "How many space agencies run the ISS?",
+    "Combien d'agences spatiales gèrent l'ISS ?",
+    [
+     "Five",
+     "One",
+     "Twenty"
+    ],
+    [
+     "Cinq",
+     "Une",
+     "Vingt"
+    ]
+   ]
+  ],
+  "next": [
+   "Tiangong",
+   "Swarms",
+   "Satellite",
+   "Earth",
+   "Moon"
+  ]
+ },
+ "Tiangong": {
+  "slug": "tiangong",
+  "go": "Tiangong",
+  "lane": "earth",
+  "name": [
+   "Tiangong",
+   "Tiangong"
+  ],
+  "kind": [
+   "China's space station",
+   "la station spatiale chinoise"
+  ],
+  "hero": {
+   "t": "orbit",
+   "mode": "tiangong"
+  },
+  "intro": [
+   "Tiangong, 'Heavenly Palace', is China's space station. Its first part was launched in 2021, and a crew of three usually lives on board.",
+   "Tiangong, le « Palais céleste », est la station spatiale chinoise. Son premier élément a été lancé en 2021, et un équipage de trois personnes y vit en général."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Height",
+    "Altitude",
+    "About 390 km",
+    "Environ 390 km"
+   ],
+   [
+    "🧑‍🚀",
+    "Crew",
+    "Équipage",
+    "3 (6 during a crew change)",
+    "3 (6 lors d'une relève)"
+   ],
+   [
+    "🧩",
+    "Main modules",
+    "Modules principaux",
+    "3: Tianhe, Wentian, Mengtian",
+    "3 : Tianhe, Wentian, Mengtian"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 70 tonnes",
+    "Environ 70 tonnes"
+   ]
+  ],
+  "facts": [
+   [
+    "Its modules have poetic names: Tianhe means \"Harmony of the Heavens\", Wentian \"Quest for the Heavens\" and Mengtian \"Dreaming of the Heavens\".",
+    "Ses modules ont des noms poétiques : Tianhe veut dire « Harmonie des cieux », Wentian « Quête des cieux » et Mengtian « Rêve des cieux »."
+   ],
+   [
+    "Crews fly up in Shenzhou spacecraft from the Jiuquan launch site in the Gobi Desert; supplies come on Tianzhou cargo ships.",
+    "Les équipages montent à bord de vaisseaux Shenzhou depuis la base de Jiuquan, dans le désert de Gobi ; les provisions arrivent par cargos Tianzhou."
+   ],
+   [
+    "Astronauts on board have given live science lessons to schoolchildren on Earth.",
+    "Les astronautes à bord ont donné des cours de science en direct à des écoliers sur Terre."
+   ],
+   [
+    "It is about a sixth of the mass of the ISS.",
+    "Sa masse est environ six fois plus petite que celle de l'ISS."
+   ]
+  ],
+  "timeline": [
+   [
+    "2011",
+    "China launches Tiangong-1, a small test laboratory.",
+    "La Chine lance Tiangong-1, un petit laboratoire d'essai."
+   ],
+   [
+    "2016",
+    "Tiangong-2 follows.",
+    "Tiangong-2 suit."
+   ],
+   [
+    "2021",
+    "On 29 April the core module Tianhe is launched; the first crew arrives in June.",
+    "Le 29 avril, le module central Tianhe est lancé ; le premier équipage arrive en juin."
+   ],
+   [
+    "2022",
+    "The two laboratory modules are added and the T-shaped station is complete.",
+    "Les deux modules laboratoires sont ajoutés et la station en forme de T est terminée."
+   ],
+   [
+    "2023",
+    "The first Chinese astronaut who is not a pilot, a scientist, flies there.",
+    "Le premier astronaute chinois qui n'est pas pilote, un scientifique, s'y rend."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which country built Tiangong?",
+    "Quel pays a construit Tiangong ?",
+    [
+     "China",
+     "France",
+     "Brazil"
+    ],
+    [
+     "La Chine",
+     "La France",
+     "Le Brésil"
+    ]
+   ],
+   [
+    "What does Tiangong mean?",
+    "Que veut dire Tiangong ?",
+    [
+     "Heavenly Palace",
+     "Red Dragon",
+     "Fast Rocket"
+    ],
+    [
+     "Palais céleste",
+     "Dragon rouge",
+     "Fusée rapide"
+    ]
+   ],
+   [
+    "What is the name of its core module?",
+    "Comment s'appelle son module central ?",
+    [
+     "Tianhe",
+     "Columbus",
+     "Zarya"
+    ],
+    [
+     "Tianhe",
+     "Columbus",
+     "Zarya"
+    ]
+   ]
+  ],
+  "next": [
+   "ISS",
+   "Swarms",
+   "Satellite",
+   "Earth"
+  ]
+ },
+ "Swarms": {
+  "slug": "satellite-swarms",
+  "go": "Swarms",
+  "lane": "earth",
+  "name": [
+   "Satellite swarms",
+   "Les essaims de satellites"
+  ],
+  "kind": [
+   "groups of satellites",
+   "groupes de satellites"
+  ],
+  "hero": {
+   "t": "orbit",
+   "mode": "swarm"
+  },
+  "intro": [
+   "Thousands of satellites now go round Earth in big teams called constellations: Starlink for internet, GPS and Galileo to tell your phone where you are, and many more.",
+   "Des milliers de satellites tournent maintenant autour de la Terre en grandes équipes appelées constellations : Starlink pour Internet, GPS et Galileo pour dire à votre téléphone où vous êtes, et bien d'autres."
+  ],
+  "tiles": [
+   [
+    "🛰️",
+    "Working satellites",
+    "Satellites en service",
+    "More than 10,000",
+    "Plus de 10 000"
+   ],
+   [
+    "🌐",
+    "Starlink",
+    "Starlink",
+    "Thousands, about 550 km up",
+    "Des milliers, à environ 550 km"
+   ],
+   [
+    "📍",
+    "GPS",
+    "GPS",
+    "About 31, 20,200 km up",
+    "Environ 31, à 20 200 km"
+   ],
+   [
+    "🇪🇺",
+    "Galileo",
+    "Galileo",
+    "Europe's own, about 23,200 km up",
+    "Celui de l'Europe, à environ 23 200 km"
+   ]
+  ],
+  "facts": [
+   [
+    "Your phone needs signals from at least four navigation satellites to work out exactly where you are.",
+    "Votre téléphone a besoin des signaux d'au moins quatre satellites de navigation pour savoir exactement où vous êtes."
+   ],
+   [
+    "GPS satellites carry super-precise clocks that must be corrected for Einstein's relativity, or your map would drift by kilometres every day.",
+    "Les satellites GPS ont des horloges ultra-précises qu'il faut corriger avec la relativité d'Einstein, sinon votre carte se décalerait de plusieurs kilomètres par jour."
+   ],
+   [
+    "Just after launch, Starlink satellites fly in a line like a train of lights across the sky.",
+    "Juste après leur lancement, les satellites Starlink volent en file, comme un train de lumières dans le ciel."
+   ],
+   [
+    "Astronomers worry because satellites leave streaks in telescope pictures, so newer ones are made darker.",
+    "Les astronomes s'inquiètent car les satellites laissent des traits sur les images des télescopes : les nouveaux sont donc rendus plus sombres."
+   ]
+  ],
+  "timeline": [
+   [
+    "1957",
+    "Sputnik 1, the very first satellite, is launched.",
+    "Spoutnik 1, le tout premier satellite, est lancé."
+   ],
+   [
+    "1978",
+    "The first GPS satellite is launched.",
+    "Le premier satellite GPS est lancé."
+   ],
+   [
+    "1995",
+    "GPS is fully working.",
+    "Le GPS fonctionne entièrement."
+   ],
+   [
+    "2016",
+    "Europe's Galileo starts giving positions.",
+    "Le système européen Galileo commence à donner des positions."
+   ],
+   [
+    "2019",
+    "The first batch of 60 Starlink satellites is launched.",
+    "Le premier lot de 60 satellites Starlink est lancé."
+   ]
+  ],
+  "quiz": [
+   [
+    "How many navigation satellites does your phone need, at least?",
+    "De combien de satellites de navigation votre téléphone a-t-il besoin, au minimum ?",
+    [
+     "Four",
+     "One",
+     "One hundred"
+    ],
+    [
+     "Quatre",
+     "Un",
+     "Cent"
+    ]
+   ],
+   [
+    "What is Starlink for?",
+    "À quoi sert Starlink ?",
+    [
+     "Internet",
+     "Weather on Mars",
+     "Watching the Sun"
+    ],
+    [
+     "À Internet",
+     "À la météo sur Mars",
+     "À observer le Soleil"
+    ]
+   ],
+   [
+    "What was the very first satellite?",
+    "Quel a été le tout premier satellite ?",
+    [
+     "Sputnik 1",
+     "Hubble",
+     "Voyager 1"
+    ],
+    [
+     "Spoutnik 1",
+     "Hubble",
+     "Voyager 1"
+    ]
+   ]
+  ],
+  "next": [
+   "ISS",
+   "Satellite",
+   "Tiangong",
+   "Earth"
+  ]
+ },
+ "Satellite": {
+  "slug": "comms-satellites",
+  "go": "Satellite",
+  "lane": "earth",
+  "name": [
+   "Communications satellites",
+   "Les satellites de télécommunications"
+  ],
+  "kind": [
+   "satellites",
+   "satellites"
+  ],
+  "hero": {
+   "t": "orbit",
+   "mode": "geo"
+  },
+  "intro": [
+   "Communications satellites pass phone calls, TV and internet around the world. Many sit 35,786 km above the equator, where they go round exactly as fast as Earth spins, so they seem to hang still in the sky.",
+   "Les satellites de télécommunications font passer appels, télé et Internet tout autour du monde. Beaucoup sont placés à 35 786 km au-dessus de l'équateur, où ils tournent exactement aussi vite que la Terre : ils semblent immobiles dans le ciel."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Height",
+    "Altitude",
+    "35,786 km (geostationary)",
+    "35 786 km (géostationnaire)"
+   ],
+   [
+    "⏱️",
+    "Once round Earth",
+    "Un tour de la Terre",
+    "23 h 56 min, same as Earth's spin",
+    "23 h 56 min, comme la rotation de la Terre"
+   ],
+   [
+    "📺",
+    "First live TV across the Atlantic",
+    "Première télé en direct à travers l'Atlantique",
+    "Telstar 1, 1962",
+    "Telstar 1, 1962"
+   ],
+   [
+    "💡",
+    "Idea",
+    "Idée",
+    "Arthur C. Clarke, 1945",
+    "Arthur C. Clarke, 1945"
+   ]
+  ],
+  "facts": [
+   [
+    "That is why satellite dishes on houses all point at the same fixed spot in the sky.",
+    "C'est pour ça que les paraboles des maisons visent toutes le même point fixe du ciel."
+   ],
+   [
+    "Three satellites spread around the equator at this height can cover almost the whole Earth.",
+    "Trois satellites répartis autour de l'équateur à cette altitude peuvent couvrir presque toute la Terre."
+   ],
+   [
+    "A signal going up to one and back down takes about a quarter of a second.",
+    "Un signal qui monte jusqu'à l'un d'eux et redescend met environ un quart de seconde."
+   ],
+   [
+    "When they get old, they are pushed higher into a \"graveyard orbit\" to make room.",
+    "Quand ils vieillissent, on les pousse plus haut, sur une « orbite cimetière », pour faire de la place."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "41d-037-050",
+    "en": "A Telstar 3 satellite leaving Space Shuttle Discovery, 1984",
+    "fr": "Un satellite Telstar 3 quitte la navette spatiale Discovery, 1984",
+    "credit": "NASA",
+    "file": "comms-satellites-1.jpg"
+   },
+   {
+    "src": "41d-02-020",
+    "en": "A Syncom IV satellite over Earth after its release from Discovery, 1984",
+    "fr": "Un satellite Syncom IV au-dessus de la Terre après son largage depuis Discovery, 1984",
+    "credit": "NASA",
+    "file": "comms-satellites-2.jpg"
+   },
+   {
+    "src": "KSC-20170818-PH_KAA01_0069",
+    "en": "Launch of TDRS-M, a NASA relay satellite that passes messages from the ISS to the ground, 2017",
+    "fr": "Lancement de TDRS-M, un satellite relais de la NASA qui transmet les messages de l'ISS vers le sol, 2017",
+    "credit": "NASA",
+    "file": "comms-satellites-3.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1945",
+    "Writer Arthur C. Clarke describes satellites that seem to stand still above the equator.",
+    "L'écrivain Arthur C. Clarke décrit des satellites qui semblent immobiles au-dessus de l'équateur."
+   ],
+   [
+    "1962",
+    "Telstar 1 carries the first live TV pictures across the Atlantic.",
+    "Telstar 1 transmet les premières images de télé en direct à travers l'Atlantique."
+   ],
+   [
+    "1963",
+    "Syncom 2 becomes the first satellite to go round in step with Earth.",
+    "Syncom 2 devient le premier satellite à tourner au même rythme que la Terre."
+   ],
+   [
+    "1964",
+    "Syncom 3 shows the Tokyo Olympics live in the USA.",
+    "Syncom 3 retransmet les Jeux olympiques de Tokyo en direct aux États-Unis."
+   ],
+   [
+    "1965",
+    "Early Bird starts the first everyday satellite phone and TV service across the Atlantic.",
+    "Early Bird lance le premier service quotidien de téléphone et de télé par satellite à travers l'Atlantique."
+   ]
+  ],
+  "quiz": [
+   [
+    "How high are satellites that seem to stand still?",
+    "À quelle altitude sont les satellites qui semblent immobiles ?",
+    [
+     "35,786 km",
+     "400 km",
+     "1 million km"
+    ],
+    [
+     "35 786 km",
+     "400 km",
+     "1 million de km"
+    ]
+   ],
+   [
+    "Which satellite sent the first live TV across the Atlantic?",
+    "Quel satellite a envoyé la première télé en direct à travers l'Atlantique ?",
+    [
+     "Telstar 1",
+     "Sputnik 1",
+     "Hubble"
+    ],
+    [
+     "Telstar 1",
+     "Spoutnik 1",
+     "Hubble"
+    ]
+   ],
+   [
+    "Who first imagined these satellites?",
+    "Qui a imaginé ces satellites en premier ?",
+    [
+     "Arthur C. Clarke",
+     "Galileo",
+     "Marie Curie"
+    ],
+    [
+     "Arthur C. Clarke",
+     "Galilée",
+     "Marie Curie"
+    ]
+   ]
+  ],
+  "next": [
+   "Swarms",
+   "ISS",
+   "Lagrange",
+   "Earth"
+  ]
+ },
+ "Lagrange": {
+  "slug": "lagrange-points",
+  "go": "LP_L2",
+  "lane": "earth",
+  "name": [
+   "Lagrange points",
+   "Les points de Lagrange"
+  ],
+  "kind": [
+   "parking spots in space",
+   "places de parking dans l'espace"
+  ],
+  "hero": {
+   "t": "lagrange"
+  },
+  "intro": [
+   "Lagrange points are five 'parking spots' in space where the pulls of the Sun and Earth balance out, so a spacecraft can stay there using very little fuel. They are named after the mathematician Joseph-Louis Lagrange.",
+   "Les points de Lagrange sont cinq « places de parking » dans l'espace où les attractions du Soleil et de la Terre s'équilibrent : un vaisseau peut y rester en utilisant très peu de carburant. Ils portent le nom du mathématicien Joseph-Louis Lagrange."
+  ],
+  "tiles": [
+   [
+    "☀️",
+    "L1",
+    "L1",
+    "1.5 million km towards the Sun: SOHO, DSCOVR, Aditya-L1",
+    "1,5 million de km vers le Soleil : SOHO, DSCOVR, Aditya-L1"
+   ],
+   [
+    "🔭",
+    "L2",
+    "L2",
+    "1.5 million km away from the Sun: Webb, Euclid",
+    "1,5 million de km à l'opposé du Soleil : Webb, Euclid"
+   ],
+   [
+    "🙈",
+    "L3",
+    "L3",
+    "Behind the Sun, always hidden from us",
+    "Derrière le Soleil, toujours caché pour nous"
+   ],
+   [
+    "🪨",
+    "L4 and L5",
+    "L4 et L5",
+    "60° ahead of and behind Earth: Trojan asteroids",
+    "60° devant et derrière la Terre : astéroïdes troyens"
+   ]
+  ],
+  "facts": [
+   [
+    "L1, L2 and L3 are wobbly, like a ball balanced on a hill, so spacecraft there make small corrections. L4 and L5 are stable, so asteroids gather there.",
+    "L1, L2 et L3 sont instables, comme une balle posée en haut d'une colline : les vaisseaux y font de petites corrections. L4 et L5 sont stables, alors des astéroïdes s'y rassemblent."
+   ],
+   [
+    "At L2 the Webb telescope can keep the Sun, Earth and Moon all behind its giant sunshield, so it stays cold enough to see in infrared.",
+    "En L2, le télescope Webb peut garder le Soleil, la Terre et la Lune derrière son immense pare-soleil, et rester assez froid pour voir en infrarouge."
+   ],
+   [
+    "From L1, NASA's EPIC camera photographs the whole sunny side of Earth every day.",
+    "Depuis L1, la caméra EPIC de la NASA photographie chaque jour toute la face éclairée de la Terre."
+   ],
+   [
+    "Jupiter has thousands of Trojan asteroids at its L4 and L5 points, and NASA's Lucy is on its way to visit them.",
+    "Jupiter a des milliers d'astéroïdes troyens à ses points L4 et L5, et la sonde Lucy de la NASA est en route pour les visiter."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e000678",
+    "en": "The whole sunny side of Earth, photographed from L1 by NASA's EPIC camera, 2015",
+    "fr": "Toute la face éclairée de la Terre, photographiée depuis L1 par la caméra EPIC de la NASA, 2015",
+    "credit": "NASA/NOAA",
+    "file": "lagrange-points-1.jpg"
+   },
+   {
+    "src": "GSFC_20171208_Archive_e000670",
+    "en": "From L1, the Moon seen crossing in front of Earth, July 2015",
+    "fr": "Depuis L1, la Lune vue en train de passer devant la Terre, juillet 2015",
+    "credit": "NASA/NOAA",
+    "file": "lagrange-points-2.jpg"
+   },
+   {
+    "src": "PIA18170",
+    "en": "SOHO, which has watched the Sun from L1 since 1996",
+    "fr": "SOHO, qui observe le Soleil depuis L1 depuis 1996",
+    "credit": "ESA/NASA",
+    "file": "lagrange-points-3.jpg"
+   },
+   {
+    "src": "PIA14404",
+    "en": "The path of 2010 TK7, Earth's first known Trojan asteroid (green), ahead of Earth",
+    "fr": "La trajectoire de 2010 TK7, le premier astéroïde troyen connu de la Terre (en vert), devant la Terre",
+    "credit": "NASA/JPL-Caltech/UCLA",
+    "file": "lagrange-points-4.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1767",
+    "Leonhard Euler finds the three points in a line: L1, L2 and L3.",
+    "Leonhard Euler trouve les trois points alignés : L1, L2 et L3."
+   ],
+   [
+    "1772",
+    "Joseph-Louis Lagrange finds L4 and L5.",
+    "Joseph-Louis Lagrange trouve L4 et L5."
+   ],
+   [
+    "1906",
+    "The first Trojan asteroid, Achilles, is found at Jupiter's L4.",
+    "Le premier astéroïde troyen, Achille, est trouvé au point L4 de Jupiter."
+   ],
+   [
+    "1978",
+    "ISEE-3 becomes the first spacecraft parked at L1.",
+    "ISEE-3 devient le premier vaisseau garé en L1."
+   ],
+   [
+    "2011",
+    "Earth's first known Trojan asteroid, 2010 TK7, is announced.",
+    "Le premier astéroïde troyen connu de la Terre, 2010 TK7, est annoncé."
+   ],
+   [
+    "2022",
+    "In January the James Webb Space Telescope arrives at L2.",
+    "En janvier, le télescope spatial James Webb arrive en L2."
+   ]
+  ],
+  "quiz": [
+   [
+    "How many Lagrange points are there between the Sun and Earth?",
+    "Combien y a-t-il de points de Lagrange entre le Soleil et la Terre ?",
+    [
+     "Five",
+     "Two",
+     "Ten"
+    ],
+    [
+     "Cinq",
+     "Deux",
+     "Dix"
+    ]
+   ],
+   [
+    "Where does the Webb telescope live?",
+    "Où vit le télescope Webb ?",
+    [
+     "L2",
+     "L3",
+     "On the Moon"
+    ],
+    [
+     "En L2",
+     "En L3",
+     "Sur la Lune"
+    ]
+   ],
+   [
+    "Which points are stable, where asteroids gather?",
+    "Quels points sont stables, là où les astéroïdes se rassemblent ?",
+    [
+     "L4 and L5",
+     "L1 and L2",
+     "Only L3"
+    ],
+    [
+     "L4 et L5",
+     "L1 et L2",
+     "Seulement L3"
+    ]
+   ]
+  ],
+  "next": [
+   "Earth",
+   "Sun",
+   "Satellite",
+   "ISS"
+  ]
+ }
+}

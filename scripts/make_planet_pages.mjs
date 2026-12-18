@@ -21,6 +21,9 @@ const IW = vm.runInNewContext(between(it, 'const C = {', 'const nm =') + '; ({ W
 const { L, D: FACTS } = D, { W, KIND, NAMES_FR } = IW;
 // extra sections (Short, photos, timeline, 'You on…', next worlds) and the Planet Passport facts, voices and quiz
 const EXTRA = JSON.parse(fs.readFileSync(new URL('./world_extras.json', import.meta.url), 'utf8'));
+// comets, asteroids, meteor showers, stations… (scripts/object_pages.json): their own pages, same sections as the worlds
+const OBJ = JSON.parse(fs.readFileSync(new URL('./object_pages.json', import.meta.url), 'utf8'));
+for (const k in OBJ) EXTRA[k] = OBJ[k];
 const pp = fs.readFileSync(DOCS + 'passport.js', 'utf8');
 const PASS = Object.fromEntries(vm.runInNewContext(pp.slice(pp.indexOf('const PLANETS = ['), pp.indexOf('\n];', pp.indexOf('const PLANETS = [')) + 3) + '; PLANETS').map(p => [p.key, p]));
 
@@ -33,8 +36,8 @@ const KINDNAME = { Sun: ['star', 'étoile'], Moon: ['moon', 'lune'], Io: ['moon 
 const MINI = { Sun: 'sun', Mercury: 'mercury', Venus: 'venus', Earth: 'earth-day', Moon: 'moon', Mars: 'mars', Jupiter: 'jupiter', Io: 'io', Europa: 'europa',
   Ganymede: 'ganymede', Callisto: 'callisto', Saturn: 'saturn', Mimas: 'mimas', Enceladus: 'enceladus', Uranus: 'uranus', Miranda: 'miranda', Neptune: 'neptune', Pluto: 'pluto' };
 const ICON = { size: '📏', day: '⏱️', year: '🗓️', moons: '🌙', temp: '🌡️', grav: '⚖️', light: '☀️', age: '⏳', dist: '🛣️' };
-const name = (k, F) => F ? (NAMES_FR[k] || k) : k;
-const slug = k => k.toLowerCase();
+const name = (k, F) => OBJ[k] ? OBJ[k].name[F ? 1 : 0] : (F ? (NAMES_FR[k] || k) : k);
+const slug = k => OBJ[k] ? OBJ[k].slug : k.toLowerCase();
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const num = (n, F) => Math.round(n).toLocaleString(F ? 'fr-FR' : 'en-GB').replace(/ /g, ' ');
 // French elision: "de Europe" → "d'Europe"
@@ -134,7 +137,7 @@ ${y ? `<label>${F ? 'Votre âge' : 'Your age'} <input type="number" min="1" max=
   const qz = p ? p.quiz : x.quiz;
   if (qz) h += `<h2>❓ ${F ? 'Le quiz' : 'Quiz'}</h2><div class="quiz" data-quiz>${qz.map((q, n) => `<div class="q"><p>${n + 1}. ${esc(q[i])}</p>${q[2 + i].map((a, j) => `<button type="button" data-r="${j === 0 ? 1 : 0}">${esc(a)}</button>`).join('')}</div>`).join('')}
 <div class="score" data-score></div>${p ? `<a class="go" href="${up}?${F ? 'lang=fr&' : ''}open=passport&planet=${k}&ref=planet-page-quiz">🛂 ${F ? 'Gagnez le tampon dans le Passeport des planètes' : 'Win the stamp in the Planet Passport'} →</a>` : ''}</div>`;
-  if (x.next) h += `<h2>🧭 ${F ? 'À explorer ensuite' : 'Explore next'}</h2><div class="next">${x.next.map(n => `<a href="${slug(n)}.html"><i style="--tx:url(${up}tex/mini/${MINI[n] || slug(n)}.jpg)"></i>${esc(name(n, F))}</a>`).join('')}</div>`;
+  if (x.next) h += `<h2>🧭 ${F ? 'À explorer ensuite' : 'Explore next'}</h2><div class="next">${x.next.map(n => `<a href="${slug(n)}.html"><i style="--tx:url(${OBJ[n] ? `${F ? '../' : ''}img/tile/${OBJ[n].slug}.jpg` : `${up}tex/mini/${MINI[n] || slug(n)}.jpg`})"></i>${esc(name(n, F))}</a>`).join('')}</div>`;
   if (!h) return '';
   return h;
 }
@@ -162,7 +165,7 @@ const ANIM_JS = `<script>
     const on = v => { li.classList.toggle('hi', v); p.classList.toggle('hi', v); }; li.onmouseenter = () => on(true); li.onmouseleave = () => on(false);
     p.onmouseenter = () => on(true); p.onmouseleave = () => on(false); });
   const tiles = [...document.querySelectorAll('.tile')]; if (tiles.length) seen(tiles[0], () => tiles.forEach((t, n) => { t.style.animationDelay = n * .08 + 's'; t.classList.add('vis');
-    const v = t.querySelector('.tv'); if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const txt = v.textContent, m = txt.match(/\\d[\\d,. \\u202f\\u00a0]*\\d|\\d/); if (!m) return;
+    const v = t.querySelector('.tv'); if (!v || v.classList.contains('nc') || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const txt = v.textContent, m = txt.match(/\\d[\\d,. \\u202f\\u00a0]*\\d|\\d/); if (!m) return;
     const raw = m[0], tsp = /\\d[ \\u202f\\u00a0]\\d{3}/.test(raw) ? '\\u202f' : (/,\\d{3}(?!\\d)/.test(raw) && !/\\./.test(raw) ? ',' : ''), dm = raw.match(/[.,](\\d{1,2})$/), dec = !tsp && dm ? dm[1].length : 0, dch = dec ? raw.slice(-dec - 1, -dec) : '';
     const target = parseFloat(raw.replace(/[ \\u202f\\u00a0]/g, '').replace(tsp === ',' ? /,/g : /$^/, '').replace(',', '.')); if (!isFinite(target)) return; const t0 = performance.now(), D = 1100;
     const fmt = x => { let s = dec ? x.toFixed(dec) : String(Math.round(x)); if (dch === ',') s = s.replace('.', ','); if (tsp) s = s.replace(/\\B(?=(\\d{3})+(?!\\d))/g, tsp); return s; };
@@ -244,15 +247,132 @@ function index(F) {
 <footer>Space Explorer · Midnight Satellite™</footer></div></body></html>
 `;
 }
+// ---------- pages for comets, asteroids, meteor showers, stations and other things that are not worlds ----------
+const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const OCSS = `.ph{width:min(330px,82vw);aspect-ratio:1;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 0 70px rgba(120,160,255,.3);animation:fl 7s ease-in-out infinite}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 20s ease-in-out infinite alternate}
+.ph.rnd{border-radius:50%;box-shadow:inset -30px -20px 50px rgba(0,0,0,.6),0 0 70px rgba(120,160,255,.3)}.ph.spn img{animation:sp 90s linear infinite}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.18) translate(-3%,2%)}}@keyframes sp{to{transform:rotate(360deg)}}@keyframes fl{50%{transform:translateY(-8px)}}
+.met{position:relative;width:min(560px,94vw);height:310px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 30% 25%,#1f2f66,#0a1030 55%,#05070f)}
+.met s{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s ease-in-out infinite}
+.met i{position:absolute;left:30%;top:26%;width:var(--l);height:2px;border-radius:2px;transform-origin:0 50%;opacity:0;
+ background:linear-gradient(90deg,transparent,var(--c) 70%,#fff);filter:drop-shadow(0 0 4px var(--c));animation:shoot var(--d) linear infinite;animation-delay:var(--w)}
+@keyframes shoot{0%{opacity:0;transform:rotate(var(--a)) translateX(var(--s))}8%{opacity:1}45%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--s) + 240px))}100%{opacity:0;transform:rotate(var(--a)) translateX(calc(var(--s) + 240px))}}
+@keyframes tw{50%{opacity:.25}}
+.met b{position:absolute;left:30%;top:26%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);box-shadow:0 0 18px 6px var(--c);opacity:.8}
+.met em{position:absolute;left:calc(30% + 14px);top:calc(26% - 26px);font-style:normal;font-size:13px;color:#dfe6ff;background:rgba(0,0,0,.35);padding:1px 8px;border-radius:8px}
+.sat{width:18px;height:6px;margin:-3px -9px!important;border-radius:2px!important;background:linear-gradient(90deg,#4a74e8 0 35%,#eee 35% 65%,#4a74e8 65%)!important;box-shadow:0 0 10px #fff!important}
+.dot{width:8px!important;height:8px!important;margin:-4px!important;background:var(--dc,#bfe6ff)!important;box-shadow:0 0 8px var(--dc,#bfe6ff)!important}
+.lag{width:min(360px,90vw);height:auto;overflow:visible}.lag .spin{transform-origin:180px 180px;animation:rt 40s linear infinite}
+.lag .lb{transform-box:fill-box;transform-origin:center;animation:ct2 40s linear infinite}@keyframes ct2{to{transform:rotate(-360deg)}}
+.egg{position:relative;width:300px;height:300px;display:grid;place-items:center}
+.egg span{width:230px;height:130px;border-radius:50%;background:radial-gradient(ellipse at 35% 35%,#fffdf8,#d8d2c6 45%,#6d675e);box-shadow:0 0 40px rgba(220,230,255,.25);animation:eg 2.2s ease-in-out infinite}
+.egg i{position:absolute;width:310px;height:60px;border-radius:50%;border:2px solid rgba(200,220,255,.45);transform:rotate(-8deg)}
+@keyframes eg{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.58)}}
+.belt{position:relative;width:320px;height:320px}.belt .ring{position:absolute;inset:0;animation:rt 120s linear infinite}
+.belt .ring i{position:absolute;width:3px;height:3px;border-radius:50%;background:#bfe0ff}.belt .ring i.p{width:9px;height:9px;margin:-3px;background:#e7c7a8;box-shadow:0 0 8px #e7c7a8}
+.belt .sun0{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ffd27a;box-shadow:0 0 22px 8px rgba(255,190,80,.6)}
+.belt .orb0{position:absolute;border:1px solid rgba(160,180,255,.3);border-radius:50%}
+.tv.nc{font-size:15px}.grid .tile{padding-right:34px}`;
+
+function oHero(k, F) {
+  const o = OBJ[k], h = o.hero, i = F ? 1 : 0, up = F ? '../../' : '../', r = rnd(k.length * 7919 + 13);
+  if (h.t === 'photo') return `<div class="hero"><div class="ph${h.round || h.spin ? ' rnd' : ''}${h.spin ? ' spn' : ''}"><img src="${F ? '../' : ''}img/${h.img}" alt="${esc(o.name[i])}"></div></div>`;
+  if (h.t === 'meteor') {
+    let st = ''; for (let n = 0; n < 46; n++) st += `<s style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></s>`;
+    let m = ''; for (let n = 0; n < 16; n++) m += `<i style="--a:${(8 + r() * 80).toFixed(0)}deg;--s:${(30 + r() * 160).toFixed(0)}px;--l:${(50 + r() * 70).toFixed(0)}px;--d:${(2.4 + r() * 2.6).toFixed(1)}s;--w:${(-r() * 5).toFixed(1)}s"></i>`;
+    return `<div class="hero"><div class="met" style="--c:${h.c}">${st}${m}<b></b><em>${F ? 'Radiant : ' : 'Radiant: '}${esc(h.rad[i])}</em></div></div>`;
+  }
+  if (h.t === 'orbit') {
+    const earth = `<span class="halo"></span><span class="hplanet" style="--tx:url(${up}tex/mini/earth-day.jpg)"></span>`;
+    const mo = (rr, t, off, cls, dc) => `<span class="mo" style="--r:${rr}px;--t:${t}s;--o:${off}s"><span class="rot"><i class="${cls}"${dc ? ` style="--dc:${dc}"` : ''}></i></span></span>`;
+    let m = '';
+    if (h.mode === 'iss') m = mo(122, 4, 0, 'sat');
+    if (h.mode === 'tiangong') m = mo(120, 4.4, -1, 'sat') ;
+    if (h.mode === 'geo') m = mo(150, 40, 0, 'sat') + mo(150, 40, -13.3, 'sat') + mo(150, 40, -26.6, 'sat');
+    if (h.mode === 'swarm') [[112, 3.2, '#9fe0ff', 10], [134, 7, '#ffe08a', 8], [150, 9, '#b6ffc4', 6]].forEach(([rr, t, c, n]) => { for (let j = 0; j < n; j++) m += mo(rr, t, (-t * j / n).toFixed(2), 'dot', c); });
+    return `<div class="hero"><div class="sys">${earth}${m}</div></div>`;
+  }
+  if (h.t === 'lagrange') {
+    const R = 120, c = 180, P = { L1: [R - 34, 0], L2: [R + 34, 0], L3: [R, 180], L4: [R, 60], L5: [R, -60] };
+    const pt = Object.entries(P).map(([n, [rr, a]]) => { const x = c + rr * Math.cos(a * Math.PI / 180), y = c + rr * Math.sin(a * Math.PI / 180);
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#ffd25a"/><text class="lb" x="${(x + 10).toFixed(1)}" y="${(y - 9).toFixed(1)}" fill="#ffe7a0" font-size="15" font-weight="700">${n}</text>`; }).join('');
+    return `<div class="hero"><svg class="lag" viewBox="0 0 360 360" role="img" aria-label="${F ? 'Les cinq points de Lagrange du Soleil et de la Terre' : 'The five Lagrange points of the Sun and Earth'}">
+<defs><radialGradient id="sg"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffc24a"/><stop offset="1" stop-color="#ff8a1a" stop-opacity="0"/></radialGradient>
+<pattern id="et" patternUnits="objectBoundingBox" width="1" height="1"><image href="${up}tex/mini/earth-day.jpg" x="0" y="0" width="48" height="24" preserveAspectRatio="none"/></pattern></defs>
+<circle cx="180" cy="180" r="${R}" fill="none" stroke="#7f93d8" stroke-opacity=".55" stroke-dasharray="3 5"/><circle cx="180" cy="180" r="46" fill="url(#sg)"/><circle cx="180" cy="180" r="20" fill="#ffd979"/>
+<g class="spin"><circle cx="${c + R}" cy="${c}" r="11" fill="url(#et)" stroke="#9cc8ff" stroke-width="1"/>${pt}</g></svg></div>`;
+  }
+  if (h.t === 'egg') return `<div class="hero"><div class="egg"><i></i><span></span></div></div>`;
+  if (h.t === 'belt' || h.t === 'cloud') {
+    let d = '';
+    const n = h.t === 'belt' ? 240 : 420;
+    for (let j = 0; j < n; j++) { const a = r() * Math.PI * 2, rr = h.t === 'belt' ? 112 + (r() - .5) * 34 + (r() - .5) * 14 : 70 + Math.sqrt(r()) * 88;
+      d += `<i style="left:${(160 + rr * Math.cos(a)).toFixed(1)}px;top:${(160 + rr * Math.sin(a) * (h.t === 'belt' ? .95 : 1)).toFixed(1)}px;opacity:${(.35 + r() * .65).toFixed(2)}"></i>`; }
+    if (h.t === 'belt') d += `<i class="p" style="left:${160 + 118}px;top:160px" title="Pluto"></i>`;
+    const orbs = (h.t === 'belt' ? [36, 52, 66, 80] : [10, 14]).map(q => `<span class="orb0" style="left:${160 - q}px;top:${160 - q}px;width:${q * 2}px;height:${q * 2}px"></span>`).join('');
+    return `<div class="hero"><div class="belt">${orbs}<div class="ring">${d}</div><span class="sun0"></span></div></div>`;
+  }
+  return '';
+}
+
+const NUMSTART = /^(About |Up to |Usually about |More than |Less than |Environ |Jusqu'à |En général environ |Plus de |Moins de )?\d/;
+function objPage(k, F) {
+  const o = OBJ[k], i = F ? 1 : 0, N = o.name[i], ns = N.replace(/^(The|La|Le|Les) /, m => m.toLowerCase());
+  const url = `${SITE}planets/${F ? 'fr/' : ''}${o.slug}.html`, alt = `${SITE}planets/${F ? '' : 'fr/'}${o.slug}.html`;
+  const app = `../${F ? '../' : ''}?go=${encodeURIComponent(o.go)}${F ? '&lang=fr' : ''}&ref=planet-page-${o.slug}`;
+  const title = F ? `${N} : faits, histoire, photos et quiz` : `${N}: facts, history, photos and quiz`;
+  const desc = o.intro[i];
+  let body = oHero(k, F) + `<p><span class="badge" style="background:#ffd27a">${esc(o.kind[i])}</span></p><p class="lead">${esc(o.intro[i])}</p>
+<a class="go" href="${app}">🔭 ${F ? `Voir ${ns} dans Space Explorer` : `See ${ns} in Space Explorer`} →</a>
+<div class="sub">${F ? 'Gratuit, sans inscription, sur téléphone ou ordinateur.' : 'Free, no sign-up, on phone or computer.'}</div>`;
+  body += `<h2>${F ? 'Les chiffres clés' : 'Key numbers'}</h2><div class="grid">${o.tiles.map(t => { const v = t[3 + i];
+    return `<div class="tile"><span class="ti">${t[0]}</span><b>${esc(t[1 + i])}</b><span class="tv${NUMSTART.test(v) ? '' : ' nc'}">${esc(v)}</span></div>`; }).join('')}</div>
+<h2>${F ? 'À savoir' : 'Good to know'}</h2><ul>${o.facts.map(f => `<li>${esc(f[i])}</li>`).join('')}</ul>`;
+  body += extras(k, F, N, i);
+  const fam = Object.keys(OBJ).filter(x => OBJ[x].lane === o.lane && x !== k);
+  if (o.lane === 'dwarf') fam.push('Ceres', 'Pluto');
+  const LANE = { dwarf: ['More dwarf planets', 'Autres planètes naines'], small: ['More comets, asteroids and visitors', 'Autres comètes, astéroïdes et visiteurs'],
+    meteor: ['More meteor showers', "Autres pluies d'étoiles filantes"], earth: ['More around Earth', 'Autour de la Terre'] }[o.lane];
+  body += `<a class="go" href="${app}">🔭 ${F ? `Voir ${ns} en 3D` : `See ${ns} in 3D`} →</a>
+<h2>${LANE[i]}</h2><div class="nav">${fam.map(x => `<a href="${slug(x)}.html">${esc(name(x, F))}</a>`).join('')}<a href="index.html">${F ? 'Tout voir' : 'See everything'} →</a></div>`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', name: title, url, inLanguage: F ? 'fr' : 'en', description: desc, isPartOf: { '@type': 'WebSite', name: 'Space Explorer – Midnight Satellite', url: SITE } },
+    { '@type': 'FAQPage', mainEntity: o.quiz.map(q => ({ '@type': 'Question', name: q[i], acceptedAnswer: { '@type': 'Answer', text: q[2 + i][0] } })) }] };
+  const img = o.photos && o.photos.length ? `${SITE}planets/img/${o.photos[0].file}` : `${SITE}planets/img/tile/${o.slug}.jpg`;
+  if (F) body = body.replace(/ ([?:!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+  body += EXTRA_JS + ANIM_JS;
+  return `<!DOCTYPE html>
+<html lang="${F ? 'fr' : 'en'}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} – Space Explorer</title>
+<meta name="description" content="${esc(desc.slice(0, 300))}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="${F ? 'fr' : 'en'}" href="${url}"><link rel="alternate" hreflang="${F ? 'en' : 'fr'}" href="${alt}"><link rel="alternate" hreflang="x-default" href="${SITE}planets/${o.slug}.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Midnight Satellite"><meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc.slice(0, 200))}"><meta property="og:image" content="${img}">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../${F ? '../' : ''}icon-192.png">
+<style>${CSS}\n${OCSS}</style>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${GC}</head><body><div class="wrap">
+<header><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../' : 'fr/'}${o.slug}.html">${F ? 'English' : 'Français'}</a></header>
+<h1>${esc(F ? title.replace(/ ([?:!])/g, '\u00a0$1') : title)}</h1>
+${body}
+<footer>Space Explorer · Midnight Satellite™ · <a href="https://midnightsatellite.space/explorer/">${F ? 'À propos' : 'About'}</a> · <a href="https://www.youtube.com/@MidnightSatellite${F ? 'FR' : ''}">YouTube</a></footer>
+</div></body></html>
+`;
+}
+
 fs.mkdirSync(DOCS + 'planets/fr', { recursive: true });
 let n = 0;
 for (const F of [false, true]) {
   for (const k of ORDER) { if (!W[k] && !FACTS[k]) continue; fs.writeFileSync(DOCS + `planets/${F ? 'fr/' : ''}${slug(k)}.html`, page(k, F)); n++; }
+  for (const k in OBJ) { fs.writeFileSync(DOCS + `planets/${F ? 'fr/' : ''}${OBJ[k].slug}.html`, objPage(k, F)); n++; }
   // the index pages (planets/index.html, fr/index.html) are built by scripts/make_worlds_index.py
 }
 // sitemap: the app, the planet pages and the share pages
 const today = new Date().toISOString().slice(0, 10);
 const urls = [SITE, `${SITE}?lang=fr`, `${SITE}planets/`, `${SITE}planets/fr/`, `${SITE}galaxies.html`,
-  ...ORDER.flatMap(k => [`${SITE}planets/${slug(k)}.html`, `${SITE}planets/fr/${slug(k)}.html`])];
+  ...[...ORDER, ...Object.keys(OBJ)].flatMap(k => [`${SITE}planets/${slug(k)}.html`, `${SITE}planets/fr/${slug(k)}.html`])];
 fs.writeFileSync(DOCS + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-console.log(`${n} planet pages, sitemap with ${urls.length} addresses`);
+console.log(`${n} planet and object pages, sitemap with ${urls.length} addresses`);

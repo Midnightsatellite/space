@@ -10,6 +10,13 @@ SITE = 'https://midnightsatellite.space/space/'
 PAGES = {'Sun', 'Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Moon', 'Io', 'Europa', 'Ganymede', 'Callisto',
          'Mimas', 'Enceladus', 'Titan', 'Miranda', 'Triton', 'Ceres', 'Pluto'}
 
+# objects with their own page (comets, meteor showers, stations…): scripts/object_pages.json, built by make_planet_pages.mjs
+OBJ = json.loads((ROOT / 'scripts' / 'object_pages.json').read_text())
+HREF = {k: o['slug'] + '.html' for k, o in OBJ.items()}
+HREF.update({f'LP_L{n}': 'lagrange-points.html' for n in range(1, 6)})
+TILE = {k: o['slug'] for k, o in OBJ.items()}
+TILE.update({f'LP_L{n}': f'lagrange-l{n}' for n in range(1, 6)}); TILE['ISSlive'] = 'iss'
+
 # one short line for the worlds that have their own page (EN, FR)
 LINE = {
  'Sun': ('Our star: 109 Earths would fit across it', 'Notre étoile : 109 Terres tiendraient sur sa largeur'),
@@ -193,6 +200,8 @@ def picture(p, key):
         return f'<span class="globe flat" style="--bg:radial-gradient(circle at 35% 35%,{p[1]},{p[2]} 55%,{p[3]})"></span>'
     if t == 'star':
         return f'<span class="sun" style="--c:{p[1]};--k:{p[2]}"></span>'
+    if t == 'pic':
+        return f'<span class="globe flat pic" style="--bg:url({{UP}}img/tile/{p[1]}.jpg)"></span>'
     if t == 'icon':
         return f'<span class="ico">{p[1]}</span>'
     if t == 'neb':
@@ -209,8 +218,9 @@ def page(F):
         tiles = []
         for key, n, nf, s, sf, pic in items:
             name = nf if F else n
-            small = (LINE[key][1] if F else LINE[key][0]) if key in PAGES else (sf if F else s)
-            href = f'{key.lower()}.html' if key in PAGES else f'../{UP}?{"lang=fr&" if F else ""}go={key}&ref=planets-index'
+            small = (LINE[key][1] if F else LINE[key][0]) if key in LINE else (sf if F else s)
+            href = f'{key.lower()}.html' if key in PAGES else HREF.get(key) or f'../{UP}?{"lang=fr&" if F else ""}go={key}&ref=planets-index'
+            if key in TILE: pic = ('pic', TILE[key])
             cls = ' star' if key == 'Sun' else (' saturn' if key == 'Saturn' else '')
             tiles.append(f'<a class="w{cls}" href="{esc(href)}"><span class="orb">{picture(pic, key).replace("{UP}", UP)}</span><b>{esc(name)}</b>'
                          + (f'<small>{esc(small)}</small>' if small else '') + '</a>')
@@ -222,8 +232,8 @@ def page(F):
     desc = (f'Plus de {total} mondes et objets à explorer en 3D, gratuitement : planètes, lunes, comètes, satellites, télescopes, étoiles, exoplanètes, nébuleuses, trous noirs et galaxies.' if F
             else f'Over {total} worlds and things to explore in 3D, free: planets, moons, comets, satellites, telescopes, stars, exoplanets, nebulae, black holes and galaxies.')
     h1 = 'Tout l\'espace en 3D' if F else 'All of space in 3D'
-    lead = ('Choisissez un monde : les planètes et les lunes ont leur page qui montre l\'intérieur, du noyau à la surface ; tout le reste s\'ouvre directement dans Space Explorer. Faites défiler chaque rangée →'
-            if F else 'Pick a world: planets and moons have a page that shows what is inside, from the core to the surface; everything else opens straight in Space Explorer. Scroll each row →')
+    lead = ('Choisissez un monde : les planètes, les lunes, les comètes, les pluies d\'étoiles filantes et bien d\'autres ont leur page, avec photos, histoire et quiz ; tout le reste s\'ouvre directement dans Space Explorer. Faites défiler chaque rangée →'
+            if F else 'Pick a world: planets, moons, comets, meteor showers and more have their own page with photos, history and a quiz; everything else opens straight in Space Explorer. Scroll each row →')
     go = '🚀 Y aller dans Space Explorer' if F else '🚀 Fly there in Space Explorer'
     foot = 'Cartes des planètes : Solar System Scope (CC BY 4.0) · © Midnight Satellite' if F else 'Planet maps: Solar System Scope (CC BY 4.0) · © Midnight Satellite'
     canon = f'{SITE}planets/{"fr/" if F else ""}'

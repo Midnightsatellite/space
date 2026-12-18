@@ -167,7 +167,8 @@
    "Mercury",
    "Venus",
    "Earth",
-   "Jupiter"
+   "Jupiter",
+   "Lagrange"
   ],
   "quiz": [
    [
@@ -406,7 +407,9 @@
    "Moon",
    "Mars",
    "Venus",
-   "Sun"
+   "Sun",
+   "ISS",
+   "Lagrange"
   ],
   "heroMoons": [
    "Moon"
@@ -590,7 +593,8 @@
    "Earth",
    "Jupiter",
    "Ceres",
-   "Moon"
+   "Moon",
+   "Psyche"
   ],
   "heroMoons": [
    "Phobos",
@@ -797,7 +801,8 @@
   "next": [
    "Triton",
    "Uranus",
-   "Pluto"
+   "Pluto",
+   "Kuiper"
   ]
  },
  "Io": {
@@ -1740,7 +1745,9 @@
   "next": [
    "Triton",
    "Neptune",
-   "Ceres"
+   "Ceres",
+   "Kuiper",
+   "Eris"
   ],
   "heroMoons": [
    "Charon"
@@ -1840,7 +1847,8 @@
   "next": [
    "Mars",
    "Jupiter",
-   "Pluto"
+   "Pluto",
+   "Vesta"
   ],
   "quiz": [
    [

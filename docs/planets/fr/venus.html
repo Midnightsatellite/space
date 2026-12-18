@@ -95,7 +95,7 @@ footer{margin-top:44px;font-size:13px;opacity:.7}
     const on = v => { li.classList.toggle('hi', v); p.classList.toggle('hi', v); }; li.onmouseenter = () => on(true); li.onmouseleave = () => on(false);
     p.onmouseenter = () => on(true); p.onmouseleave = () => on(false); });
   const tiles = [...document.querySelectorAll('.tile')]; if (tiles.length) seen(tiles[0], () => tiles.forEach((t, n) => { t.style.animationDelay = n * .08 + 's'; t.classList.add('vis');
-    const v = t.querySelector('.tv'); if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const txt = v.textContent, m = txt.match(/\d[\d,. \u202f\u00a0]*\d|\d/); if (!m) return;
+    const v = t.querySelector('.tv'); if (!v || v.classList.contains('nc') || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const txt = v.textContent, m = txt.match(/\d[\d,. \u202f\u00a0]*\d|\d/); if (!m) return;
     const raw = m[0], tsp = /\d[ \u202f\u00a0]\d{3}/.test(raw) ? '\u202f' : (/,\d{3}(?!\d)/.test(raw) && !/\./.test(raw) ? ',' : ''), dm = raw.match(/[.,](\d{1,2})$/), dec = !tsp && dm ? dm[1].length : 0, dch = dec ? raw.slice(-dec - 1, -dec) : '';
     const target = parseFloat(raw.replace(/[ \u202f\u00a0]/g, '').replace(tsp === ',' ? /,/g : /$^/, '').replace(',', '.')); if (!isFinite(target)) return; const t0 = performance.now(), D = 1100;
     const fmt = x => { let s = dec ? x.toFixed(dec) : String(Math.round(x)); if (dch === ',') s = s.replace('.', ','); if (tsp) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, tsp); return s; };
