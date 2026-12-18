@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tonight's sky: Moon phase, planets, ISS live and meteor showers · Space Explorer</title>
+<meta name="description" content="What can I see in the sky tonight? Today's Moon phase, which planets are out, where the International Space Station is right now, the next meteor shower and the 2027 'eclipse of the century'. Free, updated live.">
+<link rel="canonical" href="https://midnightsatellite.space/space/sky.html">
+<link rel="alternate" hreflang="en" href="https://midnightsatellite.space/space/sky.html"><link rel="alternate" hreflang="fr" href="https://midnightsatellite.space/space/sky.html?lang=fr">
+<meta property="og:title" content="Tonight's sky · Space Explorer"><meta property="og:description" content="Moon phase, planets, the ISS live and the next meteor shower, updated by itself."><meta property="og:image" content="https://midnightsatellite.space/space/s/img/ISS.jpg">
+<link rel="icon" href="icon-192.png"><meta name="theme-color" content="#070a18">
+<style>
+:root{--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.05);--mut:#aab3d9;--gold:#ffd66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 700px at 70% -10%,#1d2156 0,#070a18 60%) fixed,#070a18;color:#e8ecff;font:17px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+a{color:var(--gold)}main{max-width:820px;margin:0 auto;padding:18px 18px 60px}
+.top{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}.top a{color:var(--mut);text-decoration:none}.top .lg{margin-left:auto;border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+h1{font:800 clamp(30px,6vw,44px)/1.1 'Space Grotesk',system-ui,sans-serif;margin:16px 0 4px}.sub{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.tag{font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.card h2{font:800 22px/1.2 'Space Grotesk',system-ui,sans-serif;margin:4px 0 6px}.big{font:800 34px/1.1 'Space Grotesk',system-ui}
+.row{display:flex;gap:12px;align-items:center}.mut{color:var(--mut);font-size:15px}
+.pl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.pl:first-of-type{border-top:0}.pl b{white-space:nowrap}
+.map{position:relative;border-radius:14px;overflow:hidden;margin-top:8px;aspect-ratio:2/1;background:#0b1030 url(earth-map.jpg) center/cover}
+.map i{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffd66b;box-shadow:0 0 0 6px rgba(255,214,107,.3),0 0 18px #ffd66b;transition:left 1s linear,top 1s linear}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{display:inline-flex;gap:6px;align-items:center;padding:12px 18px;border-radius:99px;font-weight:800;text-decoration:none;background:var(--gold);color:#1a1030;margin-top:10px}
+.b2{background:var(--card);color:#e8ecff;border:1px solid var(--line)}
+.cd{display:flex;gap:10px;margin-top:6px}.cd div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;text-align:center;min-width:64px}.cd b{display:block;font:800 26px 'Space Grotesk',system-ui}.cd span{font-size:12px;color:var(--mut)}
+.warn{font-size:14px;background:rgba(224,80,58,.15);border:1px solid rgba(224,80,58,.5);border-radius:12px;padding:8px 12px;margin-top:10px}
+footer{font-size:13px;color:var(--mut);margin-top:30px;border-top:1px solid var(--line);padding-top:14px;display:flex;gap:14px;flex-wrap:wrap}footer a{color:var(--mut)}
+</style>
+<script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<nav class="top"><a href="./?ref=sky" id="home">🪐 Space Explorer</a><a class="lg" id="lang" href="?lang=fr">Français</a></nav>
+<h1 id="h1">🌙 Tonight's sky</h1>
+<p class="sub" id="date"></p>
+
+<div class="grid">
+  <section class="card"><span class="tag" id="moonT">The Moon tonight</span>
+    <div class="row" style="margin-top:6px"><canvas id="moonC" width="120" height="120" style="width:84px;height:84px"></canvas><div><h2 id="moonN"></h2><div class="mut" id="moonL"></div></div></div>
+    <div class="mut" id="moonNext" style="margin-top:8px"></div></section>
+  <section class="card"><span class="tag" id="plT">Planets you can see</span><div id="planets" style="margin-top:6px"></div><div class="mut" id="plNote" style="margin-top:8px"></div></section>
+</div>
+
+<section class="card" style="margin-top:12px"><span class="tag" id="issT">The space station, right now</span>
+  <h2 id="issH">Where is the ISS?</h2><div class="mut" id="issW">…</div>
+  <div class="map" id="map"><i id="dot" style="left:50%;top:50%"></i></div>
+  <div class="mut" id="issNote" style="margin-top:8px"></div>
+  <a class="btn" id="issGo" href="./?go=ISS&ref=sky">🛰️ Follow it in 3D</a></section>
+
+<div class="grid" style="margin-top:12px">
+  <section class="card"><span class="tag" id="metT">Next meteor shower</span><h2 id="metN"></h2><div class="mut" id="metD"></div><div class="cd" id="metC"></div><div class="mut" id="metTip" style="margin-top:8px"></div></section>
+  <section class="card"><span class="tag" id="eclT">The eclipse of the century</span><h2 id="eclN"></h2><div class="mut" id="eclD"></div><div class="cd" id="eclC"></div>
+    <div class="warn" id="eclW"></div><a class="btn b2" id="eclGo" href="learn/how-does-a-solar-eclipse-work.html">🌑 How eclipses work</a></section>
+</div>
+
+<section class="card" style="margin-top:12px"><span class="tag" id="moreT">More to explore</span>
+  <p style="margin:6px 0 0" id="moreP">See the real positions of the planets, the Moon and thousands of stars in 3D, then try the 14 short lessons on how space works.</p>
+  <a class="btn" id="open" href="./?ref=sky">🚀 Open Space Explorer</a> <a class="btn b2" id="les" href="learn/">📚 Space questions for kids</a></section>
+
+<footer><a id="fP" href="parents.html">For parents & teachers</a><a id="fT" href="terms.html">Terms & refunds</a><a id="fV" href="privacy.html">Privacy</a><span>© Midnight Satellite · ISS position: wheretheiss.at</span></footer>
+</main>
+<script>
+(() => {
+const q = new URLSearchParams(location.search); let F = q.get('lang') ? q.get('lang') === 'fr' : null;
+if (F === null) { try { const s = localStorage.getItem('ss_lang'); F = s ? s === 'fr' : /^fr/i.test(navigator.language || ''); } catch (e) { F = /^fr/i.test(navigator.language || ''); } }
+const T = (en, fr) => F ? fr : en, $ = id => document.getElementById(id), set = (id, en, fr) => { const e = $(id); if (e) e.textContent = T(en, fr); };
+const D2R = Math.PI / 180, R2D = 180 / Math.PI, DAY = 864e5, J2000 = Date.UTC(2000, 0, 1, 12), norm = x => ((x % 360) + 360) % 360, sgn = x => ((x % 360) + 540) % 360 - 180;
+const dOf = t => (t - J2000) / DAY, loc = F ? 'fr-FR' : 'en-GB';
+
+// ---- same orbit maths as the 3D app (JPL approximate elements; Schlyter Sun & Moon) ----
+const EL = { Mercury: [0.38709927, 0.20563593, 252.25032350, 149472.67411175, 77.45779628, 0.16047689], Venus: [0.72333566, 0.00677672, 181.97909950, 58517.81538729, 131.60246718, 0.00268329],
+  Earth: [1.00000261, 0.01671123, 100.46457166, 35999.37244981, 102.93768193, 0.32327364], Mars: [1.52371034, 0.09339410, -4.55343205, 19140.30268499, -23.94362959, 0.44441088],
+  Jupiter: [5.20288700, 0.04838624, 34.39644051, 3034.74612775, 14.72847983, 0.21252668], Saturn: [9.53667594, 0.05386179, 49.95424423, 1222.49362201, 92.59887831, -0.41897216] };
+const kep = (M, e) => { let E = M; for (let i = 0; i < 30; i++) { const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); E -= d; if (Math.abs(d) < 1e-10) break; } return E; };
+function helio(p, d) { const [a, e, L0, Lr, w0, wr] = EL[p], T = d / 36525, L = L0 + Lr * T, w = w0 + wr * T, E = kep(norm(L - w) * D2R, e);
+  const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2)), r = a * (1 - e * Math.cos(E)), lon = nu + w * D2R; return [r * Math.cos(lon), r * Math.sin(lon)]; }
+function sunLon(d0) { const d = d0 + 1.5, w = 282.9404 + 4.70935e-5 * d, e = 0.016709 - 1.151e-9 * d, M = norm(356.0470 + 0.9856002585 * d) * D2R, E = kep(M, e);
+  return norm(Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e) * R2D + w); }
+function moonLon(d0) { const d = d0 + 1.5, N = norm(125.1228 - 0.0529538083 * d) * D2R, i = 5.1454 * D2R, w = norm(318.0634 + 0.1643573223 * d) * D2R, e = 0.0549, Mdeg = norm(115.3654 + 13.0649929509 * d), M = Mdeg * D2R, E = kep(M, e);
+  const xv = Math.cos(E) - e, yv = Math.sqrt(1 - e * e) * Math.sin(E), v = Math.atan2(yv, xv), r = Math.hypot(xv, yv);
+  let lon = Math.atan2(r * (Math.sin(N) * Math.cos(v + w) + Math.cos(N) * Math.sin(v + w) * Math.cos(i)), r * (Math.cos(N) * Math.cos(v + w) - Math.sin(N) * Math.sin(v + w) * Math.cos(i))) * R2D;
+  const Ms = norm(356.0470 + 0.9856002585 * d), ws = 282.9404 + 4.70935e-5 * d, Lm = Mdeg + w * R2D + N * R2D, Dd = (Lm - Ms - ws) * D2R;
+  lon += -1.274 * Math.sin(M - 2 * Dd) + 0.658 * Math.sin(2 * Dd) - 0.186 * Math.sin(Ms * D2R); return norm(lon); }
+const elong = (p, t) => { const d = dOf(t), [x, y] = helio(p, d), [ex, ey] = helio('Earth', d); return sgn(Math.atan2(y - ey, x - ex) * R2D - sunLon(d)); };
+const moonAng = t => norm(moonLon(dOf(t)) - sunLon(dOf(t)));   // 0 new, 180 full
+
+const now = Date.now();
+document.documentElement.lang = F ? 'fr' : 'en';
+if (F) document.title = 'Le ciel de ce soir : phase de la Lune, planètes, ISS en direct et étoiles filantes · Space Explorer';
+$('lang').textContent = T('Français', 'English'); $('lang').href = '?lang=' + (F ? 'en' : 'fr');
+set('h1', "🌙 Tonight's sky", '🌙 Le ciel de ce soir');
+$('date').textContent = new Date().toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + T('updates by itself', 'se met à jour tout seul');
+set('moonT', 'The Moon tonight', 'La Lune ce soir'); set('plT', 'Planets you can see', 'Les planètes visibles'); set('issT', 'The space station, right now', 'La station spatiale, en ce moment');
+set('issH', 'Where is the ISS right now?', "Où est l'ISS en ce moment ?"); set('issGo', '🛰️ Follow it in 3D', '🛰️ La suivre en 3D');
+set('metT', 'Next meteor shower', "Prochaine pluie d'étoiles filantes"); set('eclT', 'The eclipse of the century', 'L’éclipse du siècle'); set('eclGo', '🌑 How eclipses work', '🌑 Comment marchent les éclipses');
+set('moreT', 'More to explore', 'Pour aller plus loin'); set('moreP', 'See the real positions of the planets, the Moon and thousands of stars in 3D, then try the 14 short lessons on how space works.', 'Voyez la vraie position des planètes, de la Lune et de milliers d’étoiles en 3D, puis essayez les 14 petites leçons sur le fonctionnement de l’espace.');
+set('open', '🚀 Open Space Explorer', '🚀 Ouvrir Space Explorer'); set('les', '📚 Space questions for kids', "📚 Questions sur l'espace pour enfants");
+set('fP', 'For parents & teachers', 'Parents et enseignants'); set('fT', 'Terms & refunds', 'Conditions et remboursements'); set('fV', 'Privacy', 'Confidentialité');
+if (F) { ['home', 'issGo', 'open'].forEach(id => $(id).href += '&lang=fr'); $('les').href = 'learn/fr/'; $('eclGo').href = 'learn/fr/comment-marche-une-eclipse-de-soleil.html'; ['fP', 'fT', 'fV'].forEach(id => $(id).href += '?lang=fr'); }
+
+// ---- Moon ----
+const a = moonAng(now), lit = (1 - Math.cos(a * D2R)) / 2, wax = a < 180;
+const PH = [[0, 'New Moon', 'Nouvelle Lune'], [22.5, 'Waxing crescent', 'Premier croissant'], [67.5, 'First quarter', 'Premier quartier'], [112.5, 'Waxing gibbous', 'Gibbeuse croissante'],
+  [157.5, 'Full Moon', 'Pleine Lune'], [202.5, 'Waning gibbous', 'Gibbeuse décroissante'], [247.5, 'Last quarter', 'Dernier quartier'], [292.5, 'Waning crescent', 'Dernier croissant'], [337.5, 'New Moon', 'Nouvelle Lune']];
+const ph = PH.filter(p => a >= p[0]).pop(); $('moonN').textContent = T(ph[1], ph[2]);
+$('moonL').textContent = T(`${Math.round(lit * 100)}% lit, ${wax ? 'growing' : 'shrinking'}`, `éclairée à ${Math.round(lit * 100)} %, ${wax ? 'croissante' : 'décroissante'}`);
+const next = target => { let t = now, pv = sgn(moonAng(t) - target); for (let k = 0; k < 400; k++) { const t2 = t + 3 * 3600e3, v = sgn(moonAng(t2) - target); if (pv < 0 && v >= 0 && v - pv < 40) return t2; t = t2; pv = v; } return null; };
+const nf = next(180), nn = next(0), fd = t => new Date(t).toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' });
+$('moonNext').textContent = T(`Next full Moon: ${fd(nf)} · next new Moon: ${fd(nn)}`, `Prochaine pleine Lune : ${fd(nf)} · prochaine nouvelle Lune : ${fd(nn)}`);
+{ const c = $('moonC').getContext('2d'), r = 54, cx = 60, cy = 60; c.fillStyle = '#1b2040'; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill();
+  c.fillStyle = '#f4f0dc'; c.beginPath(); const k = Math.cos(a * D2R);   // terminator ellipse
+  if (wax) { c.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2); c.ellipse(cx, cy, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, k > 0); }
+  else { c.arc(cx, cy, r, Math.PI / 2, -Math.PI / 2); c.ellipse(cx, cy, Math.abs(k) * r, r, 0, -Math.PI / 2, Math.PI / 2, k > 0); } c.fill(); }
+
+// ---- Planets ----
+const NM = { Mercury: ['Mercury', 'Mercure', '☿'], Venus: ['Venus', 'Vénus', '♀'], Mars: ['Mars', 'Mars', '♂'], Jupiter: ['Jupiter', 'Jupiter', '♃'], Saturn: ['Saturn', 'Saturne', '♄'] };
+let html = '';
+for (const p of Object.keys(NM)) { const e = elong(p, now), ae = Math.abs(e), inner = p === 'Mercury' || p === 'Venus', min = p === 'Mercury' ? 17 : 14;
+  let s, ok = true;
+  if (ae < min) { s = T('too close to the Sun to see', 'trop près du Soleil pour être vue'); ok = false; }
+  else if (!inner && ae > 145) s = T('all night: rises at sunset', 'toute la nuit : se lève au coucher du Soleil');
+  else if (inner) s = e > 0 ? T('after sunset, low in the west', 'après le coucher du Soleil, bas à l’ouest') : T('before sunrise, low in the east', 'avant le lever du Soleil, bas à l’est');
+  else if (ae > 90) s = e > 0 ? T('evening: high after dark, sets after midnight', 'le soir : haute à la nuit tombée, se couche après minuit') : T('rises in the evening, best after midnight', 'se lève dans la soirée, mieux après minuit');
+  else s = e > 0 ? T('early evening, low in the west', 'en début de soirée, basse à l’ouest') : T('before dawn, in the east', 'avant l’aube, à l’est');
+  html += `<div class="pl" style="${ok ? '' : 'opacity:.55'}"><b>${NM[p][2]} ${T(NM[p][0], NM[p][1])}</b><span style="text-align:right">${s}</span></div>`; }
+$('planets').innerHTML = html;
+set('plNote', 'Planets shine steadily; stars twinkle. Venus and Jupiter are the brightest.', 'Les planètes brillent sans scintiller, les étoiles scintillent. Vénus et Jupiter sont les plus brillantes.');
+
+// ---- Meteor showers (peak nights; same list as the 3D app's sky guide) ----
+const SH = [['Quadrantids', 'Quadrantides', [0, 3], 110], ['Lyrids', 'Lyrides', [3, 22], 18], ['Eta Aquariids', 'Êta Aquarides', [4, 5], 50], ['Perseids', 'Perséides', [7, 12], 100],
+  ['Orionids', 'Orionides', [9, 21], 20], ['Leonids', 'Léonides', [10, 17], 15], ['Geminids', 'Géminides', [11, 13], 150], ['Ursids', 'Ursides', [11, 22], 10]];
+const y = new Date().getFullYear(); let best = null;
+for (const yy of [y, y + 1]) for (const s of SH) { const t = new Date(yy, s[2][0], s[2][1], 22).getTime(); if (t > now - 12 * 3600e3 && (!best || t < best.t)) best = { s, t }; }
+const cd = (el, t) => { const ms = Math.max(0, t - Date.now()), d = Math.floor(ms / DAY), h = Math.floor(ms / 3600e3) % 24, m = Math.floor(ms / 6e4) % 60;
+  $(el).innerHTML = [[d, T('days', 'jours')], [h, T('hours', 'heures')], [m, T('min', 'min')]].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join(''); };
+$('metN').textContent = T(best.s[0], best.s[1]);
+const ma = moonAng(best.t), mlit = Math.round((1 - Math.cos(ma * D2R)) / 2 * 100);
+$('metD').textContent = T(`Peak night: ${new Date(best.t).toLocaleDateString(loc, { day: 'numeric', month: 'long' })} · up to ${best.s[3]} meteors an hour in a dark sky · Moon ${mlit}% lit`,
+  `Nuit du maximum : ${new Date(best.t).toLocaleDateString(loc, { day: 'numeric', month: 'long' })} · jusqu’à ${best.s[3]} étoiles filantes par heure en ciel noir · Lune éclairée à ${mlit} %`);
+set('metTip', 'Best after midnight, away from street lights. Lie back, let your eyes adjust for 20 minutes and look at a wide patch of sky. No telescope needed.', 'Mieux après minuit, loin des lampadaires. Allongez-vous, laissez vos yeux s’habituer 20 minutes et regardez une grande partie du ciel. Pas besoin de télescope.');
+
+// ---- The 2 August 2027 total solar eclipse ----
+const ECL = Date.UTC(2027, 7, 2, 10, 7, 50);
+if (now < ECL + DAY) {
+  set('eclN', 'Total solar eclipse · 2 August 2027', 'Éclipse totale de Soleil · 2 août 2027');
+  set('eclD', 'Day turns to night in southern Spain (Cádiz, Málaga, Gibraltar), Morocco, Algeria, Tunisia, Libya, Egypt, Saudi Arabia and Yemen. Near Luxor in Egypt, totality lasts 6 min 23 s, the longest seen from land until 2114. The UK, France and the rest of Europe get a partial eclipse.',
+    'Le jour devient nuit dans le sud de l’Espagne (Cadix, Malaga, Gibraltar), au Maroc, en Algérie, en Tunisie, en Libye, en Égypte, en Arabie saoudite et au Yémen. Près de Louxor, en Égypte, la totalité dure 6 min 23 s, la plus longue vue depuis la terre ferme jusqu’en 2114. Le Royaume-Uni, la France et le reste de l’Europe verront une éclipse partielle.');
+  set('eclW', '⚠️ Never look at the Sun without proper eclipse glasses (ISO 12312-2). Sunglasses are not safe.', '⚠️ Ne regardez jamais le Soleil sans vraies lunettes d’éclipse (norme ISO 12312-2). Les lunettes de soleil ne protègent pas.');
+  cd('eclC', ECL); setInterval(() => cd('eclC', ECL), 30e3);
+} else $('eclN').parentElement.remove();
+cd('metC', best.t); setInterval(() => cd('metC', best.t), 30e3);
+
+// ---- ISS live ----
+let place = 0;
+async function iss() { try {
+  const r = await (await fetch('https://api.wheretheiss.at/v1/satellites/25544', { cache: 'no-store' })).json();
+  const dot = $('dot'); dot.style.left = ((r.longitude + 180) / 360 * 100) + '%'; dot.style.top = ((90 - r.latitude) / 180 * 100) + '%';
+  const ll = `${Math.abs(r.latitude).toFixed(1)}°${r.latitude >= 0 ? 'N' : 'S'}, ${Math.abs(r.longitude).toFixed(1)}°${r.longitude >= 0 ? (F ? 'E' : 'E') : (F ? 'O' : 'W')}`;
+  let over = '';
+  if (Date.now() - place > 30e3) { place = Date.now(); try { const g = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${r.latitude.toFixed(2)}&longitude=${r.longitude.toFixed(2)}&localityLanguage=${F ? 'fr' : 'en'}`)).json();
+    over = g.countryName || (g.localityInfo?.informative || []).map(x => x.name).find(n => /ocean|sea|océan|mer/i.test(n)) || ''; iss.over = over; } catch (e) { } } else over = iss.over || '';
+  $('issW').textContent = T(`${over ? 'Above ' + over + ' · ' : ''}${ll} · ${Math.round(r.altitude)} km up · ${Math.round(r.velocity).toLocaleString('en-GB')} km/h`,
+    `${over ? 'Au-dessus de : ' + over + ' · ' : ''}${ll} · à ${Math.round(r.altitude)} km · ${Math.round(r.velocity).toLocaleString('fr-FR')} km/h`);
+  $('issNote').textContent = r.visibility === 'daylight' ? T('It is in sunlight right now. It goes round Earth every 90 minutes, so this map moves fast!', 'Elle est au soleil en ce moment. Elle fait le tour de la Terre en 90 minutes : la carte bouge vite !')
+    : T('It is in Earth\'s shadow right now (night side). It goes round Earth every 90 minutes.', 'Elle est dans l’ombre de la Terre en ce moment (côté nuit). Elle fait le tour de la Terre en 90 minutes.');
+} catch (e) { $('issW').textContent = T('Live position not available right now.', 'Position en direct indisponible pour le moment.'); } }
+iss(); setInterval(iss, 5000);
+})();
+</script>
+</body>
+</html>

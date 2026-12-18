@@ -1,0 +1,1670 @@
+{
+ "en": {
+  "order": [
+   "seasons",
+   "moon",
+   "stars",
+   "hole",
+   "inside",
+   "volcano",
+   "quake",
+   "moons",
+   "eclipse",
+   "comet",
+   "rings",
+   "lightyear",
+   "exoplanet",
+   "orbit"
+  ],
+  "L": {
+   "seasons": {
+    "h": "Seasons come from Earth's tilt, not its distance from the Sun",
+    "p": "Earth's axis leans about 23.4° and keeps pointing the same way all year. In June the north leans toward the Sun, so days are long and the Sun climbs high. In December it leans away.",
+    "k": {
+     "v": [
+      "https://svs.gsfc.nasa.gov/11664/",
+      "A reason for the seasons",
+      "NASA Goddard"
+     ],
+     "p": [
+      "https://svs.gsfc.nasa.gov/11353",
+      "Real satellite time-lapse: watch day and night shift over a year",
+      "NASA SVS · Meteosat-9"
+     ],
+     "t": "In a dark room, shine a torch on a ball with a pencil stuck through it. Keep the pencil leaning the same way and walk the ball round the torch.",
+     "q": [
+      [
+       "When is Earth closest to the Sun?",
+       [
+        "January",
+        "July"
+       ],
+       0
+      ],
+      [
+       "If it's summer in London, what is it in Sydney?",
+       [
+        "Summer too",
+        "Winter"
+       ],
+       1
+      ]
+     ]
+    },
+    "go": [
+     "Earth",
+     "Earth, live in the 3D map",
+     "La Terre, en direct sur la carte 3D"
+    ],
+    "pho": [
+     "Earth from Apollo 17, 1972",
+     "La Terre vue d'Apollo 17, 1972",
+     "NASA"
+    ],
+    "vid": [
+     "video/seasons",
+     "Real satellite views: day and night across Earth over a whole year",
+     "NASA Earth Observatory · Meteosat-9 (EUMETSAT)",
+     [
+      "Earth's axis tilts about 23.5°, and the tilt never changes direction.",
+      "Watch the line between day and night: in June it leaves the North Pole in sunlight all day.",
+      "At the equinoxes, day and night are about the same length everywhere."
+     ]
+    ],
+    "text": [
+     "Earth's axis leans about 23.4° and keeps pointing the same way all year. In June the north leans toward the Sun, so days are long and the Sun climbs high. In December it leans away."
+    ]
+   },
+   "moon": {
+    "h": "The Moon is always half lit. We just see that half from different angles",
+    "p": "The Sun lights one side of the Moon. As the Moon circles Earth over about 29.5 days, we see more or less of that bright side.",
+    "k": {
+     "v": [
+      "https://svs.gsfc.nasa.gov/5415",
+      "A whole year of Moon phases, hour by hour",
+      "NASA SVS"
+     ],
+     "p": [
+      "https://science.nasa.gov/moon/moon-phases/",
+      "Real photos of each phase",
+      "NASA Science"
+     ],
+     "t": "Hold a ball at arm's length near a lamp and turn slowly on the spot. Watch the lit part of the ball grow and shrink.",
+     "q": [
+      [
+       "Does Earth's shadow make the phases?",
+       [
+        "Yes",
+        "No, it's the angle we see the lit half from"
+       ],
+       1
+      ],
+      [
+       "Where is the Moon at full Moon?",
+       [
+        "Opposite the Sun",
+        "Between Earth and the Sun"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Moon",
+     "Tonight's Moon in the 3D map",
+     "La Lune de ce soir sur la carte 3D"
+    ],
+    "pho": [
+     "The full Moon",
+     "La pleine Lune",
+     "Gregory H. Revera, CC BY-SA 3.0"
+    ],
+    "vid": [
+     "video/moon",
+     "A month of Moon phases, made from NASA's real maps of the Moon",
+     "NASA's Scientific Visualization Studio",
+     [
+      "The phases repeat about every 29.5 days.",
+      "The Moon also seems to wobble a little each month. It's called libration.",
+      "Thanks to that wobble, over time we see a bit more than half of its surface."
+     ]
+    ],
+    "text": [
+     "The Sun lights one side of the Moon. As the Moon circles Earth over about 29.5 days, we see more or less of that bright side."
+    ]
+   },
+   "stars": {
+    "h": "A star's weight decides how it ends",
+    "p": "Every star starts in a cloud of gas and dust and spends most of its life turning hydrogen into helium. Stars like the Sun fade into white dwarfs. Stars over about 8 times the Sun's mass blow up.",
+    "k": {
+     "v": [
+      "https://science.nasa.gov/eclips/videos/life-cycle-of-a-star",
+      "Launchpad: life cycle of a star",
+      "NASA eClips"
+     ],
+     "p": [
+      "https://science.nasa.gov/asset/hubble/a-stars-life",
+      "Hubble: a star's life, from cloud to end",
+      "NASA Hubble"
+     ],
+     "t": "On a clear night, look at Betelgeuse in Orion (orange) and Rigel (blue-white). Colour tells you how hot a star is.",
+     "q": [
+      [
+       "How will our Sun end?",
+       [
+        "As a white dwarf",
+        "In a supernova"
+       ],
+       0
+      ],
+      [
+       "Which star lives longer?",
+       [
+        "A massive blue star",
+        "A small star like the Sun"
+       ],
+       1
+      ]
+     ]
+    },
+    "go": [
+     "Crab",
+     "The Crab Nebula in the 3D map",
+     "La nébuleuse du Crabe sur la carte 3D"
+    ],
+    "pho": [
+     "The Crab Nebula today, seen by Hubble",
+     "La nébuleuse du Crabe aujourd'hui, vue par Hubble",
+     "NASA, ESA, J. Hester, A. Loll"
+    ],
+    "vid": [
+     "video/stars",
+     "The Crab supernova: a star explodes and leaves a glowing cloud",
+     "ESA/Hubble (M. Kornmesser & L. L. Christensen)",
+     [
+      "People saw this supernova in the year 1054. Chinese astronomers wrote it down.",
+      "What's left, the Crab Nebula, is about 6,500 light-years away, in Taurus.",
+      "At its heart spins a neutron star, the crushed core of the old star."
+     ]
+    ],
+    "text": [
+     "Every star starts in a cloud of gas and dust and spends most of its life turning hydrogen into helium. Stars like the Sun fade into white dwarfs. Stars over about 8 times the Sun's mass blow up."
+    ]
+   },
+   "hole": {
+    "h": "Near a black hole, light bends, loops, or falls in for good",
+    "p": "Gravity curves the path of light. Aim a ray closer and it bends more. Closer than about 2.6 times the horizon's size, it can never get out.",
+    "k": {
+     "v": [
+      "https://svs.gsfc.nasa.gov/14576",
+      "Fly into a black hole (NASA visualization)",
+      "NASA Goddard"
+     ],
+     "p": [
+      "https://svs.gsfc.nasa.gov/13326",
+      "How a black hole warps its glowing disk",
+      "NASA SVS"
+     ],
+     "t": "Roll a marble across a stretched sheet with a heavy ball in the middle. Its path curves, a bit like light near a black hole.",
+     "q": [
+      [
+       "Can light escape from inside the event horizon?",
+       [
+        "Yes, slowly",
+        "No, never"
+       ],
+       1
+      ],
+      [
+       "What did astronomers photograph in 2019?",
+       [
+        "The shadow of M87*",
+        "The inside of a black hole"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "M87BH",
+     "The M87* black hole in the 3D map",
+     "Le trou noir M87* sur la carte 3D"
+    ],
+    "pho": [
+     "M87*: the first photo of a black hole, 2019",
+     "M87* : la première photo d'un trou noir, 2019",
+     "Event Horizon Telescope, CC BY 4.0"
+    ],
+    "vid": [
+     "video/hole",
+     "Fly around a black hole: you only see it because it bends light",
+     "NASA/JPL-Caltech/R. Hurt (IPAC)",
+     [
+      "The stars behind it look stretched and doubled: their light is bent around the black hole.",
+      "The dark middle is its shadow, about twice the size of the event horizon.",
+      "Nothing that crosses the event horizon comes back, not even light."
+     ]
+    ],
+    "text": [
+     "Gravity curves the path of light. Aim a ray closer and it bends more. Closer than about 2.6 times the horizon's size, it can never get out."
+    ]
+   },
+   "inside": {
+    "h": "Every world is layered inside, and no two are the same",
+    "p": "Nobody has ever dug deeper than about 12 km into Earth. Scientists look inside planets with earthquake waves, gravity and magnetic fields measured by space missions. Pick a world, then dig down to its centre.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Cut a hard-boiled egg in half. The shell is like Earth's crust, the white like the mantle and the yolk like the core. For its size, Earth's crust is even thinner than the shell!",
+     "q": [
+      [
+       "Which planet has no solid surface at all?",
+       [
+        "Jupiter",
+        "Mars"
+       ],
+       0
+      ],
+      [
+       "What makes Earth's magnetic field?",
+       [
+        "Swirling liquid iron in the outer core",
+        "Volcanoes"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Jupiter",
+     "Jupiter, live in the 3D map: tap Inside",
+     "Jupiter sur la carte 3D : touchez Intérieur"
+    ],
+    "pho": [
+     "InSight's seismometer, placed on Mars on 19 Dec 2018",
+     "Le sismomètre d'InSight, posé sur Mars le 19 déc. 2018",
+     "NASA/JPL-Caltech"
+    ],
+    "vid": [
+     "video/inside",
+     "How scientists see inside Mars: marsquake waves travel through its layers",
+     "NASA/JPL-Caltech/ETH Zurich/Van Driel",
+     [
+      "Quake waves change as they pass through different layers, so a seismometer can 'read' the inside of a planet.",
+      "NASA's InSight lander put the first seismometer on Mars, in late 2018.",
+      "Its marsquakes revealed Mars's crust, mantle and liquid iron core."
+     ]
+    ],
+    "text": [
+     "Nobody has ever dug deeper than about 12 km into Earth. Scientists look inside planets with earthquake waves, gravity and magnetic fields measured by space missions. Pick a world, then dig down to its centre."
+    ]
+   },
+   "volcano": {
+    "h": "Volcanoes erupt on other worlds too, some with lava, some with ice",
+    "p": "Earth is not the only world with volcanoes. Some are taller than anything on Earth, some are still erupting today, and some shoot out ice instead of lava. Pick a world.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Make a volcano: put two spoons of baking soda in a bottle, add a squirt of washing-up liquid and a little red colouring, then pour in vinegar. Stand back!",
+     "q": [
+      [
+       "Which world has the most active volcanoes?",
+       [
+        "Io, a moon of Jupiter",
+        "Mars"
+       ],
+       0
+      ],
+      [
+       "What does Enceladus erupt?",
+       [
+        "Ice and water vapour",
+        "Red-hot lava"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Io",
+     "Io, live in the 3D map",
+     "Io sur la carte 3D"
+    ],
+    "pho": [
+     "Io in true colour, seen by the Galileo spacecraft",
+     "Io en vraies couleurs, vue par la sonde Galileo",
+     "NASA/JPL/University of Arizona"
+    ],
+    "vid": [
+     "video/volcano",
+     "Io's volcanoes glowing in infrared, seen by NASA's Juno",
+     "NASA/JPL/SwRI/ASI - JIRAM Team (A.M.)",
+     [
+      "Each bright spot is hot lava, seen by Juno's JIRAM infrared camera on 27 Dec 2024.",
+      "Jupiter's pull squeezes Io on every orbit, and that heats its inside.",
+      "Io is the most volcanic world we know, with hundreds of active volcanoes."
+     ]
+    ],
+    "text": [
+     "Earth is not the only world with volcanoes. Some are taller than anything on Earth, some are still erupting today, and some shoot out ice instead of lava. Pick a world."
+    ]
+   },
+   "quake": {
+    "h": "The ground shakes on other worlds too",
+    "p": "Quakes are not only for Earth. Astronauts left seismometers on the Moon, a NASA lander listened to Mars for four years, and even the Sun rings like a bell. Pick a world.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Fill a glass with water, put it on a table and tap the table gently, then harder. Watch the ripples: seismometers feel the ground move in the same way.",
+     "q": [
+      [
+       "Why does Mars shake, without moving plates?",
+       [
+        "It is cooling and shrinking",
+        "Its moons bump into it"
+       ],
+       0
+      ],
+      [
+       "Who put seismometers on the Moon?",
+       [
+        "Apollo astronauts",
+        "A robot in 2020"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Mars",
+     "Mars, live in the 3D map",
+     "Mars sur la carte 3D"
+    ],
+    "pho": [
+     "Buzz Aldrin beside Apollo 11's seismometer, 1969",
+     "Buzz Aldrin à côté du sismomètre d'Apollo 11, 1969",
+     "NASA"
+    ],
+    "vid": [
+     "video/quake",
+     "Listen to InSight's biggest marsquake (magnitude 5, 4 May 2022)",
+     "NASA/JPL-Caltech/CNES",
+     [
+      "It is the biggest quake ever detected on another planet.",
+      "The shaking is too low for our ears, so the recording is sped up.",
+      "InSight recorded more than 1,300 marsquakes between 2018 and 2022."
+     ]
+    ],
+    "text": [
+     "Quakes are not only for Earth. Astronauts left seismometers on the Moon, a NASA lander listened to Mars for four years, and even the Sun rings like a bell. Pick a world."
+    ]
+   },
+   "moons": {
+    "h": "Hundreds of moons, and the count keeps growing",
+    "p": "Every few months astronomers find new tiny moons around the giant planets. The numbers below come from NASA and update by themselves. Pick a moon to meet it.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Tonight, look at Jupiter with binoculars held very still (rest them on a wall). The tiny dots in a line beside it are its four biggest moons, the ones Galileo saw in 1610.",
+     "q": [
+      [
+       "Which planet has the most moons?",
+       [
+        "Saturn",
+        "Jupiter"
+       ],
+       0
+      ],
+      [
+       "Which moon is bigger than the planet Mercury?",
+       [
+        "Ganymede",
+        "Our Moon"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Saturn",
+     "Saturn and its moons in the 3D map",
+     "Saturne et ses lunes sur la carte 3D"
+    ],
+    "pho": [
+     "Jupiter with Io, Europa and Ganymede",
+     "Jupiter avec Io, Europe et Ganymède",
+     "NASA/JPL/DLR"
+    ],
+    "vid": [
+     "video/moons",
+     "Fly away from Jupiter and see its moons' orbits",
+     "NASA/Goddard Space Flight Center Scientific Visualization Studio",
+     [
+      "Galileo found Jupiter's four big moons in 1610.",
+      "Farther out, a swarm of small moons; some orbit backwards.",
+      "In this animation the tilt of the orbits is not exact: the big moons really circle Jupiter's equator."
+     ]
+    ],
+    "text": [
+     "Every few months astronomers find new tiny moons around the giant planets. The numbers below come from NASA and update by themselves. Pick a moon to meet it."
+    ]
+   },
+   "eclipse": {
+    "h": "A tiny Moon can hide the giant Sun",
+    "p": "The Sun is about 400 times wider than the Moon, but also about 400 times farther away. So from Earth they look the same size. When the Moon passes exactly in front, day turns to night for a few minutes. Most months it misses, because its orbit is tilted.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Hold a coin at arm's length and close one eye: it can hide a whole lamp across the room, just like the small Moon hides the big Sun. Never look at the real Sun without proper eclipse glasses.",
+     "q": [
+      [
+       "Why isn't there an eclipse every month?",
+       [
+        "The Moon's orbit is tilted",
+        "The Moon is too small"
+       ],
+       0
+      ],
+      [
+       "What can you only see during totality?",
+       [
+        "The Sun's glowing corona",
+        "The inside of the Sun"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Eclipse2027",
+     "The 2 Aug 2027 eclipse in the 3D map",
+     "L'éclipse du 2 août 2027 sur la carte 3D"
+    ],
+    "pho": [
+     "The Sun's corona during the total eclipse of 21 Aug 2017",
+     "La couronne du Soleil pendant l'éclipse totale du 21 août 2017",
+     "NASA/Aubrey Gemignani"
+    ],
+    "vid": [
+     "video/eclipse",
+     "Fly around the Moon's shadow on 8 April 2024",
+     "NASA's Scientific Visualization Studio (Ernie Wright)",
+     [
+      "The dark centre of the shadow, the umbra, is where the Sun is completely hidden.",
+      "The paler outer shadow, the penumbra, gives a partial eclipse.",
+      "On 8 April 2024 the umbra crossed North America in a little under two hours."
+     ]
+    ],
+    "text": [
+     "The Sun is about 400 times wider than the Moon, but also about 400 times farther away. So from Earth they look the same size. When the Moon passes exactly in front, day turns to night for a few minutes. Most months it misses, because its orbit is tilted."
+    ]
+   },
+   "comet": {
+    "h": "A comet is a dirty snowball that grows tails near the Sun",
+    "p": "Comets spend most of their time far out and frozen. As one swoops in towards the Sun, its ice turns to gas and dust streams away, making a glowing coma and two tails that always point away from the Sun.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Tape a few strips of tissue to a pencil and point a hair-dryer at them on the cold setting. However you move the pencil, the strips blow away from the dryer, just as a comet's tail always points away from the Sun.",
+     "q": [
+      [
+       "Which way does a comet's tail point?",
+       [
+        "Away from the Sun",
+        "Always behind the comet"
+       ],
+       0
+      ],
+      [
+       "What is a comet's nucleus made of?",
+       [
+        "Ice and dust",
+        "Molten rock"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Comet67P",
+     "Comet 67P in the 3D map",
+     "La comète 67P sur la carte 3D"
+    ],
+    "pho": [
+     "Comet NEOWISE and its tail, 12 July 2020",
+     "La comète NEOWISE et sa queue, 12 juillet 2020",
+     "NASA/Bill Ingalls"
+    ],
+    "vid": [
+     "video/comet",
+     "How a comet grows its coma and tail near the Sun",
+     "NASA/JPL-Caltech",
+     [
+      "The Sun's heat turns the comet's ice into gas, making a glowing cloud called the coma.",
+      "Dust carried with the gas is blown out into a tail pointing away from the Sun.",
+      "The solid nucleus is usually just a few kilometres across."
+     ]
+    ],
+    "text": [
+     "Comets spend most of their time far out and frozen. As one swoops in towards the Sun, its ice turns to gas and dust streams away, making a glowing coma and two tails that always point away from the Sun."
+    ]
+   },
+   "rings": {
+    "h": "Rings are billions of icy pieces, not solid hoops",
+    "p": "Each piece in a ring orbits its planet like a tiny moon. Saturn's are bright and icy. Jupiter, Uranus and Neptune have rings too, just much fainter and darker. Tilt your view to see how thin they are.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Hold a plate level with your eyes and slowly tilt it. Edge-on, it almost disappears. That's how Saturn's rings seem to vanish when Earth sees them edge-on, every 13 to 15 years.",
+     "q": [
+      [
+       "What are Saturn's rings made of?",
+       [
+        "Billions of pieces of ice",
+        "One solid sheet of rock"
+       ],
+       0
+      ],
+      [
+       "Which other planets have rings?",
+       [
+        "Jupiter, Uranus and Neptune",
+        "None"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Saturn",
+     "Saturn, live in the 3D map",
+     "Saturne en direct sur la carte 3D"
+    ],
+    "pho": [
+     "Saturn and its rings, seen by Cassini",
+     "Saturne et ses anneaux, vus par Cassini",
+     "NASA/JPL/Space Science Institute"
+    ],
+    "vid": [
+     "video/rings",
+     "Cassini looks at Saturn's rings from inside the gap",
+     "NASA/JPL-Caltech/Space Science Institute",
+     [
+      "In 2017, in its Grand Finale, Cassini dived 22 times through the gap between Saturn and its rings.",
+      "The view swings from the sunlit side of the rings to the unlit side, where sunlight filters through.",
+      "Cassini studied Saturn for 13 years, from 2004 to 2017."
+     ]
+    ],
+    "text": [
+     "Each piece in a ring orbits its planet like a tiny moon. Saturn's are bright and icy. Jupiter, Uranus and Neptune have rings too, just much fainter and darker. Tilt your view to see how thin they are."
+    ]
+   },
+   "lightyear": {
+    "h": "A light-year is a distance: how far light goes in a year",
+    "p": "Light travels about 300,000 km every second: seven times around Earth. In a year it covers almost 10 trillion km. So when you look at a star, you see light that left it long ago. You are looking back in time.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Tonight, find the brightest star you can see. Look it up in the 3D map: its light left it years, maybe centuries, before you were born.",
+     "q": [
+      [
+       "What is a light-year?",
+       [
+        "A distance",
+        "A length of time"
+       ],
+       0
+      ],
+      [
+       "How long does sunlight take to reach us?",
+       [
+        "About 8 minutes",
+        "No time at all"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Proxima",
+     "Proxima Centauri in the 3D map",
+     "Proxima du Centaure sur la carte 3D"
+    ],
+    "pho": [
+     "Hubble eXtreme Deep Field: galaxies whose light left them billions of years ago",
+     "Le Hubble eXtreme Deep Field : des galaxies dont la lumière est partie il y a des milliards d'années",
+     "NASA, ESA, G. Illingworth et al."
+    ],
+    "vid": [
+     "video/lightyear",
+     "Ride a ray of light from a distant star to Earth",
+     "ESA/Hubble (M. Kornmesser & L. L. Christensen)",
+     [
+      "Light travels about 300,000 km every second.",
+      "Proxima Centauri, the nearest star after the Sun, is about 4.2 light-years away.",
+      "The Andromeda Galaxy's light left it about 2.5 million years ago."
+     ]
+    ],
+    "text": [
+     "Light travels about 300,000 km every second: seven times around Earth. In a year it covers almost 10 trillion km. So when you look at a star, you see light that left it long ago. You are looking back in time."
+    ]
+   },
+   "exoplanet": {
+    "h": "We find planets around other stars by watching the stars dim",
+    "p": "Stars are so bright, and so far away, that we can almost never photograph their planets. But when a planet passes in front of its star, the starlight dips a tiny bit, again and again, every orbit. That repeating dip gives the planet away.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Shine a torch at a wall in a dark room and pass a ball in front of it: the wall dims a little. Now try a pea. Astronomers catch Earth-size planets with a dip even tinier than that.",
+     "q": [
+      [
+       "How have most exoplanets been found?",
+       [
+        "Their star dims as they pass in front",
+        "By photographing them"
+       ],
+       0
+      ],
+      [
+       "When was the first planet around a Sun-like star found?",
+       [
+        "1995",
+        "1895"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "HD189733b",
+     "HD 189733 b in the 3D map",
+     "HD 189733 b sur la carte 3D"
+    ],
+    "pho": [
+     "Four planets photographed around the star HR 8799",
+     "Quatre planètes photographiées autour de l'étoile HR 8799",
+     "NASA/JPL-Caltech/Palomar Observatory"
+    ],
+    "vid": [
+     "video/exoplanet",
+     "A planet passes in front of its star: HD 189733 b",
+     "NASA, ESA, L. Calçada, Solar Dynamics Observatory",
+     [
+      "HD 189733 b is a hot gas giant about 64 light-years away.",
+      "Hubble watched it pass in front of its star in 2010 and 2011.",
+      "Each time it crosses, its star's light dips by about 2%."
+     ]
+    ],
+    "text": [
+     "Stars are so bright, and so far away, that we can almost never photograph their planets. But when a planet passes in front of its star, the starlight dips a tiny bit, again and again, every orbit. That repeating dip gives the planet away."
+    ]
+   },
+   "orbit": {
+    "h": "The space station is falling, all the time",
+    "p": "Fire a cannon sideways from high above Earth. Slow, and the ball falls back. Faster, and it lands farther away. Fast enough, and the ground curves away as fast as the ball falls: it keeps falling around Earth forever. That's an orbit.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Outside, swing a soft ball on a string in a circle. The string pulls it inwards, like gravity. Let go and it flies off in a straight line.",
+     "q": [
+      [
+       "Why don't astronauts on the ISS fall to the ground?",
+       [
+        "They are falling, around Earth",
+        "There is no gravity up there"
+       ],
+       0
+      ],
+      [
+       "How long is one lap of the ISS?",
+       [
+        "About 90 minutes",
+        "One day"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "ISS",
+     "The ISS, live in the 3D map",
+     "L'ISS en direct sur la carte 3D"
+    ],
+    "pho": [
+     "The International Space Station, seen from a Soyuz in 2018",
+     "La Station spatiale internationale vue d'un Soyouz en 2018",
+     "NASA/Roscosmos"
+    ],
+    "vid": [
+     "video/orbit",
+     "The real view from the space station, about 400 km up",
+     "NASA (ISS crew Earth observations, 2016)",
+     [
+      "The station flies at about 28,000 km/h.",
+      "It goes around Earth about every 90 minutes, so the crew sees about 16 sunrises a day.",
+      "Astronauts float because they are falling around Earth together with the station."
+     ]
+    ],
+    "text": [
+     "Fire a cannon sideways from high above Earth. Slow, and the ball falls back. Faster, and it lands farther away. Fast enough, and the ground curves away as fast as the ball falls: it keeps falling around Earth forever. That's an orbit."
+    ]
+   }
+  },
+  "title": "How space works · Space Explorer",
+  "intro": "A space science class in fourteen lessons. Drive each scene yourself, watch NASA's videos, see the real thing, try it at home, then take the quiz."
+ },
+ "fr": {
+  "order": [
+   "seasons",
+   "moon",
+   "stars",
+   "hole",
+   "inside",
+   "volcano",
+   "quake",
+   "moons",
+   "eclipse",
+   "comet",
+   "rings",
+   "lightyear",
+   "exoplanet",
+   "orbit"
+  ],
+  "L": {
+   "seasons": {
+    "h": "Les saisons viennent de l'inclinaison de la Terre, pas de sa distance au Soleil",
+    "p": "L'axe de la Terre penche d'environ 23,4° et garde la même direction toute l'année. En juin, le nord penche vers le Soleil : jours longs, Soleil haut. En décembre, il penche à l'opposé.",
+    "k": {
+     "v": [
+      "https://svs.gsfc.nasa.gov/11664/",
+      "La raison des saisons",
+      "NASA Goddard"
+     ],
+     "p": [
+      "https://svs.gsfc.nasa.gov/11353",
+      "Vrai time-lapse satellite : le jour et la nuit qui bougent sur un an",
+      "NASA SVS · Meteosat-9"
+     ],
+     "t": "Dans le noir, éclairez une balle traversée d'un crayon. Gardez le crayon penché pareil et faites tourner la balle autour de la lampe.",
+     "q": [
+      [
+       "Quand la Terre est-elle au plus près du Soleil ?",
+       [
+        "En janvier",
+        "En juillet"
+       ],
+       0
+      ],
+      [
+       "Si c'est l'été à Londres, c'est quoi à Sydney ?",
+       [
+        "L'été aussi",
+        "L'hiver"
+       ],
+       1
+      ]
+     ]
+    },
+    "go": [
+     "Earth",
+     "Earth, live in the 3D map",
+     "La Terre, en direct sur la carte 3D"
+    ],
+    "pho": [
+     "Earth from Apollo 17, 1972",
+     "La Terre vue d'Apollo 17, 1972",
+     "NASA"
+    ],
+    "vid": [
+     "video/seasons",
+     "Vraies images satellite : le jour et la nuit sur la Terre pendant une année",
+     "NASA Earth Observatory · Meteosat-9 (EUMETSAT)",
+     [
+      "L'axe de la Terre penche d'environ 23,5°, toujours dans la même direction.",
+      "Regardez la ligne entre le jour et la nuit : en juin, le pôle Nord reste au soleil toute la journée.",
+      "Aux équinoxes, le jour et la nuit durent à peu près pareil partout."
+     ]
+    ],
+    "text": [
+     "L'axe de la Terre penche d'environ 23,4° et garde la même direction toute l'année. En juin, le nord penche vers le Soleil : jours longs, Soleil haut. En décembre, il penche à l'opposé."
+    ]
+   },
+   "moon": {
+    "h": "La Lune est toujours à moitié éclairée. On voit simplement cette moitié sous différents angles",
+    "p": "Le Soleil éclaire une face de la Lune. En tournant autour de la Terre en 29,5 jours environ, elle nous montre plus ou moins cette face.",
+    "k": {
+     "v": [
+      "https://svs.gsfc.nasa.gov/5415",
+      "Une année de phases de la Lune, heure par heure",
+      "NASA SVS"
+     ],
+     "p": [
+      "https://science.nasa.gov/moon/moon-phases/",
+      "Vraies photos de chaque phase",
+      "NASA Science"
+     ],
+     "t": "Tenez une balle à bout de bras près d'une lampe et tournez sur vous-même. La partie éclairée grandit puis rétrécit.",
+     "q": [
+      [
+       "L'ombre de la Terre fait-elle les phases ?",
+       [
+        "Oui",
+        "Non, c'est l'angle sous lequel on voit la moitié éclairée"
+       ],
+       1
+      ],
+      [
+       "Où est la Lune à la pleine Lune ?",
+       [
+        "À l'opposé du Soleil",
+        "Entre la Terre et le Soleil"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Moon",
+     "Tonight's Moon in the 3D map",
+     "La Lune de ce soir sur la carte 3D"
+    ],
+    "pho": [
+     "The full Moon",
+     "La pleine Lune",
+     "Gregory H. Revera, CC BY-SA 3.0"
+    ],
+    "vid": [
+     "video/moon",
+     "Un mois de phases de la Lune, fait avec les vraies cartes de la NASA",
+     "NASA's Scientific Visualization Studio",
+     [
+      "Les phases reviennent environ tous les 29,5 jours.",
+      "La Lune semble aussi se balancer un peu chaque mois : c'est la libration.",
+      "Grâce à ce balancement, on finit par voir un peu plus de la moitié de sa surface."
+     ]
+    ],
+    "text": [
+     "Le Soleil éclaire une face de la Lune. En tournant autour de la Terre en 29,5 jours environ, elle nous montre plus ou moins cette face."
+    ]
+   },
+   "stars": {
+    "h": "Le poids d'une étoile décide de sa fin",
+    "p": "Chaque étoile naît dans un nuage de gaz et de poussière et passe l'essentiel de sa vie à transformer l'hydrogène en hélium. Les étoiles comme le Soleil finissent en naines blanches. Celles de plus de 8 fois la masse du Soleil explosent.",
+    "k": {
+     "v": [
+      "https://science.nasa.gov/eclips/videos/life-cycle-of-a-star",
+      "Launchpad : le cycle de vie d'une étoile",
+      "NASA eClips"
+     ],
+     "p": [
+      "https://science.nasa.gov/asset/hubble/a-stars-life",
+      "Hubble : la vie d'une étoile, du nuage à la fin",
+      "NASA Hubble"
+     ],
+     "t": "Par nuit claire, comparez Bételgeuse dans Orion (orange) et Rigel (blanc-bleu). La couleur dit la chaleur d'une étoile.",
+     "q": [
+      [
+       "Comment finira notre Soleil ?",
+       [
+        "En naine blanche",
+        "En supernova"
+       ],
+       0
+      ],
+      [
+       "Quelle étoile vit le plus longtemps ?",
+       [
+        "Une grosse étoile bleue",
+        "Une petite étoile comme le Soleil"
+       ],
+       1
+      ]
+     ]
+    },
+    "go": [
+     "Crab",
+     "The Crab Nebula in the 3D map",
+     "La nébuleuse du Crabe sur la carte 3D"
+    ],
+    "pho": [
+     "The Crab Nebula today, seen by Hubble",
+     "La nébuleuse du Crabe aujourd'hui, vue par Hubble",
+     "NASA, ESA, J. Hester, A. Loll"
+    ],
+    "vid": [
+     "video/stars",
+     "La supernova du Crabe : une étoile explose et laisse un nuage brillant",
+     "ESA/Hubble (M. Kornmesser & L. L. Christensen)",
+     [
+      "Cette supernova a été vue en 1054 : des astronomes chinois l'ont notée.",
+      "Ce qui reste, la nébuleuse du Crabe, est à environ 6 500 années-lumière, dans le Taureau.",
+      "En son centre tourne une étoile à neutrons, le cœur écrasé de l'ancienne étoile."
+     ]
+    ],
+    "text": [
+     "Chaque étoile naît dans un nuage de gaz et de poussière et passe l'essentiel de sa vie à transformer l'hydrogène en hélium. Les étoiles comme le Soleil finissent en naines blanches. Celles de plus de 8 fois la masse du Soleil explosent."
+    ]
+   },
+   "hole": {
+    "h": "Près d'un trou noir, la lumière se courbe, fait des boucles ou tombe pour toujours",
+    "p": "La gravité courbe le trajet de la lumière. Plus un rayon passe près, plus il est dévié. À moins d'environ 2,6 fois la taille de l'horizon, il ne ressort jamais.",
+    "k": {
+     "v": [
+      "https://svs.gsfc.nasa.gov/14576",
+      "Plonger dans un trou noir (visualisation NASA)",
+      "NASA Goddard"
+     ],
+     "p": [
+      "https://svs.gsfc.nasa.gov/13326",
+      "Comment un trou noir déforme son disque lumineux",
+      "NASA SVS"
+     ],
+     "t": "Faites rouler une bille sur un drap tendu avec une boule lourde au milieu. Sa trajectoire se courbe, un peu comme la lumière.",
+     "q": [
+      [
+       "La lumière peut-elle sortir de l'horizon des événements ?",
+       [
+        "Oui, lentement",
+        "Non, jamais"
+       ],
+       1
+      ],
+      [
+       "Qu'ont photographié les astronomes en 2019 ?",
+       [
+        "L'ombre de M87*",
+        "L'intérieur d'un trou noir"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "M87BH",
+     "The M87* black hole in the 3D map",
+     "Le trou noir M87* sur la carte 3D"
+    ],
+    "pho": [
+     "M87*: the first photo of a black hole, 2019",
+     "M87* : la première photo d'un trou noir, 2019",
+     "Event Horizon Telescope, CC BY 4.0"
+    ],
+    "vid": [
+     "video/hole",
+     "Tournez autour d'un trou noir : on ne le voit que parce qu'il courbe la lumière",
+     "NASA/JPL-Caltech/R. Hurt (IPAC)",
+     [
+      "Les étoiles derrière semblent étirées et doublées : leur lumière est courbée autour du trou noir.",
+      "Le centre sombre est son ombre, environ deux fois la taille de l'horizon des événements.",
+      "Rien de ce qui franchit l'horizon ne revient, pas même la lumière."
+     ]
+    ],
+    "text": [
+     "La gravité courbe le trajet de la lumière. Plus un rayon passe près, plus il est dévié. À moins d'environ 2,6 fois la taille de l'horizon, il ne ressort jamais."
+    ]
+   },
+   "inside": {
+    "h": "Chaque monde a des couches à l'intérieur, et aucun ne se ressemble",
+    "p": "Personne n'a jamais creusé à plus de 12 km environ dans la Terre. Les scientifiques regardent l'intérieur des planètes grâce aux ondes des séismes, à la gravité et aux champs magnétiques mesurés par les missions spatiales. Choisissez un monde, puis creusez jusqu'au centre.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Coupez un œuf dur en deux. La coquille, c'est comme la croûte de la Terre, le blanc comme le manteau et le jaune comme le noyau. À cette échelle, la croûte terrestre est encore plus fine que la coquille !",
+     "q": [
+      [
+       "Quelle planète n'a aucune surface solide ?",
+       [
+        "Jupiter",
+        "Mars"
+       ],
+       0
+      ],
+      [
+       "Qu'est-ce qui crée le champ magnétique de la Terre ?",
+       [
+        "Le fer liquide qui tourbillonne dans le noyau externe",
+        "Les volcans"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Jupiter",
+     "Jupiter, live in the 3D map: tap Inside",
+     "Jupiter sur la carte 3D : touchez Intérieur"
+    ],
+    "pho": [
+     "InSight's seismometer, placed on Mars on 19 Dec 2018",
+     "Le sismomètre d'InSight, posé sur Mars le 19 déc. 2018",
+     "NASA/JPL-Caltech"
+    ],
+    "vid": [
+     "video/inside",
+     "Comment voir l'intérieur de Mars : les ondes des séismes martiens traversent ses couches",
+     "NASA/JPL-Caltech/ETH Zurich/Van Driel",
+     [
+      "Les ondes des séismes changent en traversant les couches : un sismomètre peut ainsi « lire » l'intérieur d'une planète.",
+      "L'atterrisseur InSight de la NASA a posé le premier sismomètre sur Mars, fin 2018.",
+      "Ses séismes martiens ont révélé la croûte, le manteau et le noyau de fer liquide de Mars."
+     ]
+    ],
+    "text": [
+     "Personne n'a jamais creusé à plus de 12 km environ dans la Terre. Les scientifiques regardent l'intérieur des planètes grâce aux ondes des séismes, à la gravité et aux champs magnétiques mesurés par les missions spatiales. Choisissez un monde, puis creusez jusqu'au centre."
+    ]
+   },
+   "volcano": {
+    "h": "Il y a des volcans sur d'autres mondes aussi, de lave ou de glace",
+    "p": "La Terre n'est pas le seul monde à avoir des volcans. Certains sont bien plus hauts que tout ce qu'on connaît, certains entrent encore en éruption, et d'autres crachent de la glace au lieu de lave. Choisissez un monde.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Fabriquez un volcan : deux cuillères de bicarbonate dans une bouteille, un peu de liquide vaisselle et de colorant rouge, puis versez du vinaigre. Reculez !",
+     "q": [
+      [
+       "Quel monde a le plus de volcans actifs ?",
+       [
+        "Io, une lune de Jupiter",
+        "Mars"
+       ],
+       0
+      ],
+      [
+       "Que crache Encelade ?",
+       [
+        "De la glace et de la vapeur d'eau",
+        "De la lave brûlante"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Io",
+     "Io, live in the 3D map",
+     "Io sur la carte 3D"
+    ],
+    "pho": [
+     "Io in true colour, seen by the Galileo spacecraft",
+     "Io en vraies couleurs, vue par la sonde Galileo",
+     "NASA/JPL/University of Arizona"
+    ],
+    "vid": [
+     "video/volcano",
+     "Les volcans d'Io brillent en infrarouge, vus par Juno (NASA)",
+     "NASA/JPL/SwRI/ASI - JIRAM Team (A.M.)",
+     [
+      "Chaque point brillant est de la lave chaude, vue par la caméra infrarouge JIRAM de Juno le 27 déc. 2024.",
+      "L'attraction de Jupiter presse Io à chaque tour, ce qui chauffe son intérieur.",
+      "Io est le monde le plus volcanique connu, avec des centaines de volcans actifs."
+     ]
+    ],
+    "text": [
+     "La Terre n'est pas le seul monde à avoir des volcans. Certains sont bien plus hauts que tout ce qu'on connaît, certains entrent encore en éruption, et d'autres crachent de la glace au lieu de lave. Choisissez un monde."
+    ]
+   },
+   "quake": {
+    "h": "Le sol tremble aussi sur d'autres mondes",
+    "p": "Les séismes n'existent pas que sur Terre. Les astronautes ont laissé des sismomètres sur la Lune, un atterrisseur de la NASA a écouté Mars pendant quatre ans, et même le Soleil sonne comme une cloche. Choisissez un monde.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Remplissez un verre d'eau, posez-le sur une table et tapotez la table doucement, puis plus fort. Regardez les vaguelettes : les sismomètres sentent le sol bouger de la même façon.",
+     "q": [
+      [
+       "Pourquoi Mars tremble-t-elle, sans plaques qui bougent ?",
+       [
+        "Elle refroidit et rétrécit",
+        "Ses lunes la cognent"
+       ],
+       0
+      ],
+      [
+       "Qui a posé des sismomètres sur la Lune ?",
+       [
+        "Les astronautes d'Apollo",
+        "Un robot en 2020"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Mars",
+     "Mars, live in the 3D map",
+     "Mars sur la carte 3D"
+    ],
+    "pho": [
+     "Buzz Aldrin beside Apollo 11's seismometer, 1969",
+     "Buzz Aldrin à côté du sismomètre d'Apollo 11, 1969",
+     "NASA"
+    ],
+    "vid": [
+     "video/quake",
+     "Écoutez le plus grand séisme martien d'InSight (magnitude 5, 4 mai 2022)",
+     "NASA/JPL-Caltech/CNES",
+     [
+      "C'est le plus fort séisme jamais détecté sur une autre planète.",
+      "Le tremblement est trop grave pour nos oreilles : l'enregistrement est accéléré.",
+      "InSight a enregistré plus de 1 300 séismes martiens entre 2018 et 2022."
+     ]
+    ],
+    "text": [
+     "Les séismes n'existent pas que sur Terre. Les astronautes ont laissé des sismomètres sur la Lune, un atterrisseur de la NASA a écouté Mars pendant quatre ans, et même le Soleil sonne comme une cloche. Choisissez un monde."
+    ]
+   },
+   "moons": {
+    "h": "Des centaines de lunes, et le compte ne cesse de grandir",
+    "p": "Tous les quelques mois, les astronomes découvrent de nouvelles petites lunes autour des planètes géantes. Les chiffres ci-dessous viennent de la NASA et se mettent à jour tout seuls. Choisissez une lune pour la découvrir.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Ce soir, regardez Jupiter aux jumelles bien immobiles (posées sur un mur). Les petits points alignés à côté sont ses quatre plus grandes lunes, celles qu'a vues Galilée en 1610.",
+     "q": [
+      [
+       "Quelle planète a le plus de lunes ?",
+       [
+        "Saturne",
+        "Jupiter"
+       ],
+       0
+      ],
+      [
+       "Quelle lune est plus grande que la planète Mercure ?",
+       [
+        "Ganymède",
+        "Notre Lune"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Saturn",
+     "Saturn and its moons in the 3D map",
+     "Saturne et ses lunes sur la carte 3D"
+    ],
+    "pho": [
+     "Jupiter with Io, Europa and Ganymede",
+     "Jupiter avec Io, Europe et Ganymède",
+     "NASA/JPL/DLR"
+    ],
+    "vid": [
+     "video/moons",
+     "Éloignez-vous de Jupiter et voyez les orbites de ses lunes",
+     "NASA/Goddard Space Flight Center Scientific Visualization Studio",
+     [
+      "Galilée a découvert les quatre grandes lunes de Jupiter en 1610.",
+      "Plus loin, un essaim de petites lunes ; certaines tournent à l'envers.",
+      "Dans cette animation, l'inclinaison des orbites n'est pas exacte : les grandes lunes tournent au-dessus de l'équateur de Jupiter."
+     ]
+    ],
+    "text": [
+     "Tous les quelques mois, les astronomes découvrent de nouvelles petites lunes autour des planètes géantes. Les chiffres ci-dessous viennent de la NASA et se mettent à jour tout seuls. Choisissez une lune pour la découvrir."
+    ]
+   },
+   "eclipse": {
+    "h": "Une petite Lune peut cacher l'immense Soleil",
+    "p": "Le Soleil est environ 400 fois plus large que la Lune, mais aussi environ 400 fois plus loin. Vus de la Terre, ils ont donc la même taille. Quand la Lune passe pile devant, le jour devient la nuit quelques minutes. La plupart des mois, elle passe à côté, car son orbite est inclinée.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Tenez une pièce à bout de bras et fermez un œil : elle peut cacher une lampe entière au fond de la pièce, comme la petite Lune cache le grand Soleil. Ne regardez jamais le vrai Soleil sans lunettes d'éclipse.",
+     "q": [
+      [
+       "Pourquoi n'y a-t-il pas une éclipse chaque mois ?",
+       [
+        "L'orbite de la Lune est inclinée",
+        "La Lune est trop petite"
+       ],
+       0
+      ],
+      [
+       "Que voit-on seulement pendant la totalité ?",
+       [
+        "La couronne lumineuse du Soleil",
+        "L'intérieur du Soleil"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Eclipse2027",
+     "The 2 Aug 2027 eclipse in the 3D map",
+     "L'éclipse du 2 août 2027 sur la carte 3D"
+    ],
+    "pho": [
+     "The Sun's corona during the total eclipse of 21 Aug 2017",
+     "La couronne du Soleil pendant l'éclipse totale du 21 août 2017",
+     "NASA/Aubrey Gemignani"
+    ],
+    "vid": [
+     "video/eclipse",
+     "Autour de l'ombre de la Lune, le 8 avril 2024",
+     "NASA's Scientific Visualization Studio (Ernie Wright)",
+     [
+      "Le centre sombre de l'ombre, l'ombre pure, est l'endroit où le Soleil est entièrement caché.",
+      "L'ombre plus pâle autour, la pénombre, donne une éclipse partielle.",
+      "Le 8 avril 2024, l'ombre pure a traversé l'Amérique du Nord en un peu moins de deux heures."
+     ]
+    ],
+    "text": [
+     "Le Soleil est environ 400 fois plus large que la Lune, mais aussi environ 400 fois plus loin. Vus de la Terre, ils ont donc la même taille. Quand la Lune passe pile devant, le jour devient la nuit quelques minutes. La plupart des mois, elle passe à côté, car son orbite est inclinée."
+    ]
+   },
+   "comet": {
+    "h": "Une comète est une boule de neige sale qui se fait des queues près du Soleil",
+    "p": "Les comètes passent l'essentiel de leur temps loin du Soleil, gelées. Quand l'une plonge vers le Soleil, sa glace se change en gaz et la poussière s'envole : une chevelure brillante et deux queues toujours tournées à l'opposé du Soleil.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Collez quelques bandes de mouchoir sur un crayon et soufflez dessus avec un sèche-cheveux en air froid. Quel que soit le mouvement du crayon, les bandes partent à l'opposé du sèche-cheveux, comme la queue d'une comète à l'opposé du Soleil.",
+     "q": [
+      [
+       "Dans quelle direction pointe la queue d'une comète ?",
+       [
+        "À l'opposé du Soleil",
+        "Toujours derrière la comète"
+       ],
+       0
+      ],
+      [
+       "De quoi est fait le noyau d'une comète ?",
+       [
+        "De glace et de poussière",
+        "De roche en fusion"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Comet67P",
+     "Comet 67P in the 3D map",
+     "La comète 67P sur la carte 3D"
+    ],
+    "pho": [
+     "Comet NEOWISE and its tail, 12 July 2020",
+     "La comète NEOWISE et sa queue, 12 juillet 2020",
+     "NASA/Bill Ingalls"
+    ],
+    "vid": [
+     "video/comet",
+     "Comment une comète se fait une chevelure et une queue près du Soleil",
+     "NASA/JPL-Caltech",
+     [
+      "La chaleur du Soleil change la glace de la comète en gaz : un nuage brillant appelé chevelure.",
+      "La poussière emportée par le gaz forme une queue tournée à l'opposé du Soleil.",
+      "Le noyau solide ne mesure en général que quelques kilomètres."
+     ]
+    ],
+    "text": [
+     "Les comètes passent l'essentiel de leur temps loin du Soleil, gelées. Quand l'une plonge vers le Soleil, sa glace se change en gaz et la poussière s'envole : une chevelure brillante et deux queues toujours tournées à l'opposé du Soleil."
+    ]
+   },
+   "rings": {
+    "h": "Les anneaux sont des milliards de morceaux, pas des cerceaux solides",
+    "p": "Chaque morceau d'un anneau tourne autour de sa planète comme une petite lune. Ceux de Saturne sont brillants et glacés. Jupiter, Uranus et Neptune en ont aussi, mais bien plus pâles et sombres. Inclinez la vue pour voir leur finesse.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Tenez une assiette à hauteur des yeux et inclinez-la doucement. Par la tranche, elle disparaît presque. C'est ainsi que les anneaux de Saturne semblent disparaître quand la Terre les voit par la tranche, tous les 13 à 15 ans.",
+     "q": [
+      [
+       "De quoi sont faits les anneaux de Saturne ?",
+       [
+        "De milliards de morceaux de glace",
+        "D'une seule plaque de roche"
+       ],
+       0
+      ],
+      [
+       "Quelles autres planètes ont des anneaux ?",
+       [
+        "Jupiter, Uranus et Neptune",
+        "Aucune"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Saturn",
+     "Saturn, live in the 3D map",
+     "Saturne en direct sur la carte 3D"
+    ],
+    "pho": [
+     "Saturn and its rings, seen by Cassini",
+     "Saturne et ses anneaux, vus par Cassini",
+     "NASA/JPL/Space Science Institute"
+    ],
+    "vid": [
+     "video/rings",
+     "Cassini regarde les anneaux de Saturne depuis l'intérieur de l'espace vide",
+     "NASA/JPL-Caltech/Space Science Institute",
+     [
+      "En 2017, pour son Grand Final, Cassini a plongé 22 fois entre Saturne et ses anneaux.",
+      "La vue passe du côté éclairé des anneaux au côté sombre, où la lumière filtre à travers.",
+      "Cassini a étudié Saturne pendant 13 ans, de 2004 à 2017."
+     ]
+    ],
+    "text": [
+     "Chaque morceau d'un anneau tourne autour de sa planète comme une petite lune. Ceux de Saturne sont brillants et glacés. Jupiter, Uranus et Neptune en ont aussi, mais bien plus pâles et sombres. Inclinez la vue pour voir leur finesse."
+    ]
+   },
+   "lightyear": {
+    "h": "Une année-lumière est une distance : le chemin de la lumière en un an",
+    "p": "La lumière parcourt environ 300 000 km par seconde : sept fois le tour de la Terre. En un an, presque 10 000 milliards de km. Quand vous regardez une étoile, vous voyez une lumière partie il y a longtemps. Vous regardez dans le passé.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Ce soir, trouvez l'étoile la plus brillante que vous voyez. Cherchez-la sur la carte 3D : sa lumière en est partie des années, peut-être des siècles, avant votre naissance.",
+     "q": [
+      [
+       "Qu'est-ce qu'une année-lumière ?",
+       [
+        "Une distance",
+        "Une durée"
+       ],
+       0
+      ],
+      [
+       "Combien de temps met la lumière du Soleil pour nous atteindre ?",
+       [
+        "Environ 8 minutes",
+        "Pas de temps du tout"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "Proxima",
+     "Proxima Centauri in the 3D map",
+     "Proxima du Centaure sur la carte 3D"
+    ],
+    "pho": [
+     "Hubble eXtreme Deep Field: galaxies whose light left them billions of years ago",
+     "Le Hubble eXtreme Deep Field : des galaxies dont la lumière est partie il y a des milliards d'années",
+     "NASA, ESA, G. Illingworth et al."
+    ],
+    "vid": [
+     "video/lightyear",
+     "Voyagez sur un rayon de lumière, d'une étoile lointaine jusqu'à la Terre",
+     "ESA/Hubble (M. Kornmesser & L. L. Christensen)",
+     [
+      "La lumière parcourt environ 300 000 km par seconde.",
+      "Proxima du Centaure, l'étoile la plus proche après le Soleil, est à environ 4,2 années-lumière.",
+      "La lumière de la galaxie d'Andromède en est partie il y a environ 2,5 millions d'années."
+     ]
+    ],
+    "text": [
+     "La lumière parcourt environ 300 000 km par seconde : sept fois le tour de la Terre. En un an, presque 10 000 milliards de km. Quand vous regardez une étoile, vous voyez une lumière partie il y a longtemps. Vous regardez dans le passé."
+    ]
+   },
+   "exoplanet": {
+    "h": "On trouve des planètes autour d'autres étoiles en les voyant pâlir",
+    "p": "Les étoiles sont si brillantes, et si lointaines, qu'on ne peut presque jamais photographier leurs planètes. Mais quand une planète passe devant son étoile, la lumière baisse un tout petit peu, encore et encore, à chaque tour. Cette baisse qui revient trahit la planète.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Dans le noir, éclairez un mur avec une lampe et passez une balle devant : le mur pâlit un peu. Essayez avec un petit pois. Les astronomes repèrent des planètes comme la Terre avec une baisse encore plus petite.",
+     "q": [
+      [
+       "Comment a-t-on trouvé la plupart des exoplanètes ?",
+       [
+        "Leur étoile pâlit quand elles passent devant",
+        "En les photographiant"
+       ],
+       0
+      ],
+      [
+       "Quand a-t-on trouvé la première planète autour d'une étoile comme le Soleil ?",
+       [
+        "1995",
+        "1895"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "HD189733b",
+     "HD 189733 b in the 3D map",
+     "HD 189733 b sur la carte 3D"
+    ],
+    "pho": [
+     "Four planets photographed around the star HR 8799",
+     "Quatre planètes photographiées autour de l'étoile HR 8799",
+     "NASA/JPL-Caltech/Palomar Observatory"
+    ],
+    "vid": [
+     "video/exoplanet",
+     "Une planète passe devant son étoile : HD 189733 b",
+     "NASA, ESA, L. Calçada, Solar Dynamics Observatory",
+     [
+      "HD 189733 b est une géante gazeuse brûlante, à environ 64 années-lumière.",
+      "Hubble l'a observée passer devant son étoile en 2010 et 2011.",
+      "À chaque passage, la lumière de son étoile baisse d'environ 2 %."
+     ]
+    ],
+    "text": [
+     "Les étoiles sont si brillantes, et si lointaines, qu'on ne peut presque jamais photographier leurs planètes. Mais quand une planète passe devant son étoile, la lumière baisse un tout petit peu, encore et encore, à chaque tour. Cette baisse qui revient trahit la planète."
+    ]
+   },
+   "orbit": {
+    "h": "La station spatiale tombe, tout le temps",
+    "p": "Tirez au canon sur le côté, très haut au-dessus de la Terre. Lentement, le boulet retombe. Plus vite, il tombe plus loin. Assez vite, et le sol s'arrondit aussi vite que le boulet tombe : il tombe autour de la Terre pour toujours. C'est une orbite.",
+    "k": {
+     "v": [
+      "",
+      "",
+      ""
+     ],
+     "p": [
+      "",
+      "",
+      ""
+     ],
+     "t": "Dehors, faites tourner une balle molle au bout d'une ficelle. La ficelle la tire vers le centre, comme la gravité. Lâchez : elle part tout droit.",
+     "q": [
+      [
+       "Pourquoi les astronautes de l'ISS ne tombent-ils pas au sol ?",
+       [
+        "Ils tombent, autour de la Terre",
+        "Il n'y a pas de gravité là-haut"
+       ],
+       0
+      ],
+      [
+       "Combien dure un tour de l'ISS ?",
+       [
+        "Environ 90 minutes",
+        "Une journée"
+       ],
+       0
+      ]
+     ]
+    },
+    "go": [
+     "ISS",
+     "The ISS, live in the 3D map",
+     "L'ISS en direct sur la carte 3D"
+    ],
+    "pho": [
+     "The International Space Station, seen from a Soyuz in 2018",
+     "La Station spatiale internationale vue d'un Soyouz en 2018",
+     "NASA/Roscosmos"
+    ],
+    "vid": [
+     "video/orbit",
+     "La vraie vue depuis la station spatiale, à environ 400 km",
+     "NASA (ISS crew Earth observations, 2016)",
+     [
+      "La station file à environ 28 000 km/h.",
+      "Elle fait le tour de la Terre en 90 minutes environ : l'équipage voit environ 16 levers de Soleil par jour.",
+      "Les astronautes flottent parce qu'ils tombent autour de la Terre en même temps que la station."
+     ]
+    ],
+    "text": [
+     "Tirez au canon sur le côté, très haut au-dessus de la Terre. Lentement, le boulet retombe. Plus vite, il tombe plus loin. Assez vite, et le sol s'arrondit aussi vite que le boulet tombe : il tombe autour de la Terre pour toujours. C'est une orbite."
+    ]
+   }
+  },
+  "title": "Comment marche l'espace · Space Explorer",
+  "intro": "Un cours de sciences de l'espace en quatorze leçons. Pilotez chaque scène, regardez les vidéos de la NASA, voyez les vraies images, essayez chez vous, puis faites le quiz."
+ }
+}
