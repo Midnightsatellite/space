@@ -40,5 +40,6 @@ Deno.serve(async (req) => {
     currency: s.currency ?? null,
     ref: s.client_reference_id ?? null,
   }, { onConflict: "kofi_tx", ignoreDuplicates: true });
-  return new Response(error ? "db error" : "ok", { status: error ? 500 : 200 });
+  if (error) console.error("coin_purchases upsert", error);
+  return new Response(error ? `db error: ${error.code ?? ""} ${error.message ?? ""}` : "ok", { status: error ? 500 : 200 });
 });

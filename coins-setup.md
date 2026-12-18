@@ -196,6 +196,9 @@ begin
 end $$;
 revoke all on function public.claim_ref(text) from public;
 grant execute on function public.claim_ref(text) to anon, authenticated;
+-- the webhooks write with the service role: it needs table rights (missing at first → "42501 permission denied")
+grant select, insert, update on table public.coin_purchases to service_role;
+grant usage, select on all sequences in schema public to service_role;
 ```
 
 **b) Stripe → Payment Links → New**, three times (one-time, GBP):
