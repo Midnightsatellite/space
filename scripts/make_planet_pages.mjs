@@ -278,6 +278,12 @@ const OCSS = `.ph{width:min(330px,82vw);aspect-ratio:1;border-radius:24px;overfl
 .ph.site{position:relative;background:transparent;box-shadow:none;border-radius:50%;animation:none}.ph.site img{animation:none}
 .pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ff5a46;border:3px solid #fff;box-shadow:0 0 12px #ff5a46}
 .pin::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:3px solid #ff8a76;animation:pp 1.8s ease-out infinite}@keyframes pp{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.met.stb{background:radial-gradient(ellipse at 50% 50%,#121a3a,#05070f 70%)}
+.orbstar{position:absolute;left:50%;top:50%;width:var(--z);height:var(--z);margin:calc(var(--z) / -2);border-radius:50%;background:radial-gradient(circle at 40% 38%,#fff 0,var(--c) 38%,color-mix(in srgb,var(--c) 60%,#000) 100%);
+ box-shadow:0 0 40px 10px var(--c),0 0 120px 40px color-mix(in srgb,var(--c) 45%,transparent);animation:pl 4s ease-in-out infinite}
+.ray{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-220px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 22%,transparent) 0 4deg,transparent 4deg 18deg);
+ -webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);animation:sp 60s linear infinite}
+@keyframes pl{50%{transform:scale(1.04);filter:brightness(1.12)}}
 .tv.nc{font-size:15px}.grid .tile{padding-right:34px}`;
 
 function oHero(k, F) {
@@ -309,6 +315,8 @@ function oHero(k, F) {
 <g class="spin"><circle cx="${c + R}" cy="${c}" r="11" fill="url(#et)" stroke="#9cc8ff" stroke-width="1"/>${pt}</g></svg></div>`;
   }
   if (h.t === 'site') return `<div class="hero"><div class="ph rnd site"><img src="${F ? '../' : ''}img/${h.img}" alt="${esc(o.name[i])}"><b class="pin"></b></div></div>`;
+  if (h.t === 'star') { const sz = Math.round(110 + 90 * Math.min(1.3, h.k)); let st = ''; for (let n = 0; n < 40; n++) st += `<s style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></s>`;
+    return `<div class="hero"><div class="met stb" style="--c:${h.c}">${st}<span class="ray"></span><span class="orbstar" style="--z:${sz}px"></span></div></div>`; }
   if (h.t === 'tex') return `<div class="hero"><div class="sys"><span class="halo"></span><span class="hplanet" style="--tx:url(${up}tex/mini/${h.tex}.jpg)"></span></div></div>`;
   if (h.t === 'scope') { let st = ''; for (let n = 0; n < 46; n++) st += `<s style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></s>`;
     return `<div class="hero"><div class="met scope" style="--c:#9fd0ff">${st}<span>🔭</span></div></div>`; }

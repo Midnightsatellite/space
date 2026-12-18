@@ -14198,5 +14198,3212 @@
    "LS_Sriharikota",
    "LS_Wenchang"
   ]
+ },
+ "PinkDwarf": {
+  "slug": "pink-star",
+  "go": "PinkDwarf",
+  "lane": "stars",
+  "name": [
+   "Pink star",
+   "Étoile rose"
+  ],
+  "kind": [
+   "Star · white dwarf",
+   "Étoile · naine blanche"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ff8fd0",
+   "k": 0.55
+  },
+  "intro": [
+   "A white dwarf in Leo Minor that would look salmon pink up close, perhaps the reddest star ever recorded. It was found in the same study as the green star, which looked at the 151 white dwarfs within about 65 light-years of us.",
+   "Une naine blanche dans le Petit Lion qui paraîtrait rose saumon de près, peut-être l'étoile la plus rouge jamais observée. Elle a été trouvée dans la même étude que l'étoile verte, qui a examiné les 151 naines blanches à moins de 65 années-lumière environ."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "48 light-years",
+    "48 années-lumière"
+   ],
+   [
+    "🏷️",
+    "Type",
+    "Type",
+    "white dwarf (a dead star)",
+    "naine blanche (étoile morte)"
+   ],
+   [
+    "✨",
+    "Colour",
+    "Couleur",
+    "salmon pink",
+    "rose saumon"
+   ],
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Leo Minor",
+    "Petit Lion"
+   ],
+   [
+    "✨",
+    "Announced",
+    "Annoncée",
+    "October 2026",
+    "octobre 2026"
+   ]
+  ],
+  "facts": [
+   [
+    "A dead star that would look salmon pink up close, perhaps the reddest star known. Carbon welling up from inside it changes its light.",
+    "Une étoile morte qui paraîtrait rose saumon de près, peut-être l'étoile la plus rouge connue. Du carbone remonté de son intérieur change sa lumière."
+   ],
+   [
+    "Here it is not swallowed planets but carbon, welling up from deep inside the star, that changes its light.",
+    "Ici, ce ne sont pas des planètes avalées mais du carbone, remonté du fond de l'étoile, qui change sa lumière."
+   ],
+   [
+    "Most white dwarfs, averaged together, simply look white.",
+    "La plupart des naines blanches, en moyenne, paraissent simplement blanches."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2026",
+    "Astronomers studying the 151 white dwarfs near us announce its colour in October.",
+    "Des astronomes qui étudient les 151 naines blanches proches de nous annoncent sa couleur en octobre."
+   ]
+  ],
+  "quiz": [
+   [
+    "What colour would this star look up close?",
+    "De quelle couleur paraîtrait cette étoile de près ?",
+    [
+     "Salmon pink",
+     "Blue",
+     "Green"
+    ],
+    [
+     "Rose saumon",
+     "Bleue",
+     "Verte"
+    ]
+   ],
+   [
+    "What is a white dwarf?",
+    "Qu'est-ce qu'une naine blanche ?",
+    [
+     "The core left after a star dies",
+     "A baby star",
+     "A planet"
+    ],
+    [
+     "Le cœur qui reste après la mort d'une étoile",
+     "Un bébé étoile",
+     "Une planète"
+    ]
+   ],
+   [
+    "What changes its light?",
+    "Qu'est-ce qui change sa lumière ?",
+    [
+     "Carbon from deep inside",
+     "Paint",
+     "A moon"
+    ],
+    [
+     "Du carbone venu de l'intérieur",
+     "De la peinture",
+     "Une lune"
+    ]
+   ]
+  ],
+  "next": [
+   "GreenDwarf",
+   "Sirius",
+   "Sun"
+  ]
+ },
+ "GreenDwarf": {
+  "slug": "green-star",
+  "go": "GreenDwarf",
+  "lane": "stars",
+  "name": [
+   "Green star",
+   "Étoile verte"
+  ],
+  "kind": [
+   "Star · white dwarf",
+   "Étoile · naine blanche"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#7dff9a",
+   "k": 0.55
+  },
+  "intro": [
+   "The first known star that would look green to the human eye: a white dwarf, the Earth-sized core left after a star like the Sun died, in the constellation Draco. Its colour was worked out from its light by a University of Warwick team; nobody can see it this way through a telescope.",
+   "La première étoile connue qui paraîtrait verte à l'œil humain : une naine blanche, le cœur de la taille de la Terre laissé par une étoile comme le Soleil à sa mort, dans la constellation du Dragon. Sa couleur a été calculée à partir de sa lumière par une équipe de l'université de Warwick ; personne ne peut la voir ainsi au télescope."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 280 light-years",
+    "environ 280 années-lumière"
+   ],
+   [
+    "🏷️",
+    "Type",
+    "Type",
+    "white dwarf (a dead star)",
+    "naine blanche (étoile morte)"
+   ],
+   [
+    "✨",
+    "Colour",
+    "Couleur",
+    "pale yellow-green",
+    "vert-jaune pâle"
+   ],
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Draco",
+    "Dragon"
+   ],
+   [
+    "✨",
+    "Announced",
+    "Annoncée",
+    "October 2026",
+    "octobre 2026"
+   ]
+  ],
+  "facts": [
+   [
+    "The first known star that would look green to our eyes. This dead star swallowed rocky debris from its old planets, and the sodium in it soaks up much of its light.",
+    "La première étoile connue qui paraîtrait verte à nos yeux. Cette étoile morte a avalé les débris rocheux de ses anciennes planètes, et le sodium qu'ils contiennent absorbe une grande partie de sa lumière."
+   ],
+   [
+    "It swallowed rocky debris from planets that once orbited it. The debris brought sodium, calcium and lithium into its atmosphere.",
+    "Elle a avalé les débris rocheux de planètes qui tournaient autrefois autour d'elle. Ces débris ont apporté du sodium, du calcium et du lithium dans son atmosphère."
+   ],
+   [
+    "The sodium soaks up the redder part of its light, so what is left looks a ghostly chartreuse green.",
+    "Le sodium absorbe la partie plus rouge de sa lumière : ce qui reste paraît d'un vert chartreuse fantomatique."
+   ],
+   [
+    "Many stars give off green light, but mixed with other colours it looks white. This is the first where green wins.",
+    "Beaucoup d'étoiles émettent du vert, mais mélangé aux autres couleurs il paraît blanc. C'est la première où le vert l'emporte."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA22084",
+    "en": "A white dwarf swallowing rocky debris from old planets (artist's concept)",
+    "fr": "Une naine blanche qui avale des débris rocheux d'anciennes planètes (vue d'artiste)",
+    "credit": "NASA/JPL-Caltech",
+    "file": "green-star-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2026",
+    "A University of Warwick team announces its colour in October.",
+    "Une équipe de l'université de Warwick annonce sa couleur en octobre."
+   ]
+  ],
+  "quiz": [
+   [
+    "What colour would this star look to our eyes?",
+    "De quelle couleur nous paraîtrait cette étoile ?",
+    [
+     "Green",
+     "Red",
+     "Black"
+    ],
+    [
+     "Verte",
+     "Rouge",
+     "Noire"
+    ]
+   ],
+   [
+    "What did it swallow?",
+    "Qu'a-t-elle avalé ?",
+    [
+     "Rocky debris from planets",
+     "A black hole",
+     "Another galaxy"
+    ],
+    [
+     "Des débris rocheux de planètes",
+     "Un trou noir",
+     "Une autre galaxie"
+    ]
+   ],
+   [
+    "Can you see it green through a telescope?",
+    "Peut-on la voir verte au télescope ?",
+    [
+     "No, the colour was worked out from its light",
+     "Yes, easily",
+     "Only at noon"
+    ],
+    [
+     "Non, sa couleur a été calculée à partir de sa lumière",
+     "Oui, facilement",
+     "Seulement à midi"
+    ]
+   ]
+  ],
+  "next": [
+   "PinkDwarf",
+   "Sirius",
+   "Sun"
+  ]
+ },
+ "Proxima": {
+  "slug": "proxima-centauri",
+  "go": "Proxima",
+  "lane": "stars",
+  "name": [
+   "Proxima Centauri",
+   "Proxima du Centaure"
+  ],
+  "kind": [
+   "Star · red dwarf",
+   "Étoile · naine rouge"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ff6a3d",
+   "k": 0.55
+  },
+  "intro": [
+   "The closest star to the Sun: a small, dim red dwarf with planets of its own.",
+   "L'étoile la plus proche du Soleil : une petite naine rouge peu lumineuse, avec ses propres planètes."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "4.24 light-years",
+    "4,24 années-lumière"
+   ],
+   [
+    "🏷️",
+    "Type",
+    "Type",
+    "red dwarf",
+    "naine rouge"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "about 1/8 of the Sun",
+    "environ 1/8 du Soleil"
+   ],
+   [
+    "🪐",
+    "Planets",
+    "Planètes",
+    "at least two, including Proxima b in the habitable zone",
+    "au moins deux, dont Proxima b dans la zone habitable"
+   ]
+  ],
+  "facts": [
+   [
+    "The closest star to the Sun. It has at least one roughly Earth-sized planet in its habitable zone.",
+    "L'étoile la plus proche du Soleil. Elle possède au moins une planète à peu près de la taille de la Terre dans sa zone habitable."
+   ],
+   [
+    "Too faint to see without a telescope, even though it is our nearest star.",
+    "Trop faible pour être vue sans télescope, bien qu'elle soit notre plus proche voisine."
+   ],
+   [
+    "Voyager 1 would need about 73,000 years to get there.",
+    "Voyager 1 mettrait environ 73 000 ans pour y arriver."
+   ],
+   [
+    "It throws out powerful flares that could strip the air from its planets.",
+    "Elle lance de puissantes éruptions qui pourraient arracher l'atmosphère de ses planètes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "potw1343a",
+    "en": "Proxima Centauri, photographed by Hubble",
+    "fr": "Proxima du Centaure, photographiée par Hubble",
+    "credit": "ESA/Hubble & NASA",
+    "file": "proxima-centauri-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1915",
+    "Robert Innes discovers it from South Africa.",
+    "Robert Innes la découvre depuis l'Afrique du Sud."
+   ],
+   [
+    "2016",
+    "Astronomers find Proxima b, a planet in its habitable zone.",
+    "Des astronomes trouvent Proxima b, une planète dans sa zone habitable."
+   ],
+   [
+    "2022",
+    "A second, smaller planet, Proxima d, is announced.",
+    "Une deuxième planète, plus petite, Proxima d, est annoncée."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is special about Proxima Centauri?",
+    "Qu'a de spécial Proxima du Centaure ?",
+    [
+     "It is the closest star to the Sun",
+     "It is the biggest star",
+     "It is green"
+    ],
+    [
+     "C'est l'étoile la plus proche du Soleil",
+     "C'est la plus grande étoile",
+     "Elle est verte"
+    ]
+   ],
+   [
+    "Can you see it without a telescope?",
+    "Peut-on la voir sans télescope ?",
+    [
+     "No, it is too faint",
+     "Yes, it is very bright",
+     "Only in summer"
+    ],
+    [
+     "Non, elle est trop faible",
+     "Oui, elle est très brillante",
+     "Seulement en été"
+    ]
+   ],
+   [
+    "What kind of star is it?",
+    "Quel genre d'étoile est-ce ?",
+    [
+     "A red dwarf",
+     "A blue giant",
+     "A white dwarf"
+    ],
+    [
+     "Une naine rouge",
+     "Une géante bleue",
+     "Une naine blanche"
+    ]
+   ]
+  ],
+  "next": [
+   "AlphaCen",
+   "ProximaB",
+   "Barnard",
+   "Sun"
+  ]
+ },
+ "AlphaCen": {
+  "slug": "alpha-centauri",
+  "go": "AlphaCen",
+  "lane": "stars",
+  "name": [
+   "Alpha Centauri",
+   "Alpha du Centaure"
+  ],
+  "kind": [
+   "Star system",
+   "Système stellaire"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#fff1c8",
+   "k": 0.8
+  },
+  "intro": [
+   "Our nearest star system: two Sun-like stars, A and B, with Proxima as a distant third.",
+   "Notre système stellaire le plus proche : deux étoiles semblables au Soleil, A et B, avec Proxima en troisième, plus loin."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "4.37 light-years",
+    "4,37 années-lumière"
+   ],
+   [
+    "✨",
+    "A and B",
+    "A et B",
+    "circle each other every 80 years",
+    "tournent l'une autour de l'autre en 80 ans"
+   ],
+   [
+    "✨",
+    "In the sky",
+    "Dans le ciel",
+    "3rd brightest star, too far south to see from the UK",
+    "3e étoile la plus brillante, trop au sud pour être vue du Royaume-Uni"
+   ]
+  ],
+  "facts": [
+   [
+    "A Sun-like star with an orange partner. Together with Proxima, it is our nearest star system.",
+    "Une étoile semblable au Soleil avec une partenaire orange. Avec Proxima, c'est notre système stellaire le plus proche."
+   ],
+   [
+    "In 2025 the James Webb telescope spotted a possible giant planet around Alpha Centauri A.",
+    "En 2025, le télescope James Webb a repéré une possible planète géante autour d'Alpha du Centaure A."
+   ],
+   [
+    "It is the setting for Avatar's Pandora and the San-Ti of 3 Body Problem.",
+    "C'est là que se trouvent Pandora dans Avatar et les San-Ti de 3 Body Problem."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e000214",
+    "en": "Hubble's view of Alpha Centauri A (left) and B (right)",
+    "fr": "Alpha du Centaure A (à gauche) et B (à droite) vues par Hubble",
+    "credit": "ESA/Hubble & NASA",
+    "file": "alpha-centauri-1.jpg"
+   },
+   {
+    "src": "sts075-351-022",
+    "en": "Alpha and Beta Centauri and the Southern Cross, photographed from the Space Shuttle in 1996",
+    "fr": "Alpha et Bêta du Centaure et la Croix du Sud, photographiées depuis la navette spatiale en 1996",
+    "credit": "NASA",
+    "file": "alpha-centauri-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1689",
+    "Jean Richaud sees that it is two stars.",
+    "Jean Richaud voit que ce sont deux étoiles."
+   ],
+   [
+    "1839",
+    "Thomas Henderson measures its distance, one of the first stars ever measured.",
+    "Thomas Henderson mesure sa distance, l'une des premières étoiles mesurées."
+   ],
+   [
+    "2025",
+    "The James Webb telescope spots a possible giant planet.",
+    "Le télescope James Webb repère une possible planète géante."
+   ]
+  ],
+  "quiz": [
+   [
+    "How many stars are in the Alpha Centauri system?",
+    "Combien d'étoiles compte le système Alpha du Centaure ?",
+    [
+     "Three",
+     "One",
+     "Ten"
+    ],
+    [
+     "Trois",
+     "Une",
+     "Dix"
+    ]
+   ],
+   [
+    "Can you see it from the UK?",
+    "Peut-on la voir depuis le Royaume-Uni ?",
+    [
+     "No, it is too far south",
+     "Yes, every night",
+     "Only at Christmas"
+    ],
+    [
+     "Non, elle est trop au sud",
+     "Oui, chaque nuit",
+     "Seulement à Noël"
+    ]
+   ],
+   [
+    "How far away is it?",
+    "À quelle distance est-elle ?",
+    [
+     "About 4.4 light-years",
+     "About 4 km",
+     "About 400 light-years"
+    ],
+    [
+     "Environ 4,4 années-lumière",
+     "Environ 4 km",
+     "Environ 400 années-lumière"
+    ]
+   ]
+  ],
+  "next": [
+   "Proxima",
+   "Sirius",
+   "Barnard"
+  ]
+ },
+ "Barnard": {
+  "slug": "barnards-star",
+  "go": "Barnard",
+  "lane": "stars",
+  "name": [
+   "Barnard's Star",
+   "Étoile de Barnard"
+  ],
+  "kind": [
+   "Star · red dwarf",
+   "Étoile · naine rouge"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ff7a45",
+   "k": 0.55
+  },
+  "intro": [
+   "The fastest-moving star across our sky, drifting about a Moon-width every 180 years.",
+   "L'étoile qui se déplace le plus vite dans notre ciel : elle avance d'une largeur de Lune tous les 180 ans environ."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Ophiuchus",
+    "Ophiuchus (le Serpentaire)"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 1/6 of the Sun",
+    "Environ 1/6 du Soleil"
+   ],
+   [
+    "🪐",
+    "Planets",
+    "Planètes",
+    "At least 4 small ones",
+    "Au moins 4 petites"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "5.96 light-years",
+    "5,96 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is the second-closest star system to the Sun, after Alpha Centauri.",
+    "C'est le deuxième système stellaire le plus proche du Soleil, après Alpha du Centaure."
+   ],
+   [
+    "It is about 10 billion years old, more than twice the age of the Sun.",
+    "Elle a environ 10 milliards d'années, plus de deux fois l'âge du Soleil."
+   ],
+   [
+    "It is too faint to see without a telescope.",
+    "Elle est trop faible pour être vue sans télescope."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1916",
+    "Edward Emerson Barnard measures how fast it moves across the sky.",
+    "Edward Emerson Barnard mesure à quelle vitesse elle se déplace dans le ciel."
+   ],
+   [
+    "1963",
+    "An astronomer claims it has planets, but the claim turns out to be wrong.",
+    "Un astronome affirme qu'elle a des planètes, mais c'était une erreur."
+   ],
+   [
+    "2024",
+    "A real planet, Barnard b, is found.",
+    "Une vraie planète, Barnard b, est trouvée."
+   ],
+   [
+    "2025",
+    "Three more small planets are confirmed.",
+    "Trois autres petites planètes sont confirmées."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Barnard's Star famous for?",
+    "Pour quoi l'étoile de Barnard est-elle célèbre ?",
+    [
+     "Moving fastest across our sky",
+     "Being the biggest star",
+     "Being blue"
+    ],
+    [
+     "Se déplacer le plus vite dans notre ciel",
+     "Être la plus grande étoile",
+     "Être bleue"
+    ]
+   ],
+   [
+    "What kind of star is it?",
+    "Quel genre d'étoile est-ce ?",
+    [
+     "A red dwarf",
+     "A supergiant",
+     "A white dwarf"
+    ],
+    [
+     "Une naine rouge",
+     "Une supergéante",
+     "Une naine blanche"
+    ]
+   ],
+   [
+    "How many planets were confirmed by 2025?",
+    "Combien de planètes étaient confirmées en 2025 ?",
+    [
+     "Four",
+     "None",
+     "Twenty"
+    ],
+    [
+     "Quatre",
+     "Aucune",
+     "Vingt"
+    ]
+   ]
+  ],
+  "next": [
+   "Proxima",
+   "AlphaCen",
+   "TauCeti"
+  ]
+ },
+ "Sirius": {
+  "slug": "sirius",
+  "go": "Sirius",
+  "lane": "stars",
+  "name": [
+   "Sirius",
+   "Sirius"
+  ],
+  "kind": [
+   "Star",
+   "Étoile"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#cfe2ff",
+   "k": 0.9
+  },
+  "intro": [
+   "The brightest star in our night sky, the \"Dog Star\" in Canis Major.",
+   "L'étoile la plus brillante de notre ciel nocturne, l'étoile du Chien dans le Grand Chien."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "8.6 light-years",
+    "8,6 années-lumière"
+   ],
+   [
+    "🏷️",
+    "Type",
+    "Type",
+    "hot white star",
+    "étoile blanche chaude"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "about 2 Suns",
+    "environ 2 Soleils"
+   ],
+   [
+    "✨",
+    "Brightness",
+    "Éclat",
+    "about 25 × the Sun",
+    "environ 25 × le Soleil"
+   ],
+   [
+    "✨",
+    "Surface",
+    "Surface",
+    "about 9,700 °C",
+    "environ 9 700 °C"
+   ]
+  ],
+  "facts": [
+   [
+    "The brightest star in the night sky. It has a tiny white dwarf companion, Sirius B.",
+    "L'étoile la plus brillante du ciel nocturne. Elle a une minuscule compagne naine blanche, Sirius B."
+   ],
+   [
+    "It has a tiny companion, Sirius B: a white dwarf the size of Earth but as heavy as the Sun.",
+    "Elle a un minuscule compagnon, Sirius B : une naine blanche de la taille de la Terre mais aussi lourde que le Soleil."
+   ],
+   [
+    "Ancient Egyptians watched for it rising at dawn, which warned that the Nile flood was coming.",
+    "Les Égyptiens guettaient son lever à l'aube, qui annonçait la crue du Nil."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "heic0516a",
+    "en": "Sirius A, with the tiny white dwarf Sirius B at the lower left, seen by Hubble",
+    "fr": "Sirius A, avec la minuscule naine blanche Sirius B en bas à gauche, vues par Hubble",
+    "credit": "NASA, ESA, H. Bond (STScI) and M. Barstow (University of Leicester)",
+    "file": "sirius-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1844",
+    "Friedrich Bessel sees it wobble and predicts a hidden companion.",
+    "Friedrich Bessel la voit osciller et prédit un compagnon caché."
+   ],
+   [
+    "1862",
+    "Alvan Graham Clark spots Sirius B while testing a new telescope.",
+    "Alvan Graham Clark repère Sirius B en testant une nouvelle lunette."
+   ],
+   [
+    "2005",
+    "Hubble measures the mass of Sirius B.",
+    "Hubble mesure la masse de Sirius B."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Sirius known as?",
+    "Comment surnomme-t-on Sirius ?",
+    [
+     "The Dog Star",
+     "The Cat Star",
+     "The North Star"
+    ],
+    [
+     "L'étoile du Chien",
+     "L'étoile du Chat",
+     "L'étoile du Nord"
+    ]
+   ],
+   [
+    "What is Sirius B?",
+    "Qu'est-ce que Sirius B ?",
+    [
+     "A white dwarf companion",
+     "A moon",
+     "A comet"
+    ],
+    [
+     "Une naine blanche compagne",
+     "Une lune",
+     "Une comète"
+    ]
+   ],
+   [
+    "Which is the brightest star in our night sky?",
+    "Quelle est l'étoile la plus brillante de notre ciel nocturne ?",
+    [
+     "Sirius",
+     "Polaris",
+     "Rigel"
+    ],
+    [
+     "Sirius",
+     "L'étoile Polaire",
+     "Rigel"
+    ]
+   ]
+  ],
+  "next": [
+   "Procyon",
+   "Betelgeuse",
+   "Canopus"
+  ]
+ },
+ "Procyon": {
+  "slug": "procyon",
+  "go": "Procyon",
+  "lane": "stars",
+  "name": [
+   "Procyon",
+   "Procyon"
+  ],
+  "kind": [
+   "Star",
+   "Étoile"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#fff6dc",
+   "k": 0.8
+  },
+  "intro": [
+   "The \"Little Dog Star\", one of the brightest in winter skies.",
+   "Le « Petit Chien », l'une des étoiles les plus brillantes des ciels d'hiver."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Canis Minor, the Little Dog",
+    "Le Petit Chien"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 1.5 Suns",
+    "Environ 1,5 Soleil"
+   ],
+   [
+    "🔆",
+    "Brightness",
+    "Luminosité",
+    "About 7 times the Sun",
+    "Environ 7 fois le Soleil"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "11.5 light-years",
+    "11,5 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name means \"before the dog\": it rises just before Sirius, the Dog Star.",
+    "Son nom veut dire « avant le chien » : elle se lève juste avant Sirius, l'étoile du Chien."
+   ],
+   [
+    "Like Sirius, it has a small white dwarf companion, Procyon B.",
+    "Comme Sirius, elle a une petite naine blanche compagne, Procyon B."
+   ],
+   [
+    "With Sirius and Betelgeuse it makes the Winter Triangle.",
+    "Avec Sirius et Bételgeuse, elle forme le Triangle d'hiver."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1844",
+    "Friedrich Bessel notices it wobbling, just like Sirius.",
+    "Friedrich Bessel remarque qu'elle oscille, comme Sirius."
+   ],
+   [
+    "1896",
+    "John Schaeberle spots its companion, Procyon B.",
+    "John Schaeberle repère sa compagne, Procyon B."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does \"Procyon\" mean?",
+    "Que veut dire « Procyon » ?",
+    [
+     "Before the dog",
+     "Red eye",
+     "Little bear"
+    ],
+    [
+     "Avant le chien",
+     "Œil rouge",
+     "Petit ours"
+    ]
+   ],
+   [
+    "Which shape does it make with Sirius and Betelgeuse?",
+    "Quelle figure forme-t-elle avec Sirius et Bételgeuse ?",
+    [
+     "The Winter Triangle",
+     "A square",
+     "A circle"
+    ],
+    [
+     "Le Triangle d'hiver",
+     "Un carré",
+     "Un cercle"
+    ]
+   ],
+   [
+    "What is its companion?",
+    "Qu'est-ce que sa compagne ?",
+    [
+     "A white dwarf",
+     "A planet like Earth",
+     "A black hole"
+    ],
+    [
+     "Une naine blanche",
+     "Une planète comme la Terre",
+     "Un trou noir"
+    ]
+   ]
+  ],
+  "next": [
+   "Sirius",
+   "Betelgeuse",
+   "Pollux"
+  ]
+ },
+ "TauCeti": {
+  "slug": "tau-ceti",
+  "go": "TauCeti",
+  "lane": "stars",
+  "name": [
+   "Tau Ceti",
+   "Tau Ceti"
+  ],
+  "kind": [
+   "Star",
+   "Étoile"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ffe7b0",
+   "k": 0.7
+  },
+  "intro": [
+   "One of the closest Sun-like stars, a favourite target in the search for alien radio signals.",
+   "L'une des étoiles semblables au Soleil les plus proches, cible favorite de la recherche de signaux radio extraterrestres."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Cetus, the Whale",
+    "La Baleine"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 0.8 of the Sun",
+    "Environ 0,8 Soleil"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "11.9 light-years",
+    "11,9 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "In 1960 Frank Drake pointed a radio telescope at it in the first modern search for alien signals, Project Ozma.",
+    "En 1960, Frank Drake a pointé un radiotélescope vers elle lors de la première recherche moderne de signaux extraterrestres, le projet Ozma."
+   ],
+   [
+    "It may have several planets, but it is also surrounded by lots of dust and comets.",
+    "Elle aurait plusieurs planètes, mais elle est aussi entourée de beaucoup de poussière et de comètes."
+   ],
+   [
+    "You can see it without a telescope from a dark place.",
+    "On peut la voir sans télescope depuis un endroit sombre."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1960",
+    "Project Ozma listens to Tau Ceti for alien radio signals.",
+    "Le projet Ozma écoute Tau Ceti à la recherche de signaux radio extraterrestres."
+   ],
+   [
+    "2017",
+    "Astronomers report signs of four possible planets.",
+    "Des astronomes signalent des indices de quatre planètes possibles."
+   ]
+  ],
+  "quiz": [
+   [
+    "Why is Tau Ceti famous?",
+    "Pourquoi Tau Ceti est-elle célèbre ?",
+    [
+     "It is a nearby Sun-like star",
+     "It is the biggest star",
+     "It is a black hole"
+    ],
+    [
+     "C'est une étoile proche qui ressemble au Soleil",
+     "C'est la plus grande étoile",
+     "C'est un trou noir"
+    ]
+   ],
+   [
+    "What did Project Ozma listen for?",
+    "Qu'écoutait le projet Ozma ?",
+    [
+     "Alien radio signals",
+     "Bird songs",
+     "Thunder"
+    ],
+    [
+     "Des signaux radio extraterrestres",
+     "Des chants d'oiseaux",
+     "Le tonnerre"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "The Whale",
+     "The Lion",
+     "The Swan"
+    ],
+    [
+     "La Baleine",
+     "Le Lion",
+     "Le Cygne"
+    ]
+   ]
+  ],
+  "next": [
+   "AlphaCen",
+   "Barnard",
+   "Proxima"
+  ]
+ },
+ "Altair": {
+  "slug": "altair",
+  "go": "Altair",
+  "lane": "stars",
+  "name": [
+   "Altair",
+   "Altaïr"
+  ],
+  "kind": [
+   "Star",
+   "Étoile"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#e8f0ff",
+   "k": 0.85
+  },
+  "intro": [
+   "Spins so fast (once every ~9 hours) that it bulges at its equator.",
+   "Elle tourne si vite (un tour en ~9 heures) qu'elle est renflée à l'équateur."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Aquila, the Eagle",
+    "L'Aigle"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "About 9 hours",
+    "Environ 9 heures"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "16.7 light-years",
+    "16,7 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "With Vega and Deneb it makes the Summer Triangle.",
+    "Avec Véga et Deneb, elle forme le Triangle d'été."
+   ],
+   [
+    "In a Chinese and Japanese legend, Altair is a cowherd separated from Vega, the weaver girl, by the river of the Milky Way. They meet once a year.",
+    "Dans une légende chinoise et japonaise, Altaïr est un bouvier séparé de Véga, la tisserande, par la rivière de la Voie lactée. Ils se retrouvent une fois par an."
+   ],
+   [
+    "In 2007 it became one of the first stars other than the Sun to have its surface photographed.",
+    "En 2007, elle est devenue l'une des premières étoiles, après le Soleil, dont on a photographié la surface."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2007",
+    "The CHARA telescopes in California photograph its squashed shape.",
+    "Les télescopes CHARA en Californie photographient sa forme aplatie."
+   ]
+  ],
+  "quiz": [
+   [
+    "Why does Altair bulge at its middle?",
+    "Pourquoi Altaïr est-elle renflée au milieu ?",
+    [
+     "It spins very fast",
+     "It ate a planet",
+     "It is shaped by a magnet"
+    ],
+    [
+     "Elle tourne très vite",
+     "Elle a mangé une planète",
+     "Un aimant la déforme"
+    ]
+   ],
+   [
+    "Which shape does it make with Vega and Deneb?",
+    "Quelle figure forme-t-elle avec Véga et Deneb ?",
+    [
+     "The Summer Triangle",
+     "The Winter Triangle",
+     "The Plough"
+    ],
+    [
+     "Le Triangle d'été",
+     "Le Triangle d'hiver",
+     "La Casserole"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "The Eagle",
+     "The Fish",
+     "The Bear"
+    ],
+    [
+     "L'Aigle",
+     "Le Poisson",
+     "L'Ours"
+    ]
+   ]
+  ],
+  "next": [
+   "Vega",
+   "Deneb",
+   "Regulus"
+  ]
+ },
+ "Vega": {
+  "slug": "vega",
+  "go": "Vega",
+  "lane": "stars",
+  "name": [
+   "Vega",
+   "Véga"
+  ],
+  "kind": [
+   "Star",
+   "Étoile"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#d8e6ff",
+   "k": 0.9
+  },
+  "intro": [
+   "A bright blue-white star in Lyra, high overhead on summer nights.",
+   "Une brillante étoile blanc-bleu de la Lyre, haut dans le ciel les nuits d'été."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 25 light-years",
+    "environ 25 années-lumière"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "about 2 Suns",
+    "environ 2 Soleils"
+   ],
+   [
+    "✨",
+    "Spin",
+    "Rotation",
+    "so fast it bulges at the equator",
+    "si rapide qu'elle est renflée à l'équateur"
+   ]
+  ],
+  "facts": [
+   [
+    "Was the North Star about 12,000 years ago, and will be again.",
+    "Elle était l'étoile polaire il y a environ 12 000 ans, et le redeviendra."
+   ],
+   [
+    "It will be the pole star again in about 12,000 years.",
+    "Elle redeviendra l'étoile polaire dans environ 12 000 ans."
+   ],
+   [
+    "A disc of dust around it was one of the first found around another star (1983).",
+    "Le disque de poussière qui l'entoure a été l'un des premiers découverts autour d'une autre étoile (1983)."
+   ],
+   [
+    "In the film Contact, the alien message comes from Vega.",
+    "Dans le film Contact, le message extraterrestre vient de Véga."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1850",
+    "Vega becomes the first star ever photographed, at Harvard.",
+    "Véga devient la première étoile jamais photographiée, à Harvard."
+   ],
+   [
+    "1983",
+    "The IRAS satellite discovers a disc of dust around it.",
+    "Le satellite IRAS découvre un disque de poussière autour d'elle."
+   ],
+   [
+    "About 13,700|Vers 13 700",
+    "It will be close to the north pole of the sky again.",
+    "Elle sera de nouveau près du pôle Nord céleste."
+   ]
+  ],
+  "quiz": [
+   [
+    "What was Vega the first star to be?",
+    "Quelle a été la première fois pour Véga ?",
+    [
+     "Photographed",
+     "Visited by a probe",
+     "Named"
+    ],
+    [
+     "Photographiée",
+     "Visitée par une sonde",
+     "Nommée"
+    ]
+   ],
+   [
+    "What will Vega become in about 12,000 years?",
+    "Que deviendra Véga dans environ 12 000 ans ?",
+    [
+     "The pole star",
+     "A black hole",
+     "Part of the Moon"
+    ],
+    [
+     "L'étoile polaire",
+     "Un trou noir",
+     "Une partie de la Lune"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "Lyra, the harp",
+     "Orion",
+     "Leo"
+    ],
+    [
+     "La Lyre",
+     "Orion",
+     "Le Lion"
+    ]
+   ]
+  ],
+  "next": [
+   "Altair",
+   "Deneb",
+   "Polaris",
+   "MET_Lyrids"
+  ]
+ },
+ "Fomalhaut": {
+  "slug": "fomalhaut",
+  "go": "Fomalhaut",
+  "lane": "stars",
+  "name": [
+   "Fomalhaut",
+   "Fomalhaut"
+  ],
+  "kind": [
+   "Star",
+   "Étoile"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#e6efff",
+   "k": 0.85
+  },
+  "intro": [
+   "Surrounded by a wide ring of dust and debris.",
+   "Entourée d'un large anneau de poussières et de débris."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Piscis Austrinus, the Southern Fish",
+    "Le Poisson austral"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 2 Suns",
+    "Environ 2 Soleils"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "25 light-years",
+    "25 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name comes from Arabic and means \"mouth of the fish\".",
+    "Son nom vient de l'arabe et veut dire « bouche du poisson »."
+   ],
+   [
+    "In 2008 Hubble spotted what looked like a planet, but it turned out to be a cloud of dust from two icy bodies crashing.",
+    "En 2008, Hubble a repéré ce qui ressemblait à une planète, mais c'était un nuage de poussière né de la collision de deux corps glacés."
+   ],
+   [
+    "It is sometimes called the \"lonely star of autumn\", as there are few bright stars near it.",
+    "On l'appelle parfois « l'étoile solitaire de l'automne », car il y a peu d'étoiles brillantes autour."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA15425",
+    "en": "The ring of dust and comets around Fomalhaut, seen in infrared by the Herschel space telescope",
+    "fr": "L'anneau de poussière et de comètes autour de Fomalhaut, vu en infrarouge par le télescope spatial Herschel",
+    "credit": "ESA/Herschel/PACS/Bram Acke, KU Leuven",
+    "file": "fomalhaut-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1983",
+    "The IRAS satellite finds extra infrared light from dust around it.",
+    "Le satellite IRAS trouve un excès de lumière infrarouge venant de la poussière autour d'elle."
+   ],
+   [
+    "2008",
+    "Hubble reports a possible planet, \"Fomalhaut b\".",
+    "Hubble signale une possible planète, « Fomalhaut b »."
+   ],
+   [
+    "2020",
+    "Scientists show \"Fomalhaut b\" was really an expanding dust cloud.",
+    "Les scientifiques montrent que « Fomalhaut b » était en fait un nuage de poussière qui s'étale."
+   ],
+   [
+    "2023",
+    "The James Webb telescope reveals three belts of dust around it.",
+    "Le télescope James Webb révèle trois ceintures de poussière autour d'elle."
+   ]
+  ],
+  "quiz": [
+   [
+    "What surrounds Fomalhaut?",
+    "Qu'est-ce qui entoure Fomalhaut ?",
+    [
+     "A ring of dust",
+     "A ring of fire",
+     "Nothing"
+    ],
+    [
+     "Un anneau de poussière",
+     "Un anneau de feu",
+     "Rien"
+    ]
+   ],
+   [
+    "What did \"Fomalhaut b\" turn out to be?",
+    "Qu'était en réalité « Fomalhaut b » ?",
+    [
+     "A dust cloud",
+     "A moon",
+     "A spaceship"
+    ],
+    [
+     "Un nuage de poussière",
+     "Une lune",
+     "Un vaisseau"
+    ]
+   ],
+   [
+    "What does its name mean?",
+    "Que veut dire son nom ?",
+    [
+     "Mouth of the fish",
+     "Eye of the bull",
+     "Little dog"
+    ],
+    [
+     "Bouche du poisson",
+     "Œil du taureau",
+     "Petit chien"
+    ]
+   ]
+  ],
+  "next": [
+   "Vega",
+   "Kuiper",
+   "AUMicb"
+  ]
+ },
+ "Pollux": {
+  "slug": "pollux",
+  "go": "Pollux",
+  "lane": "stars",
+  "name": [
+   "Pollux",
+   "Pollux"
+  ],
+  "kind": [
+   "Star · orange giant",
+   "Étoile · géante orange"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ffc98a",
+   "k": 0.9
+  },
+  "intro": [
+   "The closest giant star to the Sun.",
+   "L'étoile géante la plus proche du Soleil."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Gemini, the Twins",
+    "Les Gémeaux"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 9 times the Sun",
+    "Environ 9 fois le Soleil"
+   ],
+   [
+    "🪐",
+    "Planet",
+    "Planète",
+    "Thestias, a giant planet",
+    "Thestias, une planète géante"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "34 light-years",
+    "34 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Pollux and Castor are the heads of the Twins; Pollux is the brighter one.",
+    "Pollux et Castor sont les têtes des Jumeaux ; Pollux est la plus brillante."
+   ],
+   [
+    "In 2006 astronomers found a giant planet around it, later named Thestias.",
+    "En 2006, des astronomes ont trouvé une planète géante autour d'elle, baptisée plus tard Thestias."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2006",
+    "A planet is discovered around Pollux.",
+    "Une planète est découverte autour de Pollux."
+   ],
+   [
+    "2015",
+    "The planet is named Thestias in a public vote.",
+    "La planète est baptisée Thestias lors d'un vote public."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which constellation is Pollux in?",
+    "Dans quelle constellation est Pollux ?",
+    [
+     "Gemini, the Twins",
+     "Leo",
+     "Cygnus"
+    ],
+    [
+     "Les Gémeaux",
+     "Le Lion",
+     "Le Cygne"
+    ]
+   ],
+   [
+    "What is the other twin star called?",
+    "Comment s'appelle l'autre étoile jumelle ?",
+    [
+     "Castor",
+     "Sirius",
+     "Vega"
+    ],
+    [
+     "Castor",
+     "Sirius",
+     "Véga"
+    ]
+   ],
+   [
+    "What colour is Pollux?",
+    "De quelle couleur est Pollux ?",
+    [
+     "Orange",
+     "Green",
+     "Blue"
+    ],
+    [
+     "Orange",
+     "Verte",
+     "Bleue"
+    ]
+   ]
+  ],
+  "next": [
+   "Arcturus",
+   "Procyon",
+   "Z_Gem",
+   "MET_Geminids"
+  ]
+ },
+ "Arcturus": {
+  "slug": "arcturus",
+  "go": "Arcturus",
+  "lane": "stars",
+  "name": [
+   "Arcturus",
+   "Arcturus"
+  ],
+  "kind": [
+   "Star · orange giant",
+   "Étoile · géante orange"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ffb36b",
+   "k": 1
+  },
+  "intro": [
+   "The brightest star in the northern half of the sky.",
+   "L'étoile la plus brillante de la moitié nord du ciel."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Boötes, the Herdsman",
+    "Le Bouvier"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 25 times the Sun",
+    "Environ 25 fois le Soleil"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "36.7 light-years",
+    "36,7 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "To find it, follow the curve of the Plough's handle: \"arc to Arcturus\".",
+    "Pour la trouver, suivez la courbe du manche de la Casserole jusqu'à elle."
+   ],
+   [
+    "In 1933 its light was used to switch on the lights of the Chicago World's Fair.",
+    "En 1933, sa lumière a servi à allumer les lumières de l'Exposition universelle de Chicago."
+   ],
+   [
+    "It is old and moves quickly through the galaxy, maybe from a group of stars that came from another small galaxy.",
+    "Elle est vieille et se déplace vite dans la galaxie, peut-être avec un groupe d'étoiles venu d'une autre petite galaxie."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1635",
+    "Jean-Baptiste Morin sees it in daylight through a telescope, the first star seen by day.",
+    "Jean-Baptiste Morin la voit en plein jour avec une lunette, la première étoile vue de jour."
+   ],
+   [
+    "1933",
+    "Its light opens the Chicago World's Fair.",
+    "Sa lumière ouvre l'Exposition universelle de Chicago."
+   ]
+  ],
+  "quiz": [
+   [
+    "How can you find Arcturus?",
+    "Comment trouver Arcturus ?",
+    [
+     "Follow the curve of the Plough's handle",
+     "Look under the Moon",
+     "Look at sunrise only"
+    ],
+    [
+     "Suivre la courbe du manche de la Casserole",
+     "Regarder sous la Lune",
+     "Regarder seulement au lever du Soleil"
+    ]
+   ],
+   [
+    "What colour is it?",
+    "De quelle couleur est-elle ?",
+    [
+     "Orange",
+     "Blue",
+     "Green"
+    ],
+    [
+     "Orange",
+     "Bleue",
+     "Verte"
+    ]
+   ],
+   [
+    "What did its light switch on in 1933?",
+    "Qu'a allumé sa lumière en 1933 ?",
+    [
+     "A World's Fair",
+     "A rocket",
+     "A lighthouse"
+    ],
+    [
+     "Une Exposition universelle",
+     "Une fusée",
+     "Un phare"
+    ]
+   ]
+  ],
+  "next": [
+   "Pollux",
+   "Aldebaran",
+   "Capella"
+  ]
+ },
+ "Capella": {
+  "slug": "capella",
+  "go": "Capella",
+  "lane": "stars",
+  "name": [
+   "Capella",
+   "Capella"
+  ],
+  "kind": [
+   "Star system",
+   "Système stellaire"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#fff0b8",
+   "k": 1
+  },
+  "intro": [
+   "Looks like one star, but is really two pairs of stars.",
+   "On dirait une seule étoile, mais ce sont en réalité deux paires d'étoiles."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Auriga, the Charioteer",
+    "Le Cocher"
+   ],
+   [
+    "⭐",
+    "Stars",
+    "Étoiles",
+    "Two yellow giants and two small red stars",
+    "Deux géantes jaunes et deux petites étoiles rouges"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "42.9 light-years",
+    "42,9 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its two big stars go round each other every 104 days.",
+    "Ses deux grandes étoiles tournent l'une autour de l'autre en 104 jours."
+   ],
+   [
+    "Its name means \"little goat\".",
+    "Son nom veut dire « petite chèvre »."
+   ],
+   [
+    "It is the sixth-brightest star in the night sky.",
+    "C'est la sixième étoile la plus brillante du ciel nocturne."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1899",
+    "Astronomers discover that Capella is a pair of stars by studying its light.",
+    "Des astronomes découvrent que Capella est un couple d'étoiles en étudiant sa lumière."
+   ],
+   [
+    "1919",
+    "Its two stars are seen separately for the first time with a special instrument.",
+    "Ses deux étoiles sont vues séparément pour la première fois avec un instrument spécial."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does \"Capella\" mean?",
+    "Que veut dire « Capella » ?",
+    [
+     "Little goat",
+     "Big dog",
+     "Red eye"
+    ],
+    [
+     "Petite chèvre",
+     "Gros chien",
+     "Œil rouge"
+    ]
+   ],
+   [
+    "How many stars is Capella made of?",
+    "De combien d'étoiles Capella est-elle faite ?",
+    [
+     "Four",
+     "One",
+     "Twenty"
+    ],
+    [
+     "Quatre",
+     "Une",
+     "Vingt"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "The Charioteer",
+     "The Swan",
+     "The Scorpion"
+    ],
+    [
+     "Le Cocher",
+     "Le Cygne",
+     "Le Scorpion"
+    ]
+   ]
+  ],
+  "next": [
+   "Arcturus",
+   "Aldebaran",
+   "Pollux"
+  ]
+ },
+ "Aldebaran": {
+  "slug": "aldebaran",
+  "go": "Aldebaran",
+  "lane": "stars",
+  "name": [
+   "Aldebaran",
+   "Aldébaran"
+  ],
+  "kind": [
+   "Star · red giant",
+   "Étoile · géante rouge"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ff9a55",
+   "k": 1
+  },
+  "intro": [
+   "The orange \"eye\" of Taurus the Bull.",
+   "L'« œil » orange du Taureau."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Taurus, the Bull",
+    "Le Taureau"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 44 times the Sun",
+    "Environ 44 fois le Soleil"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "65 light-years",
+    "65 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name means \"the follower\" in Arabic, because it follows the Pleiades across the sky.",
+    "Son nom veut dire « la suiveuse » en arabe, car elle suit les Pléiades dans le ciel."
+   ],
+   [
+    "The Pioneer 10 spacecraft is heading roughly in its direction, but would take about 2 million years to get there.",
+    "La sonde Pioneer 10 se dirige à peu près vers elle, mais mettrait environ 2 millions d'années pour y arriver."
+   ],
+   [
+    "The Moon often passes in front of it, hiding it for a while.",
+    "La Lune passe souvent devant elle et la cache un moment."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA08285",
+    "en": "Aldebaran's light flickering through Saturn's rings, seen by Cassini",
+    "fr": "La lumière d'Aldébaran qui scintille à travers les anneaux de Saturne, vue par Cassini",
+    "credit": "NASA/JPL/Space Science Institute",
+    "file": "aldebaran-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1997",
+    "Astronomers report a possible planet around it.",
+    "Des astronomes signalent une possible planète autour d'elle."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which constellation is Aldebaran the eye of?",
+    "De quelle constellation Aldébaran est-elle l'œil ?",
+    [
+     "Taurus, the Bull",
+     "Leo",
+     "The Swan"
+    ],
+    [
+     "Le Taureau",
+     "Le Lion",
+     "Le Cygne"
+    ]
+   ],
+   [
+    "What does its name mean?",
+    "Que veut dire son nom ?",
+    [
+     "The follower",
+     "The leader",
+     "The sleeper"
+    ],
+    [
+     "La suiveuse",
+     "La cheffe",
+     "La dormeuse"
+    ]
+   ],
+   [
+    "Which spacecraft is heading roughly its way?",
+    "Quelle sonde se dirige à peu près vers elle ?",
+    [
+     "Pioneer 10",
+     "Hubble",
+     "Apollo 11"
+    ],
+    [
+     "Pioneer 10",
+     "Hubble",
+     "Apollo 11"
+    ]
+   ]
+  ],
+  "next": [
+   "Pleiades",
+   "Z_Tau",
+   "Betelgeuse"
+  ]
+ },
+ "Regulus": {
+  "slug": "regulus",
+  "go": "Regulus",
+  "lane": "stars",
+  "name": [
+   "Regulus",
+   "Régulus"
+  ],
+  "kind": [
+   "Star",
+   "Étoile"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#dbe7ff",
+   "k": 0.9
+  },
+  "intro": [
+   "Spins so quickly it is close to flying apart.",
+   "Elle tourne si vite qu'elle est presque sur le point de se disloquer."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Leo, the Lion",
+    "Le Lion"
+   ],
+   [
+    "⏱️",
+    "Day",
+    "Jour",
+    "About 16 hours",
+    "Environ 16 heures"
+   ],
+   [
+    "⭐",
+    "Stars",
+    "Étoiles",
+    "A system of four",
+    "Un système de quatre"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "79 light-years",
+    "79 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "If it spun about 10% faster, it would fly apart.",
+    "Si elle tournait environ 10 % plus vite, elle se disloquerait."
+   ],
+   [
+    "Its name means \"little king\".",
+    "Son nom veut dire « petit roi »."
+   ],
+   [
+    "It sits almost exactly on the path of the Sun, Moon and planets, so the Moon often passes in front of it.",
+    "Elle se trouve presque exactement sur le chemin du Soleil, de la Lune et des planètes : la Lune passe souvent devant elle."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2005",
+    "Astronomers measure how flattened it is by its fast spin.",
+    "Des astronomes mesurent à quel point sa rotation rapide l'aplatit."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does \"Regulus\" mean?",
+    "Que veut dire « Régulus » ?",
+    [
+     "Little king",
+     "Big fish",
+     "Fast runner"
+    ],
+    [
+     "Petit roi",
+     "Gros poisson",
+     "Coureur rapide"
+    ]
+   ],
+   [
+    "What would happen if it spun a bit faster?",
+    "Que se passerait-il si elle tournait un peu plus vite ?",
+    [
+     "It would fly apart",
+     "It would turn blue",
+     "Nothing"
+    ],
+    [
+     "Elle se disloquerait",
+     "Elle deviendrait bleue",
+     "Rien"
+    ]
+   ],
+   [
+    "Which constellation is it the heart of?",
+    "De quelle constellation est-elle le cœur ?",
+    [
+     "Leo, the lion",
+     "The Whale",
+     "Cassiopeia"
+    ],
+    [
+     "Le Lion",
+     "La Baleine",
+     "Cassiopée"
+    ]
+   ]
+  ],
+  "next": [
+   "Z_Leo",
+   "Altair",
+   "Spica"
+  ]
+ },
+ "Spica": {
+  "slug": "spica",
+  "go": "Spica",
+  "lane": "stars",
+  "name": [
+   "Spica",
+   "L'Épi"
+  ],
+  "kind": [
+   "Star · blue giant",
+   "Étoile · géante bleue"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#c9dbff",
+   "k": 0.9
+  },
+  "intro": [
+   "Actually two hot blue stars orbiting each other every four days.",
+   "En réalité deux étoiles bleues très chaudes qui tournent l'une autour de l'autre en quatre jours."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Virgo, the Maiden",
+    "La Vierge"
+   ],
+   [
+    "⭐",
+    "Stars",
+    "Étoiles",
+    "Two blue stars, round each other every 4 days",
+    "Deux étoiles bleues qui se tournent autour en 4 jours"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "250 light-years",
+    "250 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its two stars are so close that they pull each other into egg shapes.",
+    "Ses deux étoiles sont si proches qu'elles se déforment en œufs."
+   ],
+   [
+    "Around 130 BC the Greek astronomer Hipparchus used Spica to discover that Earth's axis slowly wobbles.",
+    "Vers 130 av. J.-C., l'astronome grec Hipparque s'est servi de l'Épi pour découvrir que l'axe de la Terre oscille lentement."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "130 BC|130 av. J.-C.",
+    "Hipparchus compares old and new positions of Spica and discovers the wobble of Earth's axis.",
+    "Hipparque compare d'anciennes et nouvelles positions de l'Épi et découvre l'oscillation de l'axe terrestre."
+   ],
+   [
+    "1890",
+    "Astronomers discover it is two stars.",
+    "Des astronomes découvrent que ce sont deux étoiles."
+   ]
+  ],
+  "quiz": [
+   [
+    "What colour are Spica's stars?",
+    "De quelle couleur sont les étoiles de l'Épi ?",
+    [
+     "Blue",
+     "Red",
+     "Brown"
+    ],
+    [
+     "Bleues",
+     "Rouges",
+     "Marron"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "Virgo",
+     "Gemini",
+     "Orion"
+    ],
+    [
+     "La Vierge",
+     "Les Gémeaux",
+     "Orion"
+    ]
+   ],
+   [
+    "What shape do its two stars pull each other into?",
+    "Quelle forme ses deux étoiles se donnent-elles ?",
+    [
+     "Eggs",
+     "Cubes",
+     "Rings"
+    ],
+    [
+     "Des œufs",
+     "Des cubes",
+     "Des anneaux"
+    ]
+   ]
+  ],
+  "next": [
+   "Z_Vir",
+   "Regulus",
+   "Rigel"
+  ]
+ },
+ "Mira": {
+  "slug": "mira",
+  "go": "Mira",
+  "lane": "stars",
+  "name": [
+   "Mira",
+   "Mira"
+  ],
+  "kind": [
+   "Star · red giant",
+   "Étoile · géante rouge"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ff7a4a",
+   "k": 1
+  },
+  "intro": [
+   "Its brightness rises and falls over 332 days, and it drags a 13 light-year tail of gas behind it, like a comet.",
+   "Son éclat monte et descend sur 332 jours, et elle traîne derrière elle une queue de gaz longue de 13 années-lumière, comme une comète."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Cetus, the Whale",
+    "La Baleine"
+   ],
+   [
+    "⏱️",
+    "Brightness cycle",
+    "Cycle de luminosité",
+    "About 332 days",
+    "Environ 332 jours"
+   ],
+   [
+    "☄️",
+    "Tail",
+    "Queue",
+    "About 13 light-years long",
+    "Environ 13 années-lumière"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 300 light-years",
+    "environ 300 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name means \"wonderful\": at its brightest you can see it easily, then it fades until you need a telescope.",
+    "Son nom veut dire « merveilleuse » : au plus brillant on la voit facilement, puis elle faiblit jusqu'à ce qu'il faille un télescope."
+   ],
+   [
+    "It races through space so fast that it leaves a long tail of gas, like a comet.",
+    "Elle file dans l'espace si vite qu'elle laisse une longue queue de gaz, comme une comète."
+   ],
+   [
+    "It is a red giant near the end of its life, like the Sun will be in billions of years.",
+    "C'est une géante rouge en fin de vie, comme le sera le Soleil dans des milliards d'années."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1596",
+    "David Fabricius notices it, the first star found to change brightness regularly.",
+    "David Fabricius la remarque, la première étoile dont on découvre que la luminosité varie régulièrement."
+   ],
+   [
+    "2007",
+    "NASA's GALEX telescope discovers its giant tail in ultraviolet light.",
+    "Le télescope GALEX de la NASA découvre son immense queue en ultraviolet."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does \"Mira\" mean?",
+    "Que veut dire « Mira » ?",
+    [
+     "Wonderful",
+     "Tiny",
+     "Angry"
+    ],
+    [
+     "Merveilleuse",
+     "Minuscule",
+     "En colère"
+    ]
+   ],
+   [
+    "What does Mira drag behind it?",
+    "Que traîne Mira derrière elle ?",
+    [
+     "A tail of gas",
+     "A planet on a rope",
+     "Nothing"
+    ],
+    [
+     "Une queue de gaz",
+     "Une planète au bout d'une corde",
+     "Rien"
+    ]
+   ],
+   [
+    "How long is its brightness cycle?",
+    "Combien dure son cycle de luminosité ?",
+    [
+     "About 332 days",
+     "1 hour",
+     "100 years"
+    ],
+    [
+     "Environ 332 jours",
+     "1 heure",
+     "100 ans"
+    ]
+   ]
+  ],
+  "next": [
+   "Betelgeuse",
+   "TauCeti",
+   "Antares"
+  ]
+ },
+ "Canopus": {
+  "slug": "canopus",
+  "go": "Canopus",
+  "lane": "stars",
+  "name": [
+   "Canopus",
+   "Canopus"
+  ],
+  "kind": [
+   "Star · giant",
+   "Étoile · géante"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#fffaf0",
+   "k": 1
+  },
+  "intro": [
+   "The second-brightest star in the night sky, used by spacecraft to navigate.",
+   "La deuxième étoile la plus brillante du ciel nocturne, utilisée par les sondes pour s'orienter."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Carina, the Keel",
+    "La Carène"
+   ],
+   [
+    "🔆",
+    "Brightness",
+    "Luminosité",
+    "About 10,000 times the Sun",
+    "Environ 10 000 fois le Soleil"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "310 light-years",
+    "310 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "It is too far south to see from the UK or most of Europe and the USA.",
+    "Elle est trop au sud pour être vue depuis le Royaume-Uni et la plupart de l'Europe et des États-Unis."
+   ],
+   [
+    "It is named after the helmsman of a ship in Greek legend.",
+    "Elle porte le nom du pilote d'un navire dans une légende grecque."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1960s",
+    "Spacecraft such as Mariner probes start using Canopus as a guide star to stay pointed the right way.",
+    "Des sondes comme les Mariner commencent à utiliser Canopus comme étoile guide pour rester bien orientées."
+   ]
+  ],
+  "quiz": [
+   [
+    "What do spacecraft use Canopus for?",
+    "À quoi servent Canopus pour les sondes ?",
+    [
+     "To find their way",
+     "To recharge",
+     "To take selfies"
+    ],
+    [
+     "À s'orienter",
+     "À se recharger",
+     "À faire des selfies"
+    ]
+   ],
+   [
+    "Which is the second-brightest star at night?",
+    "Quelle est la deuxième étoile la plus brillante la nuit ?",
+    [
+     "Canopus",
+     "Polaris",
+     "Deneb"
+    ],
+    [
+     "Canopus",
+     "L'étoile Polaire",
+     "Deneb"
+    ]
+   ],
+   [
+    "Can you see it from the UK?",
+    "Peut-on la voir depuis le Royaume-Uni ?",
+    [
+     "No, it is too far south",
+     "Yes, every night",
+     "Only in June"
+    ],
+    [
+     "Non, elle est trop au sud",
+     "Oui, chaque nuit",
+     "Seulement en juin"
+    ]
+   ]
+  ],
+  "next": [
+   "Sirius",
+   "Carina",
+   "AlphaCen"
+  ]
+ },
+ "Polaris": {
+  "slug": "polaris",
+  "go": "Polaris",
+  "lane": "stars",
+  "name": [
+   "Polaris",
+   "L'étoile Polaire"
+  ],
+  "kind": [
+   "Star · supergiant",
+   "Étoile · supergéante"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#fff6d8",
+   "k": 0.95
+  },
+  "intro": [
+   "The North Star: it sits almost exactly above Earth's North Pole, so it barely moves all night.",
+   "L'étoile polaire : elle se trouve presque exactement au-dessus du pôle Nord, et ne bouge presque pas de la nuit."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 430 light-years",
+    "environ 430 années-lumière"
+   ],
+   [
+    "🏷️",
+    "Type",
+    "Type",
+    "yellow supergiant, pulsing slightly",
+    "supergéante jaune, qui pulse légèrement"
+   ],
+   [
+    "✨",
+    "System",
+    "Système",
+    "three stars",
+    "trois étoiles"
+   ]
+  ],
+  "facts": [
+   [
+    "The North Star: it sits almost exactly above Earth's north pole.",
+    "L'étoile du Nord : elle se trouve presque exactement au-dessus du pôle Nord de la Terre."
+   ],
+   [
+    "It is not the brightest star: about 50th. It is famous because of where it is.",
+    "Ce n'est pas l'étoile la plus brillante, environ la 50e : elle est célèbre pour sa position."
+   ],
+   [
+    "Earth's axis slowly wobbles, so in about 12,000 years Vega will be the pole star.",
+    "L'axe de la Terre oscille lentement : dans environ 12 000 ans, Véga sera l'étoile polaire."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "3000 BC|3000 av. J.-C.",
+    "The pole star is Thuban, in Draco, used by the ancient Egyptians.",
+    "L'étoile polaire est Thuban, dans le Dragon, utilisée par les Égyptiens de l'Antiquité."
+   ],
+   [
+    "2006",
+    "Hubble photographs Polaris's close companion for the first time.",
+    "Hubble photographie pour la première fois la compagne proche de l'étoile Polaire."
+   ],
+   [
+    "About 2100|Vers 2100",
+    "Polaris will be closest to the exact north point of the sky.",
+    "L'étoile Polaire sera au plus près du point nord exact du ciel."
+   ]
+  ],
+  "quiz": [
+   [
+    "Why is Polaris famous?",
+    "Pourquoi l'étoile Polaire est-elle célèbre ?",
+    [
+     "It shows the way north",
+     "It is the brightest star",
+     "It is the closest star"
+    ],
+    [
+     "Elle indique le nord",
+     "C'est la plus brillante",
+     "C'est la plus proche"
+    ]
+   ],
+   [
+    "Is Polaris the brightest star in the sky?",
+    "L'étoile Polaire est-elle la plus brillante du ciel ?",
+    [
+     "No, about 50th",
+     "Yes",
+     "It is the faintest"
+    ],
+    [
+     "Non, environ la 50e",
+     "Oui",
+     "C'est la plus faible"
+    ]
+   ],
+   [
+    "How many stars make up Polaris?",
+    "Combien d'étoiles forment l'étoile Polaire ?",
+    [
+     "Three",
+     "One",
+     "Seven"
+    ],
+    [
+     "Trois",
+     "Une",
+     "Sept"
+    ]
+   ]
+  ],
+  "next": [
+   "Vega",
+   "Deneb",
+   "MET_Ursids"
+  ]
+ },
+ "Betelgeuse": {
+  "slug": "betelgeuse",
+  "go": "Betelgeuse",
+  "lane": "stars",
+  "name": [
+   "Betelgeuse",
+   "Bételgeuse"
+  ],
+  "kind": [
+   "Star · red supergiant",
+   "Étoile · supergéante rouge"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ff6a3a",
+   "k": 1.15
+  },
+  "intro": [
+   "The red shoulder of Orion: a huge, ageing supergiant that will one day explode.",
+   "L'épaule rouge d'Orion : une immense supergéante vieillissante qui explosera un jour."
+  ],
+  "tiles": [
+   [
+    "🛣️",
+    "Distance",
+    "Distance",
+    "about 550 light-years",
+    "environ 550 années-lumière"
+   ],
+   [
+    "🏷️",
+    "Type",
+    "Type",
+    "red supergiant",
+    "supergéante rouge"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "in the Sun's place it would reach past Mars",
+    "à la place du Soleil, elle dépasserait l'orbite de Mars"
+   ],
+   [
+    "✨",
+    "Surface",
+    "Surface",
+    "about 3,300 °C",
+    "environ 3 300 °C"
+   ]
+  ],
+  "facts": [
+   [
+    "Orion's shoulder. If placed where the Sun is, it would reach past Mars. It will one day explode as a supernova.",
+    "L'épaule d'Orion. À la place du Soleil, elle dépasserait l'orbite de Mars. Elle explosera un jour en supernova."
+   ],
+   [
+    "In 2019–2020 it dimmed dramatically: it had puffed out a cloud of dust that blocked some of its light.",
+    "En 2019–2020, elle a nettement faibli : elle avait expulsé un nuage de poussière qui masquait une partie de sa lumière."
+   ],
+   [
+    "When it explodes as a supernova, perhaps within 100,000 years, it will be visible in daylight for weeks.",
+    "Quand elle explosera en supernova, peut-être d'ici 100 000 ans, on la verra en plein jour pendant des semaines."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA16680",
+    "en": "Betelgeuse and the arcs of dust it has puffed out, in infrared from the Herschel space telescope",
+    "fr": "Bételgeuse et les arcs de poussière qu'elle a expulsés, en infrarouge par le télescope spatial Herschel",
+    "credit": "ESA/Herschel/PACS/L. Decin et al.",
+    "file": "betelgeuse-1.jpg"
+   },
+   {
+    "src": "PIA05546",
+    "en": "The stars of Orion seen from Mars by the Spirit rover",
+    "fr": "Les étoiles d'Orion vues depuis Mars par le robot Spirit",
+    "credit": "NASA/JPL/Cornell",
+    "file": "betelgeuse-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1920",
+    "Betelgeuse becomes the first star (after the Sun) whose size is measured.",
+    "Bételgeuse devient la première étoile (après le Soleil) dont on mesure la taille."
+   ],
+   [
+    "2019–2020",
+    "The Great Dimming: it fades a lot, hidden by its own dust.",
+    "La Grande Baisse : elle faiblit beaucoup, cachée par sa propre poussière."
+   ],
+   [
+    "2025",
+    "Astronomers detect a small companion star close to it.",
+    "Des astronomes détectent une petite étoile compagne tout près d'elle."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where is Betelgeuse in Orion?",
+    "Où est Bételgeuse dans Orion ?",
+    [
+     "On his shoulder",
+     "On his foot",
+     "In his belt"
+    ],
+    [
+     "Sur son épaule",
+     "Sur son pied",
+     "Dans sa ceinture"
+    ]
+   ],
+   [
+    "What will Betelgeuse do one day?",
+    "Que fera Bételgeuse un jour ?",
+    [
+     "Explode as a supernova",
+     "Turn into a planet",
+     "Go out like a candle"
+    ],
+    [
+     "Exploser en supernova",
+     "Devenir une planète",
+     "S'éteindre comme une bougie"
+    ]
+   ],
+   [
+    "Why did it dim in 2019–2020?",
+    "Pourquoi a-t-elle faibli en 2019-2020 ?",
+    [
+     "A cloud of its own dust",
+     "The Moon covered it",
+     "It was switched off"
+    ],
+    [
+     "Un nuage de sa propre poussière",
+     "La Lune l'a cachée",
+     "Elle a été éteinte"
+    ]
+   ]
+  ],
+  "next": [
+   "Rigel",
+   "Orion",
+   "Antares",
+   "MET_Orionids"
+  ]
+ },
+ "Antares": {
+  "slug": "antares",
+  "go": "Antares",
+  "lane": "stars",
+  "name": [
+   "Antares",
+   "Antarès"
+  ],
+  "kind": [
+   "Star · red supergiant",
+   "Étoile · supergéante rouge"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ff5a3a",
+   "k": 1.15
+  },
+  "intro": [
+   "The red \"heart\" of Scorpius; its name means \"rival of Mars\".",
+   "Le « cœur » rouge du Scorpion ; son nom signifie « rivale de Mars »."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Scorpius, the Scorpion",
+    "Le Scorpion"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 700 times the Sun",
+    "Environ 700 fois le Soleil"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 550 light-years",
+    "environ 550 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name means \"rival of Mars\", because its red colour looks like the planet Mars, which often passes nearby.",
+    "Son nom veut dire « rivale de Mars », car sa couleur rouge ressemble à la planète Mars, qui passe souvent près d'elle."
+   ],
+   [
+    "In place of the Sun, it would swallow the planets out past Mars.",
+    "À la place du Soleil, elle engloutirait les planètes jusqu'au-delà de Mars."
+   ],
+   [
+    "Like Betelgeuse, it will explode as a supernova one day.",
+    "Comme Bételgeuse, elle explosera un jour en supernova."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1819",
+    "Johann Tobias Bürg sees its small companion when the Moon covers Antares.",
+    "Johann Tobias Bürg voit sa petite compagne quand la Lune cache Antarès."
+   ],
+   [
+    "2017",
+    "Radio telescopes make the most detailed map yet of its surface and air.",
+    "Des radiotélescopes réalisent la carte la plus détaillée de sa surface et de son atmosphère."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does \"Antares\" mean?",
+    "Que veut dire « Antarès » ?",
+    [
+     "Rival of Mars",
+     "Friend of Venus",
+     "Moon child"
+    ],
+    [
+     "Rivale de Mars",
+     "Amie de Vénus",
+     "Enfant de la Lune"
+    ]
+   ],
+   [
+    "Which constellation is it the heart of?",
+    "De quelle constellation est-elle le cœur ?",
+    [
+     "The Scorpion",
+     "The Lion",
+     "The Bear"
+    ],
+    [
+     "Le Scorpion",
+     "Le Lion",
+     "L'Ours"
+    ]
+   ],
+   [
+    "What colour is it?",
+    "De quelle couleur est-elle ?",
+    [
+     "Red",
+     "Blue",
+     "White"
+    ],
+    [
+     "Rouge",
+     "Bleue",
+     "Blanche"
+    ]
+   ]
+  ],
+  "next": [
+   "Betelgeuse",
+   "Z_Sco",
+   "UYScuti"
+  ]
+ },
+ "Rigel": {
+  "slug": "rigel",
+  "go": "Rigel",
+  "lane": "stars",
+  "name": [
+   "Rigel",
+   "Rigel"
+  ],
+  "kind": [
+   "Star · blue supergiant",
+   "Étoile · supergéante bleue"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#bcd3ff",
+   "k": 1.1
+  },
+  "intro": [
+   "Orion's brightest star, tens of thousands of times more luminous than the Sun.",
+   "L'étoile la plus brillante d'Orion, des dizaines de milliers de fois plus lumineuse que le Soleil."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Orion",
+    "Orion"
+   ],
+   [
+    "🔆",
+    "Brightness",
+    "Luminosité",
+    "About 120,000 times the Sun",
+    "Environ 120 000 fois le Soleil"
+   ],
+   [
+    "⚖️",
+    "Mass",
+    "Masse",
+    "About 21 Suns",
+    "Environ 21 Soleils"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 860 light-years",
+    "environ 860 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name means \"the foot\": it marks Orion's left foot.",
+    "Son nom veut dire « le pied » : elle marque le pied gauche d'Orion."
+   ],
+   [
+    "It is usually brighter than Betelgeuse, even though Betelgeuse is the \"alpha\" star of Orion.",
+    "Elle est en général plus brillante que Bételgeuse, même si c'est Bételgeuse l'étoile « alpha » d'Orion."
+   ],
+   [
+    "It lights up a faint cloud nearby called the Witch Head Nebula.",
+    "Elle éclaire un nuage pâle voisin appelé la nébuleuse de la Tête de sorcière."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1831",
+    "Friedrich von Struve measures its small companion star.",
+    "Friedrich von Struve mesure sa petite étoile compagne."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which part of Orion is Rigel?",
+    "Quelle partie d'Orion est Rigel ?",
+    [
+     "His foot",
+     "His head",
+     "His sword"
+    ],
+    [
+     "Son pied",
+     "Sa tête",
+     "Son épée"
+    ]
+   ],
+   [
+    "What colour is Rigel?",
+    "De quelle couleur est Rigel ?",
+    [
+     "Blue-white",
+     "Red",
+     "Green"
+    ],
+    [
+     "Blanc-bleu",
+     "Rouge",
+     "Vert"
+    ]
+   ],
+   [
+    "How much brighter than the Sun is it?",
+    "Combien de fois plus lumineuse que le Soleil est-elle ?",
+    [
+     "About 120,000 times",
+     "Twice",
+     "Ten times"
+    ],
+    [
+     "Environ 120 000 fois",
+     "Deux fois",
+     "Dix fois"
+    ]
+   ]
+  ],
+  "next": [
+   "Betelgeuse",
+   "Orion",
+   "Deneb"
+  ]
+ },
+ "Deneb": {
+  "slug": "deneb",
+  "go": "Deneb",
+  "lane": "stars",
+  "name": [
+   "Deneb",
+   "Deneb"
+  ],
+  "kind": [
+   "Star · white supergiant",
+   "Étoile · supergéante blanche"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#e9f0ff",
+   "k": 1.1
+  },
+  "intro": [
+   "One of the most luminous stars you can see with the naked eye.",
+   "L'une des étoiles les plus lumineuses visibles à l'œil nu."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Cygnus, the Swan",
+    "Le Cygne"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 200 times the Sun",
+    "Environ 200 fois le Soleil"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 2,600 light-years",
+    "environ 2 600 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "Its name means \"tail\": it marks the tail of the Swan.",
+    "Son nom veut dire « queue » : elle marque la queue du Cygne."
+   ],
+   [
+    "It is one of the farthest stars you can see without a telescope, so it must be enormously bright.",
+    "C'est l'une des étoiles les plus lointaines visibles sans télescope : elle doit donc être extrêmement lumineuse."
+   ],
+   [
+    "With Vega and Altair it makes the Summer Triangle.",
+    "Avec Véga et Altaïr, elle forme le Triangle d'été."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "About 9800|Vers 9800",
+    "Because Earth's axis wobbles, Deneb will be close to the north pole of the sky.",
+    "Comme l'axe de la Terre oscille, Deneb sera près du pôle Nord céleste."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does \"Deneb\" mean?",
+    "Que veut dire « Deneb » ?",
+    [
+     "Tail",
+     "Head",
+     "Wing"
+    ],
+    [
+     "Queue",
+     "Tête",
+     "Aile"
+    ]
+   ],
+   [
+    "Which constellation is it in?",
+    "Dans quelle constellation est-elle ?",
+    [
+     "The Swan",
+     "The Dog",
+     "The Lion"
+    ],
+    [
+     "Le Cygne",
+     "Le Chien",
+     "Le Lion"
+    ]
+   ],
+   [
+    "Which shape does it make with Vega and Altair?",
+    "Quelle figure forme-t-elle avec Véga et Altaïr ?",
+    [
+     "The Summer Triangle",
+     "A square",
+     "The Plough"
+    ],
+    [
+     "Le Triangle d'été",
+     "Un carré",
+     "La Casserole"
+    ]
+   ]
+  ],
+  "next": [
+   "Vega",
+   "Altair",
+   "Rigel"
+  ]
+ },
+ "UYScuti": {
+  "slug": "uy-scuti",
+  "go": "UYScuti",
+  "lane": "stars",
+  "name": [
+   "UY Scuti",
+   "UY Scuti"
+  ],
+  "kind": [
+   "Star · red supergiant",
+   "Étoile · supergéante rouge"
+  ],
+  "hero": {
+   "t": "star",
+   "c": "#ff4a2a",
+   "k": 1.3
+  },
+  "intro": [
+   "One of the biggest stars known. In place of the Sun, its surface would reach beyond the asteroid belt, almost to Jupiter.",
+   "L'une des plus grandes étoiles connues. À la place du Soleil, sa surface dépasserait la ceinture d'astéroïdes, presque jusqu'à Jupiter."
+  ],
+  "tiles": [
+   [
+    "✨",
+    "Constellation",
+    "Constellation",
+    "Scutum, the Shield",
+    "L'Écu de Sobieski"
+   ],
+   [
+    "📏",
+    "Size",
+    "Taille",
+    "About 1,700 times the Sun (estimates vary)",
+    "Environ 1 700 fois le Soleil (selon les estimations)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "about 5,900 light-years",
+    "environ 5 900 années-lumière"
+   ]
+  ],
+  "facts": [
+   [
+    "You could fit billions of Suns inside it.",
+    "On pourrait y faire entrer des milliards de Soleils."
+   ],
+   [
+    "Light would take about 7 hours to fly once around its middle, compared with 14.5 seconds for the Sun.",
+    "La lumière mettrait environ 7 heures à en faire le tour, contre 14,5 secondes pour le Soleil."
+   ],
+   [
+    "Even so, it is too far and too dusty to see without a telescope.",
+    "Pourtant, elle est trop loin et cachée par trop de poussière pour être vue sans télescope."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1860",
+    "Astronomers at Bonn Observatory list it in their star catalogue.",
+    "Des astronomes de l'observatoire de Bonn l'inscrivent dans leur catalogue d'étoiles."
+   ],
+   [
+    "2012",
+    "New measurements suggest it is one of the largest stars known.",
+    "De nouvelles mesures suggèrent que c'est l'une des plus grandes étoiles connues."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is UY Scuti famous for?",
+    "Pour quoi UY Scuti est-elle célèbre ?",
+    [
+     "Being one of the biggest stars",
+     "Being the closest star",
+     "Being green"
+    ],
+    [
+     "Être l'une des plus grandes étoiles",
+     "Être la plus proche",
+     "Être verte"
+    ]
+   ],
+   [
+    "Can you see it without a telescope?",
+    "Peut-on la voir sans télescope ?",
+    [
+     "No",
+     "Yes, it is the brightest",
+     "Only from Mars"
+    ],
+    [
+     "Non",
+     "Oui, c'est la plus brillante",
+     "Seulement depuis Mars"
+    ]
+   ],
+   [
+    "Where would its surface reach if it replaced the Sun?",
+    "Jusqu'où irait sa surface si elle remplaçait le Soleil ?",
+    [
+     "Almost to Jupiter",
+     "To the Moon",
+     "To Mercury only"
+    ],
+    [
+     "Presque jusqu'à Jupiter",
+     "Jusqu'à la Lune",
+     "Seulement jusqu'à Mercure"
+    ]
+   ]
+  ],
+  "next": [
+   "Betelgeuse",
+   "Antares",
+   "Sun"
+  ]
  }
 }
