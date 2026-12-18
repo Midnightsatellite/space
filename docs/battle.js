@@ -156,7 +156,8 @@ function levelCard() {
 }
 
 // ---------- Main loop ----------
-function frame() {
+function frame() { try { frameBody(); } catch (e) { console.warn('game frame', e); if (run) raf = requestAnimationFrame(frame); } }   // one bad frame never freezes the game
+function frameBody() {
   t++; ctx.clearRect(0, 0, W, H); const sy = H - 90;
   ctx.save(); if (shakeT > 0) { shakeT--; ctx.translate((Math.random() - .5) * shakeT * .8, (Math.random() - .5) * shakeT * .8); }
   if (neb) { const oy = (t * .35) % H; ctx.drawImage(neb, 0, H - oy, W, H, 0, 0, W, H); }

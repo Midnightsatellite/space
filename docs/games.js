@@ -151,7 +151,8 @@ function lLevel() {
 function lHud() { const w = WORLDS[lv % WORLDS.length]; L.sc.textContent = `${T('Level', 'Niveau')} ${lv + 1} · ⛽ ${Math.max(0, Math.round(ship?.fuel ?? 100))}% · ⭐ ${lScore}` + (lBest() ? ` · 🏆 ${lBest()}` : ''); L.title.textContent = `🌙 ${T('Land on', 'Atterris sur')} ${T(w[0], w[1])}`; }
 function groundY(x) { for (let i = 1; i < ground.length; i++) if (x <= ground[i][0]) { const [x0, y0] = ground[i - 1], [x1, y1] = ground[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return LH; }
 let lLast = 0;
-function lFrame(ts) {
+function lFrame(ts) { try { lFrameBody(ts); } catch (e) { console.warn('game frame', e); if (lRun) lRaf = requestAnimationFrame(lFrame); } }   // one bad frame never freezes the game
+function lFrameBody(ts) {
   lt++; const w = WORLDS[lv % WORLDS.length], scale = 12;   // 12 px = 1 metre
   const dt = Math.min(1 / 30, Math.max(1 / 240, ((ts || 0) - lLast) / 1000 || 1 / 60)); lLast = ts || 0;   // real time, so 60 Hz and 120 Hz screens play the same
   const sky = lctx.createLinearGradient(0, 0, 0, LH); sky.addColorStop(0, '#02030d'); sky.addColorStop(1, w[4]); lctx.fillStyle = sky; lctx.fillRect(0, 0, LW, LH);

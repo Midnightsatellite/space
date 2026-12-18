@@ -161,7 +161,7 @@ function sizeCanvas() { if (!cv) return; const r = pBody.getBoundingClientRect()
 function loop(ts) {
   if (!running) return;
   const dt = Math.min(1 / 30, Math.max(0, (ts - last) / 1000 || 0)); last = ts;
-  cur.step?.(dt); cur.draw?.();
+  try { cur.step?.(dt); cur.draw?.(); } catch (e) { console.warn('game frame', e); }   // one bad frame never freezes a game
   raf = requestAnimationFrame(loop);
 }
 const api = {

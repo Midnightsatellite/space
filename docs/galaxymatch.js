@@ -288,16 +288,22 @@ function endSwap() {
 
 // ---------- loop & drawing ----------
 function loop(ts) {
-  if (!running) return; const dt = Math.min(1 / 30, (ts - (loop.t || ts)) / 1000 || 0); loop.t = ts;
+  if (!running) return;
+  try { step(ts); } catch (e) { console.warn('Galaxy Match step', e); try { gravity(); } catch (e2) { state = 'idle'; } }
+  try { draw(); } catch (e) { console.warn('Galaxy Match draw', e); }
+  if (running) raf = requestAnimationFrame(loop);
+}
+function step(ts) {
+  const dt = Math.min(1 / 30, (ts - (loop.t || ts)) / 1000 || 0); loop.t = ts;
   if (state === 'swap') { anim += dt / .16; if (anim >= 1) endSwap(); }
   else if (state === 'pop') { anim += dt / .22; if (anim >= 1) gravity(); }
   else if (state === 'fall') { let moving = false; for (const row of B) for (const g of row) if (g && g.off > 0) { g.off = Math.max(0, g.off - dt * (9 + g.off * 4)); if (g.off > 0) moving = true; } if (!moving) resolve(); }
   for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.l -= dt; if (p.l <= 0) bits.splice(i, 1); }
   for (let i = floats.length - 1; i >= 0; i--) { floats[i].l -= dt; floats[i].y -= 30 * dt; if (floats[i].l <= 0) floats.splice(i, 1); }
   if (flashT > 0) flashT -= dt;
-  draw(); if (running) raf = requestAnimationFrame(loop);
 }
 function drawGem(g, x, y, s, alpha = 1) {
+  if (!(s > 0.5)) return;   // a planet that has finished shrinking away
   const r = s * .4, c = ctx; c.save(); c.globalAlpha = alpha; c.translate(x, y);
   if (g.c === -1) { c.fillStyle = '#05030f'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.strokeStyle = '#ffb347'; c.lineWidth = s * .08; c.beginPath(); c.ellipse(0, 0, r * 1.05, r * .45, performance.now() / 600, 0, 7); c.stroke(); c.restore(); return; }
   const col = COL[g.c];
@@ -309,7 +315,7 @@ function drawGem(g, x, y, s, alpha = 1) {
     if (g.c === 1) { c.strokeStyle = '#cfe4ff'; c.lineWidth = s * .05; c.beginPath(); c.ellipse(0, 0, r * 1.35, r * .38, -.35, 0, 7); c.stroke(); }
     if (g.c === 3) { c.strokeStyle = 'rgba(0,80,40,.45)'; c.lineWidth = s * .05; for (const yy of [-.35, 0, .35]) { c.beginPath(); c.moveTo(-r * .9, yy * r); c.lineTo(r * .9, yy * r); c.stroke(); } } }
   if (g.s === 'row' || g.s === 'col') { c.strokeStyle = '#fff'; c.lineWidth = s * .06; c.beginPath(); for (const k of [-.3, .3]) { if (g.s === 'row') { c.moveTo(-r, k * r); c.lineTo(r, k * r); } else { c.moveTo(k * r, -r); c.lineTo(k * r, r); } } c.stroke(); }
-  if (g.s === 'bomb') { c.strokeStyle = '#ffe08a'; c.lineWidth = s * .07; c.beginPath(); c.arc(0, 0, r * 1.05 + Math.sin(performance.now() / 150) * 2, 0, 7); c.stroke(); }
+  if (g.s === 'bomb') { c.strokeStyle = '#ffe08a'; c.lineWidth = s * .07; c.beginPath(); c.arc(0, 0, Math.max(0, r * 1.05 + Math.sin(performance.now() / 150) * 2), 0, 7); c.stroke(); }
   c.restore();
 }
 function draw() {
