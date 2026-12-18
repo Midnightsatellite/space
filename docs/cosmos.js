@@ -80,7 +80,7 @@ fetch('data/stars.json').then(r => r.json()).then(a => {
     const bright = Math.pow(10, -0.4 * (mag - 6.5));        // relative flux
     const k = Math.min(1.6, 0.25 + Math.sqrt(bright) * 0.45);
     col.set([c.r * k, c.g * k, c.b * k], i * 3);
-    size[i] = Math.max(1.2, 3.6 - mag * 0.42) * Math.min(devicePixelRatio, 2);
+    size[i] = Math.max(1.2, 3.6 - mag * 0.42) * SS.renderer.getPixelRatio();
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
