@@ -1,19 +1,7 @@
 {
- "updated": "2026-12-17T21:30:14Z",
+ "updated": "2026-12-18T11:37:37Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "Metop-SG B1",
-   "r": "Ariane 62",
-   "p": "Arianespace",
-   "t": "2026-12-18T00:36:00Z",
-   "prec": "MIN",
-   "st": "Go",
-   "type": "Earth Science",
-   "orbit": "SSO",
-   "pad": "Ariane Launch Area 4",
-   "loc": "Guiana Space Centre, French Guiana"
-  },
   {
    "n": "Unknown Payload",
    "r": "Long March 6A",
@@ -25,6 +13,18 @@
    "orbit": "N/A",
    "pad": "Launch Complex 9A",
    "loc": "Taiyuan Satellite Launch Center, People's Republic of China"
+  },
+  {
+   "n": "Metop-SG B1",
+   "r": "Ariane 62",
+   "p": "Arianespace",
+   "t": "2026-12-19T00:37:05Z",
+   "prec": "SEC",
+   "st": "TBC",
+   "type": "Earth Science",
+   "orbit": "SSO",
+   "pad": "Ariane Launch Area 4",
+   "loc": "Guiana Space Centre, French Guiana"
   },
   {
    "n": "Amazon Leo (LF-04)",
@@ -42,7 +42,7 @@
    "n": "Starlink Group 15-21",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2026-12-19T16:35:00Z",
+   "t": "2026-12-20T20:45:00Z",
    "prec": "MIN",
    "st": "Go",
    "type": "Communications",
@@ -75,18 +75,6 @@
    "loc": "Wenchang Space Launch Site, People's Republic of China"
   },
   {
-   "n": "LOXSAT 1",
-   "r": "Electron",
-   "p": "Rocket Lab",
-   "t": "2026-12-21T01:45:00Z",
-   "prec": "MIN",
-   "st": "TBC",
-   "type": "Technology",
-   "orbit": "LEO",
-   "pad": "Unknown Pad",
-   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-  },
-  {
    "n": "Unknown Payload",
    "r": "Kuaizhou 11",
    "p": "ExPace",
@@ -97,6 +85,18 @@
    "orbit": "N/A",
    "pad": "Launch Area 95A",
    "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
+  },
+  {
+   "n": "LOXSAT 1",
+   "r": "Electron",
+   "p": "Rocket Lab",
+   "t": "2026-12-22T01:45:00Z",
+   "prec": "MIN",
+   "st": "Go",
+   "type": "Technology",
+   "orbit": "LEO",
+   "pad": "Unknown Pad",
+   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
   },
   {
    "n": "IRIDE 1",
@@ -135,16 +135,16 @@
    "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
   },
   {
-   "n": "SatNet LEO Group TBD?",
-   "r": "Long March 12",
-   "p": "China Aerospace Science and Technology Corporation",
-   "t": "2026-12-28T20:00:00Z",
+   "n": "Unknown Payload",
+   "r": "Smart Dragon 3",
+   "p": "China Rocket Co. Ltd.",
+   "t": "2026-12-27T00:00:00Z",
    "prec": "HR",
    "st": "TBC",
-   "type": "Communications",
-   "orbit": "LEO",
-   "pad": "Commercial LC-2",
-   "loc": "Wenchang Space Launch Site, People's Republic of China"
+   "type": "Unknown",
+   "orbit": "N/A",
+   "pad": "Rizhao offshore launch location",
+   "loc": "Haiyang Oriental Spaceport"
   }
  ]
 }
