@@ -1049,6 +1049,7 @@ function loop(t) { const dt = Math.min(100, t - last); last = t;
 requestAnimationFrame(loop);
 }
 </script>
+<script src="tryit.js?v=1" defer></script>
 <script type="module">import('./minilive.js?v=1').catch(()=>{});</script>
 <script>// anonymous count of which lessons get read (no cookies, nothing personal)
 (()=>{const seen=new Set(),cnt=n=>{const go=t=>{if(window.goatcounter&&goatcounter.count){try{goatcounter.count({path:'ev-'+n,title:n,event:true})}catch(e){}}else if(t<20)setTimeout(()=>go(t+1),600)};go(0)};
