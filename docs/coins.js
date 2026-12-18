@@ -3,7 +3,7 @@
 // One wallet for every game: earn them by playing (daily reward, levels, records),
 // spend them on extra moves, boosters, hints and "keep going".
 // Packs are sold on the Ko-fi Shop. After paying, the buyer types the email used on Ko-fi,
-// gets a 6-digit code by email (Supabase), and the coins land in the wallet.
+// gets a code by email (Supabase), and the coins land in the wallet.
 //   Setup: see coins-setup.md (Supabase table + function, Ko-fi webhook, shop links below).
 // =====================================================================
 const SS = window.SS;
@@ -138,7 +138,7 @@ function claimStart() {
   if (!navigator.onLine) return needNet();
   const last = store.get('ms_coins_email') || '';
   inner.innerHTML = `<button type="button" class="x" aria-label="${T('Close', 'Fermer')}">✕</button><h3>✅ ${T('Get my coins', 'Recevoir mes pièces')}</h3>
-  <p class="use">${T('Type the email you used to pay on Ko-fi. We\'ll send a 6-digit code to it, so only you can collect the coins.', 'Écris l\'e-mail utilisé pour payer sur Ko-fi. On y envoie un code à 6 chiffres, pour que toi seul puisses récupérer les pièces.')}</p>
+  <p class="use">${T('Type the email you used to pay. We\'ll send a code to it, so only you can collect the coins.', 'Écris l\'e-mail utilisé pour payer. On y envoie un code, pour que toi seul puisses récupérer les pièces.')}</p>
   <input type="email" autocomplete="email" placeholder="email@example.com" value="${last.replace(/"/g, '')}" aria-label="Email"><div class="err"></div><button type="button" class="gzB">${T('Send my code', 'Envoyer mon code')}</button>
   <p class="small">${T('It can take a minute after paying for Ko-fi to tell us.', 'Après le paiement, Ko-fi peut mettre une minute à nous prévenir.')}</p>`;
   inner.querySelector('.x').onclick = close;
