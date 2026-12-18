@@ -10216,5 +10216,3987 @@
    "Pandora",
    "WASP12b"
   ]
+ },
+ "ArtemisAll": {
+  "slug": "artemis",
+  "go": "ArtemisAll",
+  "lane": "artemis",
+  "name": [
+   "The Artemis missions",
+   "Les missions Artemis"
+  ],
+  "kind": [
+   "NASA's Moon programme",
+   "Le programme lunaire de la NASA"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "artemis-1.jpg"
+  },
+  "intro": [
+   "Artemis is NASA's programme to send people back to the Moon, more than 50 years after Apollo, and this time to stay: the plan is a Moon Base near the south pole, with about one mission a year from 2028.",
+   "Artemis est le programme de la NASA pour renvoyer des humains sur la Lune, plus de 50 ans après Apollo, et cette fois pour y rester : le projet est une base lunaire près du pôle Sud, avec environ une mission par an à partir de 2028."
+  ],
+  "tiles": [
+   [
+    "1️⃣",
+    "Artemis I",
+    "Artemis I",
+    "November 2022: uncrewed flight around the Moon",
+    "Novembre 2022 : vol sans équipage autour de la Lune"
+   ],
+   [
+    "2️⃣",
+    "Artemis II",
+    "Artemis II",
+    "April 2026: four astronauts fly around the Moon",
+    "Avril 2026 : quatre astronautes font le tour de la Lune"
+   ],
+   [
+    "3️⃣",
+    "Artemis III",
+    "Artemis III",
+    "2027: docking practice with Moon landers, in orbit around Earth",
+    "2027 : entraînement à l'amarrage aux atterrisseurs, en orbite autour de la Terre"
+   ],
+   [
+    "4️⃣",
+    "Artemis IV",
+    "Artemis IV",
+    "2028: the first Artemis landing, near the south pole",
+    "2028 : le premier alunissage Artemis, près du pôle Sud"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "one mission a year from 2028",
+    "une mission par an à partir de 2028"
+   ]
+  ],
+  "facts": [
+   [
+    "Artemis is the twin sister of Apollo in Greek myths.",
+    "Artémis est la sœur jumelle d'Apollon dans la mythologie grecque."
+   ],
+   [
+    "The crews fly in Orion spacecraft, launched by NASA's giant SLS rocket.",
+    "Les équipages voyagent à bord du vaisseau Orion, lancé par la fusée géante SLS de la NASA."
+   ],
+   [
+    "Europe builds the service module that powers Orion, and Canada, Japan and Europe will send astronauts too.",
+    "L'Europe construit le module de service qui alimente Orion, et le Canada, le Japon et l'Europe enverront aussi des astronautes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "art001e001713",
+    "en": "Artemis I, November 2022: the uncrewed Orion spacecraft with Earth and the Moon beyond its solar wing",
+    "fr": "Artemis I, novembre 2022 : le vaisseau Orion sans équipage, avec la Terre et la Lune derrière son aile solaire",
+    "credit": "NASA",
+    "file": "artemis-1.jpg"
+   },
+   {
+    "src": "11 03 24 artemis 3 on surface",
+    "en": "SpaceX's Starship lander on the Moon (artist's concept)",
+    "fr": "L'atterrisseur Starship de SpaceX sur la Lune (vue d'artiste)",
+    "credit": "SpaceX",
+    "file": "artemis-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2017",
+    "NASA starts a new programme to return to the Moon.",
+    "La NASA lance un nouveau programme de retour sur la Lune."
+   ],
+   [
+    "2019",
+    "It is named Artemis.",
+    "Il prend le nom d'Artemis."
+   ],
+   [
+    "2022",
+    "Artemis I flies around the Moon without a crew.",
+    "Artemis I fait le tour de la Lune sans équipage."
+   ],
+   [
+    "2026",
+    "Artemis II carries four astronauts around the Moon.",
+    "Artemis II emmène quatre astronautes autour de la Lune."
+   ],
+   [
+    "2028",
+    "Artemis IV is planned to land near the south pole.",
+    "Artemis IV doit se poser près du pôle Sud."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who was Artemis in Greek myths?",
+    "Qui était Artémis dans la mythologie grecque ?",
+    [
+     "Apollo's twin sister",
+     "Zeus's horse",
+     "A sea monster"
+    ],
+    [
+     "La sœur jumelle d'Apollon",
+     "Le cheval de Zeus",
+     "Un monstre marin"
+    ]
+   ],
+   [
+    "What is the name of the Artemis crew spacecraft?",
+    "Comment s'appelle le vaisseau des équipages Artemis ?",
+    [
+     "Orion",
+     "Eagle",
+     "Dragon"
+    ],
+    [
+     "Orion",
+     "Eagle",
+     "Dragon"
+    ]
+   ],
+   [
+    "Where does NASA want to build a Moon Base?",
+    "Où la NASA veut-elle construire une base lunaire ?",
+    [
+     "Near the south pole",
+     "On the far side equator",
+     "In the Sea of Tranquillity"
+    ],
+    [
+     "Près du pôle Sud",
+     "À l'équateur de la face cachée",
+     "Dans la mer de la Tranquillité"
+    ]
+   ]
+  ],
+  "next": [
+   "AS_trip",
+   "ArtemisIV",
+   "Apollo11",
+   "Moon"
+  ]
+ },
+ "AS_trip": {
+  "slug": "artemis-2",
+  "go": "AS_trip",
+  "lane": "artemis",
+  "name": [
+   "Artemis II",
+   "Artemis II"
+  ],
+  "kind": [
+   "crewed flight around the Moon · April 2026",
+   "vol habité autour de la Lune · avril 2026"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "artemis-2-1.jpg"
+  },
+  "intro": [
+   "Artemis II carried the first people towards the Moon since 1972. Reid Wiseman, Victor Glover, Christina Koch and Canada's Jeremy Hansen launched on 1 April 2026, swung around the far side of the Moon on 6 April and splashed down on 10 April.",
+   "Artemis II a emmené les premiers humains vers la Lune depuis 1972. Reid Wiseman, Victor Glover, Christina Koch et le Canadien Jeremy Hansen ont décollé le 1er avril 2026, ont contourné la face cachée de la Lune le 6 avril et ont amerri le 10 avril."
+  ],
+  "tiles": [
+   [
+    "🧑‍🚀",
+    "Crew",
+    "Équipage",
+    "Wiseman, Glover, Koch, Hansen",
+    "Wiseman, Glover, Koch, Hansen"
+   ],
+   [
+    "🚀",
+    "Launch",
+    "Lancement",
+    "1 April 2026 · SLS, pad 39B",
+    "1er avril 2026 · SLS, pas de tir 39B"
+   ],
+   [
+    "🌘",
+    "Around the Moon",
+    "Autour de la Lune",
+    "6 April 2026, about 6,500 km behind it",
+    "6 avril 2026, à environ 6 500 km derrière elle"
+   ],
+   [
+    "🛣️",
+    "Distance record",
+    "Record de distance",
+    "406,771 km from Earth",
+    "406 771 km de la Terre"
+   ],
+   [
+    "🌊",
+    "Splashdown",
+    "Amerrissage",
+    "10 April 2026, Pacific Ocean",
+    "10 avril 2026, océan Pacifique"
+   ]
+  ],
+  "facts": [
+   [
+    "The crew travelled farther from Earth than any humans before them.",
+    "L'équipage est allé plus loin de la Terre que tous les humains avant lui."
+   ],
+   [
+    "Victor Glover became the first Black astronaut, Christina Koch the first woman and Jeremy Hansen the first non-American to travel to the Moon.",
+    "Victor Glover est devenu le premier astronaute noir, Christina Koch la première femme et Jeremy Hansen le premier non-Américain à voyager vers la Lune."
+   ],
+   [
+    "They saw parts of the Moon's far side that no human eyes had seen before.",
+    "Ils ont vu des régions de la face cachée de la Lune qu'aucun œil humain n'avait vues."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-04012026-Artemis II_Launch-1",
+    "en": "Artemis II lifts off from pad 39B, 1 April 2026",
+    "fr": "Artemis II décolle du pas de tir 39B, le 1er avril 2026",
+    "credit": "NASA",
+    "file": "artemis-2-1.jpg"
+   },
+   {
+    "src": "art002e012632",
+    "en": "The Moon seen from Orion during Artemis II",
+    "fr": "La Lune vue depuis Orion pendant Artemis II",
+    "credit": "NASA",
+    "file": "artemis-2-2.jpg"
+   },
+   {
+    "src": "art002e015231",
+    "en": "A crescent Earth over the lunar horizon, photographed by the crew",
+    "fr": "Un croissant de Terre au-dessus de l'horizon lunaire, photographié par l'équipage",
+    "credit": "NASA",
+    "file": "artemis-2-3.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2023",
+    "NASA and Canada announce the four astronauts.",
+    "La NASA et le Canada annoncent les quatre astronautes."
+   ],
+   [
+    "1 Apr 2026|1er avr. 2026",
+    "Launch from Kennedy Space Center.",
+    "Décollage du centre spatial Kennedy."
+   ],
+   [
+    "6 Apr 2026|6 avr. 2026",
+    "They fly around the far side of the Moon.",
+    "Ils contournent la face cachée de la Lune."
+   ],
+   [
+    "10 Apr 2026|10 avr. 2026",
+    "Splashdown in the Pacific.",
+    "Amerrissage dans le Pacifique."
+   ]
+  ],
+  "quiz": [
+   [
+    "How many astronauts flew on Artemis II?",
+    "Combien d'astronautes ont volé sur Artemis II ?",
+    [
+     "Four",
+     "Two",
+     "Ten"
+    ],
+    [
+     "Quatre",
+     "Deux",
+     "Dix"
+    ]
+   ],
+   [
+    "Did Artemis II land on the Moon?",
+    "Artemis II s'est-elle posée sur la Lune ?",
+    [
+     "No, it flew around it",
+     "Yes, at the south pole",
+     "Yes, twice"
+    ],
+    [
+     "Non, elle en a fait le tour",
+     "Oui, au pôle Sud",
+     "Oui, deux fois"
+    ]
+   ],
+   [
+    "Which country was Jeremy Hansen from?",
+    "De quel pays venait Jeremy Hansen ?",
+    [
+     "Canada",
+     "France",
+     "Japan"
+    ],
+    [
+     "Le Canada",
+     "La France",
+     "Le Japon"
+    ]
+   ]
+  ],
+  "next": [
+   "ArtemisAll",
+   "ArtemisIV",
+   "Moon",
+   "LS_KSC"
+  ],
+  "alias": [
+   "OrionCraft"
+  ]
+ },
+ "ArtemisIV": {
+  "slug": "artemis-4",
+  "go": "ArtemisIV",
+  "lane": "artemis",
+  "name": [
+   "Artemis IV",
+   "Artemis IV"
+  ],
+  "kind": [
+   "Planned crewed landing · 2028",
+   "Alunissage habité prévu · 2028"
+  ],
+  "hero": {
+   "t": "photo",
+   "img": "artemis-2.jpg"
+  },
+  "intro": [
+   "NASA plans to land astronauts near the Moon's south pole in 2028, where ice hides in craters that never see sunlight. This is where NASA wants to build its Moon Base, a first outpost where astronauts can live and work. Before that, Artemis III (2027) will stay in orbit around Earth so its crew can practise docking Orion with test versions of the SpaceX and Blue Origin landers.",
+   "La NASA prévoit de poser des astronautes près du pôle Sud de la Lune en 2028, là où de la glace se cache dans des cratères jamais éclairés par le Soleil. C'est là que la NASA veut construire sa base lunaire, un premier avant-poste où des astronautes pourront vivre et travailler. Avant cela, Artemis III (2027) restera en orbite autour de la Terre pour que son équipage s'entraîne à amarrer Orion à des versions d'essai des atterrisseurs de SpaceX et Blue Origin."
+  ],
+  "tiles": [
+   [
+    "📅",
+    "When",
+    "Quand",
+    "Planned for 2028",
+    "Prévu pour 2028"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Near the Moon's south pole",
+    "Près du pôle Sud de la Lune"
+   ],
+   [
+    "🧊",
+    "Why there",
+    "Pourquoi là",
+    "Ice hidden in craters that never see sunlight",
+    "De la glace cachée dans des cratères jamais éclairés"
+   ]
+  ],
+  "facts": [
+   [
+    "Ice at the poles could give future astronauts water to drink, air to breathe and even rocket fuel.",
+    "La glace des pôles pourrait donner aux futurs astronautes de l'eau à boire, de l'air à respirer et même du carburant pour fusée."
+   ],
+   [
+    "At the south pole, the Sun stays low on the horizon and shadows are very long.",
+    "Au pôle Sud, le Soleil reste bas sur l'horizon et les ombres sont très longues."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "11 03 24 artemis 3 on surface",
+    "en": "Astronauts and a Starship lander at the lunar south pole (artist's concept)",
+    "fr": "Des astronautes et un atterrisseur Starship au pôle Sud lunaire (vue d'artiste)",
+    "credit": "SpaceX",
+    "file": "artemis-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1972",
+    "Apollo 17: the last time people walked on the Moon.",
+    "Apollo 17 : la dernière fois que des humains ont marché sur la Lune."
+   ],
+   [
+    "2026",
+    "Artemis II flies around the Moon.",
+    "Artemis II fait le tour de la Lune."
+   ],
+   [
+    "2027",
+    "Artemis III practises docking with landers in orbit around Earth.",
+    "Artemis III s'entraîne à l'amarrage aux atterrisseurs en orbite autour de la Terre."
+   ],
+   [
+    "2028",
+    "Artemis IV is planned to land.",
+    "Artemis IV doit se poser."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where should Artemis IV land?",
+    "Où Artemis IV doit-elle se poser ?",
+    [
+     "Near the Moon's south pole",
+     "On Mars",
+     "In the Sea of Tranquillity"
+    ],
+    [
+     "Près du pôle Sud de la Lune",
+     "Sur Mars",
+     "Dans la mer de la Tranquillité"
+    ]
+   ],
+   [
+    "What is hidden in the dark craters there?",
+    "Qu'y a-t-il de caché dans les cratères sombres ?",
+    [
+     "Ice",
+     "Gold",
+     "Lava"
+    ],
+    [
+     "De la glace",
+     "De l'or",
+     "De la lave"
+    ]
+   ],
+   [
+    "When was the last Moon walk before Artemis?",
+    "Quand a eu lieu la dernière marche sur la Lune avant Artemis ?",
+    [
+     "1972",
+     "2001",
+     "1990"
+    ],
+    [
+     "1972",
+     "2001",
+     "1990"
+    ]
+   ]
+  ],
+  "next": [
+   "ArtemisAll",
+   "AS_trip",
+   "MS_CY3",
+   "MS_IM1"
+  ]
+ },
+ "MS_A12": {
+  "slug": "apollo-12",
+  "go": "MS_A12",
+  "lane": "landing",
+  "name": [
+   "Apollo 12",
+   "Apollo 12"
+  ],
+  "kind": [
+   "Crewed landing · 19 November 1969",
+   "Alunissage habité · 19 novembre 1969"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -3.01,
+   "lon": -23.42,
+   "body": "moon",
+   "img": "hero/apollo-12.jpg"
+  },
+  "intro": [
+   "Landed just 180 m from the robot lander Surveyor 3 and brought pieces of it home.",
+   "Posé à seulement 180 m de la sonde robotique Surveyor 3, dont l'équipage a rapporté des morceaux."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "3.0° S, 23.4° W",
+    "3.0° S, 23.4° O"
+   ],
+   [
+    "🧑‍🚀",
+    "Moonwalkers",
+    "Sur la Lune",
+    "Pete Conrad, Alan Bean",
+    "Pete Conrad, Alan Bean"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Ocean of Storms",
+    "Océan des Tempêtes"
+   ]
+  ],
+  "facts": [
+   [
+    "Lightning struck the rocket twice just after launch, but the crew carried on.",
+    "La foudre a frappé la fusée deux fois juste après le décollage, mais l'équipage a continué."
+   ],
+   [
+    "It was a pinpoint landing: the first time a crew landed exactly where planned.",
+    "Ce fut un alunissage de précision : la première fois qu'un équipage se posait exactement à l'endroit prévu."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "AS12-48-7133",
+    "en": "Pete Conrad next to Surveyor 3, with the lunar module Intrepid behind",
+    "fr": "Pete Conrad à côté de Surveyor 3, avec le module lunaire Intrepid derrière",
+    "credit": "NASA",
+    "file": "apollo-12-1.jpg"
+   },
+   {
+    "src": "as12-48-7121",
+    "en": "Surveyor 3 in its crater",
+    "fr": "Surveyor 3 dans son cratère",
+    "credit": "NASA",
+    "file": "apollo-12-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1967",
+    "Surveyor 3 lands in the Ocean of Storms.",
+    "Surveyor 3 se pose dans l'océan des Tempêtes."
+   ],
+   [
+    "1969",
+    "On 19 November Apollo 12 lands next to it.",
+    "Le 19 novembre, Apollo 12 se pose à côté."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which robot did Apollo 12 land next to?",
+    "À côté de quel robot Apollo 12 s'est-elle posée ?",
+    [
+     "Surveyor 3",
+     "Lunokhod 1",
+     "Curiosity"
+    ],
+    [
+     "Surveyor 3",
+     "Lunokhod 1",
+     "Curiosity"
+    ]
+   ],
+   [
+    "What struck the rocket after launch?",
+    "Qu'est-ce qui a frappé la fusée après le décollage ?",
+    [
+     "Lightning",
+     "A bird",
+     "A meteor"
+    ],
+    [
+     "La foudre",
+     "Un oiseau",
+     "Une météorite"
+    ]
+   ],
+   [
+    "How many people have walked on the Moon?",
+    "Combien de personnes ont marché sur la Lune ?",
+    [
+     "12",
+     "2",
+     "100"
+    ],
+    [
+     "12",
+     "2",
+     "100"
+    ]
+   ]
+  ],
+  "next": [
+   "Apollo11",
+   "MS_A14",
+   "MS_S1",
+   "Moon"
+  ]
+ },
+ "MS_A14": {
+  "slug": "apollo-14",
+  "go": "MS_A14",
+  "lane": "landing",
+  "name": [
+   "Apollo 14",
+   "Apollo 14"
+  ],
+  "kind": [
+   "Crewed landing · 5 February 1971",
+   "Alunissage habité · 5 février 1971"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -3.65,
+   "lon": -17.47,
+   "body": "moon",
+   "img": "hero/apollo-14.jpg"
+  },
+  "intro": [
+   "Alan Shepard hit two golf balls on the Moon.",
+   "Alan Shepard a frappé deux balles de golf sur la Lune."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "3.6° S, 17.5° W",
+    "3.6° S, 17.5° O"
+   ],
+   [
+    "🧑‍🚀",
+    "Moonwalkers",
+    "Sur la Lune",
+    "Alan Shepard, Edgar Mitchell",
+    "Alan Shepard, Edgar Mitchell"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Fra Mauro highlands",
+    "Hauts plateaux de Fra Mauro"
+   ]
+  ],
+  "facts": [
+   [
+    "Alan Shepard was the first American in space in 1961, and walked on the Moon ten years later.",
+    "Alan Shepard a été le premier Américain dans l'espace en 1961, et a marché sur la Lune dix ans plus tard."
+   ],
+   [
+    "Seeds carried around the Moon grew into \"Moon trees\" planted across the USA.",
+    "Des graines emportées autour de la Lune sont devenues des « arbres lunaires » plantés partout aux États-Unis."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "as14-66-9306",
+    "en": "The lunar module Antares at Fra Mauro",
+    "fr": "Le module lunaire Antares à Fra Mauro",
+    "credit": "NASA",
+    "file": "apollo-14-1.jpg"
+   },
+   {
+    "src": "9309376",
+    "en": "The Apollo 14 crew walk out to their rocket, January 1971",
+    "fr": "L'équipage d'Apollo 14 se rend à sa fusée, janvier 1971",
+    "credit": "NASA",
+    "file": "apollo-14-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1970",
+    "Apollo 13 was meant to land here but had to turn back.",
+    "Apollo 13 devait se poser ici mais a dû faire demi-tour."
+   ],
+   [
+    "1971",
+    "On 5 February Apollo 14 lands.",
+    "Le 5 février, Apollo 14 se pose."
+   ]
+  ],
+  "quiz": [
+   [
+    "What did Alan Shepard do on the Moon?",
+    "Qu'a fait Alan Shepard sur la Lune ?",
+    [
+     "Hit golf balls",
+     "Played football",
+     "Built a snowman"
+    ],
+    [
+     "Frappé des balles de golf",
+     "Joué au foot",
+     "Fait un bonhomme de neige"
+    ]
+   ],
+   [
+    "Which mission was meant to land here first?",
+    "Quelle mission devait se poser ici en premier ?",
+    [
+     "Apollo 13",
+     "Apollo 8",
+     "Luna 9"
+    ],
+    [
+     "Apollo 13",
+     "Apollo 8",
+     "Luna 9"
+    ]
+   ],
+   [
+    "How many people have walked on the Moon?",
+    "Combien de personnes ont marché sur la Lune ?",
+    [
+     "12",
+     "2",
+     "100"
+    ],
+    [
+     "12",
+     "2",
+     "100"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_A12",
+   "MS_A15",
+   "Apollo11",
+   "Moon"
+  ]
+ },
+ "MS_A15": {
+  "slug": "apollo-15",
+  "go": "MS_A15",
+  "lane": "landing",
+  "name": [
+   "Apollo 15",
+   "Apollo 15"
+  ],
+  "kind": [
+   "Crewed landing · 30 July 1971",
+   "Alunissage habité · 30 juillet 1971"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 26.13,
+   "lon": 3.63,
+   "body": "moon",
+   "img": "hero/apollo-15.jpg"
+  },
+  "intro": [
+   "The first mission with the Lunar Roving Vehicle, the Moon buggy.",
+   "La première mission avec le rover lunaire, la « jeep » de la Lune."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "26.1° N, 3.6° E",
+    "26.1° N, 3.6° E"
+   ],
+   [
+    "🧑‍🚀",
+    "Moonwalkers",
+    "Sur la Lune",
+    "David Scott, James Irwin",
+    "David Scott, James Irwin"
+   ],
+   [
+    "🚙",
+    "Drove",
+    "Distance en jeep",
+    "About 28 km",
+    "Environ 28 km"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Hadley Rille, at the foot of the Apennine mountains",
+    "Rille Hadley, au pied des monts Apennins"
+   ]
+  ],
+  "facts": [
+   [
+    "David Scott dropped a hammer and a feather together: with no air, they hit the ground at the same time, as Galileo predicted.",
+    "David Scott a lâché un marteau et une plume en même temps : sans air, ils ont touché le sol ensemble, comme l'avait prédit Galilée."
+   ],
+   [
+    "The crew found the \"Genesis Rock\", a piece of the Moon's ancient crust.",
+    "L'équipage a trouvé la « roche de la Genèse », un morceau de l'ancienne croûte lunaire."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "as15-86-11603",
+    "en": "James Irwin with the Moon buggy, Mount Hadley behind",
+    "fr": "James Irwin avec la jeep lunaire, le mont Hadley derrière",
+    "credit": "NASA",
+    "file": "apollo-15-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1971",
+    "On 30 July Apollo 15 lands near Hadley Rille.",
+    "Le 30 juillet, Apollo 15 se pose près de la rainure de Hadley."
+   ]
+  ],
+  "quiz": [
+   [
+    "What new vehicle did Apollo 15 bring?",
+    "Quel nouveau véhicule Apollo 15 a-t-elle apporté ?",
+    [
+     "A Moon buggy",
+     "A helicopter",
+     "A bicycle"
+    ],
+    [
+     "Une jeep lunaire",
+     "Un hélicoptère",
+     "Un vélo"
+    ]
+   ],
+   [
+    "What fell at the same speed as a hammer?",
+    "Qu'est-ce qui est tombé à la même vitesse qu'un marteau ?",
+    [
+     "A feather",
+     "A balloon",
+     "A cloud"
+    ],
+    [
+     "Une plume",
+     "Un ballon",
+     "Un nuage"
+    ]
+   ],
+   [
+    "How many people have walked on the Moon?",
+    "Combien de personnes ont marché sur la Lune ?",
+    [
+     "12",
+     "2",
+     "100"
+    ],
+    [
+     "12",
+     "2",
+     "100"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_A14",
+   "MS_A16",
+   "Apollo11",
+   "Moon"
+  ]
+ },
+ "MS_A16": {
+  "slug": "apollo-16",
+  "go": "MS_A16",
+  "lane": "landing",
+  "name": [
+   "Apollo 16",
+   "Apollo 16"
+  ],
+  "kind": [
+   "Crewed landing · 21 April 1972",
+   "Alunissage habité · 21 avril 1972"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -8.97,
+   "lon": 15.5,
+   "body": "moon",
+   "img": "hero/apollo-16.jpg"
+  },
+  "intro": [
+   "The only Apollo landing in the bright lunar highlands.",
+   "Le seul alunissage Apollo dans les hauts plateaux clairs de la Lune."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "9.0° S, 15.5° E",
+    "9.0° S, 15.5° E"
+   ],
+   [
+    "🧑‍🚀",
+    "Moonwalkers",
+    "Sur la Lune",
+    "John Young, Charles Duke",
+    "John Young, Charles Duke"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Descartes highlands",
+    "Hauts plateaux de Descartes"
+   ]
+  ],
+  "facts": [
+   [
+    "Charlie Duke left a photo of his family on the Moon.",
+    "Charlie Duke a laissé une photo de sa famille sur la Lune."
+   ],
+   [
+    "They set up the first telescope on the Moon, an ultraviolet camera.",
+    "Ils ont installé le premier télescope sur la Lune, une caméra ultraviolette."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "as16-113-18339",
+    "en": "John Young jumps while saluting the flag",
+    "fr": "John Young saute en saluant le drapeau",
+    "credit": "NASA",
+    "file": "apollo-16-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1972",
+    "On 21 April Apollo 16 lands in the Descartes highlands.",
+    "Le 21 avril, Apollo 16 se pose dans les hauts plateaux de Descartes."
+   ]
+  ],
+  "quiz": [
+   [
+    "What did Charlie Duke leave on the Moon?",
+    "Qu'a laissé Charlie Duke sur la Lune ?",
+    [
+     "A photo of his family",
+     "His car keys",
+     "A cake"
+    ],
+    [
+     "Une photo de sa famille",
+     "Ses clés de voiture",
+     "Un gâteau"
+    ]
+   ],
+   [
+    "Where did Apollo 16 land?",
+    "Où Apollo 16 s'est-elle posée ?",
+    [
+     "In the highlands",
+     "In a sea of water",
+     "On the far side"
+    ],
+    [
+     "Dans les hauts plateaux",
+     "Dans une mer d'eau",
+     "Sur la face cachée"
+    ]
+   ],
+   [
+    "How many people have walked on the Moon?",
+    "Combien de personnes ont marché sur la Lune ?",
+    [
+     "12",
+     "2",
+     "100"
+    ],
+    [
+     "12",
+     "2",
+     "100"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_A15",
+   "MS_A17",
+   "Apollo11",
+   "Moon"
+  ]
+ },
+ "MS_A17": {
+  "slug": "apollo-17",
+  "go": "MS_A17",
+  "lane": "landing",
+  "name": [
+   "Apollo 17",
+   "Apollo 17"
+  ],
+  "kind": [
+   "Crewed landing · 11 December 1972",
+   "Alunissage habité · 11 décembre 1972"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 20.19,
+   "lon": 30.77,
+   "body": "moon",
+   "img": "hero/apollo-17.jpg"
+  },
+  "intro": [
+   "The last time people walked on the Moon. Geologist Harrison Schmitt was the first scientist there.",
+   "La dernière fois que des humains ont marché sur la Lune. Le géologue Harrison Schmitt fut le premier scientifique à y aller."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "20.2° N, 30.8° E",
+    "20.2° N, 30.8° E"
+   ],
+   [
+    "🧑‍🚀",
+    "Moonwalkers",
+    "Sur la Lune",
+    "Gene Cernan, Harrison Schmitt",
+    "Gene Cernan, Harrison Schmitt"
+   ],
+   [
+    "⏱️",
+    "On the Moon",
+    "Sur la Lune",
+    "About 3 days",
+    "Environ 3 jours"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Taurus–Littrow valley",
+    "Vallée de Taurus–Littrow"
+   ]
+  ],
+  "facts": [
+   [
+    "On the way there, the crew took \"The Blue Marble\", one of the most famous photos of Earth ever.",
+    "En route, l'équipage a pris « La Bille bleue », l'une des photos de la Terre les plus célèbres."
+   ],
+   [
+    "Gene Cernan wrote his daughter's initials in the dust before leaving.",
+    "Gene Cernan a écrit les initiales de sa fille dans la poussière avant de partir."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "as17-140-21497",
+    "en": "Harrison Schmitt next to a giant split boulder",
+    "fr": "Harrison Schmitt à côté d'un énorme rocher fendu",
+    "credit": "NASA",
+    "file": "apollo-17-1.jpg"
+   },
+   {
+    "src": "as17-148-22727",
+    "en": "\"The Blue Marble\": Earth photographed by the Apollo 17 crew on the way to the Moon",
+    "fr": "« La Bille bleue » : la Terre photographiée par l'équipage d'Apollo 17 en route vers la Lune",
+    "credit": "NASA",
+    "file": "apollo-17-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1972",
+    "On 11 December Apollo 17 lands; on 14 December the last moonwalk ends.",
+    "Le 11 décembre, Apollo 17 se pose ; le 14 décembre, la dernière sortie se termine."
+   ],
+   [
+    "2028",
+    "Artemis IV plans to bring people back to the Moon's surface.",
+    "Artemis IV prévoit de ramener des humains sur la Lune."
+   ]
+  ],
+  "quiz": [
+   [
+    "Apollo 17 was…",
+    "Apollo 17 a été…",
+    [
+     "The last crewed Moon landing so far",
+     "The first Moon landing",
+     "A test without crew"
+    ],
+    [
+     "Le dernier alunissage habité à ce jour",
+     "Le premier alunissage",
+     "Un essai sans équipage"
+    ]
+   ],
+   [
+    "What famous photo did the crew take?",
+    "Quelle photo célèbre l'équipage a-t-il prise ?",
+    [
+     "The Blue Marble",
+     "Earthrise",
+     "The Pale Blue Dot"
+    ],
+    [
+     "La Bille bleue",
+     "Lever de Terre",
+     "Le point bleu pâle"
+    ]
+   ],
+   [
+    "How many people have walked on the Moon?",
+    "Combien de personnes ont marché sur la Lune ?",
+    [
+     "12",
+     "2",
+     "100"
+    ],
+    [
+     "12",
+     "2",
+     "100"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_A16",
+   "Apollo11",
+   "ArtemisIV",
+   "Moon"
+  ]
+ },
+ "MS_L9": {
+  "slug": "luna-9",
+  "go": "MS_L9",
+  "lane": "landing",
+  "name": [
+   "Luna 9",
+   "Luna 9"
+  ],
+  "kind": [
+   "Robotic lander · 3 February 1966",
+   "Atterrisseur robotisé · 3 février 1966"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 7.08,
+   "lon": -64.37,
+   "body": "moon",
+   "img": "hero/luna-9.jpg"
+  },
+  "intro": [
+   "The Soviet Union's Luna 9 made the first soft landing on another world and sent back the first pictures from the surface.",
+   "Luna 9, soviétique, a réussi le premier atterrissage en douceur sur un autre monde et envoyé les premières photos depuis la surface."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "7.1° N, 64.4° W",
+    "7.1° N, 64.4° O"
+   ],
+   [
+    "🇷🇺",
+    "Country",
+    "Pays",
+    "Soviet Union",
+    "Union soviétique"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Ocean of Storms",
+    "Océan des Tempêtes"
+   ]
+  ],
+  "facts": [
+   [
+    "Before Luna 9, some scientists feared a lander might sink into deep dust. It did not.",
+    "Avant Luna 9, certains scientifiques craignaient qu'un atterrisseur s'enfonce dans une poussière épaisse. Ce ne fut pas le cas."
+   ],
+   [
+    "The ball-shaped lander opened up like flower petals after landing.",
+    "L'atterrisseur en forme de boule s'est ouvert comme des pétales de fleur après s'être posé."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1966",
+    "On 3 February Luna 9 lands softly and sends the first pictures from the surface.",
+    "Le 3 février, Luna 9 se pose en douceur et envoie les premières images de la surface."
+   ]
+  ],
+  "quiz": [
+   [
+    "What was Luna 9 the first to do?",
+    "Qu'a fait Luna 9 en premier ?",
+    [
+     "Land softly on another world",
+     "Carry people",
+     "Orbit Mars"
+    ],
+    [
+     "Se poser en douceur sur un autre monde",
+     "Transporter des humains",
+     "Tourner autour de Mars"
+    ]
+   ],
+   [
+    "Which country sent Luna 9?",
+    "Quel pays a envoyé Luna 9 ?",
+    [
+     "The Soviet Union",
+     "Japan",
+     "France"
+    ],
+    [
+     "L'Union soviétique",
+     "Le Japon",
+     "La France"
+    ]
+   ],
+   [
+    "What did it send back?",
+    "Qu'a-t-elle renvoyé ?",
+    [
+     "The first pictures from the surface",
+     "Moon rocks",
+     "Music"
+    ],
+    [
+     "Les premières images de la surface",
+     "Des roches lunaires",
+     "De la musique"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_S1",
+   "MS_L17",
+   "Moon"
+  ]
+ },
+ "MS_L17": {
+  "slug": "lunokhod-1",
+  "go": "MS_L17",
+  "lane": "landing",
+  "name": [
+   "Lunokhod 1",
+   "Lunokhod 1"
+  ],
+  "kind": [
+   "Robotic rover · 17 November 1970",
+   "Rover robotisé · 17 novembre 1970"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 38.24,
+   "lon": -35.0,
+   "body": "moon",
+   "img": "hero/lunokhod-1.jpg"
+  },
+  "intro": [
+   "The first robot rover on another world, driven from Earth for about 10 km.",
+   "Le premier rover robotisé sur un autre monde, piloté depuis la Terre sur environ 10 km."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "38.2° N, 35.0° W",
+    "38.2° N, 35.0° O"
+   ],
+   [
+    "🇷🇺",
+    "Country",
+    "Pays",
+    "Soviet Union",
+    "Union soviétique"
+   ],
+   [
+    "🚙",
+    "Drove",
+    "Distance parcourue",
+    "About 10 km",
+    "Environ 10 km"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Sea of Rains",
+    "Mer des Pluies"
+   ]
+  ],
+  "facts": [
+   [
+    "It was driven by a team on Earth, watching slow TV pictures with a delay of a few seconds.",
+    "Il était conduit depuis la Terre par une équipe qui regardait des images télé lentes, avec quelques secondes de décalage."
+   ],
+   [
+    "Its mirror still reflects laser beams sent from Earth.",
+    "Son miroir renvoie encore les rayons laser envoyés depuis la Terre."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1970",
+    "On 17 November Luna 17 lands and Lunokhod 1 drives off.",
+    "Le 17 novembre, Luna 17 se pose et Lunokhod 1 s'élance."
+   ],
+   [
+    "1971",
+    "After about 10 months it stops.",
+    "Après environ 10 mois, il s'arrête."
+   ]
+  ],
+  "quiz": [
+   [
+    "What was Lunokhod 1?",
+    "Qu'était Lunokhod 1 ?",
+    [
+     "The first robot rover on another world",
+     "A space station",
+     "A telescope"
+    ],
+    [
+     "Le premier robot roulant sur un autre monde",
+     "Une station spatiale",
+     "Un télescope"
+    ]
+   ],
+   [
+    "Who drove it?",
+    "Qui le conduisait ?",
+    [
+     "A team on Earth",
+     "An astronaut",
+     "Nobody"
+    ],
+    [
+     "Une équipe sur Terre",
+     "Un astronaute",
+     "Personne"
+    ]
+   ],
+   [
+    "About how far did it drive?",
+    "Environ quelle distance a-t-il parcourue ?",
+    [
+     "10 km",
+     "1 m",
+     "1,000 km"
+    ],
+    [
+     "10 km",
+     "1 m",
+     "1 000 km"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_L9",
+   "MS_CE3",
+   "Perseverance"
+  ]
+ },
+ "MS_S1": {
+  "slug": "surveyor-1",
+  "go": "MS_S1",
+  "lane": "landing",
+  "name": [
+   "Surveyor 1",
+   "Surveyor 1"
+  ],
+  "kind": [
+   "Robotic lander · 2 June 1966",
+   "Atterrisseur robotisé · 2 juin 1966"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -2.47,
+   "lon": -43.34,
+   "body": "moon",
+   "img": "hero/surveyor-1.jpg"
+  },
+  "intro": [
+   "NASA's first soft landing on the Moon, testing the ground for Apollo.",
+   "Le premier atterrissage en douceur de la NASA sur la Lune, pour tester le sol avant Apollo."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "2.5° S, 43.3° W",
+    "2.5° S, 43.3° O"
+   ],
+   [
+    "🇺🇸",
+    "Country",
+    "Pays",
+    "USA",
+    "États-Unis"
+   ],
+   [
+    "📷",
+    "Pictures sent",
+    "Images envoyées",
+    "More than 11,000",
+    "Plus de 11 000"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Ocean of Storms",
+    "Océan des Tempêtes"
+   ]
+  ],
+  "facts": [
+   [
+    "It showed that the ground was firm enough for Apollo astronauts to land on.",
+    "Il a montré que le sol était assez solide pour que les astronautes d'Apollo s'y posent."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA12910",
+    "en": "Surveyor 1 on the Moon, seen from orbit by NASA's Lunar Reconnaissance Orbiter",
+    "fr": "Surveyor 1 sur la Lune, vu en orbite par la sonde LRO de la NASA",
+    "credit": "NASA/GSFC/Arizona State University",
+    "file": "surveyor-1-1.jpg"
+   },
+   {
+    "src": "PIA02976",
+    "en": "The shadow of Surveyor 1 on the lunar surface",
+    "fr": "L'ombre de Surveyor 1 sur la surface lunaire",
+    "credit": "NASA/JPL",
+    "file": "surveyor-1-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1966",
+    "On 2 June Surveyor 1 lands in the Ocean of Storms.",
+    "Le 2 juin, Surveyor 1 se pose dans l'océan des Tempêtes."
+   ],
+   [
+    "2009",
+    "NASA's Lunar Reconnaissance Orbiter photographs it from orbit.",
+    "La sonde LRO de la NASA le photographie depuis l'orbite."
+   ]
+  ],
+  "quiz": [
+   [
+    "What did Surveyor 1 test?",
+    "Qu'a testé Surveyor 1 ?",
+    [
+     "The ground for Apollo",
+     "The air of the Moon",
+     "The Moon's oceans"
+    ],
+    [
+     "Le sol pour Apollo",
+     "L'air de la Lune",
+     "Les océans de la Lune"
+    ]
+   ],
+   [
+    "Which country sent it?",
+    "Quel pays l'a envoyé ?",
+    [
+     "The USA",
+     "China",
+     "India"
+    ],
+    [
+     "Les États-Unis",
+     "La Chine",
+     "L'Inde"
+    ]
+   ],
+   [
+    "In which year did it land?",
+    "En quelle année s'est-il posé ?",
+    [
+     "1966",
+     "1999",
+     "2019"
+    ],
+    [
+     "1966",
+     "1999",
+     "2019"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_L9",
+   "MS_A12",
+   "Moon"
+  ]
+ },
+ "MS_CE3": {
+  "slug": "change-3",
+  "go": "MS_CE3",
+  "lane": "landing",
+  "name": [
+   "Chang'e 3",
+   "Chang'e 3"
+  ],
+  "kind": [
+   "Robotic lander and rover · 14 December 2013",
+   "Atterrisseur et rover · 14 décembre 2013"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 44.12,
+   "lon": -19.51,
+   "body": "moon",
+   "img": "hero/change-3.jpg"
+  },
+  "intro": [
+   "China's first Moon landing, with the little Yutu (\"Jade Rabbit\") rover.",
+   "Le premier alunissage de la Chine, avec le petit rover Yutu (« Lapin de jade »)."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "44.1° N, 19.5° W",
+    "44.1° N, 19.5° O"
+   ],
+   [
+    "🇨🇳",
+    "Country",
+    "Pays",
+    "China",
+    "Chine"
+   ],
+   [
+    "🐇",
+    "Rover",
+    "Robot",
+    "Yutu, \"Jade Rabbit\"",
+    "Yutu, « Lapin de jade »"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Sea of Rains",
+    "Mer des Pluies"
+   ]
+  ],
+  "facts": [
+   [
+    "Chang'e is the goddess who lives on the Moon in Chinese stories, with her pet jade rabbit.",
+    "Chang'e est la déesse qui vit sur la Lune dans les légendes chinoises, avec son lapin de jade."
+   ],
+   [
+    "It was the first soft landing on the Moon since 1976.",
+    "Ce fut le premier atterrissage en douceur sur la Lune depuis 1976."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2013",
+    "On 14 December Chang'e 3 lands and the Yutu rover rolls off.",
+    "Le 14 décembre, Chang'e 3 se pose et le robot Yutu en descend."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which country sent this mission?",
+    "Quel pays a envoyé cette mission ?",
+    [
+     "China",
+     "Brazil",
+     "Canada"
+    ],
+    [
+     "La Chine",
+     "Le Brésil",
+     "Le Canada"
+    ]
+   ],
+   [
+    "What was its rover called?",
+    "Comment s'appelait son robot ?",
+    [
+     "Yutu, the Jade Rabbit",
+     "Perseverance",
+     "Lunokhod"
+    ],
+    [
+     "Yutu, le Lapin de jade",
+     "Perseverance",
+     "Lunokhod"
+    ]
+   ],
+   [
+    "Who is Chang'e?",
+    "Qui est Chang'e ?",
+    [
+     "A Moon goddess",
+     "An astronaut",
+     "A rocket"
+    ],
+    [
+     "Une déesse de la Lune",
+     "Une astronaute",
+     "Une fusée"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_CE4",
+   "MS_CE5",
+   "MS_L17"
+  ]
+ },
+ "MS_CE4": {
+  "slug": "change-4",
+  "go": "MS_CE4",
+  "lane": "landing",
+  "name": [
+   "Chang'e 4",
+   "Chang'e 4"
+  ],
+  "kind": [
+   "Robotic lander and rover · 3 January 2019",
+   "Atterrisseur et rover · 3 janvier 2019"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -45.44,
+   "lon": 177.6,
+   "body": "moon",
+   "img": "hero/change-4.jpg"
+  },
+  "intro": [
+   "The first landing ever on the far side of the Moon, which always faces away from Earth.",
+   "Le tout premier atterrissage sur la face cachée de la Lune, celle qu'on ne voit jamais depuis la Terre."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "45.4° S, 177.6° E",
+    "45.4° S, 177.6° E"
+   ],
+   [
+    "🇨🇳",
+    "Country",
+    "Pays",
+    "China",
+    "Chine"
+   ],
+   [
+    "🌑",
+    "Side",
+    "Face",
+    "The far side",
+    "La face cachée"
+   ],
+   [
+    "📡",
+    "Relay",
+    "Relais",
+    "Queqiao satellite",
+    "Le satellite Queqiao"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Von Kármán crater, far side",
+    "Cratère Von Kármán, face cachée"
+   ]
+  ],
+  "facts": [
+   [
+    "The far side never faces Earth, so a relay satellite called Queqiao passes messages back home.",
+    "La face cachée ne regarde jamais la Terre : un satellite relais appelé Queqiao transmet les messages."
+   ],
+   [
+    "It carried a small sealed garden: a cotton seed sprouted, the first plant to grow on the Moon.",
+    "Il emportait un petit jardin fermé : une graine de coton a germé, la première plante à pousser sur la Lune."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2018",
+    "Queqiao is launched to a Lagrange point beyond the Moon.",
+    "Queqiao est lancé vers un point de Lagrange au-delà de la Lune."
+   ],
+   [
+    "2019",
+    "On 3 January Chang'e 4 lands on the far side.",
+    "Le 3 janvier, Chang'e 4 se pose sur la face cachée."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which country sent this mission?",
+    "Quel pays a envoyé cette mission ?",
+    [
+     "China",
+     "Brazil",
+     "Canada"
+    ],
+    [
+     "La Chine",
+     "Le Brésil",
+     "Le Canada"
+    ]
+   ],
+   [
+    "Why does Chang'e 4 need a relay satellite?",
+    "Pourquoi Chang'e 4 a-t-il besoin d'un satellite relais ?",
+    [
+     "The far side never faces Earth",
+     "It has no battery",
+     "It is too cold"
+    ],
+    [
+     "La face cachée ne regarde jamais la Terre",
+     "Il n'a pas de batterie",
+     "Il fait trop froid"
+    ]
+   ],
+   [
+    "What sprouted in its little garden?",
+    "Qu'a germé dans son petit jardin ?",
+    [
+     "A cotton seed",
+     "A tree",
+     "Grass"
+    ],
+    [
+     "Une graine de coton",
+     "Un arbre",
+     "De l'herbe"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_CE6",
+   "MS_CE3",
+   "Lagrange"
+  ]
+ },
+ "MS_CE5": {
+  "slug": "change-5",
+  "go": "MS_CE5",
+  "lane": "landing",
+  "name": [
+   "Chang'e 5",
+   "Chang'e 5"
+  ],
+  "kind": [
+   "Sample return · 1 December 2020",
+   "Retour d'échantillons · 1er décembre 2020"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 43.06,
+   "lon": -51.92,
+   "body": "moon",
+   "img": "hero/change-5.jpg"
+  },
+  "intro": [
+   "Brought 1.7 kg of Moon rock back to Earth, the first new samples in 44 years.",
+   "A rapporté 1,7 kg de roches lunaires sur Terre, les premiers nouveaux échantillons depuis 44 ans."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "43.1° N, 51.9° W",
+    "43.1° N, 51.9° O"
+   ],
+   [
+    "🇨🇳",
+    "Country",
+    "Pays",
+    "China",
+    "Chine"
+   ],
+   [
+    "🪨",
+    "Rocks brought back",
+    "Roches rapportées",
+    "About 1.7 kg",
+    "Environ 1,7 kg"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Ocean of Storms",
+    "Océan des Tempêtes"
+   ]
+  ],
+  "facts": [
+   [
+    "Its rocks are among the youngest ever brought back from the Moon, about 2 billion years old.",
+    "Ses roches sont parmi les plus jeunes jamais rapportées de la Lune, environ 2 milliards d'années."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1976",
+    "The Soviet Luna 24 brings back the last Moon samples of the 20th century.",
+    "La sonde soviétique Luna 24 rapporte les derniers échantillons lunaires du XXe siècle."
+   ],
+   [
+    "2020",
+    "Chang'e 5 lands on 1 December and returns rocks to Earth on 16 December.",
+    "Chang'e 5 se pose le 1er décembre et rapporte des roches sur Terre le 16 décembre."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which country sent this mission?",
+    "Quel pays a envoyé cette mission ?",
+    [
+     "China",
+     "Brazil",
+     "Canada"
+    ],
+    [
+     "La Chine",
+     "Le Brésil",
+     "Le Canada"
+    ]
+   ],
+   [
+    "What did Chang'e 5 bring back?",
+    "Qu'a rapporté Chang'e 5 ?",
+    [
+     "Moon rocks",
+     "A Moon rabbit",
+     "Water"
+    ],
+    [
+     "Des roches lunaires",
+     "Un lapin lunaire",
+     "De l'eau"
+    ]
+   ],
+   [
+    "How long had it been since the last new Moon samples?",
+    "Depuis combien de temps n'avait-on pas rapporté de nouveaux échantillons ?",
+    [
+     "44 years",
+     "1 year",
+     "100 years"
+    ],
+    [
+     "44 ans",
+     "1 an",
+     "100 ans"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_CE6",
+   "MS_CE4",
+   "Apollo11"
+  ]
+ },
+ "MS_CE6": {
+  "slug": "change-6",
+  "go": "MS_CE6",
+  "lane": "landing",
+  "name": [
+   "Chang'e 6",
+   "Chang'e 6"
+  ],
+  "kind": [
+   "Sample return · 1 June 2024",
+   "Retour d'échantillons · 1er juin 2024"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -41.64,
+   "lon": -153.99,
+   "body": "moon",
+   "img": "hero/change-6.jpg"
+  },
+  "intro": [
+   "Brought the first ever rock samples back from the far side of the Moon.",
+   "A rapporté les tout premiers échantillons de la face cachée de la Lune."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "41.6° S, 154.0° W",
+    "41.6° S, 154.0° O"
+   ],
+   [
+    "🇨🇳",
+    "Country",
+    "Pays",
+    "China",
+    "Chine"
+   ],
+   [
+    "🌑",
+    "Side",
+    "Face",
+    "The far side",
+    "La face cachée"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Apollo crater, far side",
+    "Cratère Apollo, face cachée"
+   ]
+  ],
+  "facts": [
+   [
+    "It landed inside the South Pole–Aitken basin, the biggest and oldest crater on the Moon.",
+    "Il s'est posé dans le bassin Pôle Sud-Aitken, le plus grand et le plus ancien cratère de la Lune."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2024",
+    "Lands on 1 June; its capsule returns to Earth on 25 June.",
+    "Se pose le 1er juin ; sa capsule revient sur Terre le 25 juin."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which country sent this mission?",
+    "Quel pays a envoyé cette mission ?",
+    [
+     "China",
+     "Brazil",
+     "Canada"
+    ],
+    [
+     "La Chine",
+     "Le Brésil",
+     "Le Canada"
+    ]
+   ],
+   [
+    "Where did its rocks come from?",
+    "D'où venaient ses roches ?",
+    [
+     "The far side of the Moon",
+     "Mars",
+     "An asteroid"
+    ],
+    [
+     "La face cachée de la Lune",
+     "Mars",
+     "Un astéroïde"
+    ]
+   ],
+   [
+    "Was this the first far-side sample?",
+    "Était-ce le premier échantillon de la face cachée ?",
+    [
+     "Yes",
+     "No, Apollo got one",
+     "No, Luna 9 did"
+    ],
+    [
+     "Oui",
+     "Non, Apollo en avait un",
+     "Non, Luna 9 l'avait fait"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_CE5",
+   "MS_CE4",
+   "Moon"
+  ]
+ },
+ "MS_CY3": {
+  "slug": "chandrayaan-3",
+  "go": "MS_CY3",
+  "lane": "landing",
+  "name": [
+   "Chandrayaan-3",
+   "Chandrayaan-3"
+  ],
+  "kind": [
+   "Robotic lander and rover · 23 August 2023",
+   "Atterrisseur et rover · 23 août 2023"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -69.37,
+   "lon": 32.32,
+   "body": "moon",
+   "img": "hero/chandrayaan-3.jpg"
+  },
+  "intro": [
+   "India's first Moon landing, the first close to the south pole, where ice may hide in shadowed craters.",
+   "Le premier alunissage de l'Inde, le premier près du pôle Sud, où de la glace pourrait se cacher dans des cratères dans l'ombre."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "69.4° S, 32.3° E",
+    "69.4° S, 32.3° E"
+   ],
+   [
+    "🇮🇳",
+    "Country",
+    "Pays",
+    "India",
+    "Inde"
+   ],
+   [
+    "🤖",
+    "Lander and rover",
+    "Atterrisseur et robot",
+    "Vikram and Pragyan",
+    "Vikram et Pragyan"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "near the south pole",
+    "près du pôle Sud"
+   ]
+  ],
+  "facts": [
+   [
+    "India became the fourth country to land softly on the Moon.",
+    "L'Inde est devenue le quatrième pays à se poser en douceur sur la Lune."
+   ],
+   [
+    "The rover Pragyan found sulphur in the soil near the south pole.",
+    "Le robot Pragyan a trouvé du soufre dans le sol près du pôle Sud."
+   ],
+   [
+    "The landing spot is now called \"Shiv Shakti Point\".",
+    "Le lieu d'atterrissage s'appelle maintenant « point Shiv Shakti »."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2023",
+    "Launched on 14 July from Sriharikota; lands on 23 August.",
+    "Lancé le 14 juillet depuis Sriharikota ; se pose le 23 août."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which country sent Chandrayaan-3?",
+    "Quel pays a envoyé Chandrayaan-3 ?",
+    [
+     "India",
+     "Japan",
+     "Mexico"
+    ],
+    [
+     "L'Inde",
+     "Le Japon",
+     "Le Mexique"
+    ]
+   ],
+   [
+    "What was its rover called?",
+    "Comment s'appelait son robot ?",
+    [
+     "Pragyan",
+     "Yutu",
+     "Ingenuity"
+    ],
+    [
+     "Pragyan",
+     "Yutu",
+     "Ingenuity"
+    ]
+   ],
+   [
+    "Where did it land?",
+    "Où s'est-il posé ?",
+    [
+     "Near the south pole",
+     "On the equator",
+     "On the far side"
+    ],
+    [
+     "Près du pôle Sud",
+     "Sur l'équateur",
+     "Sur la face cachée"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_IM1",
+   "ArtemisIV",
+   "LS_Sriharikota"
+  ]
+ },
+ "MS_SLIM": {
+  "slug": "slim",
+  "go": "MS_SLIM",
+  "lane": "landing",
+  "name": [
+   "SLIM",
+   "SLIM"
+  ],
+  "kind": [
+   "Robotic lander · 20 January 2024",
+   "Atterrisseur robotisé · 20 janvier 2024"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -13.32,
+   "lon": 25.25,
+   "body": "moon",
+   "img": "hero/slim.jpg"
+  },
+  "intro": [
+   "Japan's \"Moon sniper\" landed within about 55 m of its target, though it ended up tipped on its nose.",
+   "Le « sniper lunaire » japonais s'est posé à environ 55 m de sa cible, mais s'est retrouvé sur le nez."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "13.3° S, 25.2° E",
+    "13.3° S, 25.2° E"
+   ],
+   [
+    "🇯🇵",
+    "Country",
+    "Pays",
+    "Japan",
+    "Japon"
+   ],
+   [
+    "🎯",
+    "Accuracy",
+    "Précision",
+    "About 55 m from its target",
+    "Environ 55 m de sa cible"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "near Shioli crater",
+    "près du cratère Shioli"
+   ]
+  ],
+  "facts": [
+   [
+    "Japan became the fifth country to land on the Moon.",
+    "Le Japon est devenu le cinquième pays à se poser sur la Lune."
+   ],
+   [
+    "Before landing it dropped two tiny rovers; one, shaped like a ball, took a photo of SLIM upside down.",
+    "Avant de se poser, il a largué deux minuscules robots ; l'un, en forme de boule, a photographié SLIM la tête en bas."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2023",
+    "Launched on 7 September from Tanegashima.",
+    "Lancé le 7 septembre depuis Tanegashima."
+   ],
+   [
+    "2024",
+    "Lands on 20 January.",
+    "Se pose le 20 janvier."
+   ]
+  ],
+  "quiz": [
+   [
+    "What was SLIM's nickname?",
+    "Quel était le surnom de SLIM ?",
+    [
+     "The Moon sniper",
+     "The Moon rabbit",
+     "The Eagle"
+    ],
+    [
+     "Le sniper lunaire",
+     "Le lapin lunaire",
+     "L'Aigle"
+    ]
+   ],
+   [
+    "How did it end up after landing?",
+    "Comment s'est-il retrouvé après l'atterrissage ?",
+    [
+     "Tipped on its nose",
+     "Upside down in a lake",
+     "Floating"
+    ],
+    [
+     "Renversé sur le nez",
+     "À l'envers dans un lac",
+     "En train de flotter"
+    ]
+   ],
+   [
+    "Which country sent it?",
+    "Quel pays l'a envoyé ?",
+    [
+     "Japan",
+     "India",
+     "Italy"
+    ],
+    [
+     "Le Japon",
+     "L'Inde",
+     "L'Italie"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_CY3",
+   "MS_IM1",
+   "LS_Tanegashima"
+  ]
+ },
+ "MS_IM1": {
+  "slug": "odysseus",
+  "go": "MS_IM1",
+  "lane": "landing",
+  "name": [
+   "Odysseus (IM-1)",
+   "Odysseus (IM-1)"
+  ],
+  "kind": [
+   "Robotic lander · 22 February 2024",
+   "Atterrisseur robotisé · 22 février 2024"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": -80.13,
+   "lon": 1.44,
+   "body": "moon",
+   "img": "hero/odysseus.jpg"
+  },
+  "intro": [
+   "The first private spacecraft to land on the Moon (Intuitive Machines), and the first US landing since 1972.",
+   "Le premier engin privé à se poser sur la Lune (Intuitive Machines), et le premier alunissage américain depuis 1972."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "80.1° S, 1.4° E",
+    "80.1° S, 1.4° E"
+   ],
+   [
+    "🏢",
+    "Built by",
+    "Construit par",
+    "Intuitive Machines (USA)",
+    "Intuitive Machines (États-Unis)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "near the south pole",
+    "près du pôle Sud"
+   ]
+  ],
+  "facts": [
+   [
+    "It landed closer to the south pole than any spacecraft before, but tipped over on its side.",
+    "Il s'est posé plus près du pôle Sud que tout autre engin, mais s'est renversé sur le côté."
+   ],
+   [
+    "It was part of NASA's programme to buy rides to the Moon from companies.",
+    "Il faisait partie du programme de la NASA qui achète des voyages vers la Lune à des entreprises."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2024",
+    "Launched on 15 February; lands on 22 February.",
+    "Lancé le 15 février ; se pose le 22 février."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who built Odysseus?",
+    "Qui a construit Odysseus ?",
+    [
+     "A private company",
+     "The Soviet Union",
+     "Japan"
+    ],
+    [
+     "Une entreprise privée",
+     "L'Union soviétique",
+     "Le Japon"
+    ]
+   ],
+   [
+    "What happened when it landed?",
+    "Que s'est-il passé à l'atterrissage ?",
+    [
+     "It tipped over on its side",
+     "It bounced into space",
+     "It sank"
+    ],
+    [
+     "Il s'est renversé sur le côté",
+     "Il a rebondi dans l'espace",
+     "Il s'est enfoncé"
+    ]
+   ],
+   [
+    "Before Odysseus, when was the last US Moon landing?",
+    "Avant Odysseus, quand avait eu lieu le dernier alunissage américain ?",
+    [
+     "1972",
+     "2010",
+     "1990"
+    ],
+    [
+     "1972",
+     "2010",
+     "1990"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_BG1",
+   "MS_CY3",
+   "ArtemisIV"
+  ]
+ },
+ "MS_BG1": {
+  "slug": "blue-ghost-1",
+  "go": "MS_BG1",
+  "lane": "landing",
+  "name": [
+   "Blue Ghost 1",
+   "Blue Ghost 1"
+  ],
+  "kind": [
+   "Robotic lander · 2 March 2025",
+   "Atterrisseur robotisé · 2 mars 2025"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 18.56,
+   "lon": 61.81,
+   "body": "moon",
+   "img": "hero/blue-ghost-1.jpg"
+  },
+  "intro": [
+   "Firefly Aerospace's lander, the first fully successful commercial Moon landing.",
+   "L'atterrisseur de Firefly Aerospace, le premier alunissage commercial entièrement réussi."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "18.6° N, 61.8° E",
+    "18.6° N, 61.8° E"
+   ],
+   [
+    "🏢",
+    "Built by",
+    "Construit par",
+    "Firefly Aerospace (USA)",
+    "Firefly Aerospace (États-Unis)"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Sea of Crises",
+    "Mer des Crises"
+   ]
+  ],
+  "facts": [
+   [
+    "It landed upright and worked for its whole planned mission of about two weeks.",
+    "Il s'est posé bien droit et a fonctionné pendant toute sa mission prévue d'environ deux semaines."
+   ],
+   [
+    "It filmed a sunset from the Moon, and the Earth eclipsing the Sun.",
+    "Il a filmé un coucher de soleil sur la Lune, et la Terre qui éclipsait le Soleil."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-20250114-PH-KLS01_0033",
+    "en": "The Falcon 9 that launched Blue Ghost, January 2025",
+    "fr": "La Falcon 9 qui a lancé Blue Ghost, janvier 2025",
+    "credit": "NASA",
+    "file": "blue-ghost-1-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2025",
+    "Launched on 15 January; lands on 2 March in the Sea of Crises.",
+    "Lancé le 15 janvier ; se pose le 2 mars dans la mer des Crises."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who built Blue Ghost?",
+    "Qui a construit Blue Ghost ?",
+    [
+     "Firefly Aerospace",
+     "NASA alone",
+     "China"
+    ],
+    [
+     "Firefly Aerospace",
+     "La NASA seule",
+     "La Chine"
+    ]
+   ],
+   [
+    "Where did it land?",
+    "Où s'est-il posé ?",
+    [
+     "The Sea of Crises",
+     "The south pole",
+     "Mars"
+    ],
+    [
+     "La mer des Crises",
+     "Le pôle Sud",
+     "Mars"
+    ]
+   ],
+   [
+    "What did it film from the Moon?",
+    "Qu'a-t-il filmé depuis la Lune ?",
+    [
+     "A sunset",
+     "A rainbow",
+     "A thunderstorm"
+    ],
+    [
+     "Un coucher de soleil",
+     "Un arc-en-ciel",
+     "Un orage"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_IM1",
+   "MS_SLIM",
+   "Moon"
+  ]
+ },
+ "LS_KSC": {
+  "slug": "kennedy-space-center",
+  "go": "LS_KSC",
+  "lane": "launch",
+  "name": [
+   "Kennedy Space Center",
+   "Centre spatial Kennedy"
+  ],
+  "kind": [
+   "NASA launch site",
+   "Base de lancement de la NASA"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 28.57,
+   "lon": -80.65,
+   "body": "earth",
+   "img": "hero/kennedy-space-center.jpg"
+  },
+  "intro": [
+   "Apollo 11 left for the Moon from pad 39A in 1969. The Space Shuttle flew from here, and so did Artemis II in April 2026, from pad 39B.",
+   "Apollo 11 est partie vers la Lune depuis le pas de tir 39A en 1969. La navette spatiale décollait d'ici, tout comme Artemis II en avril 2026, depuis le pas de tir 39B."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "28.6° N, 80.7° W",
+    "28.6° N, 80.7° O"
+   ],
+   [
+    "🏗️",
+    "Biggest building",
+    "Plus grand bâtiment",
+    "Vehicle Assembly Building, 160 m tall",
+    "Bâtiment d'assemblage, 160 m de haut"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Florida, USA",
+    "Floride, États-Unis"
+   ]
+  ],
+  "facts": [
+   [
+    "The Vehicle Assembly Building is so big that clouds can form inside it on humid days.",
+    "Le bâtiment d'assemblage est si grand que des nuages peuvent s'y former les jours humides."
+   ],
+   [
+    "It shares its land with a wildlife refuge: alligators, eagles and manatees live next to the launch pads.",
+    "Il partage son terrain avec une réserve naturelle : alligators, aigles et lamantins vivent près des pas de tir."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "KSC-20230720-PH-FMX01_0006",
+    "en": "The giant Vehicle Assembly Building and the mobile launcher for Artemis",
+    "fr": "Le gigantesque bâtiment d'assemblage et la tour de lancement mobile d'Artemis",
+    "credit": "NASA",
+    "file": "kennedy-space-center-1.jpg"
+   },
+   {
+    "src": "6760459",
+    "en": "A Saturn V Moon rocket inside the Vehicle Assembly Building",
+    "fr": "Une fusée lunaire Saturn V dans le bâtiment d'assemblage",
+    "credit": "NASA",
+    "file": "kennedy-space-center-2.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1962",
+    "NASA picks Merritt Island for its Moon rockets.",
+    "La NASA choisit l'île Merritt pour ses fusées lunaires."
+   ],
+   [
+    "1969",
+    "Apollo 11 lifts off from pad 39A.",
+    "Apollo 11 décolle du pas de tir 39A."
+   ],
+   [
+    "1981",
+    "The first Space Shuttle launch.",
+    "Le premier lancement de la navette spatiale."
+   ],
+   [
+    "2026",
+    "Artemis II launches from pad 39B.",
+    "Artemis II décolle du pas de tir 39B."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which mission left for the Moon from here in 1969?",
+    "Quelle mission est partie vers la Lune d'ici en 1969 ?",
+    [
+     "Apollo 11",
+     "Luna 9",
+     "Voyager 1"
+    ],
+    [
+     "Apollo 11",
+     "Luna 9",
+     "Voyager 1"
+    ]
+   ],
+   [
+    "Which animals live near the launch pads?",
+    "Quels animaux vivent près des pas de tir ?",
+    [
+     "Alligators",
+     "Penguins",
+     "Kangaroos"
+    ],
+    [
+     "Des alligators",
+     "Des manchots",
+     "Des kangourous"
+    ]
+   ],
+   [
+    "In which US state is it?",
+    "Dans quel État américain se trouve-t-il ?",
+    [
+     "Florida",
+     "Alaska",
+     "Texas"
+    ],
+    [
+     "La Floride",
+     "L'Alaska",
+     "Le Texas"
+    ]
+   ]
+  ],
+  "next": [
+   "LS_JSC",
+   "LS_Starbase",
+   "Apollo11",
+   "AS_trip"
+  ]
+ },
+ "LS_Starbase": {
+  "slug": "starbase",
+  "go": "LS_Starbase",
+  "lane": "launch",
+  "name": [
+   "Starbase",
+   "Starbase"
+  ],
+  "kind": [
+   "Launch site",
+   "Base de lancement"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 25.99,
+   "lon": -97.15,
+   "body": "earth",
+   "img": "hero/starbase.jpg"
+  },
+  "intro": [
+   "Where SpaceX builds and launches Starship, the largest rocket ever flown. Its giant booster is caught back on the tower by two metal arms.",
+   "C'est là que SpaceX construit et lance Starship, la plus grande fusée jamais lancée. Son énorme propulseur est rattrapé au vol par la tour, avec deux bras métalliques."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "26.0° N, 97.2° W",
+    "26.0° N, 97.2° O"
+   ],
+   [
+    "🚀",
+    "Rocket",
+    "Fusée",
+    "Starship, about 120 m tall",
+    "Starship, environ 120 m de haut"
+   ],
+   [
+    "🏢",
+    "Run by",
+    "Géré par",
+    "SpaceX",
+    "SpaceX"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Texas, USA",
+    "Texas, États-Unis"
+   ]
+  ],
+  "facts": [
+   [
+    "The tower that catches the booster is nicknamed \"Mechazilla\", and its arms \"chopsticks\".",
+    "La tour qui rattrape le propulseur est surnommée « Mechazilla », et ses bras les « baguettes »."
+   ],
+   [
+    "NASA plans to use a version of Starship to land astronauts on the Moon.",
+    "La NASA prévoit d'utiliser une version de Starship pour poser des astronautes sur la Lune."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "iss072e220043",
+    "en": "A Starship launch from Starbase, photographed from the International Space Station",
+    "fr": "Un lancement de Starship depuis Starbase, photographié depuis la Station spatiale internationale",
+    "credit": "NASA",
+    "file": "starbase-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "2019",
+    "A Starship test vehicle makes its first hop.",
+    "Un prototype de Starship fait son premier saut."
+   ],
+   [
+    "2023",
+    "The first full Starship test flight.",
+    "Le premier vol d'essai complet de Starship."
+   ],
+   [
+    "2024",
+    "The tower catches a returning booster for the first time.",
+    "La tour rattrape pour la première fois un propulseur qui revient."
+   ],
+   [
+    "2025",
+    "The site becomes an official city in Texas.",
+    "Le site devient officiellement une ville du Texas."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which rocket launches from Starbase?",
+    "Quelle fusée décolle de Starbase ?",
+    [
+     "Starship",
+     "Saturn V",
+     "Ariane 6"
+    ],
+    [
+     "Starship",
+     "Saturn V",
+     "Ariane 6"
+    ]
+   ],
+   [
+    "What catches the booster when it comes back?",
+    "Qu'est-ce qui rattrape le propulseur à son retour ?",
+    [
+     "The launch tower's arms",
+     "A net in the sea",
+     "A parachute"
+    ],
+    [
+     "Les bras de la tour",
+     "Un filet dans la mer",
+     "Un parachute"
+    ]
+   ],
+   [
+    "Who runs Starbase?",
+    "Qui gère Starbase ?",
+    [
+     "SpaceX",
+     "NASA",
+     "The European Space Agency"
+    ],
+    [
+     "SpaceX",
+     "La NASA",
+     "L'Agence spatiale européenne"
+    ]
+   ]
+  ],
+  "next": [
+   "LS_KSC",
+   "ArtemisIV",
+   "LS_JSC"
+  ]
+ },
+ "LS_JSC": {
+  "slug": "johnson-space-center",
+  "go": "LS_JSC",
+  "lane": "launch",
+  "name": [
+   "Johnson Space Center",
+   "Centre spatial Johnson"
+  ],
+  "kind": [
+   "NASA centre · Mission Control",
+   "Centre de la NASA · contrôle de mission"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 29.56,
+   "lon": -95.09,
+   "body": "earth",
+   "img": "hero/johnson-space-center.jpg"
+  },
+  "intro": [
+   "Home of Mission Control and of NASA's astronauts, who train here. \"Houston, Tranquility Base here. The Eagle has landed,\" radioed Neil Armstrong in 1969.",
+   "Le centre de contrôle de mission et la maison des astronautes de la NASA, qui s'y entraînent. « Houston, ici la base de la Tranquillité. L'Aigle s'est posé », annonçait Neil Armstrong en 1969."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "29.6° N, 95.1° W",
+    "29.6° N, 95.1° O"
+   ],
+   [
+    "🎧",
+    "Famous for",
+    "Célèbre pour",
+    "Mission Control",
+    "Le centre de contrôle"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Houston, Texas, USA",
+    "Houston, Texas, États-Unis"
+   ]
+  ],
+  "facts": [
+   [
+    "\"Houston, we've had a problem\" was radioed here from Apollo 13 in 1970; the team on the ground helped bring the crew home.",
+    "« Houston, nous avons eu un problème » a été transmis ici depuis Apollo 13 en 1970 ; l'équipe au sol a aidé à ramener l'équipage."
+   ],
+   [
+    "Astronauts train underwater here in a giant pool holding a full-size copy of parts of the space station.",
+    "Les astronautes s'entraînent ici sous l'eau, dans une piscine géante qui contient une copie grandeur nature de morceaux de la station spatiale."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "s65-45280",
+    "en": "Mission Control in Houston during the Gemini missions, 1965",
+    "fr": "Le centre de contrôle de Houston pendant les missions Gemini, 1965",
+    "credit": "NASA",
+    "file": "johnson-space-center-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1965",
+    "Mission Control moves to Houston.",
+    "Le centre de contrôle s'installe à Houston."
+   ],
+   [
+    "1969",
+    "\"The Eagle has landed.\"",
+    "« L'Aigle s'est posé. »"
+   ],
+   [
+    "1970",
+    "The Apollo 13 rescue.",
+    "Le sauvetage d'Apollo 13."
+   ],
+   [
+    "2000",
+    "It starts running the International Space Station with Moscow.",
+    "Il commence à piloter la Station spatiale internationale avec Moscou."
+   ]
+  ],
+  "quiz": [
+   [
+    "What is Johnson Space Center famous for?",
+    "Pour quoi le centre Johnson est-il célèbre ?",
+    [
+     "Mission Control",
+     "Launching rockets",
+     "Building cars"
+    ],
+    [
+     "Le centre de contrôle",
+     "Lancer des fusées",
+     "Construire des voitures"
+    ]
+   ],
+   [
+    "In which city is it?",
+    "Dans quelle ville se trouve-t-il ?",
+    [
+     "Houston",
+     "Paris",
+     "Tokyo"
+    ],
+    [
+     "Houston",
+     "Paris",
+     "Tokyo"
+    ]
+   ],
+   [
+    "Where do astronauts practise spacewalks?",
+    "Où les astronautes s'entraînent-ils aux sorties dans l'espace ?",
+    [
+     "In a giant pool",
+     "On a mountain",
+     "In a desert"
+    ],
+    [
+     "Dans une piscine géante",
+     "Sur une montagne",
+     "Dans un désert"
+    ]
+   ]
+  ],
+  "next": [
+   "LS_KSC",
+   "ISS",
+   "Apollo11"
+  ]
+ },
+ "LS_JPL": {
+  "slug": "jpl",
+  "go": "LS_JPL",
+  "lane": "launch",
+  "name": [
+   "JPL",
+   "JPL"
+  ],
+  "kind": [
+   "NASA centre · robot explorers",
+   "Centre de la NASA · explorateurs robotisés"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 34.2,
+   "lon": -118.17,
+   "body": "earth",
+   "img": "hero/jpl.jpg"
+  },
+  "intro": [
+   "Builds and drives NASA's robot explorers: the Mars rovers, the Voyagers and Juno. When a rover lands on Mars, this is the room that cheers.",
+   "Construit et pilote les explorateurs robotisés de la NASA : les rovers martiens, les Voyager et Juno. Quand un rover se pose sur Mars, c'est cette salle qui applaudit."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "34.2° N, 118.2° W",
+    "34.2° N, 118.2° O"
+   ],
+   [
+    "🏷️",
+    "Name",
+    "Nom",
+    "Jet Propulsion Laboratory",
+    "Laboratoire de propulsion à réaction"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Pasadena, California, USA",
+    "Pasadena, Californie, États-Unis"
+   ]
+  ],
+  "facts": [
+   [
+    "Its team eats \"lucky peanuts\" during tense moments like landings, a tradition since 1964.",
+    "Son équipe mange des « cacahuètes porte-bonheur » pendant les moments tendus comme les atterrissages, une tradition depuis 1964."
+   ],
+   [
+    "It runs the Deep Space Network, giant dishes in California, Spain and Australia that talk to faraway spacecraft.",
+    "Il gère le réseau de l'espace lointain, des antennes géantes en Californie, en Espagne et en Australie qui parlent aux sondes lointaines."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202102180052",
+    "en": "The JPL team watches Perseverance land on Mars, 18 February 2021",
+    "fr": "L'équipe du JPL regarde Perseverance se poser sur Mars, le 18 février 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "jpl-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1936",
+    "Students start testing rockets in a dry riverbed in Pasadena.",
+    "Des étudiants commencent à tester des fusées dans le lit d'une rivière à sec, à Pasadena."
+   ],
+   [
+    "1958",
+    "Explorer 1, the first US satellite, is built here.",
+    "Explorer 1, le premier satellite américain, est construit ici."
+   ],
+   [
+    "1977",
+    "The Voyagers are launched.",
+    "Les Voyager sont lancées."
+   ],
+   [
+    "2021",
+    "Perseverance lands on Mars.",
+    "Perseverance se pose sur Mars."
+   ]
+  ],
+  "quiz": [
+   [
+    "What does JPL build and drive?",
+    "Que construit et pilote le JPL ?",
+    [
+     "Robot explorers",
+     "Trains",
+     "Submarines"
+    ],
+    [
+     "Des robots explorateurs",
+     "Des trains",
+     "Des sous-marins"
+    ]
+   ],
+   [
+    "What does the team eat for luck?",
+    "Que mange l'équipe pour porter chance ?",
+    [
+     "Peanuts",
+     "Pizza",
+     "Carrots"
+    ],
+    [
+     "Des cacahuètes",
+     "De la pizza",
+     "Des carottes"
+    ]
+   ],
+   [
+    "Which rover did JPL land on Mars in 2021?",
+    "Quel robot le JPL a-t-il posé sur Mars en 2021 ?",
+    [
+     "Perseverance",
+     "Yutu",
+     "Lunokhod"
+    ],
+    [
+     "Perseverance",
+     "Yutu",
+     "Lunokhod"
+    ]
+   ]
+  ],
+  "next": [
+   "Perseverance",
+   "Voyager1",
+   "Juno",
+   "LS_GSFC"
+  ]
+ },
+ "LS_GSFC": {
+  "slug": "goddard",
+  "go": "LS_GSFC",
+  "lane": "launch",
+  "name": [
+   "Goddard",
+   "Goddard"
+  ],
+  "kind": [
+   "NASA centre · space telescopes",
+   "Centre de la NASA · télescopes spatiaux"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 38.99,
+   "lon": -76.85,
+   "body": "earth",
+   "img": "hero/goddard.jpg"
+  },
+  "intro": [
+   "Runs Hubble and helped build the James Webb Space Telescope, and studies Earth's climate from orbit.",
+   "Pilote Hubble, a aidé à construire le télescope James Webb, et étudie le climat de la Terre depuis l'espace."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "39.0° N, 76.8° W",
+    "39.0° N, 76.8° O"
+   ],
+   [
+    "🏷️",
+    "Named after",
+    "Nom",
+    "Robert Goddard, rocket pioneer",
+    "Robert Goddard, pionnier des fusées"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Maryland, USA",
+    "Maryland, États-Unis"
+   ]
+  ],
+  "facts": [
+   [
+    "Robert Goddard launched the world's first liquid-fuelled rocket in 1926. It flew for 2.5 seconds.",
+    "Robert Goddard a lancé la première fusée à carburant liquide du monde en 1926. Elle a volé 2,5 secondes."
+   ],
+   [
+    "Its clean room is one of the biggest in the world: workers wear \"bunny suits\" so no dust lands on the telescopes.",
+    "Sa salle blanche est l'une des plus grandes du monde : les techniciens portent des combinaisons intégrales pour qu'aucune poussière ne tombe sur les télescopes."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "GSFC_20171208_Archive_e000270",
+    "en": "The James Webb Space Telescope in Goddard's giant clean room",
+    "fr": "Le télescope spatial James Webb dans la salle blanche géante de Goddard",
+    "credit": "NASA/Chris Gunn",
+    "file": "goddard-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1926",
+    "Robert Goddard's first liquid-fuelled rocket.",
+    "La première fusée à carburant liquide de Robert Goddard."
+   ],
+   [
+    "1959",
+    "The Goddard Space Flight Center opens.",
+    "Le centre Goddard ouvre."
+   ],
+   [
+    "1990",
+    "It starts running Hubble.",
+    "Il commence à piloter Hubble."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who was Robert Goddard?",
+    "Qui était Robert Goddard ?",
+    [
+     "A rocket pioneer",
+     "A singer",
+     "A king"
+    ],
+    [
+     "Un pionnier des fusées",
+     "Un chanteur",
+     "Un roi"
+    ]
+   ],
+   [
+    "Which famous telescope does Goddard run?",
+    "Quel célèbre télescope Goddard pilote-t-il ?",
+    [
+     "Hubble",
+     "The Eiffel Tower",
+     "Big Ben"
+    ],
+    [
+     "Hubble",
+     "La tour Eiffel",
+     "Big Ben"
+    ]
+   ],
+   [
+    "Why do workers wear \"bunny suits\"?",
+    "Pourquoi les techniciens portent-ils des combinaisons intégrales ?",
+    [
+     "To keep dust off telescopes",
+     "To stay warm",
+     "For fun"
+    ],
+    [
+     "Pour éviter la poussière sur les télescopes",
+     "Pour avoir chaud",
+     "Pour s'amuser"
+    ]
+   ]
+  ],
+  "next": [
+   "Hubble",
+   "JWST",
+   "LS_JPL"
+  ]
+ },
+ "LS_Kourou": {
+  "slug": "kourou",
+  "go": "LS_Kourou",
+  "lane": "launch",
+  "name": [
+   "Kourou",
+   "Kourou"
+  ],
+  "kind": [
+   "Europe's spaceport",
+   "Le port spatial de l'Europe"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 5.24,
+   "lon": -52.77,
+   "body": "earth",
+   "img": "hero/kourou.jpg"
+  },
+  "intro": [
+   "Ariane rockets launch from here, close to the equator, where Earth's spin gives rockets a free push. James Webb took off from Kourou on Christmas Day 2021.",
+   "Les fusées Ariane décollent d'ici, près de l'équateur, où la rotation de la Terre leur donne un élan gratuit. James Webb a décollé de Kourou le jour de Noël 2021."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "5.2° N, 52.8° W",
+    "5.2° N, 52.8° O"
+   ],
+   [
+    "🚀",
+    "Rockets",
+    "Fusées",
+    "Ariane 6, Vega",
+    "Ariane 6, Vega"
+   ],
+   [
+    "🌍",
+    "Near the equator",
+    "Près de l'équateur",
+    "About 5° north",
+    "Environ 5° au nord"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Kourou, French Guiana",
+    "Kourou, Guyane"
+   ]
+  ],
+  "facts": [
+   [
+    "Rockets launch towards the east to use Earth's spin: the closer to the equator, the bigger the free push.",
+    "Les fusées partent vers l'est pour profiter de la rotation de la Terre : plus on est près de l'équateur, plus l'élan gratuit est grand."
+   ],
+   [
+    "French Guiana is part of France, so rockets from Europe's spaceport take off from French soil in South America.",
+    "La Guyane fait partie de la France : les fusées du port spatial européen décollent donc du sol français, en Amérique du Sud."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "NHQ202112250011",
+    "en": "An Ariane 5 launches the James Webb Space Telescope from Kourou, 25 December 2021",
+    "fr": "Une Ariane 5 lance le télescope spatial James Webb depuis Kourou, le 25 décembre 2021",
+    "credit": "NASA/Bill Ingalls",
+    "file": "kourou-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1968",
+    "The first rocket launches from Kourou.",
+    "La première fusée décolle de Kourou."
+   ],
+   [
+    "1979",
+    "The first Ariane rocket.",
+    "La première fusée Ariane."
+   ],
+   [
+    "2021",
+    "Ariane 5 launches James Webb.",
+    "Ariane 5 lance James Webb."
+   ],
+   [
+    "2024",
+    "The first Ariane 6 launch.",
+    "Le premier lancement d'Ariane 6."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where is Kourou?",
+    "Où se trouve Kourou ?",
+    [
+     "French Guiana",
+     "Iceland",
+     "Japan"
+    ],
+    [
+     "En Guyane",
+     "En Islande",
+     "Au Japon"
+    ]
+   ],
+   [
+    "Which famous telescope launched from Kourou?",
+    "Quel célèbre télescope a décollé de Kourou ?",
+    [
+     "James Webb",
+     "Hubble",
+     "Kepler"
+    ],
+    [
+     "James Webb",
+     "Hubble",
+     "Kepler"
+    ]
+   ],
+   [
+    "Why is the equator good for launches?",
+    "Pourquoi l'équateur est-il bon pour les lancements ?",
+    [
+     "Earth's spin gives a free push",
+     "It is colder",
+     "There is no air"
+    ],
+    [
+     "La rotation de la Terre donne un élan gratuit",
+     "Il fait plus froid",
+     "Il n'y a pas d'air"
+    ]
+   ]
+  ],
+  "next": [
+   "JWST",
+   "LS_KSC",
+   "LS_Baikonur"
+  ]
+ },
+ "LS_Baikonur": {
+  "slug": "baikonur",
+  "go": "LS_Baikonur",
+  "lane": "launch",
+  "name": [
+   "Baikonur",
+   "Baïkonour"
+  ],
+  "kind": [
+   "Launch site",
+   "Base de lancement"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 45.96,
+   "lon": 63.31,
+   "body": "earth",
+   "img": "hero/baikonur.jpg"
+  },
+  "intro": [
+   "The world's first spaceport. Sputnik 1 (1957) and Yuri Gagarin, the first human in space (1961), both launched from here.",
+   "Le tout premier port spatial du monde. Spoutnik 1 (1957) et Youri Gagarine, le premier humain dans l'espace (1961), sont partis d'ici."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "46.0° N, 63.3° E",
+    "46.0° N, 63.3° E"
+   ],
+   [
+    "🚀",
+    "Rocket",
+    "Fusée",
+    "Soyuz",
+    "Soyouz"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Kazakhstan",
+    "Kazakhstan"
+   ]
+  ],
+  "facts": [
+   [
+    "Astronauts follow old traditions before launch, like watching the film \"White Sun of the Desert\".",
+    "Les astronautes suivent de vieilles traditions avant le lancement, comme regarder le film « Le Soleil blanc du désert »."
+   ],
+   [
+    "Russia rents the site from Kazakhstan.",
+    "La Russie loue le site au Kazakhstan."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "201104050028HQ",
+    "en": "A Soyuz rocket lifts off from Baikonur with a crew for the space station, April 2011",
+    "fr": "Une fusée Soyouz décolle de Baïkonour avec un équipage pour la station spatiale, avril 2011",
+    "credit": "NASA/Bill Ingalls",
+    "file": "baikonur-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1957",
+    "Sputnik 1 is launched from here.",
+    "Spoutnik 1 est lancé d'ici."
+   ],
+   [
+    "1961",
+    "Yuri Gagarin becomes the first human in space.",
+    "Youri Gagarine devient le premier humain dans l'espace."
+   ],
+   [
+    "1963",
+    "Valentina Tereshkova, the first woman in space.",
+    "Valentina Terechkova, la première femme dans l'espace."
+   ],
+   [
+    "2000",
+    "The first crew leaves for the International Space Station.",
+    "Le premier équipage part pour la Station spatiale internationale."
+   ]
+  ],
+  "quiz": [
+   [
+    "Who launched from Baikonur in 1961?",
+    "Qui a décollé de Baïkonour en 1961 ?",
+    [
+     "Yuri Gagarin",
+     "Neil Armstrong",
+     "Thomas Pesquet"
+    ],
+    [
+     "Youri Gagarine",
+     "Neil Armstrong",
+     "Thomas Pesquet"
+    ]
+   ],
+   [
+    "In which country is Baikonur?",
+    "Dans quel pays se trouve Baïkonour ?",
+    [
+     "Kazakhstan",
+     "Canada",
+     "Brazil"
+    ],
+    [
+     "Le Kazakhstan",
+     "Le Canada",
+     "Le Brésil"
+    ]
+   ],
+   [
+    "Which rocket flies from here?",
+    "Quelle fusée part d'ici ?",
+    [
+     "Soyuz",
+     "Starship",
+     "Ariane 6"
+    ],
+    [
+     "Soyouz",
+     "Starship",
+     "Ariane 6"
+    ]
+   ]
+  ],
+  "next": [
+   "ISS",
+   "Swarms",
+   "LS_KSC"
+  ]
+ },
+ "LS_Jiuquan": {
+  "slug": "jiuquan",
+  "go": "LS_Jiuquan",
+  "lane": "launch",
+  "name": [
+   "Jiuquan",
+   "Jiuquan"
+  ],
+  "kind": [
+   "Launch site",
+   "Base de lancement"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 40.96,
+   "lon": 100.29,
+   "body": "earth",
+   "img": "hero/jiuquan.jpg"
+  },
+  "intro": [
+   "China's astronauts launch from here on Shenzhou spacecraft to the Tiangong space station.",
+   "Les astronautes chinois décollent d'ici à bord des vaisseaux Shenzhou vers la station spatiale Tiangong."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "41.0° N, 100.3° E",
+    "41.0° N, 100.3° E"
+   ],
+   [
+    "🚀",
+    "Crew spacecraft",
+    "Vaisseau habité",
+    "Shenzhou",
+    "Shenzhou"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Gobi Desert, China",
+    "Désert de Gobi, Chine"
+   ]
+  ],
+  "facts": [
+   [
+    "Despite its name, it lies in the Inner Mongolia desert, far from the city of Jiuquan.",
+    "Malgré son nom, il se trouve dans le désert de Mongolie intérieure, loin de la ville de Jiuquan."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "1970",
+    "China's first satellite, Dong Fang Hong 1, launches from here and plays a song from space.",
+    "Le premier satellite chinois, Dong Fang Hong 1, décolle d'ici et joue une chanson depuis l'espace."
+   ],
+   [
+    "2003",
+    "Yang Liwei becomes China's first astronaut.",
+    "Yang Liwei devient le premier astronaute chinois."
+   ],
+   [
+    "2021",
+    "The first crew flies to the Tiangong station.",
+    "Le premier équipage part vers la station Tiangong."
+   ]
+  ],
+  "quiz": [
+   [
+    "Which space station do crews from Jiuquan go to?",
+    "Vers quelle station partent les équipages de Jiuquan ?",
+    [
+     "Tiangong",
+     "Mir",
+     "Skylab"
+    ],
+    [
+     "Tiangong",
+     "Mir",
+     "Skylab"
+    ]
+   ],
+   [
+    "Who was China's first astronaut?",
+    "Qui a été le premier astronaute chinois ?",
+    [
+     "Yang Liwei",
+     "Yuri Gagarin",
+     "Tim Peake"
+    ],
+    [
+     "Yang Liwei",
+     "Youri Gagarine",
+     "Tim Peake"
+    ]
+   ],
+   [
+    "Where is Jiuquan's launch site?",
+    "Où se trouve la base de Jiuquan ?",
+    [
+     "In a desert",
+     "On an island",
+     "Under the sea"
+    ],
+    [
+     "Dans un désert",
+     "Sur une île",
+     "Sous la mer"
+    ]
+   ]
+  ],
+  "next": [
+   "Tiangong",
+   "LS_Wenchang",
+   "LS_Baikonur"
+  ]
+ },
+ "LS_Wenchang": {
+  "slug": "wenchang",
+  "go": "LS_Wenchang",
+  "lane": "launch",
+  "name": [
+   "Wenchang",
+   "Wenchang"
+  ],
+  "kind": [
+   "Launch site",
+   "Base de lancement"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 19.61,
+   "lon": 110.95,
+   "body": "earth",
+   "img": "hero/wenchang.jpg"
+  },
+  "intro": [
+   "China's seaside spaceport for heavy rockets: Chang'e 5 and 6 left for the Moon from here, and Tianwen-1 for Mars.",
+   "Le port spatial chinois en bord de mer, pour les fusées lourdes : Chang'e 5 et 6 sont partis d'ici vers la Lune, et Tianwen-1 vers Mars."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "19.6° N, 111.0° E",
+    "19.6° N, 111.0° E"
+   ],
+   [
+    "🚀",
+    "Rocket",
+    "Fusée",
+    "Long March 5",
+    "Longue Marche 5"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Hainan island, China",
+    "Île de Hainan, Chine"
+   ]
+  ],
+  "facts": [
+   [
+    "Rockets launch towards the east to use Earth's spin: the closer to the equator, the bigger the free push.",
+    "Les fusées partent vers l'est pour profiter de la rotation de la Terre : plus on est près de l'équateur, plus l'élan gratuit est grand."
+   ],
+   [
+    "Big rockets built far away arrive here by ship, which is easier than by train.",
+    "Les grandes fusées construites au loin arrivent ici par bateau, plus facilement qu'en train."
+   ],
+   [
+    "Tourists can watch launches from the beaches nearby.",
+    "Les touristes peuvent regarder les lancements depuis les plages voisines."
+   ]
+  ],
+  "photos": [],
+  "timeline": [
+   [
+    "2016",
+    "The first launch from Wenchang.",
+    "Le premier lancement depuis Wenchang."
+   ],
+   [
+    "2020",
+    "Tianwen-1 leaves for Mars and Chang'e 5 for the Moon.",
+    "Tianwen-1 part pour Mars et Chang'e 5 pour la Lune."
+   ],
+   [
+    "2024",
+    "Chang'e 6 leaves for the far side of the Moon.",
+    "Chang'e 6 part pour la face cachée de la Lune."
+   ]
+  ],
+  "quiz": [
+   [
+    "Where is Wenchang?",
+    "Où se trouve Wenchang ?",
+    [
+     "On Hainan island, China",
+     "In Paris",
+     "In Florida"
+    ],
+    [
+     "Sur l'île de Hainan, en Chine",
+     "À Paris",
+     "En Floride"
+    ]
+   ],
+   [
+    "Which mission left from here for Mars?",
+    "Quelle mission est partie d'ici vers Mars ?",
+    [
+     "Tianwen-1",
+     "Apollo 11",
+     "Rosetta"
+    ],
+    [
+     "Tianwen-1",
+     "Apollo 11",
+     "Rosetta"
+    ]
+   ],
+   [
+    "How do big rockets arrive?",
+    "Comment arrivent les grandes fusées ?",
+    [
+     "By ship",
+     "By plane",
+     "They fly themselves"
+    ],
+    [
+     "Par bateau",
+     "Par avion",
+     "Elles volent toutes seules"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_CE5",
+   "MS_CE6",
+   "LS_Jiuquan"
+  ]
+ },
+ "LS_Sriharikota": {
+  "slug": "sriharikota",
+  "go": "LS_Sriharikota",
+  "lane": "launch",
+  "name": [
+   "Sriharikota",
+   "Sriharikota"
+  ],
+  "kind": [
+   "Launch site",
+   "Base de lancement"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 13.72,
+   "lon": 80.23,
+   "body": "earth",
+   "img": "hero/sriharikota.jpg"
+  },
+  "intro": [
+   "India's spaceport, on an island in the Bay of Bengal. Chandrayaan-3 launched from here in 2023 on its way to the Moon's south pole.",
+   "Le port spatial indien, sur une île du golfe du Bengale. Chandrayaan-3 en est parti en 2023, direction le pôle Sud de la Lune."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "13.7° N, 80.2° E",
+    "13.7° N, 80.2° E"
+   ],
+   [
+    "🏷️",
+    "Official name",
+    "Nom officiel",
+    "Satish Dhawan Space Centre",
+    "Centre spatial Satish Dhawan"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Sriharikota, India",
+    "Sriharikota, Inde"
+   ]
+  ],
+  "facts": [
+   [
+    "In 2014 India's Mangalyaan probe, launched from here, reached Mars on the first try.",
+    "En 2014, la sonde indienne Mangalyaan, lancée d'ici, a atteint Mars du premier coup."
+   ],
+   [
+    "In 2017 a single rocket from here launched 104 satellites at once.",
+    "En 2017, une seule fusée partie d'ici a lancé 104 satellites d'un coup."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "PIA26611",
+    "en": "The NASA–ISRO NISAR satellite inside its rocket nose at Sriharikota, 2025",
+    "fr": "Le satellite NISAR de la NASA et de l'ISRO dans la coiffe de sa fusée à Sriharikota, 2025",
+    "credit": "ISRO",
+    "file": "sriharikota-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1971",
+    "The first rocket launches from the island.",
+    "La première fusée décolle de l'île."
+   ],
+   [
+    "2013",
+    "Mangalyaan leaves for Mars.",
+    "Mangalyaan part pour Mars."
+   ],
+   [
+    "2023",
+    "Chandrayaan-3 leaves for the Moon.",
+    "Chandrayaan-3 part pour la Lune."
+   ],
+   [
+    "2025",
+    "NISAR, built by NASA and India, launches to map Earth.",
+    "NISAR, construit par la NASA et l'Inde, décolle pour cartographier la Terre."
+   ]
+  ],
+  "quiz": [
+   [
+    "In which country is Sriharikota?",
+    "Dans quel pays se trouve Sriharikota ?",
+    [
+     "India",
+     "Spain",
+     "Peru"
+    ],
+    [
+     "L'Inde",
+     "L'Espagne",
+     "Le Pérou"
+    ]
+   ],
+   [
+    "Which mission left from here for the Moon in 2023?",
+    "Quelle mission est partie d'ici vers la Lune en 2023 ?",
+    [
+     "Chandrayaan-3",
+     "Apollo 17",
+     "Luna 9"
+    ],
+    [
+     "Chandrayaan-3",
+     "Apollo 17",
+     "Luna 9"
+    ]
+   ],
+   [
+    "How many satellites did one rocket launch in 2017?",
+    "Combien de satellites une seule fusée a-t-elle lancés en 2017 ?",
+    [
+     "104",
+     "4",
+     "1,000"
+    ],
+    [
+     "104",
+     "4",
+     "1 000"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_CY3",
+   "LS_Tanegashima",
+   "LS_Kourou"
+  ]
+ },
+ "LS_Tanegashima": {
+  "slug": "tanegashima",
+  "go": "LS_Tanegashima",
+  "lane": "launch",
+  "name": [
+   "Tanegashima",
+   "Tanegashima"
+  ],
+  "kind": [
+   "Launch site",
+   "Base de lancement"
+  ],
+  "hero": {
+   "t": "site",
+   "lat": 30.4,
+   "lon": 130.97,
+   "body": "earth",
+   "img": "hero/tanegashima.jpg"
+  },
+  "intro": [
+   "Often called the most beautiful launch site in the world, on a green island by the sea. Japan's SLIM \"Moon sniper\" launched from here.",
+   "Souvent appelée la plus belle base de lancement du monde, sur une île verdoyante au bord de la mer. Le « sniper lunaire » japonais SLIM est parti d'ici."
+  ],
+  "tiles": [
+   [
+    "🌐",
+    "Coordinates",
+    "Coordonnées",
+    "30.4° N, 131.0° E",
+    "30.4° N, 131.0° E"
+   ],
+   [
+    "🚀",
+    "Rocket",
+    "Fusée",
+    "H3",
+    "H3"
+   ],
+   [
+    "📍",
+    "Where",
+    "Où",
+    "Tanegashima island, Japan",
+    "Île de Tanegashima, Japon"
+   ]
+  ],
+  "facts": [
+   [
+    "Rocket launches here used to be limited to a few months a year so they would not disturb fishing.",
+    "Les lancements y étaient autrefois limités à quelques mois par an pour ne pas gêner la pêche."
+   ]
+  ],
+  "photos": [
+   {
+    "src": "201402280004HQ",
+    "en": "An H-IIA rocket launches the NASA–JAXA GPM satellite from Tanegashima, February 2014",
+    "fr": "Une fusée H-IIA lance le satellite GPM de la NASA et de la JAXA depuis Tanegashima, février 2014",
+    "credit": "NASA/Bill Ingalls",
+    "file": "tanegashima-1.jpg"
+   }
+  ],
+  "timeline": [
+   [
+    "1969",
+    "The Tanegashima Space Center opens.",
+    "Le centre spatial de Tanegashima ouvre."
+   ],
+   [
+    "2014",
+    "Hayabusa2 leaves for asteroid Ryugu.",
+    "Hayabusa2 part vers l'astéroïde Ryugu."
+   ],
+   [
+    "2023",
+    "SLIM leaves for the Moon.",
+    "SLIM part pour la Lune."
+   ]
+  ],
+  "quiz": [
+   [
+    "In which country is Tanegashima?",
+    "Dans quel pays se trouve Tanegashima ?",
+    [
+     "Japan",
+     "Chile",
+     "Norway"
+    ],
+    [
+     "Le Japon",
+     "Le Chili",
+     "La Norvège"
+    ]
+   ],
+   [
+    "Which Moon lander left from here?",
+    "Quel atterrisseur lunaire est parti d'ici ?",
+    [
+     "SLIM",
+     "Odysseus",
+     "Luna 9"
+    ],
+    [
+     "SLIM",
+     "Odysseus",
+     "Luna 9"
+    ]
+   ],
+   [
+    "What is the launch site famous for?",
+    "Pourquoi cette base est-elle célèbre ?",
+    [
+     "Its beautiful seaside setting",
+     "Its snow",
+     "Its castle"
+    ],
+    [
+     "Son beau cadre en bord de mer",
+     "Sa neige",
+     "Son château"
+    ]
+   ]
+  ],
+  "next": [
+   "MS_SLIM",
+   "LS_Sriharikota",
+   "LS_Wenchang"
+  ]
  }
 }

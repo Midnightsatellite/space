@@ -275,6 +275,9 @@ const OCSS = `.ph{width:min(330px,82vw);aspect-ratio:1;border-radius:24px;overfl
 .belt .sun0{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ffd27a;box-shadow:0 0 22px 8px rgba(255,190,80,.6)}
 .belt .orb0{position:absolute;border:1px solid rgba(160,180,255,.3);border-radius:50%}
 .met.scope span{position:absolute;left:50%;top:50%;font-size:110px;transform:translate(-50%,-50%);animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(150,190,255,.6))}
+.ph.site{position:relative;background:transparent;box-shadow:none;border-radius:50%;animation:none}.ph.site img{animation:none}
+.pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#ff5a46;border:3px solid #fff;box-shadow:0 0 12px #ff5a46}
+.pin::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:3px solid #ff8a76;animation:pp 1.8s ease-out infinite}@keyframes pp{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
 .tv.nc{font-size:15px}.grid .tile{padding-right:34px}`;
 
 function oHero(k, F) {
@@ -305,6 +308,7 @@ function oHero(k, F) {
 <circle cx="180" cy="180" r="${R}" fill="none" stroke="#7f93d8" stroke-opacity=".55" stroke-dasharray="3 5"/><circle cx="180" cy="180" r="46" fill="url(#sg)"/><circle cx="180" cy="180" r="20" fill="#ffd979"/>
 <g class="spin"><circle cx="${c + R}" cy="${c}" r="11" fill="url(#et)" stroke="#9cc8ff" stroke-width="1"/>${pt}</g></svg></div>`;
   }
+  if (h.t === 'site') return `<div class="hero"><div class="ph rnd site"><img src="${F ? '../' : ''}img/${h.img}" alt="${esc(o.name[i])}"><b class="pin"></b></div></div>`;
   if (h.t === 'tex') return `<div class="hero"><div class="sys"><span class="halo"></span><span class="hplanet" style="--tx:url(${up}tex/mini/${h.tex}.jpg)"></span></div></div>`;
   if (h.t === 'scope') { let st = ''; for (let n = 0; n < 46; n++) st += `<s style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:${(r() * 3).toFixed(1)}s"></s>`;
     return `<div class="hero"><div class="met scope" style="--c:#9fd0ff">${st}<span>🔭</span></div></div>`; }
@@ -328,7 +332,7 @@ function objPage(k, F) {
   const app = `../${F ? '../' : ''}?go=${encodeURIComponent(o.go)}${F ? '&lang=fr' : ''}&ref=planet-page-${o.slug}`;
   const title = F ? `${N} : faits, histoire, photos et quiz` : `${N}: facts, history, photos and quiz`;
   const desc = o.intro[i];
-  let body = oHero(k, F) + `<p><span class="badge" style="background:#ffd27a">${esc(o.kind[i])}</span></p><p class="lead">${esc(o.intro[i])}</p>
+  let body = oHero(k, F) + `<p><span class="badge" style="background:#ffd27a">${esc(o.kind[i].charAt(0).toUpperCase() + o.kind[i].slice(1))}</span></p><p class="lead">${esc(o.intro[i])}</p>
 <a class="go" href="${app}">🔭 ${F ? `Voir ${ns} dans Space Explorer` : `See ${ns} in Space Explorer`} →</a>
 <div class="sub">${F ? 'Gratuit, sans inscription, sur téléphone ou ordinateur.' : 'Free, no sign-up, on phone or computer.'}</div>`;
   body += `<h2>${F ? 'Les chiffres clés' : 'Key numbers'}</h2><div class="grid">${o.tiles.map(t => { const v = t[3 + i];
