@@ -62,6 +62,17 @@
   #note{position:fixed;right:16px;bottom:16px;font-size:11px;opacity:.6;z-index:5}
 </style>
 <script>
+// Embedded view (?embed=1): the object pages show the real 3D map in a small window. Only the 3D scene and its names are shown,
+// the camera turns slowly until the visitor touches it, and the page around it is told when the scene is ready.
+(function(){ if(!/[?&]embed=1/.test(location.search)) return; document.documentElement.classList.add('embed'); window.goatcounter={no_onload:true};   // not counted as a visit to the app
+  var st=document.createElement('style'); st.textContent='html.embed body>*:not(canvas):not(#lblLayer){display:none!important}html.embed .lbl{font-size:11px}';
+  document.head.appendChild(st);
+  var t=setInterval(function(){ if(!(window.SS&&SS.camera&&SS.controls&&SS.features)) return; clearInterval(t);
+    setTimeout(function(){ var a=document.getElementById('auto'); if(a&&!a.checked){ a.checked=true; a.dispatchEvent(new Event('change')); }
+      try{ parent.postMessage('ss-embed-ready','*'); }catch(e){} }, 3200);
+    addEventListener('pointerdown',function(){ var a=document.getElementById('auto'); if(a&&a.checked){ a.checked=false; a.dispatchEvent(new Event('change')); } },{once:true}); },300); })();
+</script>
+<script>
 // Start-up check: if the 3D map has not started after 25 s, show what went wrong (with a Try again button) instead of a frozen page.
 (function(){var errs=[];function add(m){if(errs.length<6)errs.push(String(m).slice(0,180));}
 addEventListener('error',function(e){add((e.message||'Error')+(e.filename?' @ '+e.filename.split('/').pop()+':'+e.lineno:'')+(e.target&&e.target.src?' (load failed: '+e.target.src.split('/').pop()+')':''));},true);
@@ -249,6 +260,7 @@ document.body.appendChild(renderer.domElement);
 
 const labelRenderer = new CSS2DRenderer();
 labelRenderer.setSize(innerWidth,innerHeight);
+labelRenderer.domElement.id='lblLayer';
 Object.assign(labelRenderer.domElement.style,{position:'fixed',top:'0',left:'0',pointerEvents:'none'});
 document.body.appendChild(labelRenderer.domElement);
 

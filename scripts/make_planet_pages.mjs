@@ -59,7 +59,20 @@ function cutaway(w, k) {
   return `<div class="cut"><span class="ball" style="${tex}"></span><svg viewBox="0 0 340 340" role="img" aria-hidden="true">${s}</svg></div>`;
 }
 
-const CSS = `body{margin:0;background:#070b1c;color:#e8ecff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+const CSS = `.duo{display:grid;gap:10px;align-items:center;margin:6px 0 4px}@media(min-width:760px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.duo>.hero{margin:0}}
+.live{position:relative;margin:0;height:340px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#141b3c,#04060f);border:1px solid rgba(255,210,122,.28);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .8s;pointer-events:none}.live.ready iframe{opacity:1}.live.act iframe{pointer-events:auto}
+.lvbadge{position:absolute;left:12px;top:12px;z-index:3;font:800 10.5px system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:rgba(232,72,72,.9);padding:4px 9px;border-radius:999px;pointer-events:none}
+.lvwait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#cfd6f5;font-size:14px;transition:opacity .6s}.live.ready .lvwait{opacity:0;pointer-events:none}
+.lvwait i{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,210,122,.25);border-top-color:#ffd27a;animation:rt 1s linear infinite}
+.lvtap{position:absolute;left:50%;bottom:52px;z-index:3;transform:translateX(-50%);border:0;border-radius:999px;background:rgba(7,11,28,.78);color:#fff;font:700 14px system-ui,sans-serif;padding:10px 16px;cursor:pointer;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(4px)}
+.live::after{content:'';position:absolute;inset:0;z-index:2}.live.act::after,.live.act .lvtap{display:none}
+.lvbar{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.lvbar>*{border:0;border-radius:999px;background:rgba(7,11,28,.78);color:#ffd27a;padding:6px 12px;font:600 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.live figcaption{position:absolute;left:0;right:0;top:40px;z-index:3;text-align:center;font-size:12px;color:#cfd6f5;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 4px #000}.live.act figcaption{opacity:.9}
+.live:fullscreen,.live.max{height:100%;border-radius:0}.live.max{position:fixed;inset:0;z-index:50;height:auto}
+@media(max-width:759px){.live{height:300px}}
+body{margin:0;background:#070b1c;color:#e8ecff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:#ffd27a}.wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}header a{text-decoration:none}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:26px 0 8px}h2{margin:34px 0 10px;color:#ffd27a;font-size:22px}
@@ -183,9 +196,7 @@ function page(k, F) {
   const title = F ? `${N} en 3D : ce qu'il y a à l'intérieur, chiffres et faits` : `${N} in 3D: what's inside, facts and numbers`;
   const intro = d ? d.intro[i] : (F ? `${N} est une ${kind}. Voici ce que les missions spatiales nous ont appris de son intérieur.` : `${N} is a ${kind}. Here is what space missions have taught us about its inside.`);
   const desc = (F ? `Explorez ${le(k, F)} en 3D, gratuitement : ses couches de l'intérieur, de la surface au cœur, et ses chiffres clés. ` : `Explore ${N} in 3D for free: its layers from the surface to the core, and its key numbers. `) + intro;
-  let body = hero(k, F, w) + `<p class="lead">${esc(intro)}</p>
-<a class="go" href="${app}">🔭 ${F ? `Explorer ${le(k, F)} en 3D` : `Explore ${N} in 3D`} →</a>
-<div class="sub">${F ? 'Gratuit, sans inscription, sur téléphone ou ordinateur.' : 'Free, no sign-up, on phone or computer.'}</div>`;
+  let body = `<div class="duo">${hero(k, F, w)}${live(k, F, N, app)}</div><p class="lead">${esc(intro)}</p>`;
   const faq = [];
   if (w) {
     const kd = KIND[w.kind];
@@ -207,7 +218,7 @@ function page(k, F) {
     d.facts.slice(0, 2).forEach(f => faq.push([F ? `Un fait étonnant sur ${le(k, F)} ?` : `What is a surprising fact about ${N}?`, f[i]]));
   }
   body += extras(k, F, N, i);
-  body += `<a class="go" href="${app}">🔭 ${F ? `Voir ${le(k, F)} en 3D` : `See ${N} in 3D`} →</a>
+  body += `<a class="go" href="${app}" data-livefull>🔭 ${F ? `Voir ${le(k, F)} en 3D, en plein écran` : `See ${N} in 3D, full screen`}</a>
 <h2>${F ? 'Autres mondes' : 'More worlds'}</h2><div class="nav">${ORDER.filter(x => x !== k).map(x => `<a href="${slug(x)}.html">${esc(name(x, F))}</a>`).join('')}</div>`;
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', name: title, url, inLanguage: F ? 'fr' : 'en', description: desc, isPartOf: { '@type': 'WebSite', name: 'Space Explorer – Midnight Satellite', url: SITE } },
@@ -232,6 +243,7 @@ ${GC}</head><body><div class="wrap">
 <header><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../../sky.html?lang=fr' : '../sky.html'}">🌙 ${F ? 'Le ciel ce soir' : 'Tonight\'s sky'}</a><a href="${F ? '../' : 'fr/'}${slug(k)}.html">${F ? 'English' : 'Français'}</a></header>
 <h1>${esc(F ? title.replace(/ ([?:!])/g, '\u00a0$1') : title)}</h1>
 ${body}
+${LIVEJS}
 <footer>Space Explorer · Midnight Satellite™ · <a href="https://midnightsatellite.space/explorer/">${F ? 'À propos' : 'About'}</a> · <a href="https://www.youtube.com/@MidnightSatellite${F ? 'FR' : ''}">YouTube</a></footer>
 </div></body></html>
 `;
@@ -368,6 +380,32 @@ function oHero(k, F) {
   return '';
 }
 
+// ---------- the real 3D map, live, in a window next to the hero (the app in embed mode, loaded when it comes on screen) ----------
+function live(go, F, N, app) {
+  const src = `../${F ? '../' : ''}?go=${encodeURIComponent(go)}&embed=1${F ? '&lang=fr' : ''}`;
+  return `<figure class="live" data-src="${src}"><span class="lvbadge">● ${F ? 'EN DIRECT DANS SPACE EXPLORER' : 'LIVE IN SPACE EXPLORER'}</span>
+<div class="lvwait"><i></i>${F ? 'Le vrai ciel en 3D arrive…' : 'The real 3D sky is coming…'}</div>
+<button type="button" class="lvtap">👆 ${F ? `Touchez pour explorer ${N.replace(/^(The|La|Le|Les) /, m => m.toLowerCase())} ici` : `Tap to explore ${N.replace(/^The /, 'the ')} here`}</button>
+<div class="lvbar"><button type="button" class="lvfs" aria-label="${F ? 'Plein écran' : 'Full screen'}">⛶ ${F ? 'Plein écran' : 'Full screen'}</button><a href="${app}" class="lvapp">${F ? "Ouvrir l'appli complète ↗" : 'Open the full app ↗'}</a></div>
+<figcaption>${F ? 'Faites-le tourner du doigt, pincez pour zoomer, touchez un nom pour y voler.' : 'Drag to turn it, pinch or scroll to zoom, tap a name to fly there.'}</figcaption></figure>`;
+}
+const LIVEJS = `<script>
+(() => { const f = document.querySelector('.live'); if (!f) return;
+  let fr = null, on = false;
+  const load = () => { if (fr) return; fr = document.createElement('iframe'); fr.title = f.querySelector('.lvbadge').textContent; fr.allow = 'fullscreen'; fr.src = f.dataset.src; f.prepend(fr);
+    setTimeout(() => f.classList.add('ready'), 45000); };
+  addEventListener('message', e => { if (e.data === 'ss-embed-ready' && fr && e.source === fr.contentWindow) f.classList.add('ready'); });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { load(); o.disconnect(); } }, { rootMargin: '200px' }).observe(f); else load();
+  const act = () => { load(); on = true; f.classList.add('act'); };
+  f.querySelector('.lvtap').onclick = act;
+  const full = () => { act(); const r = f.requestFullscreen || f.webkitRequestFullscreen;
+    if (r && !document.fullscreenElement) r.call(f).catch?.(() => f.classList.add('max')); else if (!r) f.classList.toggle('max'); };
+  f.querySelector('.lvfs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : f.classList.contains('max') ? f.classList.remove('max') : full();
+  document.querySelectorAll('[data-livefull]').forEach(a => a.onclick = e => { e.preventDefault(); f.scrollIntoView({ block: 'center' }); full(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') f.classList.remove('max'); });
+})();
+</script>`;
+
 const NUMSTART = /^(About |Up to |Usually about |More than |Less than |Environ |Jusqu'à |En général environ |Plus de |Moins de )?\d/;
 function objPage(k, F) {
   const o = OBJ[k], i = F ? 1 : 0, N = o.name[i], ns = N.replace(/^(The|La|Le|Les) /, m => m.toLowerCase());
@@ -375,9 +413,7 @@ function objPage(k, F) {
   const app = `../${F ? '../' : ''}?go=${encodeURIComponent(o.go)}${F ? '&lang=fr' : ''}&ref=planet-page-${o.slug}`;
   const title = F ? `${N} : faits, histoire, photos et quiz` : `${N}: facts, history, photos and quiz`;
   const desc = o.intro[i];
-  let body = oHero(k, F) + `<p><span class="badge" style="background:#ffd27a">${esc(o.kind[i].charAt(0).toUpperCase() + o.kind[i].slice(1))}</span></p><p class="lead">${esc(o.intro[i])}</p>
-<a class="go" href="${app}">🔭 ${F ? `Voir ${ns} dans Space Explorer` : `See ${ns} in Space Explorer`} →</a>
-<div class="sub">${F ? 'Gratuit, sans inscription, sur téléphone ou ordinateur.' : 'Free, no sign-up, on phone or computer.'}</div>`;
+  let body = `<div class="duo">${oHero(k, F)}${live(o.go, F, N, app)}</div><p><span class="badge" style="background:#ffd27a">${esc(o.kind[i].charAt(0).toUpperCase() + o.kind[i].slice(1))}</span></p><p class="lead">${esc(o.intro[i])}</p>`;
   body += `<h2>${F ? 'Les chiffres clés' : 'Key numbers'}</h2><div class="grid">${o.tiles.map(t => { const v = t[3 + i];
     return `<div class="tile"><span class="ti">${t[0]}</span><b>${esc(t[1 + i])}</b><span class="tv${NUMSTART.test(v) ? '' : ' nc'}">${esc(v)}</span></div>`; }).join('')}</div>
 <h2>${F ? 'À savoir' : 'Good to know'}</h2><ul>${o.facts.map(f => `<li>${esc(f[i])}</li>`).join('')}</ul>`;
@@ -391,7 +427,7 @@ function objPage(k, F) {
     stars: ['More stars', 'Autres étoiles'], exo: ['More exoplanets', 'Autres exoplanètes'], horror: ['More from the Galaxy of Horrors', 'Encore la galaxie des horreurs'],
     neb: ['More star clusters and nebulae', "Autres amas d'étoiles et nébuleuses"], bh: ['More black holes', 'Autres trous noirs'], gal: ['More galaxies', 'Autres galaxies'],
     zodiac: ['The other zodiac constellations', 'Les autres constellations du zodiaque'], events: ['More big sky events', 'Autres grands événements du ciel'] }[o.lane];
-  body += `<a class="go" href="${app}">🔭 ${F ? `Voir ${ns} en 3D` : `See ${ns} in 3D`} →</a>
+  body += `<a class="go" href="${app}" data-livefull>🔭 ${F ? `Voir ${ns} en 3D, en plein écran` : `See ${ns} in 3D, full screen`}</a>
 <h2>${LANE[i]}</h2><div class="nav">${fam.map(x => `<a href="${slug(x)}.html">${esc(name(x, F))}</a>`).join('')}<a href="index.html">${F ? 'Tout voir' : 'See everything'} →</a></div>`;
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', name: title, url, inLanguage: F ? 'fr' : 'en', description: desc, isPartOf: { '@type': 'WebSite', name: 'Space Explorer – Midnight Satellite', url: SITE } },
@@ -415,6 +451,7 @@ ${GC}</head><body><div class="wrap">
 <header><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../../sky.html?lang=fr' : '../sky.html'}">🌙 ${F ? 'Le ciel ce soir' : 'Tonight\'s sky'}</a><a href="${F ? '../' : 'fr/'}${o.slug}.html">${F ? 'English' : 'Français'}</a></header>
 <h1>${esc(F ? title.replace(/ ([?:!])/g, '\u00a0$1') : title)}</h1>
 ${body}
+${LIVEJS}
 <footer>Space Explorer · Midnight Satellite™ · <a href="https://midnightsatellite.space/explorer/">${F ? 'À propos' : 'About'}</a> · <a href="https://www.youtube.com/@MidnightSatellite${F ? 'FR' : ''}">YouTube</a></footer>
 </div></body></html>
 `;

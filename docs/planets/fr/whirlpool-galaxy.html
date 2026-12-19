@@ -8,7 +8,20 @@
 <meta property="og:type" content="article"><meta property="og:site_name" content="Midnight Satellite"><meta property="og:url" content="https://midnightsatellite.space/space/planets/fr/whirlpool-galaxy.html">
 <meta property="og:title" content="Tourbillon : faits, histoire, photos et quiz"><meta property="og:description" content="Une spirale classique vue de face, attirée par la petite galaxie compagne au bout d'un de ses bras."><meta property="og:image" content="https://midnightsatellite.space/space/planets/img/whirlpool-galaxy-1.jpg">
 <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../../icon-192.png">
-<style>body{margin:0;background:#070b1c;color:#e8ecff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+<style>.duo{display:grid;gap:10px;align-items:center;margin:6px 0 4px}@media(min-width:760px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.duo>.hero{margin:0}}
+.live{position:relative;margin:0;height:340px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#141b3c,#04060f);border:1px solid rgba(255,210,122,.28);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .8s;pointer-events:none}.live.ready iframe{opacity:1}.live.act iframe{pointer-events:auto}
+.lvbadge{position:absolute;left:12px;top:12px;z-index:3;font:800 10.5px system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:rgba(232,72,72,.9);padding:4px 9px;border-radius:999px;pointer-events:none}
+.lvwait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#cfd6f5;font-size:14px;transition:opacity .6s}.live.ready .lvwait{opacity:0;pointer-events:none}
+.lvwait i{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,210,122,.25);border-top-color:#ffd27a;animation:rt 1s linear infinite}
+.lvtap{position:absolute;left:50%;bottom:52px;z-index:3;transform:translateX(-50%);border:0;border-radius:999px;background:rgba(7,11,28,.78);color:#fff;font:700 14px system-ui,sans-serif;padding:10px 16px;cursor:pointer;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(4px)}
+.live::after{content:'';position:absolute;inset:0;z-index:2}.live.act::after,.live.act .lvtap{display:none}
+.lvbar{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.lvbar>*{border:0;border-radius:999px;background:rgba(7,11,28,.78);color:#ffd27a;padding:6px 12px;font:600 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.live figcaption{position:absolute;left:0;right:0;top:40px;z-index:3;text-align:center;font-size:12px;color:#cfd6f5;opacity:0;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 4px #000}.live.act figcaption{opacity:.9}
+.live:fullscreen,.live.max{height:100%;border-radius:0}.live.max{position:fixed;inset:0;z-index:50;height:auto}
+@media(max-width:759px){.live{height:300px}}
+body{margin:0;background:#070b1c;color:#e8ecff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:#ffd27a}.wrap{max-width:860px;margin:0 auto;padding:22px 18px 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}header a{text-decoration:none}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:26px 0 8px}h2{margin:34px 0 10px;color:#ffd27a;font-size:22px}
@@ -111,11 +124,13 @@ footer{margin-top:44px;font-size:13px;opacity:.7}
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body><div class="wrap">
 <header><a href="index.html">🪐 Tout l'espace en 3D</a><a href="../../sky.html?lang=fr">🌙 Le ciel ce soir</a><a href="../whirlpool-galaxy.html">English</a></header>
 <h1>Tourbillon : faits, histoire, photos et quiz</h1>
-<div class="hero"><div class="ph"><img src="../img/whirlpool-galaxy-1.jpg" alt="Tourbillon"></div></div><p><span class="badge" style="background:#ffd27a">Galaxie · spirale</span></p><p class="lead">Une spirale classique vue de face, attirée par la petite galaxie compagne au bout d'un de ses bras.</p>
-<a class="go" href="../../?go=Whirlpool&lang=fr&ref=planet-page-whirlpool-galaxy">🔭 Voir Tourbillon dans Space Explorer →</a>
-<div class="sub">Gratuit, sans inscription, sur téléphone ou ordinateur.</div><h2>Les chiffres clés</h2><div class="grid"><div class="tile"><span class="ti">✨</span><b>Constellation</b><span class="tv nc">Les Chiens de chasse</span></div><div class="tile"><span class="ti">🏷️</span><b>Autre nom</b><span class="tv nc">M51</span></div><div class="tile"><span class="ti">📍</span><b>Où</b><span class="tv nc">environ 23 million années-lumière</span></div></div>
+<div class="duo"><div class="hero"><div class="ph"><img src="../img/whirlpool-galaxy-1.jpg" alt="Tourbillon"></div></div><figure class="live" data-src="../../?go=Whirlpool&embed=1&lang=fr"><span class="lvbadge">● EN DIRECT DANS SPACE EXPLORER</span>
+<div class="lvwait"><i></i>Le vrai ciel en 3D arrive…</div>
+<button type="button" class="lvtap">👆 Touchez pour explorer Tourbillon ici</button>
+<div class="lvbar"><button type="button" class="lvfs" aria-label="Plein écran">⛶ Plein écran</button><a href="../../?go=Whirlpool&lang=fr&ref=planet-page-whirlpool-galaxy" class="lvapp">Ouvrir l'appli complète ↗</a></div>
+<figcaption>Faites-le tourner du doigt, pincez pour zoomer, touchez un nom pour y voler.</figcaption></figure></div><p><span class="badge" style="background:#ffd27a">Galaxie · spirale</span></p><p class="lead">Une spirale classique vue de face, attirée par la petite galaxie compagne au bout d'un de ses bras.</p><h2>Les chiffres clés</h2><div class="grid"><div class="tile"><span class="ti">✨</span><b>Constellation</b><span class="tv nc">Les Chiens de chasse</span></div><div class="tile"><span class="ti">🏷️</span><b>Autre nom</b><span class="tv nc">M51</span></div><div class="tile"><span class="ti">📍</span><b>Où</b><span class="tv nc">environ 23 million années-lumière</span></div></div>
 <h2>À savoir</h2><ul><li>En 1845, Lord Rosse a dessiné ses bras : la première fois que l'on voyait que certaines nébuleuses sont des spirales.</li><li>Sa petite galaxie compagne, NGC 5195, tire sur l'un de ses bras.</li></ul><h2>📸 Les images</h2><div class="photos"><figure><img loading="lazy" src="../img/whirlpool-galaxy-1.jpg" alt="La galaxie du Tourbillon et sa petite compagne, vues par Hubble"><figcaption>La galaxie du Tourbillon et sa petite compagne, vues par Hubble<small>NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA)</small></figcaption></figure><figure><img loading="lazy" src="../img/whirlpool-galaxy-2.jpg" alt="La galaxie du Tourbillon en infrarouge et en lumière visible"><figcaption>La galaxie du Tourbillon en infrarouge et en lumière visible<small>X-ray: NASA/CXC; UV: NASA/JPL-Caltech; Optical: NASA/ESA/STScI/AURA; IR: NASA/JPL-Caltech/ Univ. of Ariz.</small></figcaption></figure></div><h2>🕰️ Son histoire</h2><ol class="tl"><li><b>1773</b>Charles Messier la découvre.</li><li><b>1845</b>Lord Rosse voit sa forme en spirale avec son télescope géant en Irlande.</li><li><b>2005</b>Hubble en prend l'une de ses images de galaxie les plus nettes.</li></ol><h2>❓ Le quiz</h2><div class="quiz" data-quiz><div class="q"><p>1. Qu'est-ce qui tire sur le bras du Tourbillon ?</p><button type="button" data-r="1">Une petite galaxie compagne</button><button type="button" data-r="0">Une comète</button><button type="button" data-r="0">Une planète</button></div><div class="q"><p>2. Qui a dessiné sa spirale en premier ?</p><button type="button" data-r="1">Lord Rosse</button><button type="button" data-r="0">Galilée</button><button type="button" data-r="0">Edwin Hubble</button></div><div class="q"><p>3. Quel est son numéro de Messier ?</p><button type="button" data-r="1">51</button><button type="button" data-r="0">1</button><button type="button" data-r="0">87</button></div>
-<div class="score" data-score></div></div><h2>🧭 À explorer ensuite</h2><div class="next"><a href="pinwheel-galaxy.html"><i style="--tx:url(../img/tile/pinwheel-galaxy.jpg)"></i>Moulinet</a><a href="andromeda.html"><i style="--tx:url(../img/tile/andromeda.jpg)"></i>Andromède</a><a href="sombrero-galaxy.html"><i style="--tx:url(../img/tile/sombrero-galaxy.jpg)"></i>Sombrero</a></div><a class="go" href="../../?go=Whirlpool&lang=fr&ref=planet-page-whirlpool-galaxy">🔭 Voir Tourbillon en 3D →</a>
+<div class="score" data-score></div></div><h2>🧭 À explorer ensuite</h2><div class="next"><a href="pinwheel-galaxy.html"><i style="--tx:url(../img/tile/pinwheel-galaxy.jpg)"></i>Moulinet</a><a href="andromeda.html"><i style="--tx:url(../img/tile/andromeda.jpg)"></i>Andromède</a><a href="sombrero-galaxy.html"><i style="--tx:url(../img/tile/sombrero-galaxy.jpg)"></i>Sombrero</a></div><a class="go" href="../../?go=Whirlpool&lang=fr&ref=planet-page-whirlpool-galaxy" data-livefull>🔭 Voir Tourbillon en 3D, en plein écran</a>
 <h2>Autres galaxies</h2><div class="nav"><a href="milky-way.html">Voie lactée</a><a href="andromeda.html">Andromède</a><a href="triangulum.html">Triangle</a><a href="large-magellanic-cloud.html">Grand Nuage de Magellan</a><a href="small-magellanic-cloud.html">Petit Nuage de Magellan</a><a href="pinwheel-galaxy.html">Moulinet</a><a href="sombrero-galaxy.html">Sombrero</a><a href="cartwheel-galaxy.html">Roue de chariot</a><a href="messier-87.html">Messier 87</a><a href="centaurus-a.html">Centaurus A</a><a href="index.html">Tout voir →</a></div><script>
 (() => { let cur;
   document.querySelectorAll('.play').forEach(b => b.onclick = () => { const same = cur && cur.b === b; if (cur) { cur.a.pause(); cur.b.classList.remove('on'); cur.b.textContent = '▶'; cur = null; } if (same) return;
@@ -144,6 +159,22 @@ footer{margin-top:44px;font-size:13px;opacity:.7}
     const fmt = x => { let s = dec ? x.toFixed(dec) : String(Math.round(x)); if (dch === ',') s = s.replace('.', ','); if (tsp) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, tsp); return s; };
     const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); v.textContent = txt.replace(raw, fmt(target * e)); if (k < 1) requestAnimationFrame(step); else v.textContent = txt; };
     requestAnimationFrame(step); }));
+})();
+</script>
+<script>
+(() => { const f = document.querySelector('.live'); if (!f) return;
+  let fr = null, on = false;
+  const load = () => { if (fr) return; fr = document.createElement('iframe'); fr.title = f.querySelector('.lvbadge').textContent; fr.allow = 'fullscreen'; fr.src = f.dataset.src; f.prepend(fr);
+    setTimeout(() => f.classList.add('ready'), 45000); };
+  addEventListener('message', e => { if (e.data === 'ss-embed-ready' && fr && e.source === fr.contentWindow) f.classList.add('ready'); });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { load(); o.disconnect(); } }, { rootMargin: '200px' }).observe(f); else load();
+  const act = () => { load(); on = true; f.classList.add('act'); };
+  f.querySelector('.lvtap').onclick = act;
+  const full = () => { act(); const r = f.requestFullscreen || f.webkitRequestFullscreen;
+    if (r && !document.fullscreenElement) r.call(f).catch?.(() => f.classList.add('max')); else if (!r) f.classList.toggle('max'); };
+  f.querySelector('.lvfs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : f.classList.contains('max') ? f.classList.remove('max') : full();
+  document.querySelectorAll('[data-livefull]').forEach(a => a.onclick = e => { e.preventDefault(); f.scrollIntoView({ block: 'center' }); full(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') f.classList.remove('max'); });
 })();
 </script>
 <footer>Space Explorer · Midnight Satellite™ · <a href="https://midnightsatellite.space/explorer/">À propos</a> · <a href="https://www.youtube.com/@MidnightSatelliteFR">YouTube</a></footer>
