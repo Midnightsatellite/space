@@ -14,6 +14,7 @@ PAGES = {'Sun', 'Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranu
 OBJ = json.loads((ROOT / 'scripts' / 'object_pages.json').read_text())
 HREF = {k: o['slug'] + '.html' for k, o in OBJ.items()}
 HREF.update({f'LP_L{n}': 'lagrange-points.html' for n in range(1, 6)})
+HREF['ISSlive'] = 'iss.html'   # the live ISS tile opens the ISS page (its live window follows the real station)
 TILE = {k: o['slug'] for k, o in OBJ.items()}
 TILE.update({f'LP_L{n}': f'lagrange-l{n}' for n in range(1, 6)}); TILE['ISSlive'] = 'iss'
 for k, o in OBJ.items():
