@@ -115,7 +115,7 @@ def page(lid, lang):
 </head>
 <body>
 <main>
-<nav class="top"><a href="{up}?ref={ref}">🪐 {u['home']}</a> › <a href="{up}explain.html?lang={lang}">{u['crumb']}</a><a class="lg" href="{'../' if lang == 'fr' else 'fr/'}{oslug}.html" hreflang="{other}">{u['lang_other']}</a></nav>
+<nav class="top"><a href="https://midnightsatellite.space/{'explorateur' if lang == 'fr' else 'explorer'}/">🏠 {'Accueil' if lang == 'fr' else 'Home'}</a> · <a href="{up}?ref={ref}">🪐 {u['home']}</a> › <a href="{up}explain.html?lang={lang}">{u['crumb']}</a><a class="lg" href="{'../' if lang == 'fr' else 'fr/'}{oslug}.html" hreflang="{other}">{u['lang_other']}</a></nav>
 <h1>{EMOJI[lid]} {E(q)}</h1>
 <div class="ans"><span class="tag">{u['short']}</span><p>{E(short)}</p></div>
 <div class="cta"><a class="btn b1" href="{lesson_url}" data-goatcounter-click="learn-play-{lid}">{u['play']}</a><a class="btn b2" href="{fly_url}" data-goatcounter-click="learn-fly-{lid}">{u['fly']}</a></div>
@@ -152,7 +152,7 @@ def index(lang):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{SITE}/space/video/hole-photo.jpg">
 <link rel="icon" href="{up}icon-192.png"><style>{CSS}</style>
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
-<body><main><nav class="top"><a href="{up}?ref=learn-index">🪐 {u['home']}</a><a class="lg" href="{'../' if lang == 'fr' else 'fr/'}">{u['lang_other']}</a></nav>
+<body><main><nav class="top"><a href="https://midnightsatellite.space/{'explorateur' if lang == 'fr' else 'explorer'}/">🏠 {'Accueil' if lang == 'fr' else 'Home'}</a> · <a href="{up}?ref=learn-index">🪐 {u['home']}</a><a class="lg" href="{'../' if lang == 'fr' else 'fr/'}">{u['lang_other']}</a></nav>
 <h1>🚀 {E(title)}</h1><p style="color:var(--mut)">{E(desc)}</p>
 <div class="grid" style="margin-top:16px">{cards}</div>
 <div class="cta" style="margin-top:22px"><a class="btn b1" href="{up}explain.html?lang={lang}&ref=learn-index">{u['play']}</a><a class="btn b2" href="{up}?ref=learn-index">{u['open']}</a></div>
