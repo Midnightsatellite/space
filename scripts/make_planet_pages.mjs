@@ -244,7 +244,7 @@ function page(k, F) {
 <style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${GC}</head><body><div class="wrap">
-<header><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../../sky.html?lang=fr' : '../sky.html'}">🌙 ${F ? 'Le ciel ce soir' : 'Tonight\'s sky'}</a><a href="${F ? '../' : 'fr/'}${slug(k)}.html">${F ? 'English' : 'Français'}</a></header>
+<header><a href="https://midnightsatellite.space/${F ? 'explorateur' : 'explorer'}/">🏠 ${F ? 'Accueil' : 'Home'}</a><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../../sky.html?lang=fr' : '../sky.html'}">🌙 ${F ? 'Le ciel ce soir' : 'Tonight\'s sky'}</a><a href="${F ? '../' : 'fr/'}${slug(k)}.html">${F ? 'English' : 'Français'}</a></header>
 <h1>${esc(F ? title.replace(/ ([?:!])/g, '\u00a0$1') : title)}</h1>
 ${body}
 ${LIVEJS}
@@ -456,7 +456,7 @@ function objPage(k, F) {
 <style>${CSS}\n${OCSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${GC}</head><body><div class="wrap">
-<header><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../../sky.html?lang=fr' : '../sky.html'}">🌙 ${F ? 'Le ciel ce soir' : 'Tonight\'s sky'}</a><a href="${F ? '../' : 'fr/'}${o.slug}.html">${F ? 'English' : 'Français'}</a></header>
+<header><a href="https://midnightsatellite.space/${F ? 'explorateur' : 'explorer'}/">🏠 ${F ? 'Accueil' : 'Home'}</a><a href="index.html">🪐 ${F ? 'Tout l\'espace en 3D' : 'All of space in 3D'}</a><a href="${F ? '../../sky.html?lang=fr' : '../sky.html'}">🌙 ${F ? 'Le ciel ce soir' : 'Tonight\'s sky'}</a><a href="${F ? '../' : 'fr/'}${o.slug}.html">${F ? 'English' : 'Français'}</a></header>
 <h1>${esc(F ? title.replace(/ ([?:!])/g, '\u00a0$1') : title)}</h1>
 ${body}
 ${LIVEJS}

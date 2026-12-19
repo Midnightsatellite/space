@@ -89,7 +89,7 @@ footer a{margin-right:12px}
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body><div class="wrap">
-<header><a href="planets/index.html" id="home">🪐 All of space in 3D</a><a id="lang" href="?lang=fr">Français</a></header>
+<header><a href="https://midnightsatellite.space/explorer/" id="lphome">🏠 Home</a><a href="planets/index.html" id="home">🪐 All of space in 3D</a><a id="lang" href="?lang=fr">Français</a></header>
 <h1 id="h1">🌙 Tonight's sky</h1>
 <p class="sub" id="date"></p>
 <div class="hero"><canvas class="moonbig" id="moonC" width="440" height="440"></canvas></div>
@@ -163,7 +163,7 @@ const now = Date.now();
 document.documentElement.lang = F ? 'fr' : 'en';
 if (F) document.title = 'Le ciel de ce soir : phase de la Lune, planètes, ISS en direct et étoiles filantes · Space Explorer';
 $('lang').textContent = T('Français', 'English'); $('lang').href = '?lang=' + (F ? 'en' : 'fr');
-set('home', '🪐 All of space in 3D', "🪐 Tout l'espace en 3D"); $('home').href = P('index'); $('all').href = P('index'); set('all', '🪐 All of space in 3D', "🪐 Tout l'espace en 3D");
+set('home', '🪐 All of space in 3D', "🪐 Tout l'espace en 3D"); set('lphome', '🏠 Home', '🏠 Accueil'); $('lphome').href = 'https://midnightsatellite.space/' + (F ? 'explorateur' : 'explorer') + '/'; $('home').href = P('index'); $('all').href = P('index'); set('all', '🪐 All of space in 3D', "🪐 Tout l'espace en 3D");
 set('h1', "🌙 Tonight's sky", '🌙 Le ciel de ce soir');
 $('date').textContent = new Date().toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + T('updates by itself', 'se met à jour tout seul');
 set('lead', 'What you can see tonight: the Moon, the planets, the International Space Station and the next shooting stars. Everything on this page is worked out live, so it is always up to date.',
