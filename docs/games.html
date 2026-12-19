@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Space games – Space Explorer by Midnight Satellite</title>
+<meta name="description" content="Free space games for kids and grown-ups: snake, slingshot, brain teasers, space battle, memory, Moon lander and more. No ads, no account, works on phones.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://midnightsatellite.space/play/">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#05071a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* The games on their own: opened straight from midnightsatellite.space/play/ without loading the 3D map first */
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at 30% 15%,#22307a 0%,#0b1030 55%,#05071a 100%);color:#fff;font-family:'Space Grotesk',system-ui,sans-serif}
+#wait{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;font-size:16px;color:#cfd6f5}
+#wait i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,210,122,.25);border-top-color:#ffd27a;animation:r 1s linear infinite}
+#wait a{color:#ffd27a}
+@keyframes r{to{transform:rotate(360deg)}}
+/* buttons the games add for the 3D map's menu are not needed here */
+#arcadeBtn,#gmBtn,.gzEntry{display:none!important}
+</style>
+<script>
+window.SS = window.SS || {};
+(function () {
+  var q = new URLSearchParams(location.search), l = q.get('lang');
+  if (!l) { try { l = localStorage.getItem('ss_lang'); } catch (e) {} }
+  if (!l) l = (navigator.language || '').indexOf('fr') === 0 ? 'fr' : 'en';
+  SS.lang = l === 'fr' ? 'fr' : 'en'; document.documentElement.lang = SS.lang;
+  try { localStorage.setItem('ss_lang', SS.lang); } catch (e) {}
+  SS.setLang = function (x) { SS.lang = x; document.documentElement.lang = x; try { localStorage.setItem('ss_lang', x); } catch (e) {} };
+  if (!q.get('open')) { q.set('open', 'games'); history.replaceState(null, '', '?' + q); }   // no game named: show the Game Zone
+})();
+</script>
+<script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="wait"><i></i><span id="waitT">Loading the game…</span><a id="back" href="/play/">← All games</a></div>
+<script type="module">
+const fr = SS.lang === 'fr', home = fr ? '/play/?lang=fr' : '/play/';
+document.getElementById('waitT').textContent = fr ? 'Le jeu arrive…' : 'Loading the game…';
+const back = document.getElementById('back'); back.href = home; back.textContent = fr ? '← Tous les jeux' : '← All games';
+document.title = fr ? 'Jeux de l\u2019espace – Space Explorer par Midnight Satellite' : document.title;
+// only the game modules: no 3D map, so a game opens in a second or two
+for (const m of ['coins.js?v=15', 'sharecard.js?v=1', 'battle.js?v=8', 'games.js', 'arcade.js?v=31', 'galaxymatch.js?v=10']) { try { await import('./' + m); } catch (e) { console.warn(m, e); } }
+// when the player closes the last game window, go back to the games page
+const open = () => !!document.querySelector('#gz.on,#gzPlay.on,body.battle,body.gmOn,body.gamesOn,.on[id^="gm"],.on[id^="bt"]');
+let seen = false, shut = 0;
+setInterval(() => { if (open()) { seen = true; shut = 0; document.getElementById('wait').style.display = 'none'; }
+  else if (seen && ++shut >= 2) location.href = home; }, 400);
+</script>
+</body>
+</html>

@@ -1169,7 +1169,7 @@ function renderHub() {
   HUB.querySelectorAll('.gzCard').forEach(b => b.onclick = () => launch(b.dataset.id));
 }
 function launch(id, opts) {
-  const g = ALL.find(x => x.id === id); if (!g) return;
+  const g = ALL.find(x => x.id === id) || [...OLD, ...GAMES].find(x => x.id === id); if (!g) return;   // links to games no longer in the hub still open
   if (g.open) { hideHub(); g.open(); return; }
   openGame(g, opts);
 }
