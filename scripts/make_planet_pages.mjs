@@ -120,7 +120,7 @@ footer{margin-top:44px;font-size:13px;opacity:.7}
 .tl b{color:#ffd27a;margin-right:8px}.you{background:rgba(140,160,255,.08);border-radius:14px;padding:14px 16px;display:grid;gap:10px}.you label{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .you input{width:90px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,210,122,.5);background:#0d1330;color:#fff;font-size:16px}.you output{font-weight:800;color:#ffd27a}
 .quiz{display:grid;gap:14px}.q{background:rgba(140,160,255,.08);border-radius:14px;padding:12px 14px}.q p{margin:0 0 8px;font-weight:700}.q button{margin:4px 6px 0 0;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,210,122,.5);background:transparent;color:#fff;font-size:15px;cursor:pointer}
-.q button.ok{background:#3fae6a;border-color:#3fae6a}.q button.no{background:#c0392b;border-color:#c0392b}.score{font-weight:800;color:#ffd27a;font-size:18px}
+.q button.ok{background:#3fae6a;border-color:#3fae6a}.q button.no{background:#c0392b;border-color:#c0392b}.score{font-weight:800;color:#ffd27a;font-size:18px}.shr{margin-top:8px;padding:9px 16px;border-radius:999px;border:0;background:#ffd27a;color:#141a3a;font:700 15px system-ui,sans-serif;cursor:pointer}
 .next{display:grid;grid-auto-flow:column;grid-auto-columns:120px;gap:10px;overflow-x:auto;padding-bottom:6px}.next a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#e8ecff;background:rgba(140,160,255,.08);border-radius:14px;padding:12px 8px;font-weight:700;font-size:14px}
 .next i{width:58px;height:58px;border-radius:50%;background:var(--tx) 0 0/auto 100%;box-shadow:inset -10px -6px 16px rgba(0,0,0,.85)}`;
 const GC = '<script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
@@ -151,7 +151,7 @@ function extras(k, F, N, i) {
 ${y ? `<label>${F ? 'Votre âge' : 'Your age'} <input type="number" min="1" max="120" value="10" data-a> ${F ? 'ans' : 'years'} → <output data-oa></output></label>` : ''}
 <div class="sub">${F ? `Sur ${le(k, F)}, la gravité vaut ${gtxt} fois celle de la Terre${y ? `, et une année y dure ${ytxt} années terrestres` : ''}.` : `On ${N}, gravity is ${gtxt} times Earth's${y ? `, and one year lasts ${ytxt} Earth years` : ''}.`}</div></div>`; }
   const qz = p ? p.quiz : x.quiz;
-  if (qz) h += `<h2>❓ ${F ? 'Le quiz' : 'Quiz'}</h2><div class="quiz" data-quiz>${qz.map((q, n) => `<div class="q"><p>${n + 1}. ${esc(q[i])}</p>${q[2 + i].map((a, j) => `<button type="button" data-r="${j === 0 ? 1 : 0}">${esc(a)}</button>`).join('')}</div>`).join('')}
+  if (qz) h += `<h2>❓ ${F ? 'Le quiz' : 'Quiz'}</h2><div class="quiz" data-quiz data-name="${esc(N)}">${qz.map((q, n) => `<div class="q"><p>${n + 1}. ${esc(q[i])}</p>${q[2 + i].map((a, j) => `<button type="button" data-r="${j === 0 ? 1 : 0}">${esc(a)}</button>`).join('')}</div>`).join('')}
 <div class="score" data-score></div>${p ? `<a class="go" href="${up}?${F ? 'lang=fr&' : ''}open=passport&planet=${k}&ref=planet-page-quiz">🛂 ${F ? 'Gagnez le tampon dans le Passeport des planètes' : 'Win the stamp in the Planet Passport'} →</a>` : ''}</div>`;
   const nx = (x.next || []).filter(n => OBJ[n] || W[n] || FACTS[n]);
   if (nx.length) h += `<h2>🧭 ${F ? 'À explorer ensuite' : 'Explore next'}</h2><div class="next">${nx.map(n => `<a href="${slug(n)}.html"><i style="--tx:url(${OBJ[n] ? `${F ? '../' : ''}img/tile/${OBJ[n].slug}.jpg` : `${up}tex/mini/${MINI[n] || slug(n)}.jpg`})"></i>${esc(name(n, F))}</a>`).join('')}</div>`;
@@ -166,7 +166,15 @@ const EXTRA_JS = `<script>
     bs.forEach(b => b.onclick = () => { if (q.dataset.done) return; q.dataset.done = 1; b.classList.add(b.dataset.r === '1' ? 'ok' : 'no'); bs.find(c => c.dataset.r === '1').classList.add('ok');
       const all = document.querySelectorAll('.q'), done = document.querySelectorAll('.q[data-done]'), good = document.querySelectorAll('.q button.ok:not(:only-child)');
       if (done.length === all.length) { const n = [...all].filter(z => z.querySelector('button[data-r="1"]') === z.querySelector('button.ok') && !z.querySelector('.no')).length;
-        document.querySelector('[data-score]').textContent = (document.documentElement.lang === 'fr' ? 'Score : ' : 'Score: ') + n + ' / ' + all.length + ' ' + '⭐'.repeat(n); } }); });
+        const sc = document.querySelector('[data-score]'), fr = document.documentElement.lang === 'fr', m = all.length;
+        sc.textContent = (fr ? 'Score : ' : 'Score: ') + n + ' / ' + m + ' ' + '⭐'.repeat(n);
+        const nm = (document.querySelector('[data-quiz]') || {}).dataset?.name || '', u = location.origin + location.pathname + '?ref=share-quiz',
+          t = fr ? '⭐ J’ai eu ' + n + '/' + m + ' au quiz ' + nm + ' sur Space Explorer. Tu fais mieux ?' : '⭐ I got ' + n + '/' + m + ' on the ' + nm + ' quiz on Space Explorer. Can you beat me?',
+          sb = document.createElement('button'); sb.type = 'button'; sb.className = 'shr'; sb.textContent = fr ? '📣 Défier un ami' : '📣 Challenge a friend';
+        sb.onclick = async () => { try { window.goatcounter?.count?.({ path: 'share-quiz', event: true }); } catch (e) { }
+          try { if (navigator.share) { await navigator.share({ title: 'Space Explorer', text: t, url: u }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+          try { await navigator.clipboard.writeText(t + ' ' + u); sb.textContent = fr ? '✓ Lien copié' : '✓ Link copied'; } catch (e) { prompt('', t + ' ' + u); } };
+        sc.appendChild(document.createElement('br')); sc.appendChild(sb); } }); });
   const you = document.querySelector('.you'); if (you) { const g = +you.dataset.g, y = +you.dataset.y, fr = document.documentElement.lang === 'fr';
     const upd = () => { const w = +you.querySelector('[data-w]').value || 0, ai = you.querySelector('[data-a]'), a = ai ? +ai.value || 0 : 0;
       const kg = w * g, kt = kg < 10 ? kg.toFixed(1) : String(Math.round(kg)); you.querySelector('[data-ow]').textContent = (fr ? 'vous « pèseriez » ' + kt.replace('.', ',') : 'you would "weigh" ' + kt) + ' kg'; if (!ai) return;

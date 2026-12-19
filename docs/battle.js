@@ -125,6 +125,14 @@ function foe(o) {
   ctx.restore();
 }
 
+// ---------- Challenge a friend: link opens Space battle ----------
+async function shareScore() {
+  const u = new URL(location.origin + '/space/games.html'); u.searchParams.set('open', 'battle'); if (fr()) u.searchParams.set('lang', 'fr'); u.searchParams.set('ref', 'share-battle');
+  const text = T(`🚀 I scored ${score} in Space battle on Space Explorer. Can you beat me?`, `🚀 J'ai fait ${score} à Bataille spatiale sur Space Explorer. Tu peux me battre ?`);
+  if (SS.shareCard) return SS.shareCard({ emoji: '⚔️', title: T('Space battle', 'Bataille spatiale'), big: String(score), line: T('Can you beat my score?', 'Tu peux battre mon score ?'), url: u.href, text, ev: 'game-battle' });
+  try { if (navigator.share) { await navigator.share({ title: 'Space Explorer', text, url: u.href }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + u.href); alert(T('Link copied! Send it to a friend 📣', 'Lien copié ! Envoie-le à un ami 📣')); } catch { prompt(T('Copy this link:', 'Copie ce lien :'), u.href); }
+}
 // ---------- End of a game: name for the top 5 ----------
 const qualifies = () => score > 0 && (top.length < 5 || score > top[top.length - 1].s);
 const board = me => `<b>${T('🏆 Top pilots', '🏆 Meilleurs pilotes')}</b><ol>${top.map((r, i) => `<li${i === me ? ' class="me"' : ''}><span>${i + 1}. ${esc(r.n)}</span><span>⭐ ${r.s}</span></li>`).join('')}</ol>`;
@@ -133,7 +141,7 @@ function endCard(me) {
   let h = `<h4>${T('Game over!', 'Partie terminée !')} ⭐ ${score}</h4>`;
   if (me === undefined && qualifies()) {
     h += `<div>${T('🏆 New high score! Your name:', '🏆 Nouveau record ! Ton prénom :')}</div><form><input maxlength="12" autocomplete="off" placeholder="${T('Your name', 'Ton prénom')}" value="${esc(store.get('ms_battle_name') || '')}" aria-label="${T('Your name', 'Ton prénom')}"><button type="submit">${T('Save', 'Enregistrer')}</button></form>`;
-  } else h += (top.length ? board(me) : '') + (!revived && SS.coins ? `<button type="button" data-a="revive">${T('❤️ Keep going · 🪙 3', '❤️ Continuer · 🪙 3')}</button> ` : '') + `<button type="button" data-a="again">${T('🚀 Play again', '🚀 Rejouer')}</button>`;
+  } else h += (top.length ? board(me) : '') + (!revived && SS.coins ? `<button type="button" data-a="revive">${T('❤️ Keep going · 🪙 3', '❤️ Continuer · 🪙 3')}</button> ` : '') + `<button type="button" data-a="again">${T('🚀 Play again', '🚀 Rejouer')}</button>` + (score > 0 ? ` <button type="button" data-a="share">${T('📣 Challenge a friend', '📣 Défier un ami')}</button>` : '');
   card.innerHTML = h + `<small>${T('Saved on this device only', 'Gardé seulement sur cet appareil')}</small>`;
   const f = card.querySelector('form');
   if (f) {
@@ -145,6 +153,7 @@ function endCard(me) {
     };
   }
   const b = card.querySelector('[data-a=again]'); if (b) b.onclick = reset;
+  const sh = card.querySelector('[data-a=share]'); if (sh) sh.onclick = shareScore;
   const rv = card.querySelector('[data-a=revive]'); if (rv) rv.onclick = () => { if (!SS.coins.spend(3, T('keep going', 'continuer'))) return; revived = true; ov.classList.remove('on'); over = false; lives = 1; hurt = 90; foes.length = 0; zaps.length = 0; hud(); };
 }
 
