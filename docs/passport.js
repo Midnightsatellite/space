@@ -219,7 +219,7 @@ function render() {
     box.innerHTML = head(`${p.icon} ${esc(name(p))}`, true) + (ok
       ? `<div class="stampBig" style="--c:${p.col}"><span>${p.icon}</span>${esc(name(p))}<small>${new Date().toLocaleDateString(fr() ? 'fr-FR' : 'en-GB')}</small></div>
         <div class="fact">${S.score}/3 · ${T('Stamp collected! Well done, space explorer.', 'Tampon gagné ! Bravo, explorateur de l\'espace.')}</div>
-        <div class="row"><button type="button" class="act" data-a="home">🛂 ${T('My passport', 'Mon passeport')}</button></div>`
+        <div class="row"><button type="button" class="act" data-a="home">🛂 ${T('My passport', 'Mon passeport')}</button> <button type="button" class="act ghost" data-a="share">📣 ${T('Show a friend', 'Montrer à un ami')}</button></div>`
       : `<div class="big">${S.score}/3</div><div class="fact">${T('So close! Read the facts again and try once more.', 'Presque ! Relis les infos et essaie encore.')}</div>
         <div class="row"><button type="button" class="act" data-a="retry">🔁 ${T('Try again', 'Réessayer')}</button></div>`);
   }
@@ -245,6 +245,7 @@ box.addEventListener('click', e => {
     if (S.i < 2) { S.i++; S.picked = null; S.order = shuffle([0, 1, 2]); render(); }
     else { S.view = 'done'; if (S.score >= 2) { const st = load(); const first = !st[S.p.key]; st[S.p.key] = new Date().toISOString().slice(0, 10); save(st); thud(); if (first && PLANETS.every(p => st[p.key])) setTimeout(() => { tone(523, .2); tone(659, .2, 'sine', .12, .18); tone(784, .4, 'sine', .12, .36); }, 500); } render(); }
   }
+  else if (a === 'share') shareStamp();
   else if (a === 'retry') { S.view = 'learn'; S.i = 0; render(); say(S.p, 1); }
 });
 
@@ -270,6 +271,16 @@ const pillLabel = () => {
 pillLabel();
 pill.onclick = e => { if (e.target.closest('[data-x]')) { try { localStorage.setItem('ms_pp_pill_off', '1'); } catch { } pillLabel(); return; } open(); }; document.body.appendChild(pill);
 { const prev = SS.setLang; if (prev) SS.setLang = (...a) => { const r = prev(...a); label(); pillLabel(); if (box.classList.contains('on')) render(); return r; }; }
+
+// ---------- Share a stamp with a friend (link opens the same planet in the Passport) ----------
+async function shareStamp() {
+  const p = S.p; if (!p) return;
+  const u = new URL(location.origin + '/space/'); u.searchParams.set('open', 'passport'); u.searchParams.set('planet', p.key); if (fr()) u.searchParams.set('lang', 'fr'); u.searchParams.set('ref', 'share-passport');
+  const text = T(`🛂 I won the ${name(p)} stamp in the Planet Passport on Space Explorer (${S.score}/3). Can you get it too?`, `🛂 J'ai gagné le tampon ${name(p)} dans le Passeport des planètes sur Space Explorer (${S.score}/3). Tu peux l'avoir aussi ?`);
+  if (SS.shareCard) return SS.shareCard({ emoji: p.icon, title: name(p), big: S.score + '/3', line: T('Stamp collected! Can you get it?', 'Tampon gagné ! Tu peux l\'avoir ?'), url: u.href, text, ev: 'passport-' + p.key });
+  try { if (navigator.share) { await navigator.share({ title: 'Space Explorer', text, url: u.href }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + u.href); alert(T('Link copied! Send it to a friend 📣', 'Lien copié ! Envoie-le à un ami 📣')); } catch { prompt(T('Copy this link:', 'Copie ce lien :'), u.href); }
+}
 
 // ---------- Open straight from a link: ?open=passport (landing page "Play free"), optional &planet=Mars ----------
 { const q = new URLSearchParams(location.search);
