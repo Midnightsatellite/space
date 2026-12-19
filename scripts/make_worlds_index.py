@@ -265,14 +265,14 @@ document.querySelectorAll('.lane').forEach(l => {
 </script>'''
 
 FIND = '''<style>
-.find{position:sticky;top:0;z-index:20;margin:10px -18px 14px;padding:10px 18px 8px;background:rgba(7,11,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.find{position:sticky;top:0;z-index:20;margin:10px -18px 14px;padding:10px 18px 8px;background:#070b1c;border-bottom:1px solid rgba(255,255,255,.08)}
 .find input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,210,122,.35);background:rgba(255,255,255,.06);color:inherit;font:16px system-ui,sans-serif;outline:0}
 .find input:focus{border-color:#ffd27a;background:rgba(255,255,255,.1)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;border-radius:999px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .chips button.on{background:#ffd27a;color:#241a00;border-color:#ffd27a}.chips button[data-lane=tonight]{border-color:rgba(150,200,255,.5)}
 .found{margin:4px 0 0;font-size:13px;color:#a9b1d6;min-height:1em}.found:empty{display:none}
-section[data-n]{scroll-margin-top:140px}section.hide,a.w.hide{display:none!important}
+section[data-n]{scroll-margin-top:140px}a.w:not(.vis) *{animation-play-state:paused!important}section.hide,a.w.hide{display:none!important}
 a.w{position:relative}a.w .tn{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font:800 10.5px system-ui,sans-serif;letter-spacing:.03em;color:#0b1028;background:#9fd0ff;padding:3px 8px;border-radius:999px;box-shadow:0 0 12px rgba(159,208,255,.6)}
 a.w .tn.soon{background:#ffd27a;box-shadow:none}
 </style>
@@ -328,6 +328,9 @@ const moonAng = t => norm(moonLon(dOf(t)) - sunLon(dOf(t)));   // 0 new, 180 ful
       if (dd >= -2 && dd <= 0) badge(s, T('🌠 Tonight', '🌠 Ce soir')); else if (dd > 0 && dd <= 10) badge(s, T(`🌠 In ${dd} day${dd > 1 ? 's' : ''}`, `🌠 Dans ${dd} jour${dd > 1 ? 's' : ''}`), true); }
 }
 if (document.querySelector('.tn')) document.querySelector('.chips [data-lane=tonight]').hidden = false;
+// only tiles on screen spin (213 spinning globes at once were too much for some browsers)
+if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vis', e.isIntersecting)), { rootMargin: '100px' }); tiles.forEach(a => io.observe(a)); }
+else tiles.forEach(a => a.classList.add('vis'));
 const p0 = new URLSearchParams(location.search).get('q'); if (p0) { q.value = p0; apply(); }
 })();
 </script>'''
