@@ -242,8 +242,13 @@ def page(F):
     canon = f'{SITE}planets/{"fr/" if F else ""}'
     head = (head.replace('{LANG}', 'fr' if F else 'en').replace('{TITLE}', esc(title)).replace('{DESC}', esc(desc)).replace('{CANON}', canon)
             .replace('{SITE}', SITE).replace('{UP}', UP))
-    return (head + f'<body><div class="wrap">\n{hdr}\n<h1>{h1}</h1>\n<p class="lead">{esc(lead)}</p>\n' + '\n'.join(lanes)
-            + f'\n<a class="go" href="../{UP}?{"lang=fr&" if F else ""}ref=planets-index">{go}</a>\n<footer>{foot}</footer>\n</div>\n{SCROLL}</body></html>\n')
+    chips = ''.join(f'<button type="button" data-lane="{n}">{emo} {esc(fr if F else en)}</button>' for n, (emo, en, fr, items) in enumerate(LANES))
+    find = (f'<div class="find"><input type="search" id="q" autocomplete="off" placeholder="{"🔎 Chercher parmi les " + str(total) + " mondes : Saturne, Apollo, trou noir…" if F else "🔎 Search " + str(total) + " worlds: Saturn, Apollo, black hole…"}" aria-label="{"Chercher" if F else "Search"}">'
+            f'<div class="chips"><button type="button" class="on" data-lane="all">{"Tout" if F else "All"}</button><button type="button" data-lane="tonight" hidden>🌙 {"Ce soir" if F else "Tonight"}</button>{chips}</div>'
+            f'<p class="found" id="found" aria-live="polite"></p></div>')
+    lanes = [l.replace('<section>', f'<section data-n="{n}">', 1) for n, l in enumerate(lanes)]
+    return (head + f'<body><div class="wrap">\n{hdr}\n<h1>{h1}</h1>\n<p class="lead">{esc(lead)}</p>\n{find}\n' + '\n'.join(lanes)
+            + f'\n<a class="go" href="../{UP}?{"lang=fr&" if F else ""}ref=planets-index">{go}</a>\n<footer>{foot}</footer>\n</div>\n{SCROLL}{FIND}</body></html>\n')
 
 
 # drag-to-scroll and arrow buttons for the lanes (plain JS, no library)
@@ -256,6 +261,74 @@ document.querySelectorAll('.lane').forEach(l => {
   const upd = () => { const more = l.scrollWidth > l.clientWidth + 4; box.hidden = !more; l.classList.toggle('more', more && l.scrollLeft + l.clientWidth < l.scrollWidth - 4); };
   l.addEventListener('scroll', upd, { passive: true }); upd(); addEventListener('resize', upd);
 });
+</script>'''
+
+FIND = '''<style>
+.find{position:sticky;top:0;z-index:20;margin:10px -18px 14px;padding:10px 18px 8px;background:rgba(7,11,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.find input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1px solid rgba(255,210,122,.35);background:rgba(255,255,255,.06);color:inherit;font:16px system-ui,sans-serif;outline:0}
+.find input:focus{border-color:#ffd27a;background:rgba(255,255,255,.1)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:9px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:inherit;border-radius:999px;padding:6px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.chips button.on{background:#ffd27a;color:#241a00;border-color:#ffd27a}.chips button[data-lane=tonight]{border-color:rgba(150,200,255,.5)}
+.found{margin:4px 0 0;font-size:13px;color:#a9b1d6;min-height:1em}.found:empty{display:none}
+section[data-n]{scroll-margin-top:140px}section.hide,a.w.hide{display:none!important}
+a.w{position:relative}a.w .tn{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font:800 10.5px system-ui,sans-serif;letter-spacing:.03em;color:#0b1028;background:#9fd0ff;padding:3px 8px;border-radius:999px;box-shadow:0 0 12px rgba(159,208,255,.6)}
+a.w .tn.soon{background:#ffd27a;box-shadow:none}
+</style>
+<script>
+(() => {
+const F = document.documentElement.lang === 'fr', T = (en, fr) => F ? fr : en;
+const q = document.getElementById('q'), found = document.getElementById('found'), chips = [...document.querySelectorAll('.chips button')], secs = [...document.querySelectorAll('section[data-n]')];
+const tiles = [...document.querySelectorAll('a.w')], norm = t => t.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+tiles.forEach(a => a.dataset.t = norm(a.textContent + ' ' + (a.closest('section').querySelector('h2')?.textContent || '')));
+let lane = 'all';
+function apply() {
+  const words = norm(q.value.trim()).split(/\\s+/).filter(Boolean); let n = 0;
+  secs.forEach(s => { let k = 0;
+    s.querySelectorAll('a.w').forEach(a => { const ok = (lane === 'all' || lane === s.dataset.n || (lane === 'tonight' && a.querySelector('.tn'))) && words.every(w => a.dataset.t.includes(w));
+      a.classList.toggle('hide', !ok); if (ok) k++; });
+    s.classList.toggle('hide', !k); n += k; s.querySelector('.lane')?.dispatchEvent(new Event('scroll')); });
+  found.textContent = words.length || lane !== 'all' ? (n ? T(`${n} found`, `${n} trouvé${n > 1 ? 's' : ''}`) : T('Nothing found: try another word', 'Rien trouvé : essayez un autre mot')) : '';
+}
+q.addEventListener('input', apply);
+chips.forEach(b => b.onclick = () => { lane = b.dataset.lane; chips.forEach(c => c.classList.toggle('on', c === b)); apply();
+  const first = secs.find(s => !s.classList.contains('hide')); if (first && lane !== 'all') first.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+// what is in the sky tonight: the Moon, the planets you can see, and meteor showers (same maths as the Tonight's sky page)
+const D2R = Math.PI / 180, R2D = 180 / Math.PI, DAY = 864e5, J2000 = Date.UTC(2000, 0, 1, 12), norm360 = x => ((x % 360) + 360) % 360, sgn = x => ((x % 360) + 540) % 360 - 180, dOf = t => (t - J2000) / DAY;
+{ const norm = norm360;
+// ---- same orbit maths as the 3D app (JPL approximate elements; Schlyter Sun & Moon) ----
+const EL = { Mercury: [0.38709927, 0.20563593, 252.25032350, 149472.67411175, 77.45779628, 0.16047689], Venus: [0.72333566, 0.00677672, 181.97909950, 58517.81538729, 131.60246718, 0.00268329],
+  Earth: [1.00000261, 0.01671123, 100.46457166, 35999.37244981, 102.93768193, 0.32327364], Mars: [1.52371034, 0.09339410, -4.55343205, 19140.30268499, -23.94362959, 0.44441088],
+  Jupiter: [5.20288700, 0.04838624, 34.39644051, 3034.74612775, 14.72847983, 0.21252668], Saturn: [9.53667594, 0.05386179, 49.95424423, 1222.49362201, 92.59887831, -0.41897216] };
+const kep = (M, e) => { let E = M; for (let i = 0; i < 30; i++) { const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); E -= d; if (Math.abs(d) < 1e-10) break; } return E; };
+function helio(p, d) { const [a, e, L0, Lr, w0, wr] = EL[p], T = d / 36525, L = L0 + Lr * T, w = w0 + wr * T, E = kep(norm(L - w) * D2R, e);
+  const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2)), r = a * (1 - e * Math.cos(E)), lon = nu + w * D2R; return [r * Math.cos(lon), r * Math.sin(lon)]; }
+function sunLon(d0) { const d = d0 + 1.5, w = 282.9404 + 4.70935e-5 * d, e = 0.016709 - 1.151e-9 * d, M = norm(356.0470 + 0.9856002585 * d) * D2R, E = kep(M, e);
+  return norm(Math.atan2(Math.sqrt(1 - e * e) * Math.sin(E), Math.cos(E) - e) * R2D + w); }
+function moonLon(d0) { const d = d0 + 1.5, N = norm(125.1228 - 0.0529538083 * d) * D2R, i = 5.1454 * D2R, w = norm(318.0634 + 0.1643573223 * d) * D2R, e = 0.0549, Mdeg = norm(115.3654 + 13.0649929509 * d), M = Mdeg * D2R, E = kep(M, e);
+  const xv = Math.cos(E) - e, yv = Math.sqrt(1 - e * e) * Math.sin(E), v = Math.atan2(yv, xv), r = Math.hypot(xv, yv);
+  let lon = Math.atan2(r * (Math.sin(N) * Math.cos(v + w) + Math.cos(N) * Math.sin(v + w) * Math.cos(i)), r * (Math.cos(N) * Math.cos(v + w) - Math.sin(N) * Math.sin(v + w) * Math.cos(i))) * R2D;
+  const Ms = norm(356.0470 + 0.9856002585 * d), ws = 282.9404 + 4.70935e-5 * d, Lm = Mdeg + w * R2D + N * R2D, Dd = (Lm - Ms - ws) * D2R;
+  lon += -1.274 * Math.sin(M - 2 * Dd) + 0.658 * Math.sin(2 * Dd) - 0.186 * Math.sin(Ms * D2R); return norm(lon); }
+const elong = (p, t) => { const d = dOf(t), [x, y] = helio(p, d), [ex, ey] = helio('Earth', d); return sgn(Math.atan2(y - ey, x - ex) * R2D - sunLon(d)); };
+const moonAng = t => norm(moonLon(dOf(t)) - sunLon(dOf(t)));   // 0 new, 180 full
+
+
+  const now = Date.now(), tile = slug => tiles.find(a => (a.getAttribute('href') || '').replace(/^.*\\//, '') === slug + '.html');
+  const badge = (slug, txt, soon) => { const a = tile(slug); if (!a || a.querySelector('.tn')) return; const i = document.createElement('i'); i.className = 'tn' + (soon ? ' soon' : ''); i.textContent = txt; a.prepend(i); };
+  const a = moonAng(now), lit = Math.round((1 - Math.cos(a * D2R)) / 2 * 100);
+  if (lit > 3) badge('moon', T(`🌙 Tonight · ${lit}% lit`, `🌙 Ce soir · ${lit} %`));
+  for (const [p, s] of [['Mercury', 'mercury'], ['Venus', 'venus'], ['Mars', 'mars'], ['Jupiter', 'jupiter'], ['Saturn', 'saturn']])
+    { const e = elong(p, now), inner = p === 'Mercury' || p === 'Venus'; if (Math.abs(e) < (p === 'Mercury' ? 17 : 14)) continue;
+      if (e < 0 && (inner || -e < 90)) badge(s, T('🌅 Before dawn', '🌅 Avant l’aube')); else badge(s, T('🌙 Visible tonight', '🌙 Visible ce soir')); }
+  const y = new Date().getFullYear();
+  for (const [m, d, s] of [[0, 3, 'quadrantids'], [3, 22, 'lyrids'], [4, 5, 'eta-aquariids'], [7, 12, 'perseids'], [9, 8, 'draconids'], [9, 21, 'orionids'], [10, 17, 'leonids'], [11, 13, 'geminids'], [11, 22, 'ursids']])
+    for (const yy of [y, y + 1]) { const dd = Math.round((new Date(yy, m, d) - new Date(new Date().toDateString())) / DAY);
+      if (dd >= -2 && dd <= 0) badge(s, T('🌠 Tonight', '🌠 Ce soir')); else if (dd > 0 && dd <= 10) badge(s, T(`🌠 In ${dd} day${dd > 1 ? 's' : ''}`, `🌠 Dans ${dd} jour${dd > 1 ? 's' : ''}`), true); }
+}
+if (document.querySelector('.tn')) document.querySelector('.chips [data-lane=tonight]').hidden = false;
+const p0 = new URLSearchParams(location.search).get('q'); if (p0) { q.value = p0; apply(); }
+})();
 </script>'''
 
 for F in (False, True):

@@ -20,6 +20,7 @@ const it = fs.readFileSync(DOCS + 'interior.js', 'utf8');
 const IW = vm.runInNewContext(between(it, 'const C = {', 'const nm =') + '; ({ W, KIND, NAMES_FR, NAMES_EN })');
 const { L, D: FACTS } = D, { W, KIND, NAMES_FR } = IW;
 // extra sections (Short, photos, timeline, 'You on…', next worlds) and the Planet Passport facts, voices and quiz
+const CARDS = [];   // share pictures (1200×630) made by scripts/make_og_cards.py from scripts/og_cards.json
 const EXTRA = JSON.parse(fs.readFileSync(new URL('./world_extras.json', import.meta.url), 'utf8'));
 // comets, asteroids, meteor showers, stations… (scripts/object_pages.json): their own pages, same sections as the worlds
 const CONST = JSON.parse(fs.readFileSync(new URL('../docs/data/constellations.json', import.meta.url), 'utf8'));
@@ -64,6 +65,7 @@ const CSS = `.duo{display:grid;gap:10px;align-items:center;margin:6px 0 4px}@med
 .live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .8s;pointer-events:none}.live.ready iframe{opacity:1}.live.act iframe{pointer-events:auto}
 .lvbadge{position:absolute;left:12px;top:12px;z-index:3;font:800 10.5px system-ui,sans-serif;letter-spacing:.08em;color:#fff;background:rgba(232,72,72,.9);padding:4px 9px;border-radius:999px;pointer-events:none}
 .lvwait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:#cfd6f5;font-size:14px;transition:opacity .6s}.live.ready .lvwait{opacity:0;pointer-events:none}
+.live.hasp{background-size:cover;background-position:center}.live.hasp .lvwait{place-content:start end;padding:12px;font-size:0}.live.hasp .lvwait i{width:20px;height:20px;border-width:2px}
 .lvwait i{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,210,122,.25);border-top-color:#ffd27a;animation:rt 1s linear infinite}
 .lvtap{position:absolute;left:50%;bottom:52px;z-index:3;transform:translateX(-50%);border:0;border-radius:999px;background:rgba(7,11,28,.78);color:#fff;font:700 14px system-ui,sans-serif;padding:10px 16px;cursor:pointer;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(4px)}
 .live::after{content:'';position:absolute;inset:0;z-index:2}.live.act::after,.live.act .lvtap{display:none}
@@ -190,13 +192,13 @@ const ANIM_JS = `<script>
 </script>`;
 
 function page(k, F) {
-  const i = F ? 1 : 0, w = W[k], d = FACTS[k], N = name(k, F), kind = KINDNAME[k]?.[i] || (F ? 'planète' : 'planet');
+  const i = F ? 1 : 0, w = W[k], d = FACTS[k], N0 = name(k, F), N = !F && THE.has(k) ? 'the ' + N0 : N0, NC = (F ? le(k, F) : N).charAt(0).toUpperCase() + (F ? le(k, F) : N).slice(1), kind = KINDNAME[k]?.[i] || (F ? 'planète' : 'planet');
   const url = `${SITE}planets/${F ? 'fr/' : ''}${slug(k)}.html`, alt = `${SITE}planets/${F ? '' : 'fr/'}${slug(k)}.html`;
   const app = `../${F ? '../' : ''}?go=${encodeURIComponent(k)}&inside=1${F ? '&lang=fr' : ''}&ref=planet-page-${slug(k)}`;
-  const title = F ? `${N} en 3D : ce qu'il y a à l'intérieur, chiffres et faits` : `${N} in 3D: what's inside, facts and numbers`;
-  const intro = d ? d.intro[i] : (F ? `${N} est une ${kind}. Voici ce que les missions spatiales nous ont appris de son intérieur.` : `${N} is a ${kind}. Here is what space missions have taught us about its inside.`);
+  const title = F ? `${NC} en 3D : ce qu'il y a à l'intérieur, chiffres et faits` : `${NC} in 3D: what's inside, facts and numbers`;
+  const intro = d ? d.intro[i] : (F ? `${NC} est une ${kind}. Voici ce que les missions spatiales nous ont appris de son intérieur.` : `${NC} is a ${kind}. Here is what space missions have taught us about its inside.`);
   const desc = (F ? `Explorez ${le(k, F)} en 3D, gratuitement : ses couches de l'intérieur, de la surface au cœur, et ses chiffres clés. ` : `Explore ${N} in 3D for free: its layers from the surface to the core, and its key numbers. `) + intro;
-  let body = `<div class="duo">${hero(k, F, w)}${live(k, F, N, app)}</div><p class="lead">${esc(intro)}</p>`;
+  let body = `<div class="duo">${hero(k, F, w)}${live(k, F, F ? le(k, F) : N, app)}</div><p class="lead">${esc(intro)}</p>`;
   const faq = [];
   if (w) {
     const kd = KIND[w.kind];
@@ -223,7 +225,9 @@ function page(k, F) {
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', name: title, url, inLanguage: F ? 'fr' : 'en', description: desc, isPartOf: { '@type': 'WebSite', name: 'Space Explorer – Midnight Satellite', url: SITE } },
     ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.slice(0, 4).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] : [])] };
-  const img = fs.existsSync(DOCS + `s/img/${k}.jpg`) ? `${SITE}s/img/${k}.jpg` : `${SITE}og.jpg`;
+  const ph0 = EXTRA[k]?.photos?.[0]?.file, card = `planets/img/og/${F ? 'fr/' : ''}${slug(k)}.jpg`;
+  CARDS.push({ out: card, name: NC, kind: KINDNAME[k]?.[i] || (F ? 'planète' : 'planet'), fr: !!F, photo: ph0 ? `planets/img/${ph0}` : fs.existsSync(DOCS + `s/img/${k}.jpg`) ? `s/img/${k}.jpg` : null });
+  const img = fs.existsSync(DOCS + card) ? SITE + card : fs.existsSync(DOCS + `s/img/${k}.jpg`) ? `${SITE}s/img/${k}.jpg` : `${SITE}og.jpg`;
   if (F) body = body.replace(/ ([?:!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   if (body.includes('class="facts"') || body.includes('class="you"') || body.includes('class="quiz"')) body += EXTRA_JS;
   body += ANIM_JS;
@@ -381,9 +385,11 @@ function oHero(k, F) {
 }
 
 // ---------- the real 3D map, live, in a window next to the hero (the app in embed mode, loaded when it comes on screen) ----------
+const THE = new Set(['Sun', 'Moon']);
 function live(go, F, N, app) {
   const src = `../${F ? '../' : ''}?go=${encodeURIComponent(go)}&embed=1${F ? '&lang=fr' : ''}`;
-  return `<figure class="live" data-src="${src}"><span class="lvbadge">● ${F ? 'EN DIRECT DANS SPACE EXPLORER' : 'LIVE IN SPACE EXPLORER'}</span>
+  const pst = fs.existsSync(DOCS + `planets/img/live/${go}.jpg`) ? `${F ? '../' : ''}img/live/${go}.jpg` : '';
+  return `<figure class="live${pst ? ' hasp' : ''}" data-src="${src}"${pst ? ` style="background-image:url(${pst})"` : ''}><span class="lvbadge">● ${F ? 'EN DIRECT DANS SPACE EXPLORER' : 'LIVE IN SPACE EXPLORER'}</span>
 <div class="lvwait"><i></i>${F ? 'Le vrai ciel en 3D arrive…' : 'The real 3D sky is coming…'}</div>
 <button type="button" class="lvtap">👆 ${F ? `Touchez pour explorer ${N.replace(/^(The|La|Le|Les) /, m => m.toLowerCase())} ici` : `Tap to explore ${N.replace(/^The /, 'the ')} here`}</button>
 <div class="lvbar"><button type="button" class="lvfs" aria-label="${F ? 'Plein écran' : 'Full screen'}">⛶ ${F ? 'Plein écran' : 'Full screen'}</button><a href="${app}" class="lvapp">${F ? "Ouvrir l'appli complète ↗" : 'Open the full app ↗'}</a></div>
@@ -432,7 +438,9 @@ function objPage(k, F) {
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', name: title, url, inLanguage: F ? 'fr' : 'en', description: desc, isPartOf: { '@type': 'WebSite', name: 'Space Explorer – Midnight Satellite', url: SITE } },
     { '@type': 'FAQPage', mainEntity: o.quiz.map(q => ({ '@type': 'Question', name: q[i], acceptedAnswer: { '@type': 'Answer', text: q[2 + i][0] } })) }] };
-  const img = o.photos && o.photos.length ? `${SITE}planets/img/${o.photos[0].file}` : `${SITE}planets/img/tile/${o.slug}.jpg`;
+  const card = `planets/img/og/${F ? 'fr/' : ''}${o.slug}.jpg`;
+  CARDS.push({ out: card, name: N, kind: o.kind[i], fr: !!F, photo: o.photos && o.photos.length ? `planets/img/${o.photos[0].file}` : `planets/img/tile/${o.slug}.jpg` });
+  const img = fs.existsSync(DOCS + card) ? SITE + card : o.photos && o.photos.length ? `${SITE}planets/img/${o.photos[0].file}` : `${SITE}planets/img/tile/${o.slug}.jpg`;
   if (F) body = body.replace(/ ([?:!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
   body += EXTRA_JS + ANIM_JS;
   return `<!DOCTYPE html>
@@ -471,5 +479,6 @@ for (const F of [false, true]) {
 const today = new Date().toISOString().slice(0, 10);
 const urls = [SITE, `${SITE}?lang=fr`, `${SITE}planets/`, `${SITE}planets/fr/`, `${SITE}galaxies.html`,
   ...[...ORDER, ...Object.keys(OBJ)].flatMap(k => [`${SITE}planets/${slug(k)}.html`, `${SITE}planets/fr/${slug(k)}.html`])];
+fs.writeFileSync(new URL('./og_cards.json', import.meta.url), JSON.stringify(CARDS, null, 0).replace(/},{/g, '},\n{'));
 fs.writeFileSync(DOCS + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${n} planet and object pages, sitemap with ${urls.length} addresses`);
