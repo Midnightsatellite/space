@@ -43,7 +43,7 @@ document.getElementById('waitT').textContent = fr ? 'Le jeu arrive…' : 'Loadin
 const back = document.getElementById('back'); back.href = home; back.textContent = fr ? '← Tous les jeux' : '← All games';
 document.title = fr ? 'Jeux de l\u2019espace – Space Explorer par Midnight Satellite' : document.title;
 // only the game modules: no 3D map, so a game opens in a second or two
-for (const m of ['coins.js?v=15', 'sharecard.js?v=1', 'battle.js?v=9', 'games.js', 'arcade.js?v=31', 'galaxymatch.js?v=11']) { try { await import('./' + m); } catch (e) { console.warn(m, e); } }
+for (const m of ['coins.js?v=15', 'sharecard.js?v=1', 'battle.js?v=9', 'games.js', 'arcade.js?v=31', 'galaxymatch.js?v=12']) { try { await import('./' + m); } catch (e) { console.warn(m, e); } }
 // when the player closes the last game window, go back to the games page
 const open = () => !!document.querySelector('#gz.on,#gzPlay.on,body.battle,body.gmOn,body.gamesOn,.on[id^="gm"],.on[id^="bt"]');
 let seen = false, shut = 0;
