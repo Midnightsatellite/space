@@ -37,7 +37,7 @@ function rules(l, daily) {
   if (daily) return { moves: 22, kind: 'score', goal: 4000, cols: 6, dust: 0 };
   const g = galOf(l), k = (l - 1) % PER, d = k < 3 ? 0 : k < 7 ? 1 : 2;   // each galaxy: 3 normal, 4 hard, 3 extra hard levels
   const dustLvl = k % 3 === 2;
-  return { d, moves: (dustLvl ? 18 : 14) + Math.floor(g / 2) - d, kind: dustLvl ? 'dust' : 'score', goal: dustLvl ? 0 : 1300 + l * 170 + g * 350 + d * 350, cols: l <= 2 ? 5 : 6, dust: dustLvl ? Math.min(28, 10 + g * 2 + k) : 0 };
+  return { d, moves: (dustLvl ? 22 : 14) + Math.floor(g / 2) - d, kind: dustLvl ? 'dust' : 'score', goal: dustLvl ? 0 : 1300 + l * 170 + g * 350 + d * 350, cols: l <= 2 ? 5 : 6, dust: dustLvl ? Math.min(24, 8 + g * 2 + Math.floor(k / 2)) : 0 };
 }
 
 // ---------- Look ----------
@@ -183,7 +183,7 @@ function startLevel(l, daily) {
   running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   const D = [['Normal', 'Normal', '#5fd38a'], ['Hard', 'Difficile', '#ff8a3d'], ['Extra hard', 'Très difficile', '#e0503a']][daily ? 1 : R.d];
   const bs = say(`${isDaily ? '🌟 ' + T('Star of the day', 'Étoile du jour') : `🌌 ${T(GALAXIES[galOf(l)][0], GALAXIES[galOf(l)][1])}`}`,
-    `<div style="font:800 28px 'Space Grotesk',sans-serif;color:${D[2]}">${T(D[0], D[1]).toUpperCase()}</div><div style="height:14px;border-radius:99px;background:rgba(255,255,255,.15);margin:8px 10px 14px;overflow:hidden"><i style="display:block;height:100%;width:${[30, 65, 100][daily ? 1 : R.d]}%;background:${D[2]}"></i></div><p>${R.kind === 'dust' ? T(`🟣 Clean all ${R.dust} space dust`, `🟣 Nettoie les ${R.dust} poussières`) : T(`⭐ Get ${R.goal} points`, `⭐ Fais ${R.goal} points`)} · ${T('in', 'en')} ${R.moves} ${T('moves', 'coups')}</p>`,
+    `<div style="font:800 28px 'Space Grotesk',sans-serif;color:${D[2]}">${T(D[0], D[1]).toUpperCase()}</div><div style="height:14px;border-radius:99px;background:rgba(255,255,255,.15);margin:8px 10px 14px;overflow:hidden"><i style="display:block;height:100%;width:${[30, 65, 100][daily ? 1 : R.d]}%;background:${D[2]}"></i></div><p>${R.kind === 'dust' ? T(`🟣 Clean all ${R.dust} space dust`, `🟣 Nettoie les ${R.dust} poussières`) : T(`⭐ Get ${R.goal} points`, `⭐ Fais ${R.goal} points`)} · ${T('in', 'en')} ${R.moves} ${T('moves', 'coups')}</p>${R.kind === 'dust' ? `<p style="font-size:14px;opacity:.9">${T('The glowing purple squares are the dust. Make a match on a purple square to clean it. Comets ☄️ and supernovas 💥 clean lots at once!', 'Les cases violettes qui brillent sont la poussière. Fais une ligne sur une case violette pour la nettoyer. Les comètes ☄️ et supernovas 💥 en nettoient plein d\'un coup !')}</p>` : ''}`,
     [[`▶ ${T('PLAY', 'JOUER')}${isDaily ? '' : ' · ' + T('Level', 'Niveau') + ' ' + l}`]]);
   bs[0].onclick = unsay;
   if (l === 1 && !daily && !save.stars[1]) flash(T('Swipe a planet to swap it with its neighbour. Make lines of 3!', 'Glisse une planète pour l\'échanger avec sa voisine. Fais des lignes de 3 !'));
@@ -335,7 +335,7 @@ function draw() {
   c.fillText(R.kind === 'dust' ? T('Clear all the purple space dust!', 'Nettoie toute la poussière violette !') : T(`Get ${R.goal} points`, `Fais ${R.goal} points`), W / 2, 68);
   // board
   c.fillStyle = 'rgba(5,7,26,.55)'; c.beginPath(); c.roundRect ? c.roundRect(ox - 6, oy - 6, cell * N + 12, cell * N + 12, 16) : c.rect(ox - 6, oy - 6, cell * N + 12, cell * N + 12); c.fill();
-  for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) { if ((r + k) % 2) { c.fillStyle = 'rgba(255,255,255,.04)'; c.fillRect(ox + k * cell, oy + r * cell, cell, cell); } if (D[r][k]) { c.fillStyle = 'rgba(181,140,255,.45)'; c.beginPath(); c.roundRect ? c.roundRect(ox + k * cell + 2, oy + r * cell + 2, cell - 4, cell - 4, 8) : c.rect(ox + k * cell + 2, oy + r * cell + 2, cell - 4, cell - 4); c.fill(); } }
+  for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) { if ((r + k) % 2) { c.fillStyle = 'rgba(255,255,255,.04)'; c.fillRect(ox + k * cell, oy + r * cell, cell, cell); } if (D[r][k]) { const gl = .75 + .25 * Math.sin(performance.now() / 300 + r + k); c.fillStyle = `rgba(160,90,255,${.55 * gl})`; c.beginPath(); c.roundRect ? c.roundRect(ox + k * cell + 2, oy + r * cell + 2, cell - 4, cell - 4, 8) : c.rect(ox + k * cell + 2, oy + r * cell + 2, cell - 4, cell - 4); c.fill(); c.strokeStyle = `rgba(214,170,255,${gl})`; c.lineWidth = 2.5; c.stroke(); } }
   c.save(); c.beginPath(); c.rect(ox - 6, oy - 6, cell * N + 12, cell * N + 12); c.clip();
   const sw = state === 'swap' && swapAB ? swapAB : null, e = sw ? (sw[2] ? 1 - anim : anim) : 0;
   for (let r = 0; r < N; r++) for (let k = 0; k < N; k++) {
