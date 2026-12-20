@@ -1,25 +1,13 @@
 {
- "updated": "2026-12-20T11:10:16Z",
+ "updated": "2026-12-20T20:44:41Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "Starlink Group 15-21",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-20T20:59:29Z",
-   "prec": "SEC",
-   "st": "Go",
-   "type": "Communications",
-   "orbit": "LEO",
-   "pad": "Space Launch Complex 4E",
-   "loc": "Vandenberg SFB, CA, USA"
-  },
   {
    "n": "Starlink Group 31-3 (Starship Flight 16)",
    "r": "Starship",
    "p": "SpaceX",
-   "t": "2026-12-20T21:00:00Z",
-   "prec": "MIN",
+   "t": "2026-12-20T21:10:45Z",
+   "prec": "SEC",
    "st": "Go",
    "type": "Communications",
    "orbit": "LEO",
@@ -85,6 +73,18 @@
    "orbit": "LEO",
    "pad": "Ariane Launch Area 1 (ELV)",
    "loc": "Guiana Space Centre, French Guiana"
+  },
+  {
+   "n": "Starlink Group 15-21",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2026-12-23T20:02:00Z",
+   "prec": "MIN",
+   "st": "Go",
+   "type": "Communications",
+   "orbit": "LEO",
+   "pad": "Space Launch Complex 4E",
+   "loc": "Vandenberg SFB, CA, USA"
   },
   {
    "n": "Unknown Payload",
