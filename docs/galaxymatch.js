@@ -152,6 +152,7 @@ function runs() {
   for (let c = 0; c < N; c++) { let r = 0; while (r < N) { const k = B[r][c]?.c; let e = r + 1; if (k != null && k >= 0) while (e < N && B[e][c]?.c === k) e++; if (k != null && k >= 0 && e - r >= 3) out.push({ d: 'v', cells: [...Array(e - r)].map((_, i) => [r + i, c]) }); r = e; } }
   return out;
 }
+function runsAfter([a, b]) { [B[a[0]][a[1]], B[b[0]][b[1]]] = [B[b[0]][b[1]], B[a[0]][a[1]]]; const cells = runs().flatMap(x => x.cells); [B[a[0]][a[1]], B[b[0]][b[1]]] = [B[b[0]][b[1]], B[a[0]][a[1]]]; return cells; }
 function hasMove() {
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [dr, dc] of [[0, 1], [1, 0]]) {
     const r2 = r + dr, c2 = c + dc; if (r2 >= N || c2 >= N) continue;
@@ -160,32 +161,70 @@ function hasMove() {
   }
   return false;
 }
+// A move that makes a match; on dust levels prefer one that cleans dust
+function findMove() {
+  let best = null, bestScore = -1;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [dr, dc] of [[0, 1], [1, 0]]) {
+    const r2 = r + dr, c2 = c + dc; if (r2 >= N || c2 >= N || !B[r][c] || !B[r2][c2]) continue;
+    if (B[r][c].c < 0 || B[r2][c2].c < 0) { if (bestScore < 50) { best = [[r, c], [r2, c2]]; bestScore = 50; } continue; }
+    [B[r][c], B[r2][c2]] = [B[r2][c2], B[r][c]]; const rs = runs(); [B[r][c], B[r2][c2]] = [B[r2][c2], B[r][c]];
+    if (!rs.length) continue;
+    let sc = 1; for (const run of rs) { sc += run.cells.length - 2; for (const [rr, cc] of run.cells) if (D[rr][cc]) sc += 10; }
+    if (sc > bestScore) { bestScore = sc; best = [[r, c], [r2, c2]]; }
+  }
+  return best;
+}
+let idleT = 0, hint = null, tut = null;   // tut = dust square the first-dust-level arrow points at
+const resetHint = () => { idleT = 0; hint = null; };
+const dustIn = cells => cells.find(([r, c]) => D[r][c]) || null;   // (startLevel has its own local D, so read the board's dust here)
 function shuffleBoard() { const all = B.flat(); do { all.sort(() => rnd() - .5); for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) B[r][c] = all[r * N + c]; } while (runs().length || !hasMove()); }
 
 function hud() {
   const g = GALAXIES[galOf(level || 1)];
   title.textContent = isDaily ? `🌟 ${T('Star of the day', 'Étoile du jour')}` : `🌌 ${T(g[0], g[1])} · ${level}`;
-  boostEl.innerHTML = `<button type="button" data-b="rocket" class="${rocketMode ? 'on' : ''}">🚀 ${save.boost.rocket || '🪙2'}</button><button type="button" data-b="shuffle">🌀 ${save.boost.shuffle || '🪙2'}</button><button type="button" data-b="moves">➕5 · 🪙3</button><button type="button" data-b="coins">🪙 ${SS.coins?.get() ?? 0}</button>`;
+  boostEl.innerHTML = `<button type="button" data-b="rocket" class="${rocketMode ? 'on' : ''}">🚀 ${save.boost.rocket || '🪙2'}</button><button type="button" data-b="shuffle">🌀 ${save.boost.shuffle || '🪙2'}</button><button type="button" data-b="moves">➕5 · 🪙3</button><button type="button" data-b="coins">🪙 ${SS.coins?.get() ?? 0}</button><button type="button" data-b="help" aria-label="${T('How to play', 'Comment jouer')}">❓</button>`;
+  boostEl.querySelector('[data-b=help]').onclick = howTo;
   boostEl.querySelector('[data-b=moves]').onclick = () => { if (state !== 'idle' && state !== 'over') return; if (!SS.coins?.spend(3, T('+5 moves', '+5 coups'))) return; moves += 5; hud(); };
   boostEl.querySelector('[data-b=coins]').onclick = () => SS.coins?.open();
   boostEl.querySelector('[data-b=rocket]').onclick = () => { if (state !== 'idle') return; if (!rocketMode && save.boost.rocket <= 0) { if (!SS.coins?.spend(2, '🚀')) return; save.boost.rocket++; persist(); } rocketMode = !rocketMode; hud(); };
   boostEl.querySelector('[data-b=shuffle]').onclick = () => { if (state !== 'idle') return; if (save.boost.shuffle <= 0) { if (!SS.coins?.spend(2, '🌀')) return; save.boost.shuffle++; } save.boost.shuffle--; persist(); shuffleBoard(); B.flat().forEach(g => g.off = .6); state = 'fall'; hud(); };
 }
+let warned = false; const lowMoves = () => { if (moves === 3 && !warned) { warned = true; flash(T('⚠️ Only 3 moves left!', '⚠️ Plus que 3 coups !')); } };
 let flashMsg = '', flashT = 0; const flash = s => { flashMsg = s; flashT = 2.2; };
 function layout() { const r = playEl.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); cell = Math.floor(Math.min((W - 16) / N, (H - 170) / N)); ox = Math.floor((W - cell * N) / 2); oy = Math.max(86, Math.floor((H - cell * N) / 2) + 10); }
+
+// ---------- How to play card (pictures drawn with the real pieces) ----------
+function miniRow(gems, opts = {}) {
+  const s = 40, cv2 = document.createElement('canvas'), d = Math.min(2, devicePixelRatio || 1); cv2.width = gems.length * s * d; cv2.height = s * d; cv2.style.cssText = `position:static;display:block;inset:auto;width:${gems.length * s}px;height:${s}px;touch-action:auto`;
+  const c2 = cv2.getContext('2d'); c2.scale(d, d);
+  gems.forEach((g, i) => { if (opts.dust) { c2.fillStyle = 'rgba(160,90,255,.5)'; c2.fillRect(i * s + 2, 2, s - 4, s - 4); c2.strokeStyle = '#d6aaff'; c2.lineWidth = 2; c2.strokeRect(i * s + 2, 2, s - 4, s - 4); } if (g) drawGem(g, i * s + s / 2, s / 2, s, 1, c2); });
+  return cv2;
+}
+function howTo() {
+  const rows = [
+    [[{ c: 1 }, { c: 1 }, { c: 1 }], T('Swipe a piece onto its neighbour to make a line of 3 the same: they disappear.', 'Glisse une pièce sur sa voisine pour faire une ligne de 3 pareilles : elles disparaissent.')],
+    [[{ c: 0, s: 'row' }], T('4 in a row makes a ☄️ comet: it clears a whole line.', '4 en ligne donne une ☄️ comète : elle efface toute une ligne.')],
+    [[{ c: 2, s: 'bomb' }], T('An L or T shape makes a 💥 supernova: it clears all around it.', 'Une forme en L ou en T donne une 💥 supernova : elle efface tout autour.')],
+    [[{ c: -1, s: 'hole' }], T('5 in a row makes a 🕳️ black hole: swap it with a piece to clear every piece of that kind.', '5 en ligne donne un 🕳️ trou noir : échange-le avec une pièce pour effacer toutes celles de ce genre.')],
+    [[{ c: 3 }], T('Glowing purple square = space dust. Make a match on it to clean it.', 'Case violette qui brille = poussière. Fais une ligne dessus pour la nettoyer.'), { dust: 1 }],
+  ];
+  const bs = say(T('How to play', 'Comment jouer'), `<div class="howto">${rows.map((_, i) => `<div style="display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 12px"><span data-i="${i}" style="flex:0 0 auto"></span><span style="font-size:14px;color:#dde3ff;line-height:1.4">${rows[i][1]}</span></div>`).join('')}<p style="font-size:14px">💡 ${T('Stuck? Wait 5 seconds and two pieces will wiggle to show you a move.', 'Bloqué ? Attends 5 secondes : deux pièces bougent pour te montrer un coup.')}</p></div>`, [[T('Got it!', 'Compris !')]]);
+  msg.querySelectorAll('.howto [data-i]').forEach(el => { const r = rows[+el.dataset.i]; el.append(miniRow(r[0], r[2])); });
+  bs[0].onclick = unsay;
+}
 
 function startLevel(l, daily) {
   if (!daily && SS.energy && !SS.energy.take(() => startLevel(l, daily))) return;
   unsay(); isDaily = !!daily; level = l; R = rules(l, daily); window.track?.('game-match' + (daily ? '-daily' : ''));
   rng = daily ? seeded(+today().replace(/-/g, '')) : Math.random;
-  moves = R.moves; score = 0; sel = null; state = 'fall'; combo = 0; bits = []; floats = []; rocketMode = false; flashT = 0;
+  moves = R.moves; score = 0; sel = null; state = 'fall'; resetHint(); tut = null; warned = false; combo = 0; bits = []; floats = []; rocketMode = false; flashT = 0;
   W0.classList.add('playing'); layout(); fill(); hud();
   running = true; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   const D = [['Normal', 'Normal', '#5fd38a'], ['Hard', 'Difficile', '#ff8a3d'], ['Extra hard', 'Très difficile', '#e0503a']][daily ? 1 : R.d];
   const bs = say(`${isDaily ? '🌟 ' + T('Star of the day', 'Étoile du jour') : `🌌 ${T(GALAXIES[galOf(l)][0], GALAXIES[galOf(l)][1])}`}`,
     `<div style="font:800 28px 'Space Grotesk',sans-serif;color:${D[2]}">${T(D[0], D[1]).toUpperCase()}</div><div style="height:14px;border-radius:99px;background:rgba(255,255,255,.15);margin:8px 10px 14px;overflow:hidden"><i style="display:block;height:100%;width:${[30, 65, 100][daily ? 1 : R.d]}%;background:${D[2]}"></i></div><p>${R.kind === 'dust' ? T(`🟣 Clean all ${R.dust} space dust`, `🟣 Nettoie les ${R.dust} poussières`) : T(`⭐ Get ${R.goal} points`, `⭐ Fais ${R.goal} points`)} · ${T('in', 'en')} ${R.moves} ${T('moves', 'coups')}</p>${R.kind === 'dust' ? `<p style="font-size:14px;opacity:.9">${T('The glowing purple squares are the dust. Make a match on a purple square to clean it. Comets ☄️ and supernovas 💥 clean lots at once!', 'Les cases violettes qui brillent sont la poussière. Fais une ligne sur une case violette pour la nettoyer. Les comètes ☄️ et supernovas 💥 en nettoient plein d\'un coup !')}</p>` : ''}`,
     [[`▶ ${T('PLAY', 'JOUER')}${isDaily ? '' : ' · ' + T('Level', 'Niveau') + ' ' + l}`]]);
-  bs[0].onclick = unsay;
+  bs[0].onclick = () => { unsay(); if (R.kind === 'dust' && !save.dustTut) { const m = findMove(); if (m) { hint = m; idleT = 99; tut = dustIn(runsAfter(m)); flash(T('👆 See the glowing purple square? Swap the two wiggling planets to make a line there and clean it!', '👆 Tu vois la case violette qui brille ? Échange les deux planètes qui bougent pour faire une ligne dessus et la nettoyer !')); } } };
   if (l === 1 && !daily && !save.stars[1]) flash(T('Swipe a planet to swap it with its neighbour. Make lines of 3!', 'Glisse une planète pour l\'échanger avec sa voisine. Fais des lignes de 3 !'));
 }
 
@@ -239,7 +278,7 @@ function finish(win) {
   state = 'over'; running = false; cancelAnimationFrame(raf);
   if (win) score += moves * 150;
   const star = R.kind === 'dust' ? (moves >= 6 ? 3 : moves >= 2 ? 2 : 1) : (score >= R.goal * 1.6 ? 3 : score >= R.goal * 1.25 ? 2 : 1);
-  if (!win) { const bs = say(T('Out of moves!', 'Plus de coups !'), `<p>${R.kind === 'dust' ? T(`${dustLeft} space dust left to clean.`, `Il reste ${dustLeft} poussières à nettoyer.`) : T(`${score} / ${R.goal} points.`, `${score} / ${R.goal} points.`)}</p><p>💡 ${T('Tip: make 4 in a row for a ☄️ comet, an L shape for a 💥 supernova, 5 in a row for a 🕳️ black hole!', 'Astuce : 4 en ligne = ☄️ comète, une forme en L = 💥 supernova, 5 en ligne = 🕳️ trou noir !')}</p>`, [[T('➕ 5 more moves · 🪙 3', '➕ 5 coups de plus · 🪙 3')], [T('🔄 Try again', '🔄 Réessayer'), 'ghost'], [T('Map', 'Carte'), 'ghost']]); bs[0].onclick = () => { if (!SS.coins?.spend(3, T('+5 moves', '+5 coups'))) return; unsay(); moves += 5; state = 'idle'; running = true; loop.t = 0; raf = requestAnimationFrame(loop); hud(); }; bs[1].onclick = () => startLevel(level, isDaily); bs[2].onclick = () => { unsay(); renderMap(); }; return; }
+  if (!win) { const close = R.kind === 'dust' ? dustLeft <= 2 : score >= R.goal * .85; const bs = say(close ? T('😮 So close!', '😮 Presque !') : T('Out of moves!', 'Plus de coups !'), `<p>${R.kind === 'dust' ? T(`${dustLeft} space dust left to clean.`, `Il reste ${dustLeft} poussières à nettoyer.`) : T(`${score} / ${R.goal} points.`, `${score} / ${R.goal} points.`)}</p><p>💡 ${T('Tip: make 4 in a row for a ☄️ comet, an L shape for a 💥 supernova, 5 in a row for a 🕳️ black hole!', 'Astuce : 4 en ligne = ☄️ comète, une forme en L = 💥 supernova, 5 en ligne = 🕳️ trou noir !')}</p>`, [[close ? T('➕ 5 more moves to finish · 🪙 3', '➕ 5 coups pour finir · 🪙 3') : T('➕ 5 more moves · 🪙 3', '➕ 5 coups de plus · 🪙 3')], [T('🔄 Try again', '🔄 Réessayer'), 'ghost'], [T('Map', 'Carte'), 'ghost']]); bs[0].onclick = () => { if (!SS.coins?.spend(3, T('+5 moves', '+5 coups'))) return; unsay(); moves += 5; warned = false; resetHint(); state = 'idle'; running = true; loop.t = 0; raf = requestAnimationFrame(loop); hud(); }; bs[1].onclick = () => startLevel(level, isDaily); bs[2].onclick = () => { unsay(); renderMap(); }; return; }
   let extra = '';
   if (isDaily) { if (save.daily !== today()) { save.daily = today(); save.boost.rocket += 2; extra = `<p>🎁 ${T('Star of the day done: +2 🚀', 'Étoile du jour réussie : +2 🚀')}</p>`; } }
   else {
@@ -263,7 +302,7 @@ function finish(win) {
 // ---------- input ----------
 let down = null;
 const at = (x, y) => { const c = Math.floor((x - ox) / cell), r = Math.floor((y - oy) / cell); return r >= 0 && r < N && c >= 0 && c < N ? [r, c] : null; };
-cv.addEventListener('pointerdown', e => { if (state !== 'idle') return; const p = pos(e), rc = at(...p); if (!rc) return; cv.setPointerCapture?.(e.pointerId);
+cv.addEventListener('pointerdown', e => { if (!tut) resetHint(); if (state !== 'idle') return; const p = pos(e), rc = at(...p); if (!rc) return; cv.setPointerCapture?.(e.pointerId);
   if (rocketMode) { rocketMode = false; save.boost.rocket--; persist(); combo = 1; popCells([rc[0] * N + rc[1]]); const g = B[rc[0]][rc[1]]; if (g?.s) { /* let its power go */ g.s && triggerSpecial(rc); } state = 'pop'; anim = 0; hud(); return; }
   down = { rc, p }; });
 cv.addEventListener('pointermove', e => { if (!down || state !== 'idle') return; const p = pos(e), dx = p[0] - down.p[0], dy = p[1] - down.p[1]; if (Math.hypot(dx, dy) > cell * .35) { const [r, c] = down.rc, t = Math.abs(dx) > Math.abs(dy) ? [r, c + Math.sign(dx)] : [r + Math.sign(dy), c]; down = null; sel = null; trySwap([r, c], t); } });
@@ -281,13 +320,13 @@ function endSwap() {
   [B[a[0]][a[1]], B[b[0]][b[1]]] = [Bb, A];
   // black hole swapped with a gem: clear that whole colour
   if (A.s === 'hole' || Bb.s === 'hole') {
-    moves--; combo = 1; const other = A.s === 'hole' ? Bb : A, keys = [];
+    moves--; combo = 1; resetHint(); lowMoves(); const other = A.s === 'hole' ? Bb : A, keys = [];
     if (other.s === 'hole') B.forEach((row, i) => row.forEach((_, j) => keys.push(i * N + j)));
     else { B.forEach((row, i) => row.forEach((h, j) => (h.c === other.c) && keys.push(i * N + j))); }
     keys.push(a[0] * N + a[1], b[0] * N + b[1]); popCells(keys); state = 'pop'; anim = 0; swapAB = null; hud(); return;
   }
   if (!runs().length) { swapAB = [a, b, true]; [B[a[0]][a[1]], B[b[0]][b[1]]] = [A, Bb]; state = 'swap'; anim = 0; return; }
-  moves--; last = b; swapAB = null; combo = 0; hud(); resolve();
+  moves--; last = b; swapAB = null; combo = 0; resetHint(); if (tut) { tut = null; save.dustTut = 1; persist(); } lowMoves(); hud(); resolve();
 }
 
 // ---------- loop & drawing ----------
@@ -305,10 +344,11 @@ function step(ts) {
   for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.l -= dt; if (p.l <= 0) bits.splice(i, 1); }
   for (let i = floats.length - 1; i >= 0; i--) { floats[i].l -= dt; floats[i].y -= 30 * dt; if (floats[i].l <= 0) floats.splice(i, 1); }
   if (flashT > 0) flashT -= dt;
+  if (state === 'idle' && !rocketMode && !msg.classList.contains('on')) { idleT += dt; if (idleT > 5 && !hint) hint = findMove(); } else if (state !== 'idle') { idleT = 0; if (!tut) hint = null; }
 }
-function drawGem(g, x, y, s, alpha = 1) {
+function drawGem(g, x, y, s, alpha = 1, cx = ctx) {
   if (!(s > 0.5)) return;   // a planet that has finished shrinking away
-  const r = s * .4, c = ctx; c.save(); c.globalAlpha = alpha; c.translate(x, y);
+  const r = s * .4, c = cx; c.save(); c.globalAlpha = alpha; c.translate(x, y);
   if (g.c === -1) { c.fillStyle = '#05030f'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.strokeStyle = '#ffb347'; c.lineWidth = s * .08; c.beginPath(); c.ellipse(0, 0, r * 1.05, r * .45, performance.now() / 600, 0, 7); c.stroke(); c.restore(); return; }
   const col = COL[g.c];
   if (g.c === 2) { c.beginPath(); for (let i = 0; i < 10; i++) { const q = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .5 : r * 1.05; c.lineTo(Math.cos(q) * rr, Math.sin(q) * rr); } c.closePath(); c.fillStyle = col; c.fill(); }
@@ -327,7 +367,8 @@ function draw() {
   const bg = c.createRadialGradient(W * .3, H * .2, 10, W * .5, H * .5, Math.max(W, H)); bg.addColorStop(0, g[8]); bg.addColorStop(1, g[9]); c.fillStyle = bg; c.fillRect(0, 0, W, H);
   // goal panel
   c.textAlign = 'left'; c.font = "700 16px 'Space Grotesk',sans-serif"; c.fillStyle = '#fff';
-  c.fillText(`${T('Moves', 'Coups')}: ${moves}`, 14, 28);
+  if (moves <= 3 && state !== 'over') { const pu = 1 + .12 * Math.abs(Math.sin(performance.now() / 220)); c.save(); c.translate(14, 28); c.scale(pu, pu); c.fillStyle = '#ff6b6b'; c.fillText(`${T('Moves', 'Coups')}: ${moves}`, 0, 0); c.restore(); c.fillStyle = '#fff'; }
+  else c.fillText(`${T('Moves', 'Coups')}: ${moves}`, 14, 28);
   c.textAlign = 'right'; c.fillText(R.kind === 'dust' ? `🟣 ${T('Dust', 'Poussière')}: ${Math.max(0, dustLeft)}` : `⭐ ${score} / ${R.goal}`, W - 14, 28);
   const prog = R.kind === 'dust' ? 1 - Math.max(0, dustLeft) / R.dust : Math.min(1, score / R.goal);
   c.fillStyle = 'rgba(255,255,255,.15)'; c.fillRect(14, 40, W - 28, 8); c.fillStyle = '#ffd66b'; c.fillRect(14, 40, (W - 28) * prog, 8);
@@ -342,11 +383,13 @@ function draw() {
     const gm = B[r][k]; if (!gm) continue;
     let x = ox + (k + .5) * cell, y = oy + (r + .5 - gm.off) * cell;
     if (sw) { const [a, b] = sw; if (a[0] === r && a[1] === k) { x += (b[1] - a[1]) * cell * e; y += (b[0] - a[0]) * cell * e; } else if (b[0] === r && b[1] === k) { x += (a[1] - b[1]) * cell * e; y += (a[0] - b[0]) * cell * e; } }
+    if (hint && state === 'idle') { const [ha, hb] = hint, w = Math.sin(performance.now() / 90) * cell * .07; if (ha[0] === r && ha[1] === k) { x += (hb[1] - ha[1]) * w; y += (hb[0] - ha[0]) * w; } else if (hb[0] === r && hb[1] === k) { x -= (hb[1] - ha[1]) * w; y -= (hb[0] - ha[0]) * w; } }
     const sc = gm.pop ? 1 - Math.min(1, anim) : 1;
     if (sel && sel[0] === r && sel[1] === k) { c.fillStyle = 'rgba(255,214,107,.35)'; c.beginPath(); c.arc(x, y, cell * .48, 0, 7); c.fill(); }
     if (y > oy - cell) drawGem(gm, x, y, cell * sc, gm.pop ? sc : 1);
   }
   c.restore();
+  if (tut && state === 'idle') { const [tr, tc] = tut, tx = ox + (tc + .5) * cell, ty = oy + tr * cell, b = Math.sin(performance.now() / 200) * 6; c.strokeStyle = '#ffe08a'; c.lineWidth = 3; c.beginPath(); c.arc(tx, ty + cell / 2, cell * .55, 0, 7); c.stroke(); c.font = `${Math.round(cell * .6)}px sans-serif`; c.textAlign = 'center'; c.fillText('👇', tx, ty - 4 + b); }
   for (const p of bits) { c.globalAlpha = Math.min(1, p.l * 2); c.fillStyle = p.c; c.fillRect(p.x, p.y, 4, 4); } c.globalAlpha = 1;
   for (const f of floats) { c.globalAlpha = Math.min(1, f.l * 2); c.font = "700 22px 'Space Grotesk',sans-serif"; c.textAlign = 'center'; c.fillStyle = '#ffe08a'; c.fillText(f.t, f.x, f.y); } c.globalAlpha = 1;
   if (rocketMode) { c.font = "600 14px 'Space Grotesk',sans-serif"; c.textAlign = 'center'; c.fillStyle = '#ffe08a'; c.fillText(T('🚀 Tap any planet to blast it', '🚀 Touche une planète pour la pulvériser'), W / 2, oy + cell * N + 26); }
