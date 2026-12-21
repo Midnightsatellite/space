@@ -1,12 +1,13 @@
 // =====================================================================
 // The galaxy map: the nearby universe out to the Shapley Supercluster (~650 million light-years),
 // inside the main scene. Named objects sit at approximate real positions (galactic l, b, distance),
-// laid out in supergalactic coordinates so the Local Supercluster plane is flat. The galaxies around
-// them are generated to show the large-scale structure; they are not a survey catalogue.
+// laid out in supergalactic coordinates so the Local Supercluster plane is flat. Every dot is a real
+// galaxy (42,268 of them, from data/realgalaxies.bin: see realgalaxies.js).
 // The more technical stand-alone version lives in galaxies.html.
 // =====================================================================
 import * as THREE from 'three';
-import { galaxySprites, pickGalaxies, clusterShape, weaveWeb } from './galaxyart.js?v=2';
+import { galaxySprites } from './galaxyart.js?v=2';
+import { loadRealGalaxies, kindColour, dotSize, realPictures } from './realgalaxies.js?v=1';
 const SS = window.SS;
 const { scene, camera, bodies, sim, focusSel, renderer } = SS;
 const { info, deepLabel } = SS.cosmos;
@@ -58,47 +59,31 @@ const OBJ = [
 ].map(([key, name, l, b, d, kind, N, sg, cat, dist, fact]) => ({ key, name, d, kind, N, sg, cat, dist, fact, p: gal(l, b, d) }));
 const byKey = k => OBJ.find(o => o.key === k).p;
 
-// ---------- generate the galaxies ----------
+// ---------- the galaxies: real ones (see realgalaxies.js), loaded after the map is set up ----------
 let seed = 20261210;
 const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const G = () => Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(2 * Math.PI * R());
-const WARM = [[1, .8, .42], [1, .58, .3], [1, .48, .62], [1, .9, .62], [1, .68, .5]], COOL = [[.42, .68, 1], [.5, .95, 1], [.7, .55, 1], [.85, .9, 1], [.4, .82, .95]], FILC = [[.35, .95, .9], [.85, .5, 1], [.55, .7, 1], [1, .55, .8]];
-const pos = [], col = [], size = [], FIELD = [];
-const VOIDS = [{ c: byKey('CW_LocalVoid'), r: 16 }];
-for (let i = 0; i < 26; i++) VOIDS.push({ c: gal(R() * 360, Math.asin(2 * R() - 1) / D2R, 30 + R() * 180), r: 12 + R() * 16 });
-const inVoid = p => VOIDS.some(v => p.distanceTo(v.c) < v.r * (0.75 + 0.25 * R()));
-function add(p, pal, s) { const c = pal[(R() * pal.length) | 0], j = .9 + R() * .2; pos.push(p.x * K, p.y * K, p.z * K); col.push(c[0] * j, c[1] * j, c[2] * j); size.push(s); }
-function blob(c, n, sigma, warmFrac, s0, s1, shape) {
-  for (let i = 0; i < n; i++) { const k = sigma * (0.35 + R() * R() * 1.6), off = V(G() * k, G() * k, G() * k); add(c.clone().add(shape ? shape(off) : off), R() < warmFrac ? WARM : COOL, s0 + R() * (s1 - s0)); }
-}
-OBJ.forEach(o => { if (o.kind === 'cluster') { blob(o.p, o.N, o.sg, .7, .18, .5, clusterShape(R)); blob(o.p, Math.round(o.N * .1), o.sg * .3, .9, .15, .35); } });
-add(byKey('CW_MilkyWay'), [[1, .88, .65]], .35); add(byKey('CW_Andromeda'), [[.7, .82, 1]], .38);
-blob(byKey('CW_MilkyWay'), 30, .12, .2, .015, .035); blob(byKey('CW_Andromeda'), 30, .14, .2, .015, .035);
-blob(byKey('CW_M81'), 25, .3, .3, .03, .08); blob(byKey('CW_CenA'), 25, .35, .4, .03, .08);
-const FIL = [['CW_MilkyWay', 'CW_Virgo'], ['CW_Virgo', 'CW_Coma'], ['CW_Virgo', 'CW_Centaurus'], ['CW_Centaurus', 'CW_Norma'], ['CW_Norma', 'CW_Shapley'], ['CW_Hydra', 'CW_Centaurus'], ['CW_Norma', 'CW_Hydra'],
-  ['CW_Fornax', 'CW_MilkyWay'], ['CW_Fornax', 'CW_Norma'], ['CW_Coma', 'CW_Hercules'], ['CW_Perseus', 'CW_MilkyWay'], ['CW_Hercules', 'CW_Shapley'], ['CW_Coma', 'CW_Perseus']];
-// the web itself: small groups, curved filaments between neighbours, and thin walls around the voids
-{ const KIND = { warm: WARM, cool: COOL, fil: FILC };
-  weaveWeb({ R, G, main: OBJ.filter(o => o.kind === 'cluster' || o.key === 'CW_MilkyWay').map(o => o.p), voids: VOIDS, inVoid, add: (p, k, sz) => add(p, KIND[k], sz) }); }
-{ const mid = byKey('CW_Virgo').clone().multiplyScalar(.45);   // the flattened Local Supercluster
-  for (let i = 0; i < 3200; i++) { const r = 32 * Math.sqrt(R()), a = R() * Math.PI * 2, p = V(mid.x + Math.cos(a) * r, G() * 2.2, mid.z + Math.sin(a) * r); if (p.length() > 5 && !inVoid(p)) add(p, R() < .2 ? WARM : COOL, .07 + R() * .12); } }
-for (let i = 0; i < 6000; i++) {   // field galaxies, with voids carved out
-  const r = 5 + 230 * Math.cbrt(R()), u = 2 * R() - 1, a = R() * Math.PI * 2, q = Math.sqrt(1 - u * u), p = V(q * Math.cos(a) * r, u * r, q * Math.sin(a) * r);
-  if (!inVoid(p)) { add(p, R() < .15 ? WARM : COOL, .1 + R() * .18); if (r < 90 && FIELD.length < 450) FIELD.push(p); }
-}
-
 // ---------- draw: glowing points with a white-hot core ----------
 const geo = new THREE.BufferGeometry();
-geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-geo.setAttribute('aColor', new THREE.Float32BufferAttribute(col, 3));
-geo.setAttribute('aSize', new THREE.Float32BufferAttribute(size, 1));
+function fillGalaxies(G) {
+  const n = G.n + 1, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n);
+  col.set([1, .88, .65]); size[0] = .35;   // the Milky Way itself, at the centre
+  for (let i = 0; i < G.n; i++) {
+    const j = i + 1;
+    pos[j * 3] = G.pos[i * 3] * K; pos[j * 3 + 1] = G.pos[i * 3 + 1] * K; pos[j * 3 + 2] = G.pos[i * 3 + 2] * K;
+    col.set(kindColour(G.kind[i], R), j * 3); size[j] = dotSize(G.logL[i]) * 1.3;
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+  geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
+}
+fillGalaxies({ n: 0 });
 const mat = new THREE.ShaderMaterial({
   uniforms: { uPR: { value: renderer?.getPixelRatio?.() || 1 }, uScale: { value: 300 * K } },
   transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   vertexShader: `attribute float aSize; attribute vec3 aColor; uniform float uPR, uScale; varying vec3 vC; varying float vA;
     void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;
       float s = aSize * uPR * (uScale / max(-mv.z, 0.0001)), mn = 1.4 * uPR;
-      gl_PointSize = clamp(max(s, mn), 0.0, 56.0 * uPR); vA = clamp(s / mn, 0.32, 1.0); vC = aColor; }`,
+      gl_PointSize = clamp(max(s, mn), 0.0, 56.0 * uPR); vA = clamp(s / mn, 0.4, 1.0); vC = aColor; }`,
   fragmentShader: `varying vec3 vC; varying float vA;
     void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard;
       float halo = exp(-r*r*5.0), core = exp(-r*r*40.0);
@@ -107,20 +92,24 @@ const mat = new THREE.ShaderMaterial({
 const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; hold.add(pts);
 
 // real-looking galaxy pictures that fade in as you fly close
-const gal3 = galaxySprites(pickGalaxies({
-  named: [['CW_MilkyWay', 'spiral', .1], ['CW_Andromeda', 'spiral', .13], ['CW_M81', 'spiral', .08], ['CW_CenA', 'ell', .08]].map(([k, type, size]) => ({ p: byKey(k), type, size })),
-  clusters: OBJ.filter(o => o.kind === 'cluster'), field: FIELD, rand: R }), K);
-hold.add(gal3.group);
+const NAMED_PICS = [['CW_MilkyWay', 'spiral', .1], ['CW_Andromeda', 'spiral', .13], ['CW_M81', 'spiral', .08], ['CW_CenA', 'ell', .08]]
+  .map(([k, type, size], i) => ({ p: byKey(k), type, size, seed: 100 + i }));
+let gal3 = galaxySprites(NAMED_PICS, K); hold.add(gal3.group);
+loadRealGalaxies().then(G => {
+  fillGalaxies(G);
+  hold.remove(gal3.group);
+  gal3 = galaxySprites([...NAMED_PICS, ...realPictures(G, OBJ.filter(o => o.kind === 'cluster'))], K); hold.add(gal3.group);
+}).catch(e => console.warn('galaxy data', e));
 
-// coloured haze around the clusters and along the filaments
+// coloured haze around the clusters
 const hazeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
   const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
   x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const HAZE = [0xff4fa0, 0x8a5cff, 0x36c8ff, 0x3fe0c0, 0xffb347, 0xc86bff], hazes = [];
 const haze = (p, scale, color, op) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: hazeTex, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false })); m.position.copy(p).multiplyScalar(K); m.scale.setScalar(scale * K); hold.add(m); hazes.push({ m, scale: scale * K, op }); };
-OBJ.forEach((o, i) => { if (o.kind === 'cluster') { haze(o.p, o.sg * 8, HAZE[i % HAZE.length], .38); haze(o.p, o.sg * 2.2, 0xffffff, .22); } });
+OBJ.forEach((o, i) => { if (o.kind === 'cluster') { haze(o.p, o.sg * 8, HAZE[i % HAZE.length], .26); haze(o.p, o.sg * 2.2, 0xffffff, .16); } });
 haze(byKey('CW_Andromeda').clone().multiplyScalar(.5), 2.4, 0x6aa8ff, .3);
-FIL.forEach(([a, b], i) => { const A = byKey(a), B = byKey(b); for (let k = 1; k < 4; k++) { const p = A.clone().lerp(B, k / 4); if (p.length() > 8) haze(p, A.distanceTo(B) * .3, HAZE[(i + k) % HAZE.length], .12); } });
+// (no haze along the filaments: the real galaxies show them)
 
 // faint distance rings in the supergalactic plane: 50, 100, 150 and 200 Mpc
 [50, 100, 150, 200].forEach(r => {
@@ -153,7 +142,7 @@ for (const o of OBJ) {
   const anchor = new THREE.Object3D(); anchor.position.copy(byKey('CW_Norma')).multiplyScalar(K * .45); hold.add(anchor);
   bodies.CosmicWeb = { obj: anchor, radius: 1500, view: 6800, selfLit: true, dir: () => V(.6, .45, .66).normalize() };
   info('CosmicWeb', 'The galaxy map: our cosmic neighbourhood', 'The nearby universe', 'about 1.5 billion light-years across',
-    'Galaxies are not scattered at random: they gather in clusters, strung along filaments around huge empty voids, a pattern called the cosmic web. Each dot here is a galaxy. Named clusters are at their approximate real positions; the galaxies around them are generated to show the pattern. The rings mark 50, 100, 150 and 200 megaparsecs (one megaparsec is about 3.26 million light-years).');
+    'Galaxies are not scattered at random: they gather in clusters, strung along filaments around huge empty voids, a pattern called the cosmic web. Each dot here is a real galaxy: 42,268 of them, mapped by the 2MASS Redshift Survey and the Updated Nearby Galaxy Catalog. The empty band is the part of the sky hidden behind our own Milky Way. The rings mark 50, 100, 150 and 200 megaparsecs (one megaparsec is about 3.26 million light-years).');
 }
 
 // ---------- menu: its own tile, plus a "zoom out" step from the Local Group ----------
@@ -201,7 +190,7 @@ SS.i18nAdd?.({
     CW_Hercules: 'Abell 2151, un amas plein de galaxies spirales qui fusionnent et se percutent.',
     CW_Shapley: 'La plus grande concentration de galaxies de l\'univers proche. Son attraction s\'ajoute à celle du Grand Attracteur et tire sur tout notre voisinage.',
     CW_LocalVoid: 'Une immense région presque vide juste à côté du Groupe local. Sa position et sa taille sont ici approximatives.',
-    CosmicWeb: 'Les galaxies ne sont pas dispersées au hasard : elles se regroupent en amas, alignés le long de filaments autour d\'immenses vides, un motif appelé la toile cosmique. Chaque point est une galaxie. Les amas nommés sont à leur position réelle approximative ; les galaxies autour sont générées pour montrer le motif. Les cercles marquent 50, 100, 150 et 200 mégaparsecs (un mégaparsec vaut environ 3,26 millions d\'années-lumière).',
+    CosmicWeb: 'Les galaxies ne sont pas dispersées au hasard : elles se regroupent en amas, alignés le long de filaments autour d\'immenses vides, un motif appelé la toile cosmique. Chaque point est une vraie galaxie : 42 268 au total, cartographiées par le relevé 2MASS Redshift Survey et le catalogue des galaxies proches de Karachentsev. La bande vide est la partie du ciel cachée derrière notre propre Voie lactée. Les cercles marquent 50, 100, 150 et 200 mégaparsecs (un mégaparsec vaut environ 3,26 millions d\'années-lumière).',
   },
 });
 
