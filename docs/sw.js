@@ -3,7 +3,7 @@
 // - Code (.js): the saved copy is used at once and quietly refreshed in the background, so updates arrive on the next visit.
 // - Pictures, 3D models, voices: the saved copy is used first, so the app starts fast and works offline.
 // - "Save for offline" in Settings asks this worker to download the whole core pack (offline-list.json) in one go.
-const CACHE = 'ms-space-v1';
+const CACHE = 'ms-space-v2';   // renamed 21 Dec 2026 so every browser drops the old saved copies at once
 const MAX_ITEMS = 900;
 
 self.addEventListener('install', () => self.skipWaiting());

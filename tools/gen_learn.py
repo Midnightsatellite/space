@@ -49,7 +49,7 @@ h1{font:800 clamp(30px,6vw,44px)/1.12 'Space Grotesk',system-ui,sans-serif;margi
 .tag{display:inline-block;font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 .ans p{margin:4px 0 0;font-size:18px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 20px;border-radius:99px;font-weight:800;text-decoration:none;font-size:16px}
-.b1{background:var(--gold);color:#1a1030}.b2{border:1px solid var(--line);color:var(--txt);background:var(--card)}
+.b1{background:var(--gold);color:#1a1030}.gmap{display:flex;align-items:center;gap:16px;margin:18px 0 6px;padding:18px 20px;border-radius:20px;text-decoration:none;color:var(--txt);border:1px solid rgba(255,196,107,.45);background:radial-gradient(circle at 12% 30%,rgba(140,90,255,.35),transparent 55%),radial-gradient(circle at 90% 80%,rgba(54,200,255,.25),transparent 50%),rgba(255,255,255,.04)}.gmap .ge{font-size:46px;line-height:1}.gmap .gt{flex:1;display:grid;gap:4px}.gmap b{font:800 22px/1.2 Space Grotesk,system-ui,sans-serif}.gmap small{color:var(--mut);font-size:15px}.gmap .gb{background:var(--gold);color:#1a1030;font-weight:800;padding:11px 18px;border-radius:99px;white-space:nowrap}.gmap:hover{border-color:var(--gold)}@media(max-width:600px){.gmap{flex-wrap:wrap}.gmap .gb{width:100%;text-align:center}}.b2{border:1px solid var(--line);color:var(--txt);background:var(--card)}
 .free{font-size:13px;color:var(--mut);margin:6px 0 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0}
 .card h2{font:800 22px/1.25 'Space Grotesk',system-ui,sans-serif;margin:2px 0 8px}
@@ -138,6 +138,16 @@ def page(lid, lang):
 </html>
 """
 
+def gmap(lang, up):
+    """The 3D galaxy map, shown big at the top of the lessons page so it is easy to find."""
+    F = lang == 'fr'
+    t = "Carte 3D des galaxies" if F else "The 3D galaxy map"
+    d = ("Volez parmi 42 268 vraies galaxies, jusqu'à 650 millions d'années-lumière, avec une visite guidée racontée."
+         if F else "Fly through 42,268 real galaxies, out to 650 million light-years, with a narrated guided tour.")
+    b = "▶ Ouvrir la carte" if F else "▶ Open the map"
+    return (f'<a class="gmap" href="{up}galaxies.html?lang={lang}&ref=learn-index" data-goatcounter-click="learn-galaxy-map">'
+            f'<span class="ge">🌌</span><span class="gt"><b>{E(t)}</b><small>{E(d)}</small></span><span class="gb">{b}</span></a>')
+
 def index(lang):
     u = UI[lang]; up = '../../' if lang == 'fr' else '../'; other = 'en' if lang == 'fr' else 'fr'
     title = 'Space questions for kids: 14 short lessons' if lang == 'en' else "Questions sur l'espace pour les enfants : 14 petites leçons"
@@ -154,6 +164,7 @@ def index(lang):
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head>
 <body><main><nav class="top"><a class="msbrand" href="https://midnightsatellite.space/{'explorateur' if lang == 'fr' else 'explorer'}/">🌙 Midnight Satellite<svg class="mslogo" viewBox="0 0 140 90" aria-hidden="true" style="width:46px;height:30px;vertical-align:middle;margin-left:8px;overflow:visible"><rect x="4" y="30" width="38" height="26" rx="3" fill="#3a5bd9" stroke="#9cc0ff" stroke-width="3"/><path d="M17 30v26M30 30v26M4 43h38" stroke="#9cc0ff" stroke-width="2"/><rect x="98" y="30" width="38" height="26" rx="3" fill="#3a5bd9" stroke="#9cc0ff" stroke-width="3"/><path d="M111 30v26M124 30v26M98 43h38" stroke="#9cc0ff" stroke-width="2"/><rect x="42" y="40" width="10" height="6" fill="#cfd6ef"/><rect x="88" y="40" width="10" height="6" fill="#cfd6ef"/><rect x="50" y="22" width="40" height="44" rx="12" fill="#ffd66b" stroke="#fff3c4" stroke-width="2"/><circle cx="62" cy="40" r="4.5" fill="#1a1530"/><circle cx="78" cy="40" r="4.5" fill="#1a1530"/><path d="M62 51q8 7 16 0" stroke="#1a1530" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M70 22V8" stroke="#cfd6ef" stroke-width="3" stroke-linecap="round"/><circle class="msblink" cx="70" cy="7" r="5.5" fill="#ff6b6b"/></svg></a><a href="{up}?ref=learn-index">🪐 {u['home']}</a><nav class="mslang" aria-label="Language / Langue"><a href="{'../' if lang == 'fr' else './'}" hreflang="en" lang="en">English</a><span aria-hidden="true">-</span><a href="{'./' if lang == 'fr' else 'fr/'}" hreflang="fr" lang="fr">Français</a></nav></nav>
 <h1>🚀 {E(title)}</h1><p style="color:var(--mut)">{E(desc)}</p>
+{gmap(lang, up)}
 <div class="grid" style="margin-top:16px">{cards}</div>
 <div class="cta" style="margin-top:22px"><a class="btn b1" href="{up}explain.html?lang={lang}&ref=learn-index">{u['play']}</a><a class="btn b2" href="{up}?ref=learn-index">{u['open']}</a></div>
 <footer><a href="{up}terms.html{'?lang=fr' if lang == 'fr' else ''}">{u['terms']}</a><a href="{up}privacy.html{'?lang=fr' if lang == 'fr' else ''}">{u['privacy']}</a><span>© Midnight Satellite</span></footer>
