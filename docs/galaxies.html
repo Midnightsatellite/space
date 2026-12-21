@@ -53,18 +53,47 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:700}
 .mslang{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;margin-left:auto}.mslang a,.mslang button{color:#ffd27a;text-decoration:none;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer}.mslang a:hover,.mslang button:hover{text-decoration:underline}.mslang span{color:#7f89a8}html[lang=en] .mslang [lang=en],html[lang=fr] .mslang [lang=fr]{color:#fff;font-weight:700;pointer-events:none;text-decoration:none}
 #langSw{position:fixed;top:16px;right:16px;z-index:5;padding:6px 14px;border-radius:999px}
 #langSw button{min-height:32px}
+#find{padding:6px}
+#hunt{padding:4px}
+#huntBtn{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:8px 10px;cursor:pointer;font-size:14px;color:var(--ink)}
+#huntBtn b{color:var(--gold)}
+#huntBody{padding:0 10px 10px}#huntBody p{margin:0 0 4px;font-size:14px}#huntBody small{color:var(--mute);font-size:12px}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9;padding:10px 18px;border-radius:999px;background:rgba(20,24,44,.92);border:1px solid var(--gold);color:var(--gold);font-weight:700;pointer-events:none;opacity:0;transition:opacity .3s}
+#toast.on{opacity:1}
+#q{width:100%;border:0;background:transparent;color:var(--ink);font-size:15px;padding:8px 10px;outline:none}
+#q::placeholder{color:var(--mute)}
+#qRes{display:grid}
+#qRes button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+#qRes button small{color:var(--mute)}
+#qRes button:hover,#qRes button.on{background:rgba(255,196,107,.14)}
 #info{padding:14px 16px;display:none}
 #info.on{display:block}
+#iFig{margin:-14px -16px 10px;position:relative}
+#iImg{display:block;width:100%;height:150px;object-fit:cover;border-radius:14px 14px 0 0;background:#000}
+#iFig figcaption{position:absolute;right:6px;bottom:4px;font-size:10px;max-width:90%;text-align:right}
+#iFig figcaption a{color:#cfd6ef;text-decoration:none;background:rgba(0,0,0,.55);padding:1px 6px;border-radius:6px}
+@media(max-width:760px){#iImg{height:110px}}
 #info h2{margin:0;font-size:19px;line-height:1.15}
 #info .meta{color:var(--gold);font-size:13px;margin:3px 0 6px}
 #info p{margin:0;font-size:14px}
 #iWhen{margin-top:8px!important;padding:8px 10px;border-radius:10px;background:rgba(255,196,107,.1);color:#ffe2b0}
-#info .x{float:right;border:0;background:none;color:var(--mute);width:32px;height:32px;margin:-8px -8px 0 0;cursor:pointer;font-size:18px}
+#info{position:relative}
+#top{max-height:calc(100vh - 150px);overflow-y:auto;scrollbar-width:none}
+#top::-webkit-scrollbar{display:none}
+#top:has(#info.on) #title p{display:none}
+@media(max-width:760px){
+  #info{position:fixed;left:8px;right:8px;bottom:70px;max-height:46vh;overflow-y:auto;z-index:5}
+  #iFig{margin:-14px -16px 10px}
+  body:has(#info.on) #hud{display:none}
+}
+#info .x{position:absolute;top:6px;right:6px;z-index:2;border:0;background:rgba(0,0,0,.5);border-radius:50%;color:#fff;width:32px;height:32px;margin:0;cursor:pointer;font-size:18px}
+#info h2{padding-right:30px}
 #hud{position:fixed;left:16px;bottom:84px;font-size:13px;color:var(--mute);text-shadow:0 0 4px #000;pointer-events:none}
 #hud b{color:var(--ink);font-weight:500}
 #loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;pointer-events:none}
 </style>
 <div id="stage"></div>
+<div id="toast" role="status"></div>
 <nav class="mslang card" id="langSw" aria-label="Language / Langue"><button type="button" data-l="en" lang="en">English</button><span aria-hidden="true">-</span><button type="button" data-l="fr" lang="fr">Français</button></nav>
 <div id="labels"></div>
 <div id="loading" data-i="loading">Loading the 3D engine…</div>
@@ -75,8 +104,11 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:700}
     <div id="sub" data-i="sub">42,268 real galaxies</div>
     <p data-i="intro">Fly from the Milky Way to the Shapley Supercluster, about 650 million light-years away. Every dot is a real galaxy: 42,268 of them, from the 2MASS Redshift Survey and the Updated Nearby Galaxy Catalog. The empty band is the zone our own Milky Way hides.</p>
   </div>
+  <div class="card" id="find"><input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Find a galaxy" placeholder="🔎 Find a galaxy, cluster or void"><div id="qRes" role="listbox"></div></div>
+  <div class="card" id="hunt"><button type="button" id="huntBtn" aria-expanded="false"><span id="huntT">🗺️ Galaxy hunt</span><b id="huntN">0/5</b></button><div id="huntBody" hidden><p id="huntClue"></p><small id="huntHelp"></small></div></div>
   <div class="card" id="info" aria-live="polite">
     <button class="x" id="infoX" aria-label="Close">×</button>
+    <figure id="iFig" hidden><img id="iImg" alt="" loading="lazy" decoding="async"><figcaption><a id="iCred" target="_blank" rel="noopener"></a></figcaption></figure>
     <h2 id="iName"></h2><div class="meta" id="iMeta"></div><p id="iText"></p><p id="iWhen" hidden></p>
   </div>
 </div>
@@ -125,11 +157,12 @@ input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
   <div>
     <label class="tog"><span data-i="labels">Labels</span> <input type="checkbox" id="tLab" checked></label>
     <label class="tog"><span data-i="lines">Structure lines</span> <input type="checkbox" id="tFil"></label>
+    <label class="tog"><span data-i="lan">Laniakea and the galaxy flow</span> <input type="checkbox" id="tLan"></label>
     <label class="tog"><span data-i="rings">Distance rings (80 to 650 million light-years)</span> <input type="checkbox" id="tGrid" checked></label>
     <label class="tog"><span data-i="cine">Cinematic orbit</span> <input type="checkbox" id="tCine" checked></label>
   </div>
   <p class="keys" data-i="keyHelp">1 Mpc ≈ 3.26 million light-years. Keys: 1–7 presets · L labels · C cinematic · WASD move · Q/E down/up.</p>
-  <p class="keys" data-i="credit">Galaxy data: 2MASS Redshift Survey (Huchra et al. 2012) and Updated Nearby Galaxy Catalog (Karachentsev et al. 2013), via VizieR. Distances beyond 34 million light-years come from redshift, so they are approximate.</p>
+  <p class="keys" data-i="credit">Galaxy data: 2MASS Redshift Survey (Huchra et al. 2012) and Updated Nearby Galaxy Catalog (Karachentsev et al. 2013), via VizieR. Distances beyond 34 million light-years come from redshift, so they are approximate. Photos: ESO, ESA/Hubble and ESA/Webb (CC BY 4.0) and NASA; credits on each photo.</p>
   <p class="keys">© Midnight Satellite</p>
 </aside>
 
@@ -204,6 +237,13 @@ const OBJ = [
   {n:'Coma Cluster', l:58.1, b:87.96, d:100, k:'cluster', c:'e', N:2600, sg:4.2, t:'More than a thousand galaxies about 320 million light-years away. Fritz Zwicky\'s study of it in 1933 was the first hint of dark matter.'},
   {n:'Hercules Cluster', l:31.5, b:44.5, d:150, k:'cluster', c:'e', N:1300, sg:4, t:'Abell 2151, about 500 million light-years away, a cluster rich in merging spirals.'},
   {n:'Shapley Supercluster', l:312, b:30.7, d:200, k:'cluster', c:'e', N:4500, sg:11, t:'The largest concentration of galaxies in the nearby universe, about 650 million light-years away. Its pull adds to the Great Attractor\'s.'},
+  {n:'M87', l:283.70, b:74.40, d:16.5, k:'galaxy', near:8, s:.12, c:'e', t:'A giant elliptical galaxy at the heart of the Virgo Cluster. In 2019 the black hole at its centre, 6.5 billion times heavier than the Sun, became the first black hole ever photographed.'},
+  {n:'Whirlpool (M51)', l:104.85, b:68.56, d:8.6, k:'galaxy', s:.09, c:'s', t:'A grand spiral tugging on a small companion galaxy. Its arms are dotted with pink clouds where new stars are being born.'},
+  {n:'Leo Triplet', l:241.96, b:64.42, d:10.7, k:'galaxy', s:.08, c:'s', t:'Three spiral galaxies, M65, M66 and NGC 3628, close together and pulling on each other with their gravity.'},
+  {n:'Antennae Galaxies', l:286.96, b:42.46, d:20, k:'galaxy', s:.08, c:'s', t:'Two spiral galaxies in the middle of a crash. Long streams of stars thrown out by the collision look like the antennae of an insect.'},
+  {n:'Stephan\'s Quintet', l:93.26, b:-20.99, d:89, k:'galaxy', s:.1, c:'e', t:'A tight group of five galaxies, four of them truly close together. It was one of the very first pictures from the James Webb Space Telescope, in 2022.'},
+  {n:'Boötes Void', l:79.66, b:59.92, d:215, k:'void', R:50, t:'One of the biggest empty regions known, about 330 million light-years across. Only around 60 galaxies have been found inside, where thousands would be expected.'},
+  {n:'Laniakea Supercluster', l:307.8, b:9.3, d:70, k:'struct', t:'Our home supercluster, named in 2014 from the Hawaiian words for "immense heaven". About 100,000 galaxies, the Milky Way among them, are slowly flowing towards the Great Attractor at its heart. Its edge is drawn here only roughly.'},
   {n:'Local Void', l:45, b:5, d:24, k:'void', R:16, t:'A huge, nearly empty region next to the Local Group. Its approximate position and size here are illustrative.'}
 ];
 OBJ.forEach(o => o.p = gal(o.l, o.b, o.d));
@@ -229,6 +269,13 @@ const FR = {
   'Coma Cluster': ['Amas de la Chevelure', 'Plus d\'un millier de galaxies à environ 320 millions d\'années-lumière. En l\'étudiant en 1933, Fritz Zwicky a eu le premier indice de la matière noire.'],
   'Hercules Cluster': ['Amas d\'Hercule', 'Abell 2151, à environ 500 millions d\'années-lumière, un amas riche en spirales en train de fusionner.'],
   'Shapley Supercluster': ['Superamas de Shapley', 'La plus grande concentration de galaxies de l\'univers proche, à environ 650 millions d\'années-lumière. Son attraction s\'ajoute à celle du Grand Attracteur.'],
+  'M87': ['M87', 'Une galaxie elliptique géante au cœur de l\'amas de la Vierge. En 2019, le trou noir en son centre, 6,5 milliards de fois plus lourd que le Soleil, est devenu le premier trou noir jamais photographié.'],
+  'Whirlpool (M51)': ['Galaxie du Tourbillon (M51)', 'Une grande spirale qui attire une petite galaxie compagne. Ses bras sont parsemés de nuages roses où naissent de nouvelles étoiles.'],
+  'Leo Triplet': ['Triplet du Lion', 'Trois galaxies spirales, M65, M66 et NGC 3628, proches les unes des autres et qui s\'attirent par leur gravité.'],
+  'Antennae Galaxies': ['Galaxies des Antennes', 'Deux galaxies spirales en pleine collision. Les longs courants d\'étoiles projetés par le choc ressemblent aux antennes d\'un insecte.'],
+  'Stephan\'s Quintet': ['Quintette de Stephan', 'Un petit groupe de cinq galaxies, dont quatre vraiment proches les unes des autres. C\'est l\'une des toutes premières images du télescope spatial James Webb, en 2022.'],
+  'Boötes Void': ['Vide du Bouvier', 'L\'une des plus grandes régions vides connues, d\'environ 330 millions d\'années-lumière de large. On n\'y a trouvé qu\'une soixantaine de galaxies, là où on en attendrait des milliers.'],
+  'Laniakea Supercluster': ['Superamas Laniakea', 'Notre superamas, baptisé en 2014 d\'après les mots hawaïens pour « paradis immense ». Environ 100 000 galaxies, dont la Voie lactée, s\'écoulent lentement vers le Grand Attracteur en son cœur. Son bord n\'est dessiné ici qu\'approximativement.'],
   'Local Void': ['Vide local', 'Une immense région presque vide à côté du Groupe local. Sa position et sa taille sont ici approximatives.']
 };
 OBJ.forEach(o => { o.nf = FR[o.n][0]; o.tf = FR[o.n][1]; });
@@ -241,8 +288,8 @@ const T = {
     reach: 'Portée', size: 'Taille des galaxies', glow: 'Éclat', colourBy: 'Couleur selon', type: 'Type', distance: 'Distance', lgC: 'Amas / elliptique', lgF: 'Isolée / spirale',
     near: 'Proche', mid: 'Moyen', far: 'Lointain', labels: 'Noms', lines: 'Lignes de structure', rings: 'Cercles de distance (de 80 à 650 millions d\'années-lumière)', cine: 'Rotation cinéma',
     sub: '42 268 vraies galaxies',
-    credit: 'Données : 2MASS Redshift Survey (Huchra et al. 2012) et Updated Nearby Galaxy Catalog (Karachentsev et al. 2013), via VizieR. Au-delà de 34 millions d\'années-lumière, les distances viennent du décalage vers le rouge : elles sont approchées.',
-    tTour: '▶ Visite guidée', tStop: '■ Arrêter', tStep: 'Étape',
+    credit: 'Données : 2MASS Redshift Survey (Huchra et al. 2012) et Updated Nearby Galaxy Catalog (Karachentsev et al. 2013), via VizieR. Au-delà de 34 millions d\'années-lumière, les distances viennent du décalage vers le rouge : elles sont approchées. Photos : ESO, ESA/Hubble et ESA/Webb (CC BY 4.0) et NASA ; crédits sur chaque photo.',
+    lan: 'Laniakea et le flot des galaxies', tTour: '▶ Visite guidée', tStop: '■ Arrêter', tStep: 'Étape',
     keyHelp: '1 Mpc ≈ 3,26 millions d\'années-lumière. Touches : 1–7 vues · L noms · C cinéma · ZQSD déplacer · A/E descendre/monter.' }
 };
 let lang = 'en';
@@ -254,6 +301,8 @@ let selected = null;
 function applyLang(l) {
   if (typeof tour !== 'undefined' && tour) stopTour();
   lang = l; document.documentElement.lang = l;
+  if ($('huntT')) huntDraw();
+  if ($('q')) { $('q').placeholder = l === 'fr' ? '🔎 Trouver une galaxie, un amas, un vide' : '🔎 Find a galaxy, cluster or void'; $('q').setAttribute('aria-label', l === 'fr' ? 'Trouver une galaxie' : 'Find a galaxy'); }
   if ($('oReach')) $('oReach').textContent = lyText(+$('reach').value, l === 'fr', true);
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = (l === 'fr' && T.fr[e.dataset.i]) || EN[e.dataset.i]);
   
@@ -343,7 +392,7 @@ scene.add(new THREE.Points(geo, mat));
 
 // real-looking galaxy pictures that fade in as you fly close
 const NAMED_T = { 'Milky Way': ['spiral', .1], 'Andromeda (M31)': ['spiral', .13], 'Triangulum (M33)': ['spiral', .05], 'M81': ['spiral', .08], 'M82 (Cigar)': ['irr', .04], 'Centaurus A': ['ell', .08],
-  'Sculptor Galaxy': ['spiral', .07], 'Southern Pinwheel (M83)': ['spiral', .07], 'Pinwheel (M101)': ['spiral', .09], 'Sombrero (M104)': ['ell', .07], 'Large Magellanic Cloud': ['irr', .02], 'Small Magellanic Cloud': ['irr', .012] };
+  'Sculptor Galaxy': ['spiral', .07], 'Southern Pinwheel (M83)': ['spiral', .07], 'Pinwheel (M101)': ['spiral', .09], 'Sombrero (M104)': ['ell', .07], 'M87': ['ell', .12], 'Whirlpool (M51)': ['spiral', .09], 'Leo Triplet': ['spiral', .07], 'Antennae Galaxies': ['irr', .08], 'Stephan\'s Quintet': ['irr', .1], 'Large Magellanic Cloud': ['irr', .02], 'Small Magellanic Cloud': ['irr', .012] };
 const gal3 = galaxySprites([
   ...OBJ.filter(o => NAMED_T[o.n]).map((o, i) => ({ p: o.p, type: NAMED_T[o.n][0], size: NAMED_T[o.n][1], seed: 100 + i })),
   ...(REAL ? realPictures(REAL, OBJ.filter(o => o.k === 'cluster')) : [])], 1);
@@ -380,7 +429,7 @@ scene.add(grid);
 const labWrap = $('labels');
 OBJ.forEach(o => {
   const b = document.createElement('button');
-  b.className = 'lab ' + (o.k === 'cluster' ? 'cluster' : o.k === 'void' ? 'void' : 'galaxy');
+  b.className = 'lab ' + (o.k === 'cluster' || o.k === 'struct' ? 'cluster' : o.k === 'void' ? 'void' : 'galaxy');
   b.textContent = o.n; b.addEventListener('click', () => select(o, true));
   labWrap.appendChild(b); o.el = b;
 });
@@ -392,7 +441,7 @@ function placeLabels() {
     let on = showLabels && o.d <= U.uMax.value.valueOf() + .01;
     if (on) {
       const cd = camera.position.distanceTo(o.p);
-      if (o.k === 'galaxy') on = cd < 45; else if (o.k === 'sat') on = cd < 1; else if (o.k === 'void') on = cd < 160;
+      if (o.k === 'galaxy') on = cd < (o.near || 45); else if (o.k === 'sat') on = cd < 1; else if (o.k === 'void') on = cd < 160;
     }
     if (on) { tmp.copy(o.p).project(camera); on = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1; }
     o.el.style.display = on ? '' : 'none';
@@ -427,6 +476,11 @@ const WHEN = {
   'Southern Pinwheel (M83)': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
   'Pinwheel (M101)': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
   'Sombrero (M104)': ['soon after ice first covered Antarctica', 'peu après que la glace a recouvert l\'Antarctique pour la première fois'],
+  'M87': ['about 12 million years after the dinosaurs died out', 'environ 12 millions d\'années après la disparition des dinosaures'],
+  'Whirlpool (M51)': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
+  'Leo Triplet': ['around the time ice first covered Antarctica', 'à peu près quand la glace a recouvert l\'Antarctique pour la première fois'],
+  'Antennae Galaxies': ['just after the dinosaurs died out', 'juste après la disparition des dinosaures'],
+  'Stephan\'s Quintet': ['long before the dinosaurs, when the first reptiles lived', 'bien avant les dinosaures, quand vivaient les premiers reptiles'],
   'Virgo Cluster': ['about 12 million years after the dinosaurs died out', 'environ 12 millions d\'années après la disparition des dinosaures'],
   'Fornax Cluster': ['just after the dinosaurs died out', 'juste après la disparition des dinosaures'],
   'Hydra Cluster': ['when dinosaurs ruled the Earth', 'quand les dinosaures régnaient sur la Terre'],
@@ -437,6 +491,7 @@ const WHEN = {
   'Hercules Cluster': ['when the first fish swam in the oceans', 'quand les premiers poissons nageaient dans les océans'],
   'Shapley Supercluster': ['when Earth was frozen almost all over, a "snowball Earth"', 'quand la Terre était presque entièrement gelée, une « Terre boule de neige »']
 };
+const PHOTO = {"Milky Way": ["milky-way", "ESO/S. Brunier", "CC BY 4.0", "https://www.eso.org/public/images/eso0932a/"], "Triangulum (M33)": ["triangulum-m33", "ESO", "CC BY 4.0", "https://www.eso.org/public/images/eso1424a/"], "M81": ["m81", "NASA, ESA and the Hubble Heritage Team", "CC BY 4.0", "https://esahubble.org/images/heic0710a/"], "M82 (Cigar)": ["m82-cigar", "NASA, ESA and the Hubble Heritage Team", "CC BY 4.0", "https://esahubble.org/images/heic0604a/"], "Centaurus A": ["centaurus-a", "ESO", "CC BY 4.0", "https://www.eso.org/public/images/eso1221a/"], "Sculptor Galaxy": ["sculptor-galaxy", "ESO/J. Emerson/VISTA", "CC BY 4.0", "https://www.eso.org/public/images/eso1025a/"], "Southern Pinwheel (M83)": ["southern-pinwheel-m83", "ESO", "CC BY 4.0", "https://www.eso.org/public/images/eso0825a/"], "Pinwheel (M101)": ["pinwheel-m101", "European Space Agency & NASA", "CC BY 4.0", "https://esahubble.org/images/heic0602a/"], "Sombrero (M104)": ["sombrero-m104", "NASA / ESA and The Hubble Heritage Team", "CC BY 4.0", "https://esahubble.org/images/opo0328a/"], "Virgo Cluster": ["virgo-cluster", "ESO", "CC BY 4.0", "https://www.eso.org/public/images/eso1131a/"], "Fornax Cluster": ["fornax-cluster", "ESO", "CC BY 4.0", "https://www.eso.org/public/images/eso1612a/"], "Norma Cluster · Great Attractor": ["norma-cluster-great-attractor", "NASA, ESA", "CC BY 4.0", "https://esahubble.org/images/heic1404a/"], "Perseus Cluster": ["perseus-cluster", "NASA, ESA, NRAO and L. Frattare (STScI)", "CC BY 4.0", "https://esahubble.org/images/heic0817b/"], "Coma Cluster": ["coma-cluster", "NASA, ESA, J. Mack, and J. Madrid et al", "CC BY 4.0", "https://esahubble.org/images/potw1849a/"], "Hercules Cluster": ["hercules-cluster", "ESO/INAF-VST/OmegaCAM", "CC BY 4.0", "https://www.eso.org/public/images/eso1211a/"], "Whirlpool (M51)": ["whirlpool-m51", "NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team", "CC BY 4.0", "https://esahubble.org/images/heic0506a/"], "Leo Triplet": ["leo-triplet", "ESO/INAF-VST/OmegaCAM", "CC BY 4.0", "https://www.eso.org/public/images/eso1126a/"], "Antennae Galaxies": ["antennae-galaxies", "NASA, ESA and the Hubble Heritage Team", "CC BY 4.0", "https://esahubble.org/images/heic0615a/"], "Stephan's Quintet": ["stephan-s-quintet", "NASA, ESA, CSA, and STScI", "CC BY 4.0", "https://esawebb.org/images/weic2208a/"], "M87": ["m87", "NASA, ESA, and the Hubble Heritage Team", "CC BY 4.0", "https://esahubble.org/images/heic0815f/"], "Andromeda (M31)": ["andromeda-m31", "NASA/JPL-Caltech", "Public domain", "https://images.nasa.gov/details/PIA04921"]};
 function select(o, fly) {
   selected = o; const fr = lang === 'fr';
   $('iName').textContent = fr ? o.nf : o.n;
@@ -446,8 +501,12 @@ function select(o, fly) {
   $('iWhen').hidden = !w;
   if (w) $('iWhen').textContent = fr ? `🕰️ La lumière que vous voyez est partie il y a ${lyText(o.d, fr).replace(" d'années-lumière", " d'années").replace(' années-lumière', ' ans')}, ${w[1]}.` : `🕰️ The light you see left ${lyText(o.d, fr).replace(' light-years', ' years')} ago, ${w[0]}.`;
   $('iText').textContent = fr ? o.tf : o.t;
+  if (typeof huntCheck === 'function') huntCheck(o);
+  const ph = PHOTO[o.n];
+  $('iFig').hidden = !ph;
+  if (ph) { $('iImg').src = `data/galaxyphotos/${ph[0]}.jpg`; $('iImg').alt = fr ? o.nf : o.n; $('iCred').textContent = `${fr ? 'Photo' : 'Image'} : ${ph[1]} · ${ph[2] === 'Public domain' && fr ? 'domaine public' : ph[2]}`.replace('Image :', 'Image:'); $('iCred').href = ph[3]; }
   $('info').classList.add('on');
-  if (fly) flyTo(o.p, o.k === 'cluster' ? o.sg*9 : o.k === 'void' ? 55 : o.k === 'sat' ? .25 : .9);
+  if (fly) flyTo(o.p, o.k === 'cluster' ? o.sg*9 : o.k === 'struct' ? 260 : o.k === 'void' ? Math.max(55, (o.R || 20) * 2.4) : o.k === 'sat' ? .25 : .9);
 }
 $('infoX').addEventListener('click', () => $('info').classList.remove('on'));
 
@@ -472,6 +531,58 @@ function goPreset(i) {
   flyTo(p.t(), p.d, p.dir);
   if (p.o) select(OBJ.find(o => o.n.startsWith(p.o)), false); else $('info').classList.remove('on');
 }
+
+/* ---------- Galaxy hunt: 5 clues; find each place on the map to win Galaxy coins (same wallet as the games) ---------- */
+const HUNT = [
+  ['M87', 'The galaxy whose giant black hole was the first ever photographed.', 'La galaxie dont le trou noir géant a été le premier jamais photographié.'],
+  ['Antennae Galaxies', 'Two galaxies in a crash, with streams of stars like an insect\'s antennae.', 'Deux galaxies en pleine collision, avec des courants d\'étoiles comme des antennes d\'insecte.'],
+  ['Sombrero (M104)', 'A galaxy that looks like a big Mexican hat.', 'Une galaxie qui ressemble à un grand chapeau mexicain.'],
+  ['Boötes Void', 'A gigantic empty space, with hardly any galaxies inside.', 'Un espace gigantesque presque vide, avec très peu de galaxies dedans.'],
+  ['Laniakea Supercluster', 'Our home supercluster, whose name means "immense heaven".', 'Notre superamas, dont le nom veut dire « paradis immense ».']
+];
+let huntFound = [];
+try { huntFound = JSON.parse(localStorage.getItem('gm_hunt') || '[]'); } catch (e) { }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
+function huntDraw() {
+  const fr = lang === 'fr', left = HUNT.filter(h => !huntFound.includes(h[0]));
+  $('huntT').textContent = fr ? '🗺️ Chasse aux galaxies' : '🗺️ Galaxy hunt';
+  $('huntN').textContent = `${huntFound.length}/${HUNT.length}`;
+  $('huntClue').textContent = left.length ? `${fr ? 'Indice' : 'Clue'} : ${fr ? left[0][2] : left[0][1]}`.replace('Clue :', 'Clue:') : (fr ? '🏆 Bravo, vous avez tout trouvé !' : '🏆 Well done, you found them all!');
+  $('huntHelp').textContent = left.length ? (fr ? 'Trouvez-le sur la carte ou avec la recherche. +2 🪙 par trouvaille.' : 'Find it on the map or with the search. +2 🪙 for each find.') : '';
+}
+function huntCheck(o) {
+  const h = HUNT.find(x => x[0] === o.n), left = HUNT.filter(x => !huntFound.includes(x[0]));
+  if (!h || huntFound.includes(h[0]) || left[0] !== h) return;
+  huntFound.push(h[0]);
+  try { localStorage.setItem('gm_hunt', JSON.stringify(huntFound)); const c = localStorage.getItem('ms_coins'); localStorage.setItem('ms_coins', String((c == null ? 10 : (parseInt(c, 10) || 0)) + 2)); /* 10 = the games' welcome coins */ } catch (e) { }
+  toast(`${lang === 'fr' ? 'Trouvé !' : 'Found it!'} +2 🪙`);
+  window.goatcounter?.count?.({ path: 'galaxy-hunt-' + huntFound.length, event: true });
+  huntDraw();
+}
+$('huntBtn').addEventListener('click', () => { const b = $('huntBody'); b.hidden = !b.hidden; $('huntBtn').setAttribute('aria-expanded', !b.hidden); });
+
+/* ---------- search: type a name, fly there ---------- */
+const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+let qHits = [], qOn = 0;
+function qDraw() {
+  const fr = lang === 'fr', box = $('qRes'); box.innerHTML = '';
+  qHits.forEach((o, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = i === qOn ? 'on' : '';
+    const kind = o.k === 'cluster' ? (fr ? 'amas' : 'cluster') : o.k === 'void' ? (fr ? 'vide' : 'void') : (fr ? 'galaxie' : 'galaxy');
+    b.innerHTML = `<span></span><small></small>`; b.firstChild.textContent = fr ? o.nf : o.n; b.lastChild.textContent = `${kind} · ${o.d ? lyText(o.d, fr, true) : (fr ? 'ici' : 'here')}`;
+    b.addEventListener('click', () => qGo(o)); box.appendChild(b);
+  });
+}
+function qGo(o) { if (typeof tour !== 'undefined' && tour) stopTour(); select(o, true); $('q').value = ''; qHits = []; qDraw(); $('q').blur(); window.goatcounter?.count?.({ path: 'galaxy-search', event: true }); }
+$('q').addEventListener('input', () => {
+  const v = fold($('q').value.trim());
+  qHits = v ? OBJ.filter(o => fold(o.n).includes(v) || fold(o.nf).includes(v)).slice(0, 6) : []; qOn = 0; qDraw();
+});
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (qHits.length) { qOn = (qOn + (e.key === 'ArrowDown' ? 1 : qHits.length - 1)) % qHits.length; qDraw(); } }
+  else if (e.key === 'Enter' && qHits[qOn]) qGo(qHits[qOn]);
+  else if (e.key === 'Escape') { $('q').value = ''; qHits = []; qDraw(); $('q').blur(); }
+});
 
 /* ---------- the guided tour: flies through the viewpoints with a caption and a voice ---------- */
 const TOUR = [
@@ -574,6 +685,41 @@ $('mType').addEventListener('click', () => setMode(0));
 $('mDist').addEventListener('click', () => setMode(1));
 $('tLab').addEventListener('change', e => showLabels = e.target.checked);
 $('tFil').addEventListener('change', e => fil.visible = e.target.checked);
+/* ---------- Laniakea: a rough outline of our home supercluster and galaxies flowing towards the Great Attractor ---------- */
+const LAN_C = byName('Laniakea'), LAN_R = 80, LAN_FLAT = .55;   // rough size: about 520 million light-years across
+const lan = new THREE.Group(); lan.visible = false; scene.add(lan);
+{
+  const lineMat = new THREE.LineDashedMaterial({ color: 0x6fe3c8, dashSize: 3, gapSize: 2.5, transparent: true, opacity: .55, depthWrite: false });
+  const wob = a => 1 + .12 * Math.sin(3 * a + 1) + .07 * Math.sin(5 * a + 2);   // a softly irregular edge, not a perfect circle
+  const ring = (f, phase) => { const pts = []; for (let k = 0; k <= 160; k++) { const a = k / 160 * Math.PI * 2, r = LAN_R * wob(a + phase); pts.push(f(Math.cos(a) * r, Math.sin(a) * r).add(LAN_C)); }
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat); l.computeLineDistances(); lan.add(l); };
+  ring((u, v) => new THREE.Vector3(u, 0, v * .9), 0);                 // around the supergalactic plane
+  ring((u, v) => new THREE.Vector3(u, v * LAN_FLAT, 0), 1.3);         // two flattened rings across it
+  ring((u, v) => new THREE.Vector3(0, v * LAN_FLAT, u * .9), 2.6);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: hazeTex, color: 0x3fe0c0, transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false }));
+  glow.position.copy(LAN_C); glow.scale.setScalar(LAN_R * 2.6); lan.add(glow);
+}
+const FLOW_N = 900, flowPos = new Float32Array(FLOW_N * 3), flowLife = new Float32Array(FLOW_N);
+function flowSpawn(i) {
+  let v; do { v = new THREE.Vector3(R() * 2 - 1, (R() * 2 - 1) * LAN_FLAT, R() * 2 - 1); } while (v.length() > 1);
+  v.multiplyScalar(LAN_R).add(LAN_C); flowPos.set([v.x, v.y, v.z], i * 3); flowLife[i] = R();
+}
+for (let i = 0; i < FLOW_N; i++) flowSpawn(i);
+const flowGeo = new THREE.BufferGeometry(); flowGeo.setAttribute('position', new THREE.BufferAttribute(flowPos, 3));
+const flow = new THREE.Points(flowGeo, new THREE.PointsMaterial({ color: 0x8ff5dd, size: 1.6, sizeAttenuation: true, transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false }));
+flow.frustumCulled = false; lan.add(flow);
+const _fv = new THREE.Vector3();
+function flowStep(dt) {
+  for (let i = 0; i < FLOW_N; i++) {
+    _fv.set(LAN_C.x - flowPos[i * 3], LAN_C.y - flowPos[i * 3 + 1], LAN_C.z - flowPos[i * 3 + 2]);
+    const d = _fv.length(); flowLife[i] += dt * .08;
+    if (d < 4 || flowLife[i] > 1.6) { flowSpawn(i); continue; }
+    _fv.multiplyScalar(dt * 9 / d);
+    flowPos[i * 3] += _fv.x; flowPos[i * 3 + 1] += _fv.y; flowPos[i * 3 + 2] += _fv.z;
+  }
+  flowGeo.attributes.position.needsUpdate = true;
+}
+$('tLan').addEventListener('change', e => { lan.visible = e.target.checked; if (e.target.checked) { select(OBJ.find(o => o.k === 'struct'), true); window.goatcounter?.count?.({ path: 'galaxy-laniakea', event: true }); } });
 $('tGrid').addEventListener('change', e => grid.visible = e.target.checked);
 $('tCine').addEventListener('change', e => controls.autoRotate = e.target.checked);
 $('panelBtn').addEventListener('click', () => { const o = $('panel').classList.toggle('open'); $('panelBtn').setAttribute('aria-expanded', o); });
@@ -600,6 +746,8 @@ const fwd = new THREE.Vector3(), right = new THREE.Vector3(), mv = new THREE.Vec
 let last = performance.now(), hudT = 0;
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .1); last = now;
+  if (lan.visible) flowStep(Math.min((now - (frame.t || now)) / 1000, .05));
+  frame.t = now;
   if (flight) {
     const t = Math.min((now - flight.t0) / flight.dur, 1), e = ease(t);
     camera.position.lerpVectors(flight.fromP, flight.toP, e);
@@ -628,6 +776,9 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 applyLang(lang);
+{ const f = new URLSearchParams(location.search).get('focus');
+  const o = f && OBJ.find(x => x.n.toLowerCase().startsWith(f.toLowerCase()) || x.nf.toLowerCase().startsWith(f.toLowerCase()));
+  if (o) setTimeout(() => select(o, true), 600); }
 setTimeout(() => goPreset(6), 300);
 }
 </script>

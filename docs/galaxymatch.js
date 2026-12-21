@@ -78,6 +78,7 @@ css.textContent = `
 #gm .gcard b{font-size:20px;color:#ffe08a}#gm .gcard i{display:block;font-style:normal;font-size:13px;color:#c9d0f5;margin:2px 0 8px}
 #gm .gcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 #gm .gcols .gcard{margin:0}
+#gm .see3d{display:inline-block;margin-top:10px;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.35);color:#ffe08a;font-weight:700;font-size:13px;text-decoration:none}
 #gm .gcols .gcard.lock{border-color:rgba(255,255,255,.2);box-shadow:none;opacity:.45}
 #gm .gzB{font:700 15px 'Space Grotesk',system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:0;background:#ffd66b;color:#1a1530;cursor:pointer;margin:4px}
 #gm .gzB.ghost{background:rgba(255,255,255,.12);color:#fff}
@@ -92,7 +93,9 @@ document.body.append(W0);
 const mapEl = W0.querySelector('.gmMap'), playEl = W0.querySelector('.gmPlay'), cv = W0.querySelector('canvas'), ctx = cv.getContext('2d'), boostEl = W0.querySelector('.gmBoost'), msg = W0.querySelector('.gmMsg'), msgIn = msg.firstElementChild, title = W0.querySelector('h3');
 const say = (h, body, btns) => { msgIn.innerHTML = `<h4>${h}</h4>${body}` + btns.map(([l, c]) => `<button type="button" class="gzB ${c || ''}">${l}</button>`).join(''); msg.classList.add('on'); return [...msgIn.querySelectorAll(':scope > button')]; };
 const unsay = () => msg.classList.remove('on');
-const galCard = (g, lock) => `<div class="gcard ${lock ? 'lock' : ''}" style="background:radial-gradient(ellipse at 30% 20%,${g[8]},${g[9]})"><span style="font-size:30px">🌌</span><br><b>${lock ? '???' : T(g[0], g[1])}</b><i>${lock ? T('Finish its 10 levels to unlock', 'Termine ses 10 niveaux pour la débloquer') : `${T(g[2], g[3])} · ${T(g[4], g[5])}`}</i>${lock ? '' : `<span style="font-size:14px;line-height:1.4">${T(g[6], g[7])}</span>`}</div>`;
+const MAP3D = { 'Milky Way': 'Milky Way', Andromeda: 'Andromeda', 'Large Magellanic Cloud': 'Large Magellanic', Triangulum: 'Triangulum', Whirlpool: 'Whirlpool', Sombrero: 'Sombrero', M87: 'M87' };
+const see3d = g => MAP3D[g[0]] ? `<a class="see3d" href="galaxies.html?focus=${encodeURIComponent(MAP3D[g[0]])}&lang=${fr() ? 'fr' : 'en'}&ref=match-card">🔭 ${T('See it on the 3D galaxy map', 'La voir sur la carte 3D des galaxies')}</a>` : '';
+const galCard = (g, lock) => `<div class="gcard ${lock ? 'lock' : ''}" style="background:radial-gradient(ellipse at 30% 20%,${g[8]},${g[9]})"><span style="font-size:30px">🌌</span><br><b>${lock ? '???' : T(g[0], g[1])}</b><i>${lock ? T('Finish its 10 levels to unlock', 'Termine ses 10 niveaux pour la débloquer') : `${T(g[2], g[3])} · ${T(g[4], g[5])}`}</i>${lock ? '' : `<span style="font-size:14px;line-height:1.4">${T(g[6], g[7])}</span>${see3d(g)}`}</div>`;
 
 // =====================================================================
 // Map, daily reward, collection
