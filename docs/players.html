@@ -36,13 +36,13 @@ body:has(#card.on) #cap,body:has(#board.on) #cap{display:none}
 @media (min-width:641px){#cap{bottom:24px}}
 #topBtn{display:none}
 @media (max-width:640px){#board{display:none;left:10px;right:10px;width:auto;top:calc(170px + env(safe-area-inset-top));bottom:calc(16px + env(safe-area-inset-bottom));max-height:none;background:rgba(10,14,48,.97);z-index:5;padding:14px}#board.on{display:block}#board .x{display:block}#topBtn{display:inline-block}}
-</style>
+.mslang{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;margin-left:auto}.mslang a,.mslang button{color:#ffd27a;text-decoration:none;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer}.mslang a:hover,.mslang button:hover{text-decoration:underline}.mslang span{color:#7f89a8}html[lang=en] .mslang [lang=en],html[lang=fr] .mslang [lang=fr]{color:#fff;font-weight:700;pointer-events:none;text-decoration:none}</style>
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <canvas id="c" aria-label="Players' Galaxy"></canvas>
 <div class="top">
-  <div class="row"><h1 id="t"></h1><a class="b play" id="playBtn" href="./?open=games"></a></div>
+  <div class="row"><h1 id="t"></h1><a class="b play" id="playBtn" href="./?open=games"></a><nav class="mslang" style="pointer-events:auto" aria-label="Language / Langue"><a href="?lang=en" hreflang="en" lang="en">English</a><span aria-hidden="true">-</span><a href="?lang=fr" hreflang="fr" lang="fr">Français</a></nav></div>
   <div class="row"><button class="b" id="prev" aria-label="Previous month">◀</button><span class="mo" id="mo"></span><button class="b" id="next" aria-label="Next month">▶</button>
     <button class="b on" data-f="all" id="fAll"></button><button class="b" data-f="star" id="fStar"></button><button class="b" data-f="ship" id="fShip"></button><button class="b" id="topBtn"></button><button class="b" id="findMe" style="display:none"></button></div>
 </div>

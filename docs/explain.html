@@ -21,7 +21,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
 input[type=range]{width:100%;height:44px;accent-color:var(--acc,#ffd66b)}
 .big{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1}.lab{color:var(--dim);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+.mslang{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;margin-left:auto}.mslang a,.mslang button{color:#ffd27a;text-decoration:none;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer}.mslang a:hover,.mslang button:hover{text-decoration:underline}.mslang span{color:#7f89a8}html[lang=en] .mslang [lang=en],html[lang=fr] .mslang [lang=fr]{color:#fff;font-weight:700;pointer-events:none;text-decoration:none}.mslang button{min-height:36px;padding:0 2px;font-weight:500;font-size:15px;color:#ffd27a}@media(max-width:600px){.hgrid{padding-top:175px!important}#topbar .wrap{flex-wrap:wrap;row-gap:6px}#lang{order:-1;flex-basis:100%;justify-content:flex-end;margin-left:0!important}}</style>
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -72,8 +72,8 @@ nav.ch a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16p
   <canvas id="sky"></canvas>
   <div class="top" id="topbar"><div class="wrap"><a class="brand" href="#top-of-page"><span class="lg">🧪</span><span id="brand">How space works</span></a>
     <div class="lmenu"><button type="button" class="pill dark" id="lbtn" aria-expanded="false"></button><div class="lpanel" id="lnav"></div></div>
-    <button class="pill dark" id="lang" type="button">FR</button>
-    <a class="pill gold" id="back" href="./">🗺️ Explore the 3D map</a></div></div>
+    <a class="pill gold" id="back" href="./">🗺️ Explore the 3D map</a>
+    <nav class="mslang" style="margin-left:14px" id="lang" aria-label="Language / Langue"><button type="button" lang="en">English</button><span aria-hidden="true">-</span><button type="button" lang="fr">Français</button></nav></div></div>
   <div class="wrap hgrid">
     <div>
       <p class="kick" id="kick">🧪 Space science class · 14 lessons</p>
@@ -577,7 +577,7 @@ function holeUI() { const r = BH.mine, crit = 3 * Math.sqrt(3);
 // ---------- text ----------
 function texts() { document.documentElement.lang = fr ? 'fr' : 'en'; document.title = T('How space works · Space Explorer', 'Comment marche l\'espace · Space Explorer');
   const set = (id, e, f) => { const n = $(id); if (n) n.textContent = T(e, f); };
-  set('lang', 'FR', 'EN'); set('back', '🗺️ Explore the 3D map', '🗺️ Explorer la carte 3D'); set('back2', '🗺️ Explore the 3D map', '🗺️ Explorer la carte 3D'); set('brand', 'How space works', 'Comment marche l\'espace'); window.__setB?.(); set('totop', '↑ Back to the top', '↑ Retour en haut');
+  set('back', '🗺️ Explore the 3D map', '🗺️ Explorer la carte 3D'); set('back2', '🗺️ Explore the 3D map', '🗺️ Explorer la carte 3D'); set('brand', 'How space works', 'Comment marche l\'espace'); window.__setB?.(); set('totop', '↑ Back to the top', '↑ Retour en haut');
   set('f-h', '🎓 That\'s the class!', '🎓 Le cours est fini !'); set('f-s', 'Made by Midnight Satellite, with NASA, ESA/Hubble and Event Horizon Telescope pictures and videos.', 'Fait par Midnight Satellite, avec les images et vidéos de la NASA, de l\'ESA/Hubble et de l\'Event Horizon Telescope.');
   const LS = [['seasons', T('Seasons', 'Saisons'), '#ffc94a', 'video/seasons-photo.jpg'], ['moon', T('Moon phases', 'Phases de la Lune'), '#e8e9f2', 'video/moon-photo.jpg'], ['stars', T('Life of a star', 'Vie d\'une étoile'), '#ff8fd0', 'video/stars-photo.jpg'], ['hole', T('Black holes', 'Trous noirs'), '#ff9a3d', 'video/hole-photo.jpg'], ['inside', T('Inside planets', 'Intérieur des planètes'), '#7cf7ff', 'video/inside-photo.jpg'], ['volcano', T('Volcanoes', 'Volcans'), '#ff8a4c', 'video/volcano-photo.jpg'], ['quake', T('Quakes', 'Séismes'), '#ffd66b', 'video/quake-photo.jpg'], ['moons', T('Moons', 'Les lunes'), '#c9d4ff', 'video/moons-photo.jpg'], ['eclipse', T('Eclipses', 'Éclipses'), '#ffe08a', 'video/eclipse-photo.jpg'], ['comet', T('Comets', 'Comètes'), '#8fe3ff', 'video/comet-photo.jpg'], ['rings', T('Rings', 'Anneaux'), '#f0d999', 'video/rings-photo.jpg'], ['lightyear', T('Light-years', 'Années-lumière'), '#b9a6ff', 'video/lightyear-photo.jpg'], ['exoplanet', T('Exoplanets', 'Exoplanètes'), '#ffb86b', 'video/exoplanet-photo.jpg'], ['orbit', T('Orbits', 'Orbites'), '#7fd1ff', 'video/orbit-photo.jpg']];
   window.__LS = LS;
@@ -1023,7 +1023,7 @@ $('m-r').oninput = e => { M.day = +e.target.value / 10; M.play = false; M.live =
 $('t-r').oninput = e => { TR.p = +e.target.value; TR.play = false; $('t-go').textContent = '▶'; starUI(); };
 $('t-a').onclick = () => { TR.kind = 0; starUI(); }; $('t-b').onclick = () => { TR.kind = 1; starUI(); };
 $('h-r').oninput = setRay;
-$('lang').onclick = () => { fr = !fr; try { localStorage.setItem('ss_lang', fr ? 'fr' : 'en'); } catch {} PH = mkPH(); LIFE = mkLife(); texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay(); insideUI(); ['volcano', 'quake', 'moons'].forEach(wlUI); lessons2UI(); };
+$('lang').onclick = e => { const l = e.target.closest('[lang]')?.getAttribute('lang'); if (!l || (l === 'fr') === fr) return; fr = !fr; try { localStorage.setItem('ss_lang', fr ? 'fr' : 'en'); } catch {} PH = mkPH(); LIFE = mkLife(); texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay(); insideUI(); ['volcano', 'quake', 'moons'].forEach(wlUI); lessons2UI(); };
 texts(); kits(); seasonsUI(); moonUI(); starUI(); setRay(); insideUI(); ['volcano', 'quake', 'moons'].forEach(wlUI); lessons2Wire(); lessons2UI();
 
 { const tb = $('topbar'), secs = ['seasons', 'moon', 'stars', 'hole', 'inside', 'volcano', 'quake', 'moons', 'eclipse', 'comet', 'rings', 'lightyear', 'exoplanet', 'orbit'];

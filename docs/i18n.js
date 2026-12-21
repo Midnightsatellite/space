@@ -118,7 +118,7 @@ const DIST = { "about 585 km above Earth (re-entered on 4 November 2026)": "envi
 };
 const num = s => s.replace(/(\d),(?=\d{3})/g, '$1 ').replace(/(\d)\.(\d)/g, '$1,$2');
 const big = (n, unit) => { const v = parseFloat(n.replace(/\s/g, '').replace(',', '.')); return unit === 'billion' ? (v >= 2 ? 'milliards' : 'milliard') : (v >= 2 ? 'millions' : 'million'); };
-const MONTH = { Jan: 'janv.', Feb: 'févr.', Mar: 'mars', Apr: 'avr.', May: 'mai', Jun: 'juin', Jul: 'juil.', Aug: 'août', Sep: 'sept.', Oct: 'oct.', Nov: 'nov.', Dec: 'déc.' };
+const MONTH = { Jan: 'janvier', Feb: 'février', Mar: 'mars', Apr: 'avril', May: 'mai', Jun: 'juin', Jul: 'juillet', Aug: 'août', Sep: 'septembre', Oct: 'octobre', Nov: 'novembre', Dec: 'décembre' };
 const frDate = s => s.replace(/([A-Z][a-z]{2}) (\d+)/g, (_, m, d) => `${d} ${MONTH[m] || m}`);
 function trDist(s) {
   if (DIST[s]) return DIST[s];
@@ -417,9 +417,10 @@ SS.more.factText = i => (SS.lang === 'fr' && FACTS_FR[i] ? [SS.more.FACTS[i][0],
 SS.setLang = apply;
 SS.i18nAdd = ({ ui = {}, name = {}, cat = {}, dist = {}, fact = {} }) => { Object.assign(UI, ui); Object.assign(NAME, name); Object.assign(CAT, cat); Object.assign(DIST, dist); Object.assign(FACT, fact); };
 
-{ // EN | FR switch
+{ // English - Français switch (same look on every page)
   const b = document.createElement('div'); b.id = 'langBtn';
-  b.innerHTML = '<button type="button" data-l="en" title="English">EN</button><button type="button" data-l="fr" title="Français">FR</button>';
+  b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Language / Langue');
+  b.innerHTML = '<button type="button" data-l="en" lang="en">English</button><span aria-hidden="true">-</span><button type="button" data-l="fr" lang="fr">Français</button>';
   document.body.appendChild(b);
   b.onclick = e => { const l = e.target.dataset?.l; if (l && l !== SS.lang) apply(l); };
 }

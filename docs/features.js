@@ -16,9 +16,12 @@ css.textContent = `
 #searchRes div{padding:5px 8px;border-radius:6px;cursor:pointer;font-size:13px}
 #searchRes div small{opacity:.55;margin-left:6px}
 #searchRes div:hover,#searchRes div.on{background:rgba(120,150,255,.25)}
-#langBtn{position:fixed;top:10px;right:16px;z-index:12;display:flex;border:1px solid rgba(140,160,255,.3);border-radius:999px;overflow:hidden;background:rgba(10,14,30,.7);backdrop-filter:blur(6px)}
-#langBtn button{border:0;background:none;color:#cdd6ff;padding:4px 10px;font:600 12px/1.2 inherit;cursor:pointer;margin:0;border-radius:0}
-#langBtn button.on{background:#3b4fd8;color:#fff}
+#langBtn{position:fixed;top:10px;right:16px;z-index:12;display:flex;align-items:center;gap:7px;padding:3px 14px;border:1px solid rgba(140,160,255,.3);border-radius:999px;background:rgba(10,14,30,.7);backdrop-filter:blur(6px);font-size:14px;white-space:nowrap}
+#langBtn span{color:#7f89a8}
+#langBtn button{border:0;background:none;color:#ffd27a;padding:5px 0;font:500 14px/1.2 inherit;cursor:pointer;margin:0;border-radius:0}
+#langBtn button:hover{text-decoration:underline}
+#langBtn button.on{color:#fff;font-weight:700;pointer-events:none;text-decoration:none}
+@media(max-width:560px){#langBtn{top:8px;right:10px;padding:2px 12px}#langBtn button{font-size:13px}#clock{top:52px!important}}
 #info{top:44px}
 #info .share{display:inline-block;margin-top:8px;font-size:12px;color:#ffd27a;cursor:pointer;border:1px solid rgba(255,210,122,.35);border-radius:999px;padding:2px 9px}
 #info .share:hover{background:rgba(255,210,122,.12)}

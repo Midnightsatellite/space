@@ -266,7 +266,7 @@ SS.i18nAdd?.({
   },
 });
 { // French text for the meteor shower cards
-  const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   const CONST = { Boötes: 'du Bouvier', Lyra: 'de la Lyre', Aquarius: 'du Verseau', Perseus: 'de Persée', Draco: 'du Dragon', Orion: "d'Orion", Leo: 'du Lion', Gemini: 'des Gémeaux', 'Ursa Minor': 'de la Petite Ourse' };
   const PAR = { 'asteroid 2003 EH1': "l'astéroïde 2003 EH1", 'Comet Thatcher': 'la comète Thatcher', "Halley's Comet": 'la comète de Halley', 'Comet Swift–Tuttle': 'la comète Swift–Tuttle',
     'Comet Giacobini–Zinner': 'la comète Giacobini–Zinner', 'Comet Tempel–Tuttle': 'la comète Tempel–Tuttle', 'asteroid 3200 Phaethon': "l'astéroïde 3200 Phaéton", 'Comet Tuttle': 'la comète Tuttle' };

@@ -97,7 +97,9 @@ function build() {
     body.phone #docbar .meta { min-width: 0; flex: 1 1 150px; }
     body.phone #docbar button, body.phone #docbar select { min-height: 34px; }
     /* the EN/FR switch always stays on top and reachable; the "Space today" card opens below it on phones */
-    body.phone #langBtn { z-index: 40; }
+    body.phone #langBtn { z-index: 40; top: 8px; right: 10px; padding: 2px 12px; }
+    body.phone #langBtn button { font-size: 13px; }
+    body.phone #clock { top: 52px; }
     @media (max-width: 760px) { body.phone #today { top: calc(50px + env(safe-area-inset-top)) !important; } }
     @media (max-width: 760px) {
       body.phone #docbar { padding: 8px 10px; gap: 6px; }
