@@ -50,38 +50,40 @@ h1{margin:0;font-size:24px;line-height:1.1;font-weight:700}
 #sub{display:none;color:var(--gold);font-size:13px;margin-top:2px}
 .bar{display:flex;justify-content:space-between;align-items:center;margin:-4px 0 8px}
 #back{color:var(--gold);text-decoration:none;font-size:14px;padding:6px 0}
-.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.lang button{border:0;background:none;color:var(--mute);padding:4px 10px;min-height:32px;cursor:pointer;font-size:13px}
-.lang button.on{background:rgba(255,196,107,.16);color:var(--gold)}
+.mslang{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap;margin-left:auto}.mslang a,.mslang button{color:#ffd27a;text-decoration:none;background:none;border:0;padding:4px 0;font:inherit;cursor:pointer}.mslang a:hover,.mslang button:hover{text-decoration:underline}.mslang span{color:#7f89a8}html[lang=en] .mslang [lang=en],html[lang=fr] .mslang [lang=fr]{color:#fff;font-weight:700;pointer-events:none;text-decoration:none}
+#langSw{position:fixed;top:16px;right:16px;z-index:5;padding:6px 14px;border-radius:999px}
+#langSw button{min-height:32px}
 #info{padding:14px 16px;display:none}
 #info.on{display:block}
 #info h2{margin:0;font-size:19px;line-height:1.15}
 #info .meta{color:var(--gold);font-size:13px;margin:3px 0 6px}
 #info p{margin:0;font-size:14px}
+#iWhen{margin-top:8px!important;padding:8px 10px;border-radius:10px;background:rgba(255,196,107,.1);color:#ffe2b0}
 #info .x{float:right;border:0;background:none;color:var(--mute);width:32px;height:32px;margin:-8px -8px 0 0;cursor:pointer;font-size:18px}
 #hud{position:fixed;left:16px;bottom:84px;font-size:13px;color:var(--mute);text-shadow:0 0 4px #000;pointer-events:none}
 #hud b{color:var(--ink);font-weight:500}
 #loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;pointer-events:none}
 </style>
 <div id="stage"></div>
+<nav class="mslang card" id="langSw" aria-label="Language / Langue"><button type="button" data-l="en" lang="en">English</button><span aria-hidden="true">-</span><button type="button" data-l="fr" lang="fr">Français</button></nav>
 <div id="labels"></div>
 <div id="loading" data-i="loading">Loading the 3D engine…</div>
 <div id="top">
   <div class="card" id="title">
-    <div class="bar"><a href="./" id="back" data-i="back">← Space Explorer</a><span class="lang"><button data-l="en">EN</button><button data-l="fr">FR</button></span></div>
+    <div class="bar"><a href="./" id="back" data-i="back">← Space Explorer</a></div>
     <h1 data-i="h1">Our cosmic neighbourhood</h1>
     <div id="sub" data-i="sub">42,268 real galaxies</div>
     <p data-i="intro">Fly from the Milky Way to the Shapley Supercluster, about 650 million light-years away. Every dot is a real galaxy: 42,268 of them, from the 2MASS Redshift Survey and the Updated Nearby Galaxy Catalog. The empty band is the zone our own Milky Way hides.</p>
   </div>
   <div class="card" id="info" aria-live="polite">
     <button class="x" id="infoX" aria-label="Close">×</button>
-    <h2 id="iName"></h2><div class="meta" id="iMeta"></div><p id="iText"></p>
+    <h2 id="iName"></h2><div class="meta" id="iMeta"></div><p id="iText"></p><p id="iWhen" hidden></p>
   </div>
 </div>
 <div id="hud"><span data-i="cam">Camera</span> <b id="hDist">–</b> <span data-i="fromMW">from the Milky Way</span> · <span id="hKeys" data-i="keysHud">drag to orbit · scroll to zoom · WASD/QE to fly</span></div>
 
 <style>
-#panel{position:fixed;right:16px;top:16px;width:270px;padding:16px;display:grid;gap:14px;max-height:calc(100vh - 110px);overflow:auto}
+#panel{position:fixed;right:16px;top:66px;width:270px;padding:16px;display:grid;gap:14px;max-height:calc(100vh - 160px);overflow:auto}
 #panel h3{margin:0;font-size:13px;font-weight:500;color:var(--mute)}
 .row{display:grid;gap:4px}
 .row label{display:flex;justify-content:space-between;font-size:14px}
@@ -99,8 +101,9 @@ input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
 @media(max-width:760px){
   #panel{top:auto;bottom:78px;right:8px;left:8px;width:auto;max-height:52vh;display:none}
   #panel.open{display:grid}
-  #panelBtn{display:block;position:fixed;right:12px;top:12px;min-height:44px;padding:0 16px;cursor:pointer}
-  #top{width:calc(100vw - 130px);left:10px;top:10px}
+  #panelBtn{display:block;position:fixed;right:12px;top:60px;min-height:44px;padding:0 16px;cursor:pointer}
+  #top{width:calc(100vw - 205px);left:10px;top:10px}
+  #langSw{top:10px;right:10px;padding:4px 12px}
   #title p{display:none}
   #sub{display:block}
   .bar{margin:0 0 4px}
@@ -111,7 +114,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
 </style>
 <button class="card" id="panelBtn" aria-expanded="false" aria-controls="panel" data-i="controls">Controls</button>
 <aside class="card" id="panel" aria-label="Map controls">
-  <div class="row"><label for="reach"><span data-i="reach">Reach</span> <output id="oReach">250 Mpc</output></label><input id="reach" type="range" min="2" max="250" step="1" value="250"></div>
+  <div class="row"><label for="reach"><span data-i="reach">Reach</span> <output id="oReach">816 million ly</output></label><input id="reach" type="range" min="2" max="250" step="1" value="250"></div>
   <div class="row"><label for="size"><span data-i="size">Galaxy size</span> <output id="oSize">1.0×</output></label><input id="size" type="range" min="0.3" max="3" step="0.05" value="1"></div>
   <div class="row"><label for="glow"><span data-i="glow">Glow</span> <output id="oGlow">1.0×</output></label><input id="glow" type="range" min="0.3" max="2.5" step="0.05" value="1"></div>
   <div class="row"><h3 data-i="colourBy">Colour by</h3>
@@ -122,7 +125,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
   <div>
     <label class="tog"><span data-i="labels">Labels</span> <input type="checkbox" id="tLab" checked></label>
     <label class="tog"><span data-i="lines">Structure lines</span> <input type="checkbox" id="tFil"></label>
-    <label class="tog"><span data-i="rings">Distance rings (25, 50, 100, 150, 200 Mpc)</span> <input type="checkbox" id="tGrid" checked></label>
+    <label class="tog"><span data-i="rings">Distance rings (80 to 650 million light-years)</span> <input type="checkbox" id="tGrid" checked></label>
     <label class="tog"><span data-i="cine">Cinematic orbit</span> <input type="checkbox" id="tCine" checked></label>
   </div>
   <p class="keys" data-i="keyHelp">1 Mpc ≈ 3.26 million light-years. Keys: 1–7 presets · L labels · C cinematic · WASD move · Q/E down/up.</p>
@@ -136,9 +139,22 @@ input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
 #presets button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:14px;white-space:nowrap}
 #presets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 #presets kbd{font:inherit;color:var(--mute);margin-right:6px;font-size:12px}
+#presets button.tour{background:var(--gold);color:#1a1530;border-color:var(--gold);font-weight:700}
+#presets button.tour[aria-pressed=true]{background:rgba(255,196,107,.2);color:var(--gold)}
+#tourCap{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:min(640px,calc(100vw - 24px));padding:12px 16px;z-index:6}
+#tourCap .tc-top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:13px;margin-bottom:4px}
+#tourCap .tc-btns{display:flex;gap:6px}
+#tourCap button{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;min-height:36px;min-width:44px;padding:0 12px;cursor:pointer;font-size:14px}
+#tourCap p{margin:0;font-size:16px;line-height:1.45}
+body.touring #hud,body.touring #info{display:none!important}
+@media(max-width:760px){#tourCap{bottom:70px}#tourCap p{font-size:15px}}
 @media(max-width:900px){#presets{justify-content:flex-start}}
 </style>
 <nav id="presets" aria-label="Viewpoints"></nav>
+<div class="card" id="tourCap" hidden aria-live="polite">
+  <div class="tc-top"><span id="tcStep"></span><span class="tc-btns"><button type="button" id="tcSound" aria-label="Sound on or off">🔊</button><button type="button" id="tcStop" data-i="tStop">■ Stop</button></span></div>
+  <p id="tcText"></p>
+</div>
 
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
 <script data-goatcounter="https://midnightsatellite.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -223,9 +239,10 @@ const T = {
   fr: { back: '← Space Explorer', h1: 'Notre voisinage cosmique', intro: 'Volez de la Voie lactée jusqu\'au superamas de Shapley, à environ 650 millions d\'années-lumière. Chaque point est une vraie galaxie : 42 268 au total, tirées du relevé 2MASS Redshift Survey et du catalogue des galaxies proches de Karachentsev. La bande vide est la zone que notre propre Voie lactée nous cache.',
     loading: 'Chargement du moteur 3D…', cam: 'Caméra à', fromMW: 'de la Voie lactée', keysHud: 'glisser pour tourner · molette pour zoomer · ZQSD/AE pour voler', controls: 'Réglages',
     reach: 'Portée', size: 'Taille des galaxies', glow: 'Éclat', colourBy: 'Couleur selon', type: 'Type', distance: 'Distance', lgC: 'Amas / elliptique', lgF: 'Isolée / spirale',
-    near: 'Proche', mid: 'Moyen', far: 'Lointain', labels: 'Noms', lines: 'Lignes de structure', rings: 'Cercles de distance (25, 50, 100, 150, 200 Mpc)', cine: 'Rotation cinéma',
+    near: 'Proche', mid: 'Moyen', far: 'Lointain', labels: 'Noms', lines: 'Lignes de structure', rings: 'Cercles de distance (de 80 à 650 millions d\'années-lumière)', cine: 'Rotation cinéma',
     sub: '42 268 vraies galaxies',
     credit: 'Données : 2MASS Redshift Survey (Huchra et al. 2012) et Updated Nearby Galaxy Catalog (Karachentsev et al. 2013), via VizieR. Au-delà de 34 millions d\'années-lumière, les distances viennent du décalage vers le rouge : elles sont approchées.',
+    tTour: '▶ Visite guidée', tStop: '■ Arrêter', tStep: 'Étape',
     keyHelp: '1 Mpc ≈ 3,26 millions d\'années-lumière. Touches : 1–7 vues · L noms · C cinéma · ZQSD déplacer · A/E descendre/monter.' }
 };
 let lang = 'en';
@@ -235,16 +252,18 @@ const EN = {};
 document.querySelectorAll('[data-i]').forEach(e => EN[e.dataset.i] = e.textContent);
 let selected = null;
 function applyLang(l) {
+  if (typeof tour !== 'undefined' && tour) stopTour();
   lang = l; document.documentElement.lang = l;
+  if ($('oReach')) $('oReach').textContent = lyText(+$('reach').value, l === 'fr', true);
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = (l === 'fr' && T.fr[e.dataset.i]) || EN[e.dataset.i]);
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  
   $('back').href = './?lang=' + l;
   OBJ.forEach(o => { if (o.el) o.el.textContent = l === 'fr' ? o.nf : o.n; });
   PRESETS.forEach(p => { if (p.el) p.el.lastChild.textContent = l === 'fr' ? p.f : p.n; });
   if (selected && $('info').classList.contains('on')) select(selected, false);
   try { localStorage.setItem('ss_lang', l); } catch (e) { }
 }
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.l)));
+document.querySelectorAll('#langSw button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.l)));
 const byName = n => OBJ.find(o => o.n.startsWith(n)).p;
 
 /* ---------- the galaxies: real ones, from the 2MASS Redshift Survey and the Updated Nearby Galaxy Catalog ---------- */
@@ -388,12 +407,44 @@ function flyTo(target, distance, dir) {
   flight = {t0: performance.now(), dur: 2600, fromP: camera.position.clone(), fromT: controls.target.clone(), toT: target.clone(), toP: target.clone().add(d.multiplyScalar(distance))};
 }
 const ease = t => t < .5 ? 4*t*t*t : 1 - (-2*t + 2)**3 / 2;
+/* ---------- distances in light-years, and what was happening on Earth when the light set off ---------- */
+function lyText(mpc, fr, short) {
+  const ly = mpc * 3.262e6, n = (v, k) => fr ? v.toFixed(k).replace('.', ',') : v.toFixed(k);
+  const unit = short ? (fr ? 'al' : 'ly') : (fr ? 'années-lumière' : 'light-years');
+  if (ly < 1e6) { const t = Math.round(ly / 1000) * 1000; return `${t.toLocaleString(fr ? 'fr-FR' : 'en-GB').replace(/\u202f|\u00a0/g, ' ')} ${unit}`; }
+  if (ly < 1e9) { const m = ly / 1e6; return `${n(m, m < 10 ? 1 : 0)} ${fr ? 'millions' : 'million'} ${fr ? "d'" + unit : unit}`; }
+  const b = ly / 1e9; return `${n(b, 1)} ${fr ? (b >= 2 ? 'milliards' : 'milliard') : 'billion'} ${fr ? "d'" + unit : unit}`;
+}
+const WHEN = {
+  'Andromeda (M31)': ['when the very first humans lived in Africa', 'quand les tout premiers humains vivaient en Afrique'],
+  'Triangulum (M33)': ['when the very first humans lived in Africa', 'quand les tout premiers humains vivaient en Afrique'],
+  'Large Magellanic Cloud': ['when the first people of our own species lived in Africa', 'quand les premiers humains de notre espèce vivaient en Afrique'],
+  'Small Magellanic Cloud': ['when the first people of our own species lived in Africa', 'quand les premiers humains de notre espèce vivaient en Afrique'],
+  'M81': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
+  'M82 (Cigar)': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
+  'Centaurus A': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
+  'Sculptor Galaxy': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
+  'Southern Pinwheel (M83)': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
+  'Pinwheel (M101)': ['long before our ancestors and the chimpanzees\' ancestors went separate ways', 'bien avant que nos ancêtres et ceux des chimpanzés se séparent'],
+  'Sombrero (M104)': ['soon after ice first covered Antarctica', 'peu après que la glace a recouvert l\'Antarctique pour la première fois'],
+  'Virgo Cluster': ['about 12 million years after the dinosaurs died out', 'environ 12 millions d\'années après la disparition des dinosaures'],
+  'Fornax Cluster': ['just after the dinosaurs died out', 'juste après la disparition des dinosaures'],
+  'Hydra Cluster': ['when dinosaurs ruled the Earth', 'quand les dinosaures régnaient sur la Terre'],
+  'Centaurus Cluster': ['when dinosaurs ruled the Earth', 'quand les dinosaures régnaient sur la Terre'],
+  'Norma Cluster · Great Attractor': ['when the very first dinosaurs appeared', 'quand les tout premiers dinosaures sont apparus'],
+  'Perseus Cluster': ['just before the first dinosaurs', 'juste avant les premiers dinosaures'],
+  'Coma Cluster': ['long before the dinosaurs, when the first reptiles lived', 'bien avant les dinosaures, quand vivaient les premiers reptiles'],
+  'Hercules Cluster': ['when the first fish swam in the oceans', 'quand les premiers poissons nageaient dans les océans'],
+  'Shapley Supercluster': ['when Earth was frozen almost all over, a "snowball Earth"', 'quand la Terre était presque entièrement gelée, une « Terre boule de neige »']
+};
 function select(o, fly) {
   selected = o; const fr = lang === 'fr';
   $('iName').textContent = fr ? o.nf : o.n;
-  const mly = o.d * 3.262, num = (v, k) => fr ? v.toFixed(k).replace('.', ',') : v.toFixed(k);
-  const ly = mly < 1 ? (fr ? `${num(mly*1000, 0)} mille années-lumière` : `${num(mly*1000, 0)} thousand light-years`) : (fr ? `${num(mly, mly < 10 ? 1 : 0)} millions d'années-lumière` : `${num(mly, mly < 10 ? 1 : 0)} million light-years`);
-  $('iMeta').textContent = o.d === 0 ? (fr ? 'Vous êtes ici' : 'You are here') : `${o.d < 1 ? num(o.d*1000, 0) + ' kpc' : num(o.d, 1) + ' Mpc'} · ${fr ? 'environ' : 'about'} ${ly}`;
+  const num = (v, k) => fr ? v.toFixed(k).replace('.', ',') : v.toFixed(k);
+  $('iMeta').textContent = o.d === 0 ? (fr ? 'Vous êtes ici' : 'You are here') : `${fr ? 'À environ' : 'About'} ${lyText(o.d, fr)} · ${o.d < 1 ? num(o.d*1000, 0) + ' kpc' : num(o.d, 1) + ' Mpc'}`;
+  const w = WHEN[o.n];
+  $('iWhen').hidden = !w;
+  if (w) $('iWhen').textContent = fr ? `🕰️ La lumière que vous voyez est partie il y a ${lyText(o.d, fr).replace(" d'années-lumière", " d'années").replace(' années-lumière', ' ans')}, ${w[1]}.` : `🕰️ The light you see left ${lyText(o.d, fr).replace(' light-years', ' years')} ago, ${w[0]}.`;
   $('iText').textContent = fr ? o.tf : o.t;
   $('info').classList.add('on');
   if (fly) flyTo(o.p, o.k === 'cluster' ? o.sg*9 : o.k === 'void' ? 55 : o.k === 'sat' ? .25 : .9);
@@ -413,7 +464,7 @@ const pWrap = $('presets');
 PRESETS.forEach((p, i) => {
   const b = document.createElement('button'); b.className = 'card';
   b.innerHTML = `<kbd>${i + 1}</kbd>`; b.append(p.n);
-  b.addEventListener('click', () => goPreset(i)); pWrap.appendChild(b); p.el = b;
+  b.addEventListener('click', () => { stopTour(); goPreset(i); }); pWrap.appendChild(b); p.el = b;
 });
 function goPreset(i) {
   const p = PRESETS[i];
@@ -422,8 +473,95 @@ function goPreset(i) {
   if (p.o) select(OBJ.find(o => o.n.startsWith(p.o)), false); else $('info').classList.remove('on');
 }
 
+/* ---------- the guided tour: flies through the viewpoints with a caption and a voice ---------- */
+const TOUR = [
+  [0, "Welcome! We start at home, in the Milky Way. This is our Local Group. Andromeda, our big neighbour, is 2.5 million light-years away. Its light set off when the very first humans lived in Africa.",
+      "Bienvenue ! On part de chez nous, la Voie lactée. Voici notre Groupe local. Andromède, notre grande voisine, est à 2,5 millions d'années-lumière. Sa lumière est partie quand les tout premiers humains vivaient en Afrique."],
+  [1, "Let's zoom out. More families of galaxies appear: the Sculptor, M81 and Centaurus A groups. Every dot you see is a real galaxy, full of stars.",
+      "Reculons un peu. D'autres familles de galaxies apparaissent : les groupes du Sculpteur, de M81 et de Centaurus A. Chaque point que vous voyez est une vraie galaxie, pleine d'étoiles."],
+  [2, "This is the Virgo Cluster: more than a thousand galaxies. Its light left 54 million years ago, just after the dinosaurs died out. Our whole neighbourhood is slowly falling towards it.",
+      "Voici l'amas de la Vierge : plus d'un millier de galaxies. Sa lumière est partie il y a 54 millions d'années, juste après la disparition des dinosaures. Tout notre voisinage tombe lentement vers lui."],
+  [3, "Further still lies the Great Attractor. Its gravity pulls on the Milky Way and on everything around us. It is hidden behind the stars and dust of our own galaxy.",
+      "Encore plus loin se trouve le Grand Attracteur. Sa gravité attire la Voie lactée et tout ce qui nous entoure. Il est caché derrière les étoiles et la poussière de notre propre galaxie."],
+  [4, "Here are the Coma and Perseus clusters. Their light set off more than 240 million years ago, before the first dinosaurs walked on Earth.",
+      "Voici les amas de la Chevelure et de Persée. Leur lumière est partie il y a plus de 240 millions d'années, avant que les premiers dinosaures marchent sur la Terre."],
+  [5, "The Shapley Supercluster is the biggest crowd of galaxies near us, 650 million light-years away. Its light left when Earth was frozen almost all over.",
+      "Le superamas de Shapley est la plus grande foule de galaxies près de nous, à 650 millions d'années-lumière. Sa lumière est partie quand la Terre était presque entièrement gelée."],
+  [6, "And here is all of it: 42,268 real galaxies, strung along giant threads with huge empty spaces in between. Scientists call it the cosmic web. Now it's your turn to explore!",
+      "Et voici le tout : 42 268 vraies galaxies, alignées le long de fils géants, avec d'immenses vides entre eux. Les scientifiques l'appellent la toile cosmique. À vous d'explorer maintenant !"]
+];
+let tour = null, tourSound = true;
+try { tourSound = localStorage.getItem('gm_tour_sound') !== 'off'; } catch (e) { }
+const tourBtn = document.createElement('button');
+tourBtn.className = 'card tour'; tourBtn.dataset.i = 'tTour'; tourBtn.textContent = '▶ Guided tour';
+EN.tTour = '▶ Guided tour'; EN.tStop = '■ Stop';
+pWrap.prepend(tourBtn);
+tourBtn.addEventListener('click', () => tour ? stopTour() : startTour());
+function setSoundIcon() { $('tcSound').textContent = tourSound ? '🔊' : '🔇'; $('tcSound').setAttribute('aria-pressed', tourSound); }
+setSoundIcon();
+$('tcSound').addEventListener('click', () => {
+  tourSound = !tourSound; setSoundIcon();
+  try { localStorage.setItem('gm_tour_sound', tourSound ? 'on' : 'off'); } catch (e) { }
+  if (!tourSound) { try { speechSynthesis.cancel(); } catch (e) { } if (tour?.audio) tour.audio.pause(); }
+});
+$('tcStop').addEventListener('click', () => stopTour());
+function pickVoice(l) {
+  const vs = (window.speechSynthesis?.getVoices() || []).filter(v => v.lang.toLowerCase().startsWith(l));
+  return vs.find(v => /natural|enhanced|premium|google/i.test(v.name)) || vs.find(v => v.default) || vs[0] || null;
+}
+// Plays narration/galaxytour/<lang>-<n>.m4a when that file exists (Ming's voice), otherwise the device's own voice.
+function speak(i, text, done) {
+  const t = tour; if (!tourSound) { setTimeout(done, Math.max(6500, text.split(' ').length * 400)); return; }
+  const a = new Audio(`narration/galaxytour/${lang}-${i + 1}.m4a`); t.audio = a;
+  let fellBack = false;
+  const fallback = () => {
+    if (fellBack || tour !== t) return; fellBack = true;
+    if (!window.speechSynthesis) { setTimeout(done, Math.max(6500, text.split(' ').length * 400)); return; }
+    const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB'; u.rate = .95;
+    const v = pickVoice(lang); if (v) u.voice = v;
+    let finished = false; const fin = () => { if (!finished) { finished = true; done(); } };
+    u.onend = fin; u.onerror = fin;
+    setTimeout(fin, text.split(' ').length * 650 + 4000);   // never get stuck if the voice stays silent
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  };
+  a.onended = () => { if (tour === t) done(); };
+  a.onerror = fallback;
+  a.play().catch(fallback);
+}
+function tourStep(k) {
+  if (!tour) return;
+  if (k >= TOUR.length) { stopTour(true); return; }
+  tour.k = k; const [pi, en, fr] = TOUR[k], text = lang === 'fr' ? fr : en, t = tour;
+  goPreset(pi);
+  $('tcStep').textContent = `${lang === 'fr' ? 'Étape' : 'Step'} ${k + 1} / ${TOUR.length}`;
+  $('tcText').textContent = text;
+  const t0 = performance.now();
+  t.timer = setTimeout(() => speak(k, text, () => {
+    if (tour !== t) return;
+    t.timer = setTimeout(() => tourStep(k + 1), Math.max(1200, 9000 - (performance.now() - t0)));
+  }), 1500);
+}
+function startTour() {
+  stopTour(); tour = { k: 0 };
+  document.body.classList.add('touring'); $('tourCap').hidden = false;
+  tourBtn.setAttribute('aria-pressed', 'true'); tourBtn.textContent = lang === 'fr' ? T.fr.tStop : EN.tStop;
+  if (!$('tCine').checked) $('tCine').click();
+  window.goatcounter?.count?.({ path: 'galaxy-tour-' + lang, event: true });
+  tourStep(0);
+}
+function stopTour(finished) {
+  if (!tour) return;
+  clearTimeout(tour.timer); if (tour.audio) tour.audio.pause();
+  try { speechSynthesis.cancel(); } catch (e) { }
+  tour = null; document.body.classList.remove('touring'); $('tourCap').hidden = true;
+  tourBtn.setAttribute('aria-pressed', 'false'); tourBtn.textContent = lang === 'fr' ? T.fr.tTour : EN.tTour;
+  if (finished) PRESETS.forEach(q => q.el.setAttribute('aria-pressed', false));
+}
+renderer.domElement.addEventListener('pointerdown', () => { if (tour) stopTour(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && tour) stopTour(); });
+
 /* ---------- controls ---------- */
-const fmt = {reach: v => v + ' Mpc', size: v => (+v).toFixed(1) + '×', glow: v => (+v).toFixed(1) + '×'};
+const fmt = {reach: v => lyText(+v, lang === 'fr', true), size: v => (+v).toFixed(1) + '×', glow: v => (+v).toFixed(1) + '×'};
 [['reach','oReach',v => { U.uMax.value = +v; hazes.forEach(h => h.m.visible = h.d <= +v); }], ['size','oSize',v => U.uSize.value = +v], ['glow','oGlow',v => U.uBright.value = +v]].forEach(([id, out, fn]) => {
   $(id).addEventListener('input', e => { fn(e.target.value); $(out).textContent = fmt[id](e.target.value); });
 });
@@ -444,7 +582,7 @@ const keys = new Set();
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey) return;
   const k0 = e.key.toLowerCase(), k = lang === 'fr' ? ({z:'w', q:'a', a:'q'}[k0] || k0) : k0;
-  if (k >= '1' && k <= '7') goPreset(+k - 1);
+  if (k >= '1' && k <= '7') { stopTour(); goPreset(+k - 1); }
   else if (k === 'l') { $('tLab').click(); }
   else if (k === 'c') { $('tCine').click(); }
   else if ('wasdqe'.includes(k) && k.length === 1) { keys.add(k); flight = null; }
@@ -484,8 +622,7 @@ function frame(now) {
   placeLabels();
   if (now - hudT > 200) {
     hudT = now; const d = camera.position.length();
-    const fr = lang === 'fr', ds = d < 10 ? d.toFixed(1) : d.toFixed(0);
-    $('hDist').textContent = d < 1 ? `${(d*1000).toFixed(0)} kpc (${(d*3262).toFixed(0)} ${fr ? 'mille al' : 'thousand ly'})` : `${fr ? ds.replace('.', ',') : ds} Mpc (${(d*3.262).toFixed(0)} ${fr ? 'millions d\'al' : 'million ly'})`;
+    $('hDist').textContent = lyText(d, lang === 'fr');
   }
   requestAnimationFrame(frame);
 }
