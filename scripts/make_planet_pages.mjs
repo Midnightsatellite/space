@@ -483,9 +483,13 @@ for (const F of [false, true]) {
   for (const k in OBJ) { fs.writeFileSync(DOCS + `planets/${F ? 'fr/' : ''}${OBJ[k].slug}.html`, objPage(k, F)); n++; }
   // the index pages (planets/index.html, fr/index.html) are built by scripts/make_worlds_index.py
 }
-// sitemap: the app, the planet pages and the share pages
+// sitemap: the app, the planet pages, the galaxy map, tonight's sky and the lessons
 const today = new Date().toISOString().slice(0, 10);
-const urls = [SITE, `${SITE}?lang=fr`, `${SITE}planets/`, `${SITE}planets/fr/`, `${SITE}galaxies.html`,
+// the lessons (docs/learn, EN and FR) and the other stand-alone pages are listed too
+const LEARN = ['learn/', 'learn/fr/'].flatMap(d => fs.readdirSync(DOCS + d).filter(f => f.endsWith('.html')).sort()
+  .map(f => `${SITE}${d}${f === 'index.html' ? '' : f}`));
+const urls = [SITE, `${SITE}?lang=fr`, `${SITE}planets/`, `${SITE}planets/fr/`, `${SITE}galaxies.html`, `${SITE}galaxies.html?lang=fr`,
+  `${SITE}sky.html`, `${SITE}sky.html?lang=fr`, ...LEARN,
   ...[...ORDER, ...Object.keys(OBJ)].flatMap(k => [`${SITE}planets/${slug(k)}.html`, `${SITE}planets/fr/${slug(k)}.html`])];
 fs.writeFileSync(new URL('./og_cards.json', import.meta.url), JSON.stringify(CARDS, null, 0).replace(/},{/g, '},\n{'));
 fs.writeFileSync(DOCS + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
