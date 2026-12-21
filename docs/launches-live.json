@@ -1,36 +1,12 @@
 {
- "updated": "2026-12-21T13:32:50Z",
+ "updated": "2026-12-21T23:49:06Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "Unknown Payload",
-   "r": "Kuaizhou 11",
-   "p": "ExPace",
-   "t": "2026-12-21T18:35:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Unknown",
-   "orbit": "N/A",
-   "pad": "Launch Area 95A",
-   "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
-  },
-  {
-   "n": "Starlink Group 31-3 (Starship Flight 16)",
-   "r": "Starship",
-   "p": "SpaceX",
-   "t": "2026-12-21T21:00:00Z",
-   "prec": "MIN",
-   "st": "Go",
-   "type": "Communications",
-   "orbit": "LEO",
-   "pad": "Orbital Launch Pad 2",
-   "loc": "SpaceX Starbase, TX, USA"
-  },
   {
    "n": "Metop-SG B1",
    "r": "Ariane 62",
    "p": "Arianespace",
-   "t": "2026-12-22T00:36:00Z",
+   "t": "2026-12-23T00:36:00Z",
    "prec": "MIN",
    "st": "Go",
    "type": "Earth Science",
@@ -49,18 +25,6 @@
    "orbit": "LEO",
    "pad": "Unknown Pad",
    "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-  },
-  {
-   "n": "IRIDE 1",
-   "r": "Vega-C",
-   "p": "Avio S.p.A",
-   "t": "2026-12-23T09:44:25Z",
-   "prec": "SEC",
-   "st": "Go",
-   "type": "Earth Science",
-   "orbit": "LEO",
-   "pad": "Ariane Launch Area 1 (ELV)",
-   "loc": "Guiana Space Centre, French Guiana"
   },
   {
    "n": "Starlink Group 15-21",
@@ -85,6 +49,18 @@
    "orbit": "N/A",
    "pad": "Launch Complex 3 (LC-3/LA-1)",
    "loc": "Xichang Satellite Launch Center, People's Republic of China"
+  },
+  {
+   "n": "IRIDE 1",
+   "r": "Vega-C",
+   "p": "Avio S.p.A",
+   "t": "2026-12-26T09:44:25Z",
+   "prec": "SEC",
+   "st": "TBC",
+   "type": "Earth Science",
+   "orbit": "LEO",
+   "pad": "Ariane Launch Area 1 (ELV)",
+   "loc": "Guiana Space Centre, French Guiana"
   },
   {
    "n": "Unknown Payload",
@@ -135,6 +111,18 @@
    "loc": "Wenchang Space Launch Site, People's Republic of China"
   },
   {
+   "n": "Starlink Group 15-19",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2026-12-30T18:21:00Z",
+   "prec": "MIN",
+   "st": "Go",
+   "type": "Communications",
+   "orbit": "LEO",
+   "pad": "Space Launch Complex 4E",
+   "loc": "Vandenberg SFB, CA, USA"
+  },
+  {
    "n": "BlackSky Gen-3 7",
    "r": "Electron",
    "p": "Rocket Lab",
@@ -145,6 +133,18 @@
    "orbit": "LEO",
    "pad": "Unknown Pad",
    "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
+  },
+  {
+   "n": "Flight 2",
+   "r": "Long March 12A",
+   "p": "China Aerospace Science and Technology Corporation",
+   "t": "2026-12-31T00:00:00Z",
+   "prec": "Y",
+   "st": "TBD",
+   "type": "Test Flight",
+   "orbit": "LEO",
+   "pad": "Long March 12 series Pad",
+   "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
   }
  ]
 }
