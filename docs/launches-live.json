@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-22T12:58:48Z",
+ "updated": "2026-12-22T22:27:42Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
   {
-   "n": "Metop-SG B1",
-   "r": "Ariane 62",
-   "p": "Arianespace",
-   "t": "2026-12-23T00:36:00Z",
-   "prec": "MIN",
+   "n": "Kosmos (EKS 7/Tundra 7?)",
+   "r": "Soyuz 2.1b/Fregat",
+   "p": "Russian Space Forces",
+   "t": "2026-12-22T21:00:00Z",
+   "prec": "DAY",
    "st": "Go",
-   "type": "Earth Science",
-   "orbit": "SSO",
-   "pad": "Ariane Launch Area 4",
-   "loc": "Guiana Space Centre, French Guiana"
+   "type": "Government/Top Secret",
+   "orbit": "Elliptical",
+   "pad": "Unknown Pad",
+   "loc": "Plesetsk Cosmodrome, Russian Federation"
   },
   {
    "n": "LOX'd & Loaded (LOXSAT 1)",
    "r": "Electron",
    "p": "Rocket Lab",
-   "t": "2026-12-23T01:45:00Z",
+   "t": "2026-12-23T04:45:00Z",
    "prec": "MIN",
    "st": "Go",
    "type": "Technology",
    "orbit": "LEO",
-   "pad": "Unknown Pad",
+   "pad": "Rocket Lab Launch Complex 1B",
    "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
   },
   {
@@ -61,18 +61,6 @@
    "orbit": "LEO",
    "pad": "Unknown Pad",
    "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-  },
-  {
-   "n": "IRIDE 1",
-   "r": "Vega-C",
-   "p": "Avio S.p.A",
-   "t": "2026-12-26T09:44:25Z",
-   "prec": "SEC",
-   "st": "TBC",
-   "type": "Earth Science",
-   "orbit": "LEO",
-   "pad": "Ariane Launch Area 1 (ELV)",
-   "loc": "Guiana Space Centre, French Guiana"
   },
   {
    "n": "Unknown Payload",
@@ -133,6 +121,18 @@
    "orbit": "LEO",
    "pad": "Space Launch Complex 4E",
    "loc": "Vandenberg SFB, CA, USA"
+  },
+  {
+   "n": "IRIDE 1",
+   "r": "Vega-C",
+   "p": "Avio S.p.A",
+   "t": "2026-12-31T00:00:00Z",
+   "prec": "M",
+   "st": "TBD",
+   "type": "Earth Science",
+   "orbit": "LEO",
+   "pad": "Ariane Launch Area 1 (ELV)",
+   "loc": "Guiana Space Centre, French Guiana"
   },
   {
    "n": "Flight 2",
