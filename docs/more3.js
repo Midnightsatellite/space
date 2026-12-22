@@ -172,6 +172,8 @@ const btn = (id, text) => { const b = document.createElement('button'); b.type =
     pop.classList.add('on');
   };
   addEventListener('keydown', e => { if (e.key === 'Escape') pop.classList.remove('on'); });
+  // ?install=1 (links in videos, posts and QR codes): show the install steps straight away
+  try { if (new URLSearchParams(location.search).has('install') && !standalone) setTimeout(() => b.click(), 1800); } catch (e) { }
   // one-time, friendly nudge on phones and tablets (never again once seen or dismissed)
   try {
     if (!standalone && matchMedia('(pointer:coarse)').matches && !localStorage.getItem('ms_inst_seen')) {
