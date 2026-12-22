@@ -111,7 +111,7 @@ footer a{margin-right:12px}
 <div class="map" id="map"><i id="dot" style="left:50%;top:50%"></i></div>
 <p class="sub" id="issNote"></p>
 <a class="card" id="issCard" href="planets/iss.html"><img src="planets/img/tile/iss.jpg" alt=""><div><b id="issCT">The International Space Station</b><span id="issCS">How it was built, life on board and a quiz</span></div><span class="ar">→</span></a>
-<a class="btn2" id="issGo" href="./?go=ISS&ref=sky">🛰️ Follow it in 3D</a>
+<a class="btn2" id="issWhen" href="iss-tonight.html">🔭 When can I see it from my town?</a> <a class="btn2" id="issGo" href="./?go=ISS&ref=sky">🛰️ Follow it in 3D</a>
 
 <h2 id="metT">🌠 Next meteor shower</h2>
 <a class="card" id="metCard" href="#"><img id="metImg" src="" alt=""><div><b id="metN"></b><span id="metD"></span></div><span class="ar">→</span></a>
@@ -173,13 +173,13 @@ set('moonT', '🌙 The Moon tonight', '🌙 La Lune ce soir'); set('t1', 'Phase'
 set('moonCT', 'All about the Moon', 'Tout sur la Lune'); set('moonCS', 'Photos, history, Apollo and a quiz', 'Photos, histoire, Apollo et un quiz'); $('moonCard').href = P('moon');
 set('plT', '🪐 Planets you can see', '🪐 Les planètes visibles'); set('issT', '🛰️ The space station, right now', '🛰️ La station spatiale, en ce moment');
 set('issCT', 'The International Space Station', 'La Station spatiale internationale'); set('issCS', 'How it was built, life on board and a quiz', 'Sa construction, la vie à bord et un quiz'); $('issCard').href = P('iss');
-set('issGo', '🛰️ Follow it in 3D', '🛰️ La suivre en 3D'); set('metT', '🌠 Next meteor shower', "🌠 Prochaine pluie d'étoiles filantes");
+set('issGo', '🛰️ Follow it in 3D', '🛰️ La suivre en 3D'); set('issWhen', '🔭 When can I see it from my town?', '🔭 Quand la voir depuis ma ville ?'); set('metT', '🌠 Next meteor shower', "🌠 Prochaine pluie d'étoiles filantes");
 set('eclT', '🌑 The eclipse of the century', "🌑 L'éclipse du siècle"); set('eclGo', '🌑 How eclipses work', '🌑 Comment marchent les éclipses'); $('eclCard').href = P('solar-eclipse-2027');
 set('upT', '📅 Coming up in the sky', '📅 Bientôt dans le ciel'); set('moreT', '🚀 More to explore', '🚀 Pour aller plus loin');
 set('moreP', 'See the real positions of the planets, the Moon and thousands of stars in 3D, then try the short lessons on how space works.', "Voyez la vraie position des planètes, de la Lune et de milliers d'étoiles en 3D, puis essayez les petites leçons sur le fonctionnement de l'espace.");
 set('open2', '🚀 Open Space Explorer →', '🚀 Ouvrir Space Explorer →'); set('les', '📚 Space questions for kids', "📚 Questions sur l'espace pour enfants");
 set('fT', 'Terms & refunds', 'Conditions et remboursements'); set('fV', 'Privacy', 'Confidentialité');
-if (F) { ['open', 'issGo', 'open2'].forEach(id => $(id).href += '&lang=fr'); $('les').href = 'learn/fr/'; $('eclGo').href = 'learn/fr/comment-marche-une-eclipse-de-soleil.html'; ['fT', 'fV'].forEach(id => $(id).href += '?lang=fr'); }
+if (F) { ['open', 'issGo', 'open2'].forEach(id => $(id).href += '&lang=fr'); $('les').href = 'learn/fr/'; $('eclGo').href = 'learn/fr/comment-marche-une-eclipse-de-soleil.html'; ['fT', 'fV'].forEach(id => $(id).href += '?lang=fr'); $('issWhen').href = 'iss-tonight.html?lang=fr'; }
 
 // ---- Moon ----
 const a = moonAng(now), lit = (1 - Math.cos(a * D2R)) / 2, wax = a < 180;
