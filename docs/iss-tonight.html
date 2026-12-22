@@ -92,7 +92,7 @@ if (F) {
   $('lp').href = 'https://midnightsatellite.space/explorateur/'; $('hsky').href = 'sky.html?lang=fr'; $('goInfo').href = 'planets/fr/iss.html'; $('fT').href = 'terms.html?lang=fr'; $('fV').href = 'privacy.html?lang=fr';
   for (const a of [$('h3d'), $('go3d')]) a.href = './?lang=fr&go=ISS&ref=iss-tonight';
   set('hsky', '', '🌙 Le ciel ce soir'); set('h3d', '', '🛰️ L’ISS en 3D');
-  set('h1', '', '🛰️ Quand voir la Station spatiale ce soir ?');
+  set('h1', '', '🛰️ Quand voir la Station spatiale ce\u00a0soir\u00a0?'); $('forp').firstChild.textContent = 'Passages pour ';
   set('lead', '', 'La Station spatiale internationale est l’objet le plus brillant qui traverse le ciel la nuit. Voici les prochains moments où vous pourrez la voir de chez vous, calculés en direct à partir de son orbite du jour.');
   $('q').placeholder = 'Tapez votre ville'; $('q').setAttribute('aria-label', 'Votre ville');
   set('find', '', 'Chercher'); set('gps', '', '📍 Ma position'); set('nextL', '', 'Prochaine fois que vous pourrez la voir');
