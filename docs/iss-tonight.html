@@ -131,7 +131,7 @@ function sunAlt(t) { const [x, y, z] = sunEci(t), ra = Math.atan2(y, x), dec = M
 let rec = null;
 async function loadTLE() {
   try { const c = JSON.parse(localStorage.getItem('msIssTle') || 'null'); if (c && Date.now() - c.t < 6 * 36e5) { rec = sat.twoline2satrec(c.l1, c.l2); return true; } } catch (e) { }
-  try { const txt = await (await fetch('https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE')).text(); const l = txt.trim().split(/\r?\n/).map(s => s.trim());
+  try { const txt = await (await fetch('https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE', { signal: AbortSignal.timeout?.(7000) })).text(); const l = txt.trim().split(/\r?\n/).map(s => s.trim());
     const l1 = l.find(s => s.startsWith('1 ')), l2 = l.find(s => s.startsWith('2 ')); if (!l1 || !l2) return false;
     rec = sat.twoline2satrec(l1, l2); try { localStorage.setItem('msIssTle', JSON.stringify({ t: Date.now(), l1, l2 })); } catch (e) { } return true; } catch (e) { }
   try { const j = await (await fetch('https://api.wheretheiss.at/v1/satellites/25544/tles')).json(); if (!j.line1 || !j.line2) return false;   // second source
