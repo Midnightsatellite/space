@@ -111,7 +111,7 @@ if (F) {
 // ---------- Christmas
 { const d = new Date(), m = d.getMonth(), day = d.getDate();
   if (m === 11 && day >= 20 && day <= 26) { const x = $('xmas'); x.hidden = false;
-    x.innerHTML = T('🎄 <b>Christmas idea:</b> look up together and wave at the astronauts. Find your Christmas Eve or Christmas night pass below.', '🎄 <b>Idée pour Noël :</b> levez les yeux en famille et faites coucou aux astronautes. Cherchez votre passage du réveillon ou du soir de Noël ci-dessous.'); } }
+    x.innerHTML = T('🎄 <b>Christmas idea:</b> look up together and wave at the astronauts. Your passes over Christmas are below. Some are early in the morning, before sunrise.', '🎄 <b>Idée pour Noël :</b> levez les yeux en famille et faites coucou aux astronautes. Vos passages de Noël sont ci-dessous. Certains ont lieu tôt le matin, avant le lever du Soleil.'); } }
 
 // ---------- the observer
 const DEF = { lat: 51.5074, lon: -0.1278, name: 'London', nameFr: 'Londres', tz: 'Europe/London' }, PAR = { lat: 48.8566, lon: 2.3522, name: 'Paris', nameFr: 'Paris', tz: 'Europe/Paris' };
@@ -133,7 +133,9 @@ async function loadTLE() {
   try { const c = JSON.parse(localStorage.getItem('msIssTle') || 'null'); if (c && Date.now() - c.t < 6 * 36e5) { rec = sat.twoline2satrec(c.l1, c.l2); return true; } } catch (e) { }
   try { const txt = await (await fetch('https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=TLE')).text(); const l = txt.trim().split(/\r?\n/).map(s => s.trim());
     const l1 = l.find(s => s.startsWith('1 ')), l2 = l.find(s => s.startsWith('2 ')); if (!l1 || !l2) return false;
-    rec = sat.twoline2satrec(l1, l2); try { localStorage.setItem('msIssTle', JSON.stringify({ t: Date.now(), l1, l2 })); } catch (e) { } return true; } catch (e) { return false; }
+    rec = sat.twoline2satrec(l1, l2); try { localStorage.setItem('msIssTle', JSON.stringify({ t: Date.now(), l1, l2 })); } catch (e) { } return true; } catch (e) { }
+  try { const j = await (await fetch('https://api.wheretheiss.at/v1/satellites/25544/tles')).json(); if (!j.line1 || !j.line2) return false;   // second source
+    rec = sat.twoline2satrec(j.line1, j.line2); try { localStorage.setItem('msIssTle', JSON.stringify({ t: Date.now(), l1: j.line1, l2: j.line2 })); } catch (e) { } return true; } catch (e) { return false; }
 }
 const CMP = F ? ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'] : ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 const dir = az => CMP[Math.round(((az % 360) + 360) % 360 / 22.5) % 16];
