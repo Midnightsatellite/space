@@ -170,7 +170,7 @@ input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
 </aside>
 
 <style>
-#presets{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+#presets{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
 #presets::-webkit-scrollbar{display:none}
 #presets button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:14px;white-space:nowrap}
 #presets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
@@ -183,10 +183,15 @@ input[type=range]{width:100%;height:28px;accent-color:var(--gold);margin:0}
 #tourCap button{border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;min-height:36px;min-width:44px;padding:0 12px;cursor:pointer;font-size:14px}
 #tourCap p{margin:0;font-size:16px;line-height:1.45}
 body.touring #hud,body.touring #info{display:none!important}
+body.riding #hud,body.riding #info,body.riding #panel,body.riding #panelBtn,body.riding #find,body.riding #hunt{display:none!important}
+#rideCap{position:fixed;left:50%;transform:translateX(-50%);bottom:72px;width:min(560px,calc(100vw - 24px));padding:10px 16px;z-index:6;text-align:center}
+#rideCap .tc-top{color:var(--gold);font-size:13px}#rideCap p{margin:4px 0 0}
+body.filming > *:not(#stage){display:none!important}
 @media(max-width:760px){#tourCap{bottom:70px}#tourCap p{font-size:15px}}
 @media(max-width:900px){#presets{justify-content:flex-start}}
 </style>
 <nav id="presets" aria-label="Viewpoints"></nav>
+<div class="card" id="rideCap" hidden aria-live="polite"><div class="tc-top"><span id="rcStep"></span></div><p id="rcText"></p></div>
 <div class="card" id="tourCap" hidden aria-live="polite">
   <div class="tc-top"><span id="tcStep"></span><span class="tc-btns"><button type="button" id="tcSound" aria-label="Sound on or off">🔊</button><button type="button" id="tcStop" data-i="tStop">■ Stop</button></span></div>
   <p id="tcText"></p>
@@ -203,6 +208,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { galaxySprites } from './galaxyart.js?v=2';
 import { loadRealGalaxies, kindColour, dotSize, realPictures } from './realgalaxies.js?v=1';
+import { makeAurora } from './aurora.js?v=1';
 {
 const $ = id => document.getElementById(id);
 const D2R = Math.PI / 180;
@@ -674,6 +680,94 @@ function stopTour(finished) {
 renderer.domElement.addEventListener('pointerdown', () => { if (tour) stopTour(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && tour) stopTour(); });
 
+
+/* ---------- Ride the Aurora: the starship from "Journey to the Galaxy Cities" flies a route through the real map ---------- */
+const RP = new URLSearchParams(location.search);
+const FILM = RP.get('film') === '1';
+const RIDE = ['Milky Way', 'Andromeda', 'M81', 'Sombrero', 'Virgo Cluster', 'Fornax Cluster', 'Norma', 'Perseus', 'Coma', 'Shapley', 'Milky Way'];
+EN.rRide = '🚀 Ride the Aurora'; T.fr.rRide = '🚀 Voyager sur l\'Aurora';
+const aurora = makeAurora(renderer); aurora.ship.visible = false; aurora.trail.visible = false;
+scene.add(aurora.ship, aurora.trail);
+let ride = null;
+const rideBtn = document.createElement('button');
+rideBtn.className = 'card tour ride'; rideBtn.dataset.i = 'rRide'; rideBtn.textContent = EN.rRide;
+pWrap.prepend(rideBtn);
+rideBtn.addEventListener('click', () => ride ? stopRide() : startRide(0, 42));
+const R_ = { a: new THREE.Vector3(), b: new THREE.Vector3(), fw: new THREE.Vector3(), up: new THREE.Vector3(), q: new THREE.Quaternion(), m: new THREE.Matrix4(), off: new THREE.Vector3(), tg: new THREE.Vector3(), dest: new THREE.Vector3() };
+function legCurve(i) {
+  const A = OBJ.find(o => o.n.startsWith(RIDE[i])), B = OBJ.find(o => o.n.startsWith(RIDE[i + 1]));
+  const a = A.p.clone(), b = B.p.clone(), d = b.clone().sub(a), L = d.length() || 1;
+  const stopB = B.k === 'cluster' ? B.sg * 4 : B.d === 0 ? .25 : .35, startA = A.k === 'cluster' ? A.sg * 2.5 : .2;
+  const dir = d.clone().normalize(), side = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
+  if (side.lengthSq() < .01) side.set(1, 0, 0);
+  const lift = new THREE.Vector3().crossVectors(dir, side).normalize();
+  const p0 = a.clone().addScaledVector(dir, Math.min(startA, L * .2)).addScaledVector(lift, L * .03);
+  const p3 = b.clone().addScaledVector(dir, -Math.min(stopB, L * .3)).addScaledVector(lift, L * .04);
+  const p1 = p0.clone().lerp(p3, .33).addScaledVector(side, L * .09).addScaledVector(lift, L * .06);
+  const p2 = p0.clone().lerp(p3, .66).addScaledVector(side, -L * .06).addScaledVector(lift, L * .05);
+  return { c: new THREE.CatmullRomCurve3([p0, p1, p2, p3], false, 'centripetal'), L, A, B };
+}
+// speed profile: gentle start, steady cruise, slow arrival
+function rideU2(t) {   // smooth, monotone 0..1 with eased ends (integral of a trapezoid velocity profile)
+  const a = .1, b = .14, e = Math.min(Math.max(t, 0), 1), v = 1 / (1 - a / 2 - b / 2);
+  if (e < a) return v * e * e / (2 * a);
+  if (e < 1 - b) return v * (a / 2 + (e - a));
+  const r = 1 - e; return 1 - v * r * r / (2 * b);
+}
+function startRide(leg, dur) {
+  stopTour(); flight = null;
+  ride = { leg, dur, t0: performance.now(), cur: legCurve(leg) };
+  aurora.ship.visible = aurora.trail.visible = true; aurora.resetTrail();
+  controls.autoRotate = false; controls.enabled = false; ride.grid = grid.visible; grid.visible = false;
+  document.body.classList.add('riding'); rideBtn.setAttribute('aria-pressed', 'true');
+  rideBtn.textContent = lang === 'fr' ? T.fr.tStop : EN.tStop;
+  $('rideCap').hidden = FILM; rideCaption();
+  if (!FILM) window.goatcounter?.count?.({ path: 'galaxy-ride-' + lang, event: true });
+}
+function stopRide() {
+  if (!ride) return;
+  const B = ride.cur.B; grid.visible = ride.grid; ride = null;
+  aurora.ship.visible = aurora.trail.visible = false;
+  controls.enabled = true; controls.autoRotate = $('tCine').checked;
+  document.body.classList.remove('riding'); rideBtn.setAttribute('aria-pressed', 'false');
+  rideBtn.textContent = lang === 'fr' ? T.fr.rRide : EN.rRide; $('rideCap').hidden = true;
+  controls.target.copy(camera.position).add(camera.getWorldDirection(R_.fw).multiplyScalar(.5));
+  select(B, true);
+}
+function rideCaption() {
+  if (!ride) return; const fr = lang === 'fr', B = ride.cur.B;
+  $('rcStep').textContent = `${fr ? 'Étape' : 'Leg'} ${ride.leg + 1} / ${RIDE.length - 1}`;
+  $('rcText').textContent = (B.d === 0 ? (fr ? 'Retour à la maison : la Voie lactée' : 'Heading home: the Milky Way') : `${fr ? 'Prochaine étape' : 'Next stop'} : ${fr ? B.nf : B.n} · ${lyText(B.d, fr)}`).replace(' : ', fr ? ' : ' : ': ');
+}
+function rideUpdate(sec) {
+  const r = ride, t = sec / r.dur;
+  if (t >= 1) {
+    if (FILM) { r.done = true; return; }
+    if (r.leg + 1 < RIDE.length - 1) { r.leg++; r.t0 = performance.now(); r.cur = legCurve(r.leg); rideCaption(); sec = 0; }
+    else { stopRide(); return; }
+  }
+  const tt = Math.min(sec / r.dur, 1), u = rideU2(tt), c = r.cur.c;
+  const S = Math.min(Math.max(r.cur.L * .0035, .003), .35);   // ship length, in the map's units
+  c.getPointAt(u, R_.a); c.getPointAt(Math.min(u + .004, 1), R_.b);
+  if (u > .996) { c.getTangentAt(1, R_.fw); } else R_.fw.subVectors(R_.b, R_.a).normalize();
+  const bank = .18 * Math.sin(tt * Math.PI * 3.1 + r.leg);
+  R_.up.set(0, 1, 0).applyAxisAngle(R_.fw, bank);
+  R_.m.lookAt(R_.a, R_.b.lengthSq() ? R_.a.clone().add(R_.fw) : R_.b, R_.up);   // -Z points along the flight
+  aurora.ship.quaternion.setFromRotationMatrix(R_.m);
+  aurora.ship.position.copy(R_.a); aurora.ship.scale.setScalar(S);
+  aurora.update(sec + r.leg * 1000, S);
+  // camera: circles slowly around the ship, from behind to the side and back
+  const az = Math.PI * .82 + .95 * Math.sin(sec / 38 * Math.PI * 2 + r.leg * 1.7), el = .2 + .14 * Math.sin(sec / 29 * Math.PI * 2 + r.leg);
+  const dist = S * (1.9 + .45 * Math.sin(sec / 47 * Math.PI * 2));
+  R_.off.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).multiplyScalar(dist);
+  R_.q.setFromRotationMatrix(R_.m); R_.off.applyQuaternion(R_.q);
+  camera.position.copy(R_.a).add(R_.off);
+  R_.tg.copy(R_.a).addScaledVector(R_.fw, S * .6);
+  const arrive = Math.max(0, (tt - .86) / .14);   // at the end, look ahead to the destination
+  if (arrive > 0) { R_.dest.copy(r.cur.B.p); R_.tg.lerp(R_.dest, arrive * arrive * .35); }
+  camera.up.copy(R_.up); camera.lookAt(R_.tg);
+}
+
 /* ---------- controls ---------- */
 const fmt = {reach: v => lyText(+v, lang === 'fr', true), size: v => (+v).toFixed(1) + '×', glow: v => (+v).toFixed(1) + '×'};
 [['reach','oReach',v => { U.uMax.value = +v; hazes.forEach(h => h.m.visible = h.d <= +v); }], ['size','oSize',v => U.uSize.value = +v], ['glow','oGlow',v => U.uBright.value = +v]].forEach(([id, out, fn]) => {
@@ -766,7 +860,7 @@ function frame(now) {
     if (keys.has('e')) mv.y += sp; if (keys.has('q')) mv.y -= sp;
     camera.position.add(mv); controls.target.add(mv);
   }
-  controls.update();
+  if (ride) rideUpdate(FILM ? ride.filmT : (now - ride.t0) / 1000); else { camera.up.set(0, 1, 0); controls.update(); }
   gal3.update(camera.position);
   for (const h of hazes) { const d = camera.position.distanceTo(h.m.position), t = Math.min(Math.max((d - h.scale * .6) / (h.scale * 2.5), 0), 1); h.m.material.opacity = h.op * t * t; }
   composer.render();
@@ -775,14 +869,22 @@ function frame(now) {
     hudT = now; const d = camera.position.length();
     $('hDist').textContent = lyText(d, lang === 'fr');
   }
-  requestAnimationFrame(frame);
+  if (!FILM) requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 applyLang(lang);
 { const f = new URLSearchParams(location.search).get('focus');
   const o = f && OBJ.find(x => x.n.toLowerCase().startsWith(f.toLowerCase()) || x.nf.toLowerCase().startsWith(f.toLowerCase()));
   if (o) setTimeout(() => select(o, true), 600); }
-setTimeout(() => goPreset(6), 300);
+if (RP.get('ride') === '1') {
+  const leg = Math.min(Math.max(+(RP.get('leg') || 1) - 1, 0), RIDE.length - 2), dur = +(RP.get('dur') || 42);
+  if (FILM) {
+    document.body.classList.add('filming'); showLabels = false; $('tGrid').checked && $('tGrid').click();
+    startRide(leg, dur); ride.filmT = 0;
+    window.filmFrame = sec => { ride.filmT = sec; frame(performance.now()); return true; };
+    window.filmReady = true;
+  } else setTimeout(() => startRide(leg, dur), 900);
+} else setTimeout(() => goPreset(6), 300);
 }
 </script>
 </body>
