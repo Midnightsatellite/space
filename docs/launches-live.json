@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-23T12:41:32Z",
+ "updated": "2026-12-23T22:12:49Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
   {
    "n": "Starlink Group 15-21",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2026-12-23T20:02:00Z",
-   "prec": "MIN",
+   "t": "2026-12-23T23:08:47Z",
+   "prec": "SEC",
    "st": "Go",
    "type": "Communications",
    "orbit": "LEO",
@@ -27,18 +27,6 @@
    "loc": "Xichang Satellite Launch Center, People's Republic of China"
   },
   {
-   "n": "BlackSky Gen-3 7",
-   "r": "Electron",
-   "p": "Rocket Lab",
-   "t": "2026-12-26T05:15:00Z",
-   "prec": "HR",
-   "st": "TBC",
-   "type": "Earth Science",
-   "orbit": "LEO",
-   "pad": "Unknown Pad",
-   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-  },
-  {
    "n": "Unknown Payload",
    "r": "Long March 4B",
    "p": "China Aerospace Science and Technology Corporation",
@@ -49,6 +37,18 @@
    "orbit": "N/A",
    "pad": "Launch Area 94 (SLS-2 / 603)",
    "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
+  },
+  {
+   "n": "BlackSky Gen-3 7",
+   "r": "Electron",
+   "p": "Rocket Lab",
+   "t": "2026-12-26T12:45:00Z",
+   "prec": "HR",
+   "st": "Go",
+   "type": "Earth Science",
+   "orbit": "LEO",
+   "pad": "Unknown Pad",
+   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
   },
   {
    "n": "Geely Constellation Group 07?",
@@ -75,16 +75,16 @@
    "loc": "Vandenberg SFB, CA, USA"
   },
   {
-   "n": "SatNet LEO Group TBD?",
-   "r": "Long March 12",
-   "p": "China Aerospace Science and Technology Corporation",
-   "t": "2026-12-28T20:00:00Z",
-   "prec": "HR",
-   "st": "TBC",
-   "type": "Communications",
+   "n": "IRIDE 1",
+   "r": "Vega-C",
+   "p": "Avio S.p.A",
+   "t": "2026-12-28T09:44:25Z",
+   "prec": "SEC",
+   "st": "Go",
+   "type": "Earth Science",
    "orbit": "LEO",
-   "pad": "Commercial LC-2",
-   "loc": "Wenchang Space Launch Site, People's Republic of China"
+   "pad": "Ariane Launch Area 1 (ELV)",
+   "loc": "Guiana Space Centre, French Guiana"
   },
   {
    "n": "Starlink Group 15-19",
@@ -99,28 +99,16 @@
    "loc": "Vandenberg SFB, CA, USA"
   },
   {
-   "n": "IRIDE 1",
-   "r": "Vega-C",
-   "p": "Avio S.p.A",
+   "n": "Kosmos (EKS 7/Tundra 7?)",
+   "r": "Soyuz 2.1b/Fregat",
+   "p": "Russian Space Forces",
    "t": "2026-12-31T00:00:00Z",
    "prec": "M",
    "st": "TBD",
-   "type": "Earth Science",
-   "orbit": "LEO",
-   "pad": "Ariane Launch Area 1 (ELV)",
-   "loc": "Guiana Space Centre, French Guiana"
-  },
-  {
-   "n": "Flight 2",
-   "r": "Long March 12A",
-   "p": "China Aerospace Science and Technology Corporation",
-   "t": "2026-12-31T00:00:00Z",
-   "prec": "Y",
-   "st": "TBD",
-   "type": "Test Flight",
-   "orbit": "LEO",
-   "pad": "Long March 12 series Pad",
-   "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
+   "type": "Government/Top Secret",
+   "orbit": "Elliptical",
+   "pad": "Unknown Pad",
+   "loc": "Plesetsk Cosmodrome, Russian Federation"
   },
   {
    "n": "NROL-195",
@@ -145,6 +133,18 @@
    "orbit": "LEO",
    "pad": "Yoshinobu Launch Complex LP-2",
    "loc": "Tanegashima Space Center, Japan"
+  },
+  {
+   "n": "SatNet LEO Group TBD?",
+   "r": "Long March 12",
+   "p": "China Aerospace Science and Technology Corporation",
+   "t": "2027-01-16T14:00:00Z",
+   "prec": "HR",
+   "st": "TBC",
+   "type": "Communications",
+   "orbit": "LEO",
+   "pad": "Commercial LC-2",
+   "loc": "Wenchang Space Launch Site, People's Republic of China"
   }
  ]
 }
