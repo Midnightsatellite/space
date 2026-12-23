@@ -208,7 +208,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { galaxySprites } from './galaxyart.js?v=2';
 import { loadRealGalaxies, kindColour, dotSize, realPictures } from './realgalaxies.js?v=1';
-import { makeAurora } from './aurora.js?v=1';
+import { makeAurora } from './aurora.js?v=2';
 {
 const $ = id => document.getElementById(id);
 const D2R = Math.PI / 180;
@@ -757,14 +757,15 @@ function rideUpdate(sec) {
   aurora.ship.position.copy(R_.a); aurora.ship.scale.setScalar(S);
   aurora.update(sec + r.leg * 1000, S);
   // camera: circles slowly around the ship, from behind to the side and back
-  const az = Math.PI * .82 + .95 * Math.sin(sec / 38 * Math.PI * 2 + r.leg * 1.7), el = .2 + .14 * Math.sin(sec / 29 * Math.PI * 2 + r.leg);
+  const arrive = Math.max(0, (tt - .84) / .16), ar = arrive * arrive * (3 - 2 * arrive);   // at the end: settle in behind the ship, destination ahead
+  const az0 = Math.PI * .82 + .95 * Math.sin(sec / 38 * Math.PI * 2 + r.leg * 1.7), el0 = .2 + .14 * Math.sin(sec / 29 * Math.PI * 2 + r.leg);
+  const az = az0 + (Math.PI * .97 - az0) * ar, el = el0 + (.16 - el0) * ar;
   const dist = S * (1.9 + .45 * Math.sin(sec / 47 * Math.PI * 2));
   R_.off.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).multiplyScalar(dist);
   R_.q.setFromRotationMatrix(R_.m); R_.off.applyQuaternion(R_.q);
   camera.position.copy(R_.a).add(R_.off);
   R_.tg.copy(R_.a).addScaledVector(R_.fw, S * .6);
-  const arrive = Math.max(0, (tt - .86) / .14);   // at the end, look ahead to the destination
-  if (arrive > 0) { R_.dest.copy(r.cur.B.p); R_.tg.lerp(R_.dest, arrive * arrive * .35); }
+  if (ar > 0) { R_.dest.copy(r.cur.B.p); R_.tg.lerp(R_.dest, ar * S * 1.2 / Math.max(R_.dest.distanceTo(R_.tg), S)); }
   camera.up.copy(R_.up); camera.lookAt(R_.tg);
 }
 

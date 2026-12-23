@@ -77,12 +77,12 @@ export function makeAurora(renderer) {
   ship.add(keyL, fillL); keyL.target = hull;
 
   // a soft trail of light behind the engines (in world space)
-  const TN = 900, tPos = new Float32Array(TN * 3), tAge = new Float32Array(TN).fill(9);
+  const TN = 6000, tPos = new Float32Array(TN * 3), tAge = new Float32Array(TN).fill(9);
   const tGeo = new THREE.BufferGeometry(); tGeo.setAttribute('position', new THREE.BufferAttribute(tPos, 3)); tGeo.setAttribute('aAge', new THREE.BufferAttribute(tAge, 1));
   const tMat = new THREE.ShaderMaterial({
     uniforms: { uScale: { value: 1 }, uTex: { value: gt } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: 'attribute float aAge; uniform float uScale; varying float vA; void main(){ vA=aAge; vec4 mv=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*mv; gl_PointSize=clamp(uScale*(1.-aAge*.55)/-mv.z,0.,40.); }',
-    fragmentShader: 'uniform sampler2D uTex; varying float vA; void main(){ float a=max(0.,1.-vA/.7); vec4 t=texture2D(uTex,gl_PointCoord); gl_FragColor=vec4(vec3(.55,.78,1.)*t.rgb, t.a*a*a*.2); }'
+    fragmentShader: 'uniform sampler2D uTex; varying float vA; void main(){ float a=max(0.,1.-vA/.7); vec4 t=texture2D(uTex,gl_PointCoord); gl_FragColor=vec4(vec3(.55,.78,1.)*t.rgb, t.a*a*a*.06); }'
   });
   const trail = new THREE.Points(tGeo, tMat); trail.frustumCulled = false;
   let tHead = 0, tLast = -1;
@@ -96,9 +96,9 @@ export function makeAurora(renderer) {
       tMat.uniforms.uScale.value = scale * 520;
       for (let i = 0; i < TN; i++) tAge[i] += tLast < 0 ? 0 : Math.max(0, time - tLast);
       if (tLast < 0 || time - tLast > 0) {
-        const steps = hasPrev ? 8 : 1;
         [1, -1].forEach((s, k) => {
           wp.set(s * .1, -.01, .55); ship.localToWorld(wp);
+          const steps = hasPrev ? Math.min(Math.max(Math.ceil(prev[k].distanceTo(wp) / (ship.scale.x * .015)), 1), 400) : 1;
           for (let j = 1; j <= steps; j++) {
             const f = j / steps, q = hasPrev ? prev[k].clone().lerp(wp, f) : wp;
             tPos.set([q.x, q.y, q.z], tHead * 3); tAge[tHead] = hasPrev ? (1 - f) * Math.max(0, time - tLast) : 0; tHead = (tHead + 1) % TN;
