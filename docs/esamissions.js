@@ -216,7 +216,7 @@ Object.assign(D, {
       T('Partners', 'Partenaires', 'ESA with NASA', 'l’ESA avec la NASA'),
       T('Closest to the Sun', 'Au plus près du Soleil', '0.29 AU, about 43 million km', '0,29 UA, environ 43 millions de km'),
       T('One orbit', 'Une orbite', 'about 6 months', 'environ 6 mois'),
-      T('Tilt', 'Inclinaison', '17° now, 24° after the Venus flyby on 24 Dec 2026, 33° by 2029', '17° aujourd’hui, 24° après le survol de Vénus du 24 déc. 2026, 33° en 2029'),
+      T('Tilt', 'Inclinaison', '24° since the Venus flyby on 24 Dec 2026, 33° by 2029', '24° depuis le survol de Vénus du 24 déc. 2026, 33° en 2029'),
       T('Next closest pass', 'Prochain passage au plus près', '6 Feb 2027', '6 févr. 2027'),
       T('Instruments', 'Instruments', '10: six cameras and telescopes, four that sample the solar wind', '10 : six caméras et télescopes, quatre qui analysent le vent solaire')],
     facts: [['In 2025 it took the first ever pictures of the Sun’s south pole.', 'En 2025, il a pris les toutes premières images du pôle sud du Soleil.'],
