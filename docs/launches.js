@@ -32,12 +32,12 @@ function liveRows(fr, now) {
     <div style="font-size:11px;opacity:.6;margin:4px 0 8px">${fr ? 'Mis à jour automatiquement grâce à' : 'Updated automatically by'} <a href="https://thespacedevs.com/" target="_blank" rel="noopener" style="color:#ffd27a">The Space Devs</a></div>
     <div style="font-weight:700;color:#ffd27a;margin:2px 0">⭐ ${fr ? 'Grandes missions à venir' : 'Big missions coming up'}</div>` : '';
 }
-const UPDATED = ['7 Dec 2026', '7 déc. 2026'];
+const UPDATED = ['23 Dec 2026', '23 déc. 2026'];
 const LIST = [ // when (en, fr), name, what (en, fr), where to fly, exact date for a countdown
-  ['Late 2026', 'Fin 2026', 'Griffin-1 (Astrobotic)', 'Robotic Moon lander', 'Atterrisseur lunaire robotisé', 'Moon'],
-  ['2026', '2026', 'HTV-X2 (JAXA)', 'Japanese cargo ship to the ISS', 'Cargo japonais vers l\'ISS', 'ISS'],
-  ['Under review', 'En cours d\'examen', 'Boeing Starliner-1', 'Crew capsule flight to the ISS', 'Capsule pour équipage vers l\'ISS', 'ISS'],
+  ['19 Jan 2027 (NET)', '19 janv. 2027 (au plus tôt)', 'Boeing Starliner-1', 'Uncrewed test and cargo flight to the ISS', 'Vol d\'essai sans équipage, avec du fret, vers l\'ISS', 'ISS', Date.UTC(2027, 0, 19, 19, 35)],
+  ['Jan 2027 (planned)', 'Janv. 2027 (prévu)', 'Griffin-1 (Astrobotic)', 'Robotic Moon lander', 'Atterrisseur lunaire robotisé', 'Moon'],
   ['Early 2027', 'Début 2027', 'IM-3 (Intuitive Machines)', 'Robotic Moon lander', 'Atterrisseur lunaire robotisé', 'Moon'],
+  ['2027', '2027', 'HTV-X2 (JAXA)', 'Japanese cargo ship to the ISS', 'Cargo japonais vers l\'ISS', 'ISS'],
   ['2027', '2027', 'Artemis III', 'Crewed docking test in orbit around Earth', 'Test d\'amarrage habité en orbite autour de la Terre', 'ArtemisAll'],
   ['2027', '2027', 'IM-4 (Intuitive Machines)', 'Robotic Moon lander', 'Atterrisseur lunaire robotisé', 'Moon'],
   ['2027', '2027', 'Blue Ghost Mission 2 (Firefly)', 'Robotic Moon lander', 'Atterrisseur lunaire robotisé', 'Moon'],
