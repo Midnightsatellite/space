@@ -1,19 +1,7 @@
 {
- "updated": "2026-12-24T12:48:17Z",
+ "updated": "2026-12-24T22:11:57Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "Unknown Payload",
-   "r": "Long March 2C",
-   "p": "China Aerospace Science and Technology Corporation",
-   "t": "2026-12-24T14:25:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Unknown",
-   "orbit": "N/A",
-   "pad": "Launch Complex 3 (LC-3/LA-1)",
-   "loc": "Xichang Satellite Launch Center, People's Republic of China"
-  },
   {
    "n": "Unknown Payload",
    "r": "Long March 4B",
@@ -25,18 +13,6 @@
    "orbit": "N/A",
    "pad": "Launch Area 94 (SLS-2 / 603)",
    "loc": "Jiuquan Satellite Launch Center, People's Republic of China"
-  },
-  {
-   "n": "BlackSky Gen-3 7",
-   "r": "Electron",
-   "p": "Rocket Lab",
-   "t": "2026-12-26T12:45:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Earth Science",
-   "orbit": "LEO",
-   "pad": "Unknown Pad",
-   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
   },
   {
    "n": "Starlink Group 15-21",
@@ -63,16 +39,16 @@
    "loc": "Haiyang Oriental Spaceport"
   },
   {
-   "n": "USSF-494",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-28T01:48:00Z",
-   "prec": "MIN",
+   "n": "BlackSky Gen-3 7",
+   "r": "Electron",
+   "p": "Rocket Lab",
+   "t": "2026-12-27T12:15:00Z",
+   "prec": "HR",
    "st": "Go",
-   "type": "Government/Top Secret",
+   "type": "Earth Science",
    "orbit": "LEO",
-   "pad": "Space Launch Complex 4E",
-   "loc": "Vandenberg SFB, CA, USA"
+   "pad": "Unknown Pad",
+   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
   },
   {
    "n": "IRIDE 1",
@@ -87,13 +63,13 @@
    "loc": "Guiana Space Centre, French Guiana"
   },
   {
-   "n": "Starlink Group 15-19",
+   "n": "USSF-494",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2026-12-30T18:21:00Z",
+   "t": "2026-12-30T01:20:00Z",
    "prec": "MIN",
    "st": "Go",
-   "type": "Communications",
+   "type": "Government/Top Secret",
    "orbit": "LEO",
    "pad": "Space Launch Complex 4E",
    "loc": "Vandenberg SFB, CA, USA"
@@ -111,13 +87,13 @@
    "loc": "Plesetsk Cosmodrome, Russian Federation"
   },
   {
-   "n": "NROL-195",
+   "n": "Starlink Group 15-19",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2027-01-03T08:50:00Z",
+   "t": "2027-01-02T17:38:00Z",
    "prec": "MIN",
-   "st": "TBC",
-   "type": "Government/Top Secret",
+   "st": "Go",
+   "type": "Communications",
    "orbit": "LEO",
    "pad": "Space Launch Complex 4E",
    "loc": "Vandenberg SFB, CA, USA"
@@ -145,6 +121,30 @@
    "orbit": "LEO",
    "pad": "Commercial LC-2",
    "loc": "Wenchang Space Launch Site, People's Republic of China"
+  },
+  {
+   "n": "Starliner-1",
+   "r": "Atlas V N22",
+   "p": "United Launch Alliance",
+   "t": "2027-01-19T19:35:00Z",
+   "prec": "MIN",
+   "st": "TBC",
+   "type": "Human Exploration",
+   "orbit": "LEO",
+   "pad": "Space Launch Complex 41",
+   "loc": "Cape Canaveral SFS, FL, USA"
+  },
+  {
+   "n": "JSDF SDA Demonstration satellite",
+   "r": "KAIROS",
+   "p": "Space One",
+   "t": "2027-01-22T06:00:00Z",
+   "prec": "MIN",
+   "st": "Go",
+   "type": "Space Situational Awareness",
+   "orbit": "SSO",
+   "pad": "Space One Launch Pad",
+   "loc": "Spaceport Kii, Japan"
   }
  ]
 }
