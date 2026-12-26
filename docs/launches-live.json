@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T22:11:25Z",
+ "updated": "2026-12-26T11:56:26Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
   {
@@ -75,18 +75,6 @@
    "loc": "Vandenberg SFB, CA, USA"
   },
   {
-   "n": "Kosmos (EKS 7/Tundra 7?)",
-   "r": "Soyuz 2.1b/Fregat",
-   "p": "Russian Space Forces",
-   "t": "2026-12-31T00:00:00Z",
-   "prec": "M",
-   "st": "TBD",
-   "type": "Government/Top Secret",
-   "orbit": "Elliptical",
-   "pad": "Unknown Pad",
-   "loc": "Plesetsk Cosmodrome, Russian Federation"
-  },
-  {
    "n": "Starlink Group 15-19",
    "r": "Falcon 9",
    "p": "SpaceX",
@@ -145,6 +133,18 @@
    "orbit": "SSO",
    "pad": "Space One Launch Pad",
    "loc": "Spaceport Kii, Japan"
+  },
+  {
+   "n": "Aspera",
+   "r": "Electron",
+   "p": "Rocket Lab",
+   "t": "2027-01-29T00:00:00Z",
+   "prec": "DAY",
+   "st": "TBD",
+   "type": "Astrophysics",
+   "orbit": "LEO",
+   "pad": "Unknown Pad",
+   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
   }
  ]
 }
