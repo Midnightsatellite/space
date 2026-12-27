@@ -1,19 +1,7 @@
 {
- "updated": "2026-12-27T12:06:35Z",
+ "updated": "2026-12-27T21:36:02Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "BlackSky Gen-3 7",
-   "r": "Electron",
-   "p": "Rocket Lab",
-   "t": "2026-12-27T12:45:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Earth Science",
-   "orbit": "LEO",
-   "pad": "Unknown Pad",
-   "loc": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
-  },
   {
    "n": "IRIDE 1",
    "r": "Vega-C",
@@ -145,6 +133,18 @@
    "orbit": "LEO",
    "pad": "Space Launch Complex 40",
    "loc": "Cape Canaveral SFS, FL, USA"
+  },
+  {
+   "n": "NROL-195",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2027-01-31T00:00:00Z",
+   "prec": "M",
+   "st": "TBD",
+   "type": "Government/Top Secret",
+   "orbit": "LEO",
+   "pad": "Space Launch Complex 4E",
+   "loc": "Vandenberg SFB, CA, USA"
   }
  ]
 }
