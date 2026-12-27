@@ -1,36 +1,12 @@
 {
- "updated": "2026-12-26T21:05:06Z",
+ "updated": "2026-12-27T12:06:35Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
-  {
-   "n": "Starlink Group 15-21",
-   "r": "Falcon 9",
-   "p": "SpaceX",
-   "t": "2026-12-26T22:13:09Z",
-   "prec": "SEC",
-   "st": "Go",
-   "type": "Communications",
-   "orbit": "LEO",
-   "pad": "Space Launch Complex 4E",
-   "loc": "Vandenberg SFB, CA, USA"
-  },
-  {
-   "n": "Geely Constellation Group 07?",
-   "r": "Smart Dragon 3",
-   "p": "China Rocket Co. Ltd.",
-   "t": "2026-12-27T00:50:00Z",
-   "prec": "HR",
-   "st": "Go",
-   "type": "Communications",
-   "orbit": "LEO",
-   "pad": "Haiyang offshore launch location",
-   "loc": "Haiyang Oriental Spaceport"
-  },
   {
    "n": "BlackSky Gen-3 7",
    "r": "Electron",
    "p": "Rocket Lab",
-   "t": "2026-12-27T12:15:00Z",
+   "t": "2026-12-27T12:45:00Z",
    "prec": "HR",
    "st": "Go",
    "type": "Earth Science",
@@ -145,6 +121,30 @@
    "orbit": "SSO",
    "pad": "Ariane Launch Area 4",
    "loc": "Guiana Space Centre, French Guiana"
+  },
+  {
+   "n": "Amazon Leo (LF-05)",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2027-01-31T00:00:00Z",
+   "prec": "M",
+   "st": "TBD",
+   "type": "Communications",
+   "orbit": "LEO",
+   "pad": "Space Launch Complex 40",
+   "loc": "Cape Canaveral SFS, FL, USA"
+  },
+  {
+   "n": "Amazon Leo (LF-06)",
+   "r": "Falcon 9",
+   "p": "SpaceX",
+   "t": "2027-01-31T00:00:00Z",
+   "prec": "M",
+   "st": "TBD",
+   "type": "Communications",
+   "orbit": "LEO",
+   "pad": "Space Launch Complex 40",
+   "loc": "Cape Canaveral SFS, FL, USA"
   }
  ]
 }
