@@ -101,11 +101,11 @@ const galCard = (g, lock) => `<div class="gcard ${lock ? 'lock' : ''}" style="ba
 // Map, daily reward, collection
 // =====================================================================
 function daily() {
-  const d = today(); if (save.day === d) return false;
+  const d = today(); if (save.day === d) return false; const first = !save.day;
   save.streak = save.day === yesterday() ? save.streak + 1 : 1; save.day = d;
   const big = save.streak % 7 === 0; save.boost.rocket += big ? 3 : 1; save.boost.shuffle += big ? 2 : 1; persist(); SS.coins?.add(big ? 10 : 3); SS.pg?.add(5);
   const g = GALAXIES[(new Date().getDate()) % GALAXIES.length];
-  const bs = say(`🔥 ${T('Day', 'Jour')} ${save.streak}!`, `<p>${big ? T('A whole week! Big reward:', 'Une semaine entière ! Grosse récompense :') : T('Welcome back, explorer! Your daily reward:', 'Content de te revoir, explorateur ! Ta récompense du jour :')}</p><div class="big">🚀×${big ? 3 : 1} 🌀×${big ? 2 : 1} 🪙×${big ? 10 : 3}</div><p>${T('Come back tomorrow to keep your streak going!', 'Reviens demain pour garder ta série !')}</p><p style="font-size:13px">🌌 ${T('Fact of the day', 'Info du jour')}: ${T(g[6], g[7])}</p>`, [[T('Let\'s play!', 'On joue !')]]);
+  const bs = say(`🔥 ${T('Day', 'Jour')} ${save.streak}!`, `<p>${big ? T('A whole week! Big reward:', 'Une semaine entière ! Grosse récompense :') : (first ? T('Welcome, explorer! Your first daily reward:', 'Bienvenue, explorateur ! Ta première récompense du jour :') : T('Welcome back, explorer! Your daily reward:', 'Content de te revoir, explorateur ! Ta récompense du jour :'))}</p><div class="big">🚀×${big ? 3 : 1} 🌀×${big ? 2 : 1} 🪙×${big ? 10 : 3}</div><p>${T('Come back tomorrow to keep your streak going!', 'Reviens demain pour garder ta série !')}</p><p style="font-size:13px">🌌 ${T('Fact of the day', 'Info du jour')} · <b>${T(g[0], g[1])}</b>${T(':', ' :')} ${T(g[6], g[7])}</p>`, [[T('Let\'s play!', 'On joue !')]]);
   bs[0].onclick = () => { unsay(); renderMap(); };
   return true;
 }
