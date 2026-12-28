@@ -691,7 +691,7 @@ scene.add(aurora.ship, aurora.trail);
 let ride = null;
 const rideBtn = document.createElement('button');
 rideBtn.className = 'card tour ride'; rideBtn.dataset.i = 'rRide'; rideBtn.textContent = EN.rRide;
-pWrap.prepend(rideBtn);
+if (FILM) pWrap.prepend(rideBtn);   // button removed from the public map (Dec 2026); kept only for ?film=1 recordings
 rideBtn.addEventListener('click', () => ride ? stopRide() : startRide(0, 42));
 const R_ = { a: new THREE.Vector3(), b: new THREE.Vector3(), fw: new THREE.Vector3(), up: new THREE.Vector3(), q: new THREE.Quaternion(), m: new THREE.Matrix4(), off: new THREE.Vector3(), tg: new THREE.Vector3(), dest: new THREE.Vector3() };
 function legCurve(i) {
