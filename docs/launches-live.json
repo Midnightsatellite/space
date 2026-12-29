@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-28T14:51:47Z",
+ "updated": "2026-12-29T13:58:32Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
   {
    "n": "USSF-494",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2026-12-30T01:20:00Z",
-   "prec": "MIN",
+   "t": "2026-12-30T01:28:11Z",
+   "prec": "SEC",
    "st": "Go",
    "type": "Government/Top Secret",
    "orbit": "LEO",
