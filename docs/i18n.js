@@ -422,9 +422,9 @@ SS.i18nAdd = ({ ui = {}, name = {}, cat = {}, dist = {}, fact = {} }) => { Objec
   b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Language / Langue');
   b.innerHTML = '<button type="button" data-l="en" lang="en">English</button><span aria-hidden="true">-</span><button type="button" data-l="fr" lang="fr">Français</button>';
   document.body.appendChild(b);
-  b.onclick = e => { const l = e.target.dataset?.l; if (l && l !== SS.lang) apply(l); };
+  b.onclick = e => { const l = e.target.dataset?.l; if (l && l !== SS.lang) SS.setLang(l); };   // SS.setLang, not apply: other modules wrap it to relabel their own buttons and panels
 }
 let start = 'en';
 try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ss_lang') || ((navigator.language || '').startsWith('fr') ? 'fr' : 'en'); } catch (e) { }
 apply(start === 'fr' ? 'fr' : 'en');
-setTimeout(() => apply(SS.lang), 3000);   // the documentary button finishes its own label a moment after loading
+setTimeout(() => SS.setLang(SS.lang), 3000);   // the documentary button finishes its own label a moment after loading
