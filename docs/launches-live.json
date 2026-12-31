@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-30T22:57:56Z",
+ "updated": "2026-12-31T22:51:16Z",
  "source": "The Space Devs (Launch Library 2)",
  "items": [
   {
    "n": "Amazon Leo (LF-05)",
    "r": "Falcon 9",
    "p": "SpaceX",
-   "t": "2027-01-07T23:49:00Z",
+   "t": "2027-01-07T23:59:00Z",
    "prec": "MIN",
-   "st": "TBC",
+   "st": "Go",
    "type": "Communications",
    "orbit": "LEO",
    "pad": "Space Launch Complex 40",
